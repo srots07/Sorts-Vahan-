@@ -480,6 +480,7 @@ model Lead {
   email       String?
   consent     Boolean    @default(true)
   dealerId    String?
+  userId      String?    @map("user_id")
   status      LeadStatus @default(NEW)
   source      String     @default("web")
   otpVerified Boolean    @default(false)
@@ -530,19 +531,31 @@ model User {
   restrictedModules    String[]      @default([]) @map("restricted_modules")
   role                 UserRole      @default(USER)
   savedModelIds        String[]
+  preferredState       String?       @map("preferred_state")
+  preferredCity        String?       @map("preferred_city")
+  preferredPin         String?       @map("preferred_pin")
+  preferredCategory    String?       @map("preferred_category")
+  preferredBrands      String[]      @default([]) @map("preferred_brands")
+  notificationPrefs    Json          @default("{\"transactional\":true,\"priceAlerts\":false,\"newsletter\":false}") @map("notification_prefs")
+  savedComparisons     Json          @default("[]") @map("saved_comparisons")
+  recentSearches       String[]      @default([]) @map("recent_searches")
+  deletionRequestedAt  DateTime?     @map("deletion_requested_at")
+  deletionScheduledFor DateTime?     @map("deletion_scheduled_for")
   /// Last chosen registration location { stateCode, citySlug, pin, rtoCode }.
   registrationLocation Json?
   createdAt            DateTime      @default(now())
   updatedAt            DateTime      @updatedAt
 
-  articles       Article[]
-  reviews        Review[]
-  launchAlerts   LaunchAlert[]
-  auditLogs      AuditLog[]
-  sessions       AdminSession[]
-  loginHistory   LoginHistory[]
-  userRoles      UserRoleAssignment[]
-  accessRequests AccessRequest[]
+  articles        Article[]
+  reviews         Review[]
+  launchAlerts    LaunchAlert[]
+  auditLogs       AuditLog[]
+  sessions        AdminSession[]
+  loginHistory    LoginHistory[]
+  userRoles       UserRoleAssignment[]
+  accessRequests  AccessRequest[]
+  consentLogs     ConsentLog[]
+  privacyRequests PrivacyRequest[]
 }
 
 model AuditLog {
@@ -909,6 +922,7 @@ model OnroadPriceSnapshot {
   ruleIds      String[]       @map("rule_ids")
   status       SnapshotStatus
   createdBy    String?        @map("created_by")
+  userId       String?        @map("user_id")
   calculatedAt DateTime       @default(now()) @map("calculated_at")
 
   @@index([variantId, stateCode, calculatedAt])
@@ -1190,4 +1204,54 @@ model AnalyticsEvent {
   @@index([kind, ts])
   @@index([modelId, ts])
   @@map("analytics_events")
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Customer Part 2: Email OTP, Consent Logs & DPDP Privacy Requests    */
+/* ------------------------------------------------------------------ */
+
+model EmailOtpToken {
+  id        String    @id @default(cuid())
+  email     String
+  purpose   String    @default("LOGIN")
+  codeHash  String    @map("code_hash")
+  attempts  Int       @default(0)
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([email, purpose, createdAt])
+  @@map("email_otp_tokens")
+}
+
+model ConsentLog {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  kind      String
+  granted   Boolean
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("consent_logs")
+}
+
+model PrivacyRequest {
+  id           String    @id @default(cuid())
+  userId       String    @map("user_id")
+  kind         String
+  status       String    @default("PENDING")
+  scheduledFor DateTime? @map("scheduled_for")
+  completedAt  DateTime? @map("completed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@map("privacy_requests")
 }

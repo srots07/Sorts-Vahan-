@@ -25,6 +25,7 @@ export const MASTER_PERMISSIONS: PermissionDef[] = [
   { key: "ads.manage", label: "Manage Advertisements", module: "ads", description: "Manage ad campaigns, placements, and reports" },
   { key: "customers.view", label: "View Customers", module: "customers", description: "View customer accounts and support tickets" },
   { key: "customer.pii.view", label: "Reveal Customer PII", module: "customers", description: "Reveal masked phone/email addresses (audit logged)" },
+  { key: "customer.privacy.manage", label: "Manage DPDP Privacy Requests", module: "customers", description: "Process customer data export and deletion requests" },
   { key: "dealers.manage", label: "Manage Dealers", module: "dealers", description: "Approve, suspend, and manage dealer accounts" },
   { key: "leads.manage", label: "Manage Leads & Enquiries", module: "leads", description: "Assign leads, update statuses, and add notes" },
   { key: "data.api.manage", label: "Manage Data & APIs", module: "data", description: "Manage external data providers and sync jobs" },
@@ -80,7 +81,7 @@ export const ROLE_PERMISSION_DEFAULTS: Record<string, { name: string; descriptio
   CUSTOMER_SUPPORT: {
     name: "Customer Support",
     description: "Handles customer enquiries, support tickets, and DPDP requests",
-    perms: ["dashboard.view", "customers.view", "customer.pii.view", "leads.manage"],
+    perms: ["dashboard.view", "customers.view", "customer.pii.view", "customer.privacy.manage", "leads.manage"],
   },
   CONTENT_MANAGER: {
     name: "Content Manager",

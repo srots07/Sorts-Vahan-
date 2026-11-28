@@ -141,7 +141,7 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
           setEmployeeId(d.user.employeeId || "");
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     if (canManageUsers) {
       fetch("/api/admin/users")
@@ -151,7 +151,7 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
           setUsersData(d);
           if (d.roles.length > 0) setSelectedRoleId((prev) => prev || d.roles[0].id);
         })
-        .catch(() => {});
+        .catch(() => { });
     }
     return () => {
       active = false;
@@ -288,6 +288,7 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
           </div>
         </div>
       )}
+
 
       {/* SECURITY TAB */}
       {subTab === "security" && profile && (
