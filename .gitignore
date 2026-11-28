@@ -43,3 +43,8 @@ next-env.d.ts
 
 # local DB backups (scripts/db/*)
 /backups/
+
+# downloaded source datasets (scripts/coverage-test.ts, catalog imports)
+/.cache/
+/docs/DATA-COVERAGE.offline.md
+/docs/DATA-COVERAGE.offline.md
