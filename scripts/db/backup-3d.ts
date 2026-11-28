@@ -1,8 +1,8 @@
 /**
- * Backup / restore for migration 20261128_01_remove_3d.
+ * Backup / restore for migration 20261128000001_remove_3d (prisma/migrations).
  *
- *   npx tsx --env-file=.env scripts/db/backup-3d.ts backup  [file]   # run BEFORE up.sql
- *   npx tsx --env-file=.env scripts/db/backup-3d.ts restore [file]   # run AFTER down.sql
+ *   npx tsx --env-file=.env scripts/db/backup-3d.ts backup  [file]   # run BEFORE migrate deploy on a DB that still has 3D data
+ *   npx tsx --env-file=.env scripts/db/backup-3d.ts restore [file]   # run AFTER the rollback SQL in docs/ROLLBACK.md
  *
  * Uses raw SQL because the generated Prisma client no longer knows these columns.
  * Default file: backups/20261128_01_remove_3d.json (git-ignored).

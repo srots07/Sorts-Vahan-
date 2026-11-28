@@ -21,7 +21,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 | `src/components/model/` | Model page header (`ModelHeader`) and the photo gallery: `MediaViewer` (category pills, colour swatches, thumbnails, swipe, optional 360° photo frames), `Lightbox` (fullscreen, swipe, pinch/wheel/double-click zoom), `gallery.ts` (pure logic, unit-tested). |
 | `src/components/admin/HeroSlidesManager.tsx` | `/admin/settings`: add / edit / reorder / schedule hero slides; social links and budget groups below it. |
 | `prisma/schema.prisma` | Data model. |
-| `prisma/sql/<date>_<n>_<name>/{up,down}.sql` | Reversible SQL migrations (see “Schema changes”). |
+| `prisma/migrations/` | Prisma Migrate history (see “Schema changes”); rollback SQL in `docs/ROLLBACK.md`. |
 
 ## Data flow
 
@@ -41,16 +41,18 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 - `Media.colourId` → `Colour` (nullable, `ON DELETE SET NULL`): photos of one paint colour. The admin wizard links photos to a colour by name (colours are recreated on each save).
 - Removed (20261128_01): `Model.glbUrl`, `Model.usdzUrl`, `Model.hotspots`, `MediaKind.DEPTH`.
 
-## Schema changes
+## Schema changes (Prisma Migrate)
 
-The database is managed with `prisma db push` (no Prisma Migrate history). Destructive or structural changes also ship as a reversible SQL pair under `prisma/sql/`, applied with:
+Migrations live in `prisma/migrations/`. `0000_baseline` is the schema as it was before Prisma Migrate was adopted (it still has the 3D columns); `20261128000001_remove_3d` and `20261128000002_hero_slides` follow it. The dev database on Neon was baselined with `migrate resolve --applied`, with no reset and no data loss.
 
 ```
-npx prisma db execute --schema prisma/schema.prisma --file prisma/sql/<migration>/up.sql    # down.sql to revert
-npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script   # must print an empty migration
+npm run db:migrate -- --name <change>   # dev: prisma migrate dev (creates + applies a migration; uses a temporary shadow DB)
+npm run db:deploy                       # CI / production: prisma migrate deploy
+npm run db:status                       # prisma migrate status
 ```
 
-Back up data a migration drops first: `npx tsx --env-file=.env scripts/db/backup-3d.ts backup` (writes `backups/`, git-ignored; `restore` after `down.sql`).
+- Never use `prisma db push` or `migrate reset` against Neon. Migrate uses `DIRECT_URL` (unpooled); the app uses the pooled `DATABASE_URL`.
+- A migration that drops data needs a backup step first (see `scripts/db/backup-3d.ts`). Rollback SQL for every migration is in `docs/ROLLBACK.md`.
 
 ## Search
 

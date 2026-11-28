@@ -1,7 +1,8 @@
--- 20261128_01_remove_3d — drop 3D/AR columns and the DEPTH media kind (ADR-002).
--- BEFORE: npx tsx --env-file=.env scripts/db/backup-3d.ts backup
--- APPLY:  npx prisma db execute --schema prisma/schema.prisma --file prisma/sql/20261128_01_remove_3d/up.sql
--- UNDO:   down.sql, then scripts/db/backup-3d.ts restore
+-- remove_3d — drop 3D/AR columns and the DEPTH media kind (ADR-002).
+-- Drops data. On any database that still has 3D data, back it up first:
+--   npx tsx --env-file=.env scripts/db/backup-3d.ts backup
+-- Rollback: docs/ROLLBACK.md
+
 BEGIN;
 
 ALTER TABLE "Model" DROP COLUMN IF EXISTS "glbUrl";
