@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSession, isAdminRole } from "@/lib/auth";
+import { hasPermission } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
@@ -7,6 +8,9 @@ export default async function AdminPage() {
   const session = await getSession();
   if (!session || !isAdminRole(session.role)) {
     redirect("/login?next=/admin");
+  }
+  if (!session.twoFaVerified) {
+    redirect("/admin/setup-2fa");
   }
 
   const [
@@ -85,9 +89,12 @@ export default async function AdminPage() {
   const missingImagesCount = models.filter((m) => m.media.length === 0).length;
   const missingSpecsCount = models.filter((m) => m.variants.length === 0).length;
 
+  const canManageUsers = await hasPermission(session, "users.manage");
+
   return (
     <AdminDashboardClient
       user={{ name: session.name, role: session.role }}
+      canManageUsers={canManageUsers}
       kpis={{
         brandsCount: brands.length,
         modelsCount,

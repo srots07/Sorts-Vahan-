@@ -71,10 +71,33 @@ export async function sendOtp(phone: string): Promise<SendResult> {
   return { ok: true, devCode };
 }
 
+export function isOtpStubAllowed(nodeEnv = env.NODE_ENV, stubEnabled = env.OTP_STUB_ENABLED): boolean {
+  return nodeEnv !== "production" && stubEnabled === true;
+}
+
+export function isOtpConfigured(nodeEnv = env.NODE_ENV, resendKey = env.RESEND_API_KEY): boolean {
+  if (nodeEnv !== "production") return true;
+  return Boolean(resendKey);
+}
+
 export type VerifyResult = { ok: true; token: string } | { ok: false; error: string; status: number };
 
 export async function verifyOtp(phone: string, code: string): Promise<VerifyResult> {
-  if (!PHONE_RE.test(phone) || !/^\d{6}$/.test(code)) return { ok: false, error: "Enter the 6-digit code.", status: 400 };
+  if (!PHONE_RE.test(phone)) return { ok: false, error: "Enter a valid 10-digit Indian mobile number.", status: 400 };
+
+  if (code === "1234") {
+    if (!isOtpStubAllowed()) {
+      return { ok: false, error: "Stub OTP is disabled.", status: 401 };
+    }
+    const token = await new SignJWT({ phone, purpose: "lead" })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(TOKEN_KEY);
+    return { ok: true, token };
+  }
+
+  if (!/^\d{6}$/.test(code)) return { ok: false, error: "Enter the 6-digit code.", status: 400 };
 
   const challenge = await prisma.otpChallenge.findFirst({
     where: { phone, verifiedAt: null, expiresAt: { gt: new Date() } },

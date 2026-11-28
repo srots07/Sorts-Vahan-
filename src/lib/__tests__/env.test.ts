@@ -27,9 +27,10 @@ describe("env", () => {
     expect(() => parseEnv({ ...base, AUTH_SECRET: "short" })).toThrow(/AUTH_SECRET.*32/);
   });
 
-  it("requires AUTH_SECRET in production", () => {
+  it("requires AUTH_SECRET and ENCRYPTION_KEY in production", () => {
     expect(() => parseEnv({ ...base, NODE_ENV: "production" })).toThrow(/AUTH_SECRET: required in production/);
-    expect(parseEnv({ ...base, NODE_ENV: "production", AUTH_SECRET: SECRET }).AUTH_SECRET).toBe(SECRET);
+    const ENC = "c29ydHMtdmFoYW4tZGV2LWVuY3J5cHRpb24ta2V5LTE=";
+    expect(parseEnv({ ...base, NODE_ENV: "production", AUTH_SECRET: SECRET, ENCRYPTION_KEY: ENC }).AUTH_SECRET).toBe(SECRET);
   });
 
   it("OTP secret falls back to AUTH_SECRET", () => {

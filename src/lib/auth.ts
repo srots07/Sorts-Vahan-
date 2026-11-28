@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import type { UserRole } from "@prisma/client";
 import { env } from "@/lib/env";
+import { prisma } from "@/lib/prisma";
 
 const SECRET = new TextEncoder().encode(env.AUTH_SECRET);
 
@@ -13,6 +14,7 @@ export interface SessionPayload {
   email: string;
   name: string;
   role: UserRole;
+  tokenId?: string;
   twoFaVerified?: boolean;
 }
 
@@ -45,14 +47,36 @@ export async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  return verifySession(token);
+  const payload = await verifySession(token);
+  if (!payload) return null;
+
+  if (payload.tokenId) {
+    const dbSession = await prisma.adminSession.findUnique({
+      where: { tokenId: payload.tokenId },
+      select: { revokedAt: true, expiresAt: true, user: { select: { status: true } } },
+    });
+    if (!dbSession || dbSession.revokedAt || dbSession.expiresAt < new Date() || dbSession.user.status === "SUSPENDED" || dbSession.user.status === "LOCKED") {
+      return null;
+    }
+  }
+
+  return payload;
 }
 
 export const ADMIN_ROLES: UserRole[] = [
   "SUPER_ADMIN",
   "ADMIN",
-  "EDITOR",
+  "RTO_MANAGER",
+  "VEHICLE_DATA_MANAGER",
+  "PRICING_MANAGER",
+  "INSURANCE_MANAGER",
   "AD_MANAGER",
+  "DEALER_MANAGER",
+  "CUSTOMER_SUPPORT",
+  "CONTENT_MANAGER",
+  "FINANCE_MANAGER",
+  "DATA_REVIEWER",
+  "EDITOR",
   "DATA_ENTRY",
 ];
 
@@ -67,4 +91,3 @@ export async function requireRole(allowed: UserRole[]): Promise<SessionPayload> 
   }
   return session;
 }
-

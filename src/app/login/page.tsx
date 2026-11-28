@@ -11,6 +11,8 @@ function LoginForm() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [totpCode, setTotpCode] = useState("");
+  const [requires2fa, setRequires2fa] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -22,10 +24,22 @@ function LoginForm() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, ...(requires2fa ? { totpCode } : {}) }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Login failed");
+      if (!res.ok) {
+        if (data.requires2fa) setRequires2fa(true);
+        throw new Error(data.error || "Login failed");
+      }
+      if (data.requires2fa) {
+        setRequires2fa(true);
+        return;
+      }
+      if (data.requires2faSetup) {
+        router.push("/admin/setup-2fa");
+        router.refresh();
+        return;
+      }
       router.push(next);
       router.refresh();
     } catch (err) {
@@ -66,6 +80,20 @@ function LoginForm() {
               className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
             />
           </div>
+          {requires2fa && (
+            <div className="p-3 rounded-[10px] bg-cobalt/10 border border-cobalt/30 space-y-1.5">
+              <label className="block text-xs font-bold text-cobalt">Authenticator 2FA Code</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                required
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value)}
+                placeholder="6-digit code from Authenticator app"
+                className="w-full h-10 px-3 rounded-lg bg-surface border border-border text-sm"
+              />
+            </div>
+          )}
           {error && <p className="text-xs font-semibold text-danger">{error}</p>}
           <button
             type="submit"
