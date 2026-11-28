@@ -61,7 +61,10 @@ export default async function SegmentPage({
     <div>
       <div className="mx-auto max-w-7xl px-4 pt-8">
         <div className="rounded-[14px] border border-border bg-surface p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <SmartImage width={128} height={128} src={brand.logo} alt={brand.name} className="w-16 h-16 rounded-2xl object-cover shrink-0" />
+          {/* White tile (as on the home brand grid) keeps real, transparent or dark logos legible in dark mode */}
+          <span className="w-16 h-16 rounded-2xl bg-white border border-border p-2 flex items-center justify-center shrink-0">
+            <SmartImage logo width={128} height={128} src={brand.logo} alt={brand.name} className="max-h-full w-auto object-contain" />
+          </span>
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-coral">{brand.country}</div>
             <h1 className="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">

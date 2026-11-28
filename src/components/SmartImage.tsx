@@ -20,10 +20,11 @@ function canOptimize(src: string) {
  * any other URL (e.g. admin-entered) is served untouched. Server-renderable (no client JS per image).
  * Broken links are hidden by the global handler in <BrokenImageGuard/>, revealing the
  * `data-img-fallback` placeholder background instead of alt text.
+ * `logo`: no placeholder background, which would show through a transparent logo's empty pixels.
  */
-export function SmartImage({ src, alt, className, fill, ...rest }: Omit<ImageProps, "src"> & { src: string }) {
+export function SmartImage({ src, alt, className, fill, logo, ...rest }: Omit<ImageProps, "src"> & { src: string; logo?: boolean }) {
   if (!src) {
     return <span aria-hidden="true" data-img-fallback className={`${className ?? ""} ${fill ? "absolute inset-0" : "block"}`} />;
   }
-  return <Image src={src} alt={alt} className={className} fill={fill} unoptimized={!canOptimize(src)} data-img-fallback suppressHydrationWarning {...rest} />;
+  return <Image src={src} alt={alt} className={className} fill={fill} unoptimized={!canOptimize(src)} data-img-fallback={logo ? undefined : true} suppressHydrationWarning {...rest} />;
 }
