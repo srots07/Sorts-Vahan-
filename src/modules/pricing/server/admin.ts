@@ -1,6 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdminRole } from "@/lib/auth";
 import { CACHE_TAGS } from "@/lib/catalog";
 import type { UserRole } from "@prisma/client";
 import { PRICING_TAG } from "./data";
@@ -11,7 +11,9 @@ export const PRICING_VERIFIERS: UserRole[] = ["SUPER_ADMIN", "ADMIN"];
 
 export async function pricingSession(roles: UserRole[] = PRICING_EDITORS) {
   const s = await getSession();
-  return s && roles.includes(s.role) ? s : null;
+  if (!s || !roles.includes(s.role)) return null;
+  if (isAdminRole(s.role) && !s.twoFaVerified) return null;
+  return s;
 }
 
 export async function audit(userId: string, action: string, entity: string, entityId: string, diff?: unknown) {

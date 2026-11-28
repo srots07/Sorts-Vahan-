@@ -89,5 +89,8 @@ export async function requireRole(allowed: UserRole[]): Promise<SessionPayload> 
   if (!session || !allowed.includes(session.role)) {
     throw new Error("Unauthorized: insufficient permissions");
   }
+  if (isAdminRole(session.role) && !session.twoFaVerified) {
+    throw new Error("Forbidden: 2FA verification required");
+  }
   return session;
 }

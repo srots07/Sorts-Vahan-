@@ -334,7 +334,7 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
         <Link href={`/${b.slug}-${type === "CAR" ? "cars" : "bikes"}`} className="group flex flex-col items-center gap-2 text-center">
           {/* White tile keeps every uploaded logo legible in dark mode */}
           <span className="w-full aspect-[4/3] rounded-[18px] bg-white border border-border flex items-center justify-center p-4 transition group-hover:shadow-lg group-hover:-translate-y-0.5">
-            <SmartImage src={b.logo} alt="" width={96} height={96} className="max-h-full w-auto object-contain" />
+            <SmartImage logo src={b.logo} alt="" width={96} height={96} className="max-h-full w-auto object-contain" />
           </span>
           <span className="text-xs sm:text-sm font-semibold group-hover:text-accent">{b.name}</span>
         </Link>

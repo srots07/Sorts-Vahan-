@@ -6,6 +6,7 @@ import { Clock, Sparkles } from "lucide-react";
 import type { HomeCard } from "@/lib/home-data";
 import { CityLink, useCityPicker } from "@/components/shell/CityPicker";
 import { SmartImage } from "@/components/SmartImage";
+import { ModelThumb } from "@/components/ModelThumb";
 import { formatPriceRange } from "@/lib/utils";
 import { RECENT_KEY } from "@/lib/recent";
 import { Rail } from "./Rail";
@@ -91,13 +92,13 @@ export function PersonalRails() {
                 <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
                   <Link href={c.href} className="block">
                     <div className="card-media relative aspect-[16/10] overflow-hidden">
-                      <SmartImage src={c.image} alt={`${c.brandName} ${c.name}`} width={560} height={350} sizes="(min-width:640px) 280px, 78vw" className="w-full h-full object-cover" />
+                      <ModelThumb image={c.image} brandLogo={c.brandLogo} brandName={c.brandName} alt={`${c.brandName} ${c.name}`} sizes="(min-width:640px) 280px, 78vw" />
                     </div>
                     <div className="px-4 pt-3">
                       <div className="text-[11px] font-semibold text-muted">{c.brandName}</div>
                       <div className="font-display font-bold text-base truncate">{c.name}</div>
                       <div className="mt-1 font-semibold text-sm tabular-nums">
-                        {formatPriceRange(c.priceMin, c.priceMax)}
+                        {c.priceBasis === "NONE" ? "Price coming soon" : formatPriceRange(c.priceMin, c.priceMax)}
                         {c.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">ex-showroom</span>}
                       </div>
                       {c.priceNote && <div className="text-[11px] text-warning font-medium">{c.priceNote}</div>}

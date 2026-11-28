@@ -156,9 +156,9 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   ]);
 
   // Step 7: Media
-  const [media, setMedia] = useState([
-    { kind: "EXTERIOR" as const, url: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80", alt: "Front exterior view", order: 1, colourName: "" },
-  ]);
+  const [media, setMedia] = useState<
+    Array<{ kind: "EXTERIOR" | "INTERIOR" | "DASHBOARD" | "ENGINE" | "BOOT" | "WHEEL" | "HIGHLIGHT"; url: string; alt: string; order: number; colourName: string }>
+  >([]);
   const [brochureUrl, setBrochureUrl] = useState("");
 
   // Step 8: Expert Review

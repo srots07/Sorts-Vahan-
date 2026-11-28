@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SmartImage } from "@/components/SmartImage";
+import { ModelThumb } from "@/components/ModelThumb";
 import { formatPriceRange } from "@/lib/utils";
 import type { HomeCard } from "@/lib/home-data";
 import { TiltCard } from "./TiltCard";
@@ -65,22 +66,14 @@ export function VehicleCard({
     <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
       <Link href={card.href} className="block">
         <div className="card-media relative aspect-[16/10] overflow-hidden bg-surface-2">
-          <SmartImage
-            src={card.image}
-            alt={`${card.brandName} ${card.name}`}
-            width={520}
-            height={325}
-            sizes="(min-width:640px) 300px, 78vw"
-            priority={priority}
-            className="w-full h-full object-cover"
-          />
+          <ModelThumb image={card.image} brandLogo={card.brandLogo} brandName={card.brandName} alt={`${card.brandName} ${card.name}`} sizes="(min-width:640px) 300px, 78vw" priority={priority} />
           {badge && <div className="absolute top-2.5 left-2.5">{badge}</div>}
         </div>
         <div className="px-4 pt-3">
           <div className="text-[11px] font-semibold text-muted">{card.brandName}</div>
           <div className="font-display font-bold text-base leading-tight truncate">{card.name}</div>
           <div className="mt-1 font-semibold text-sm tabular-nums">
-            {formatPriceRange(card.priceMin, card.priceMax)}
+            {card.priceBasis === "NONE" ? "Price coming soon" : formatPriceRange(card.priceMin, card.priceMax)}
             {card.priceBasis === "EXPECTED" && <span className="ml-1 text-[11px] font-medium text-muted">expected</span>}
             {card.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">ex-showroom</span>}
           </div>

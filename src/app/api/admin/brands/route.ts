@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { revalidateCatalog } from "@/lib/catalog";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/auth";
@@ -50,6 +51,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    revalidateCatalog("brands", "models"); // a brand delete cascades to its models
     revalidatePath("/");
     revalidatePath("/new-cars");
     revalidatePath("/new-bikes");
@@ -70,6 +72,7 @@ export async function DELETE(req: NextRequest) {
       data: { userId: session.userId, action: "DELETE", entity: "Brand", entityId: id },
     });
 
+    revalidateCatalog("brands", "models"); // a brand delete cascades to its models
     revalidatePath("/");
     revalidatePath("/new-cars");
     revalidatePath("/new-bikes");

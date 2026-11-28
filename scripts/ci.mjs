@@ -57,8 +57,8 @@ async function e2e() {
       console.log("✖ e2e: server did not start");
       return false;
     }
-    for (const suite of ["pricing", "media"]) {
-      if (!run(`e2e:${suite}`, "node", [...envFile, `scripts/e2e/${suite}.e2e.mjs`, BASE])) return false;
+    for (const suite of ["pricing", "media", "publish", "admin-2fa"]) {
+      if (!run(`e2e:${suite}`, "node", ["--import", "tsx", ...envFile, `scripts/e2e/${suite}.e2e.mjs`, BASE])) return false;
     }
     return true;
   } finally {

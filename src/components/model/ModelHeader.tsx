@@ -68,6 +68,7 @@ export function ModelHeader({
   priceMin,
   priceMax,
   priceNote = null,
+  priceComingSoon = false,
   baseVariantId = null,
   breakup,
   expertScore,
@@ -84,6 +85,8 @@ export function ModelHeader({
   priceMax: number;
   /** Set when the on-road price is unavailable and the range shown is ex-showroom. */
   priceNote?: string | null;
+  /** Published without variants or an expected price yet: say so instead of showing a price or breakup. */
+  priceComingSoon?: boolean;
   baseVariantId?: string | null;
   breakup: OnRoadBreakup | null;
   expertScore: number | null;
@@ -252,16 +255,25 @@ export function ModelHeader({
         <div className="space-y-5 min-w-0">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-muted">{model.name} price</h2>
-            <div className="font-display font-extrabold text-3xl sm:text-4xl tabular-nums">{formatPriceRange(priceMin, priceMax)}</div>
-            {priceNote && <p className="text-xs font-medium text-warning">{priceNote}</p>}
-            {(breakup || baseVariantId) && (
-              <button type="button" onClick={() => setBreakupOpen(true)} className="text-sm font-semibold text-accent hover:underline underline-offset-4">
-                View price breakup
-              </button>
+            {priceComingSoon ? (
+              <>
+                <div className="font-display font-extrabold text-2xl sm:text-3xl">On-road price coming soon</div>
+                <p className="text-sm text-muted">We&apos;re confirming variants and prices. Ask for an offer and a dealer will share the current price.</p>
+              </>
+            ) : (
+              <>
+                <div className="font-display font-extrabold text-3xl sm:text-4xl tabular-nums">{formatPriceRange(priceMin, priceMax)}</div>
+                {priceNote && <p className="text-xs font-medium text-warning">{priceNote}</p>}
+                {(breakup || baseVariantId) && (
+                  <button type="button" onClick={() => setBreakupOpen(true)} className="text-sm font-semibold text-accent hover:underline underline-offset-4">
+                    View price breakup
+                  </button>
+                )}
+                <p className="text-sm text-muted flex items-center gap-1">
+                  On-road price, <CityLink variant="pencil" />
+                </p>
+              </>
             )}
-            <p className="text-sm text-muted flex items-center gap-1">
-              On-road price, <CityLink variant="pencil" />
-            </p>
           </div>
 
           {emi > 0 && (
@@ -311,7 +323,7 @@ export function ModelHeader({
         </div>
       </section>
 
-      {breakupOpen && baseVariantId ? (
+      {priceComingSoon ? null : breakupOpen && baseVariantId ? (
         <PriceBreakdownSheet variantId={baseVariantId} title={fullName} onClose={() => setBreakupOpen(false)} />
       ) : (
         breakup && <BreakupSheet open={breakupOpen} onClose={() => setBreakupOpen(false)} title={fullName} breakup={breakup} />
@@ -321,7 +333,7 @@ export function ModelHeader({
       <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-surface border-t border-border px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-12px_30px_-18px_rgba(0,0,0,0.6)]">
         <div className="min-w-0">
           <div className="text-[11px] text-muted truncate">{fullName}</div>
-          <div className="font-display font-extrabold text-base tabular-nums truncate">{formatPriceRange(priceMin, priceMax)}</div>
+          <div className="font-display font-extrabold text-base tabular-nums truncate">{priceComingSoon ? "Price coming soon" : formatPriceRange(priceMin, priceMax)}</div>
         </div>
         <LeadCta modelId={model.id} modelName={fullName} kind="OFFER" variants={variants} title={`Get ${month} offers`} source="model-sticky" className="h-11 px-5 rounded-full bg-cta text-white text-sm font-bold shrink-0">
           Get offers

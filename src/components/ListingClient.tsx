@@ -5,12 +5,17 @@ import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
+import { passesBudget, sortByPrice } from "@/lib/listing-filters";
 
 export interface ListingItem extends VehicleCardProps {
   brandId: string;
   transmission: string;
   engineCc: number;
   createdAtMs: number;
+  /** Every fuel the model comes in (variants, or the data source's list when unpriced). */
+  fuels: string[];
+  /** False when the model has no price yet ("Price coming soon"). */
+  priced: boolean;
 }
 
 const CC_BANDS = [
@@ -50,7 +55,7 @@ export function ListingClient({
   const [bodyFilter, setBodyFilter] = useState(() => params.get("body") || "all");
   const [fuelFilter, setFuelFilter] = useState(() => params.get("fuel") || "all");
   const [exRange, setExRange] = useState<[number, number] | null>(() => {
-    const m = (params.get("budget") || "").match(/^(d+)-(d+)?$/);
+    const m = (params.get("budget") || "").match(/^(\d+)-(\d+)?$/);
     return m ? [Number(m[1]), m[2] ? Number(m[2]) : Number.MAX_SAFE_INTEGER] : null;
   });
   const [transFilter, setTransFilter] = useState(() => params.get("trans") || "all");
@@ -62,17 +67,16 @@ export function ListingClient({
   const [mobileFilters, setMobileFilters] = useState(false);
 
   const bodyTypes = useMemo(() => Array.from(new Set(items.map((i) => i.bodyType))).sort(), [items]);
-  const fuels = useMemo(() => Array.from(new Set(items.map((i) => i.fuel))).sort(), [items]);
+  const fuels = useMemo(() => Array.from(new Set(items.flatMap((i) => i.fuels))).sort(), [items]);
 
   const filtered = useMemo(() => {
     let list = items.filter((item) => {
       if (brandFilter !== "all" && item.brandId !== brandFilter) return false;
       if (bodyFilter !== "all" && item.bodyType !== bodyFilter) return false;
-      if (fuelFilter !== "all" && item.fuel !== fuelFilter) return false;
+      if (fuelFilter !== "all" && !item.fuels.some((f) => f.toLowerCase() === fuelFilter.toLowerCase())) return false;
       if (transFilter !== "all" && item.transmission !== transFilter) return false;
       // Slider at its maximum means "any budget"; a URL budget range takes precedence over the slider.
-      if (!exRange && maxBudget < sliderMax && item.onRoadMin > maxBudget) return false;
-      if (exRange && (item.exMin < exRange[0] || item.exMin > exRange[1])) return false;
+      if (!passesBudget(item, { maxBudget, sliderMax, exRange })) return false;
       if (ccFilter !== "all") {
         const cc = item.engineCc || 0;
         if (ccFilter === "0-110" && cc > 110) return false;
@@ -84,8 +88,8 @@ export function ListingClient({
       return true;
     });
 
-    if (sortBy === "price-asc") list = [...list].sort((a, b) => a.onRoadMin - b.onRoadMin);
-    if (sortBy === "price-desc") list = [...list].sort((a, b) => b.onRoadMin - a.onRoadMin);
+    if (sortBy === "price-asc") list = sortByPrice(list, "asc");
+    if (sortBy === "price-desc") list = sortByPrice(list, "desc");
     if (sortBy === "mileage") list = [...list].sort((a, b) => (b.mileage ?? b.rangeKm ?? 0) - (a.mileage ?? a.rangeKm ?? 0));
     if (sortBy === "newest") list = [...list].sort((a, b) => b.createdAtMs - a.createdAtMs);
     return list;

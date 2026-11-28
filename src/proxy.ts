@@ -4,6 +4,17 @@ import { verifySession, isAdminRole, SESSION_COOKIE } from "@/lib/auth";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname.startsWith("/api/admin")) {
+    const token = request.cookies.get(SESSION_COOKIE)?.value;
+    const session = token ? await verifySession(token) : null;
+    if (!session || !isAdminRole(session.role)) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (!session.twoFaVerified && pathname !== "/api/admin/profile") {
+      return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
+    }
+  }
+
   if (pathname.startsWith("/admin")) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const session = token ? await verifySession(token) : null;
@@ -21,5 +32,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/admin/:path*"],
 };

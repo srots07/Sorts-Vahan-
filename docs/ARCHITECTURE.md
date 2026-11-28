@@ -118,18 +118,29 @@ Monthly refresh: `POST /api/v1/jobs/pincode-refresh` with `Authorization: Bearer
 
 **Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations.
 
+## Publishing & models without prices
+
+- Imported models (e.g. the data pack) start as DRAFT and are hidden from every public page. **Admin → Cars / Bikes → "Publish selected"** (filter by brand / status, tick rows or "select all", confirm) calls `POST /api/admin/vehicles/publish`. It needs the `vehicles.publish` permission and a 2FA-verified session. Each draft goes live with the status its data source listed (LAUNCHED, or UPCOMING when the pack said so); non-drafts are skipped. It writes one `MODEL_PUBLISH` audit row per model and invalidates the catalogue cache. The same logic (`src/modules/catalog/publish.ts`) backs `npm run publish:models -- --as <admin email> <brand/model>… [--apply]` (dry run by default).
+- A published model with no variants and no expected price is **unpriced** (`priceBasis: "NONE"`):
+  - Cards say "Price coming soon" and show the brand logo on a white tile when there is no photo (`ModelThumb`).
+  - Fuel comes from the data-pack line (`pack-meta.ts`), so `/electric` and the fuel filter work.
+  - Budgets: the listing budget filter at "Any" keeps unpriced models; any set budget (slider, `?budget=` range, `/cars-under-N-lakh`) excludes them. "Sort: Price" puts them last in both directions.
+  - The model page shows "On-road price coming soon", with no breakup, no EMI calculator and no JSON-LD offer.
+- RBAC: permissions come only from role assignments. `npm run rbac:seed` creates missing permissions and system roles and gives SUPER_ADMIN every permission (additive; admin edits to other roles are kept).
+
 ## Testing & CI
 
 ```
-npm run ci                 # lint → typecheck → unit → prisma migrate deploy → next build → e2e (pricing, media)
+npm run ci                 # lint → typecheck → unit → prisma migrate deploy → next build → e2e (pricing, media, publish)
 npm run ci -- --no-e2e     # first four steps only
 npm run test:e2e:pricing [baseUrl]   # against a running server (default http://localhost:3000)
 npm run test:e2e:media   [baseUrl]
+npm run test:e2e:publish [baseUrl]
 ```
 
 - E2E suites (`scripts/e2e/*.e2e.mjs`, harness in `lib.mjs`) drive headless Chrome over the DevTools protocol, with no extra dependencies. **They never use sample data:** each creates its own fixtures through the admin APIs (brand, car, RTOs, PIN links, pricing rules made by one admin and verified by another, hero slide), using Prisma only where no admin API exists (insurance rates), and removes them at the end, newest first.
 - Fixtures are scoped so they can't affect real pricing: a unique body type with `body_types` rule conditions at priority 917, a 7777 cc engine for the insurance rates, and RTO codes `MH999`/`TG999`/`AP999` linked as non-default.
-- They sign in as two fixed service accounts, `e2e-maker@e2e.invalid` and `e2e-checker@e2e.invalid` (ADMIN). Each run sets a random password and scrambles it again at the end. The accounts are kept because audit-log rows reference them.
+- They sign in as two fixed service accounts, `e2e-maker@e2e.invalid` and `e2e-checker@e2e.invalid` (ADMIN). Each run sets a random password and a fresh TOTP secret, assigns the ADMIN RBAC role, and signs in with a real 2FA code; the password is scrambled again at the end. The accounts are kept because audit-log rows reference them. The suites run under `tsx` (`node --import tsx`) so the harness can reuse the app's TOTP-secret encryption, and they need seeded roles (`npm run rbac:seed`).
 - Reference data is required: India Post PIN codes and cities (`npm run import:pincodes`).
 - Unit tests run with `SKIP_ENV_VALIDATION=1` (set in `vitest.config.ts`); `env.test.ts` tests the validation itself.
 

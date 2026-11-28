@@ -18,7 +18,9 @@ export async function generateMetadata({
     title: model.seoTitle || `${model.brand.name} ${model.name} Price in ${currentCity.name}, Photos & Specs`,
     description:
       model.seoDesc ||
-      `${model.brand.name} ${model.name} starts at ${formatINR(price)} on-road in ${currentCity.name}. See it in every colour, check mileage, variants, and reviews.`,
+      (price > 0
+        ? `${model.brand.name} ${model.name} starts at ${formatINR(price)} on-road in ${currentCity.name}. See it in every colour, check mileage, variants, and reviews.`
+        : `${model.brand.name} ${model.name}: on-road price in ${currentCity.name} coming soon. Specs, variants, reviews and dealer offers.`),
   };
 }
 
@@ -40,6 +42,8 @@ export default async function ModelPage({
     cityPrices,
   } = await loadModelPage(segment, modelSlug);
 
+  const lowPrice = variantsWithOnRoad[0]?.onRoad.onRoadTotal ?? model.expectedPriceMin ?? 0;
+  const highPrice = variantsWithOnRoad[variantsWithOnRoad.length - 1]?.onRoad.onRoadTotal ?? model.expectedPriceMax ?? 0;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -47,12 +51,8 @@ export default async function ModelPage({
     brand: { "@type": "Brand", name: model.brand.name },
     description: model.summary,
     image: model.media[0]?.url,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "INR",
-      lowPrice: variantsWithOnRoad[0]?.onRoad.onRoadTotal ?? model.expectedPriceMin ?? 0,
-      highPrice: variantsWithOnRoad[variantsWithOnRoad.length - 1]?.onRoad.onRoadTotal ?? model.expectedPriceMax ?? 0,
-    },
+    // No offer at all until there is a price: a ₹0 offer would read as "free" to search engines.
+    ...(lowPrice > 0 ? { offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice, highPrice: highPrice || lowPrice } } : {}),
     ...(model.expertScore
       ? {
           aggregateRating: {

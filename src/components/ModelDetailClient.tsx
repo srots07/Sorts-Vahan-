@@ -131,6 +131,8 @@ export function ModelDetailClient({
   // On-road when every mandatory rule exists for the state; otherwise the (labelled) ex-showroom price.
   const onRoadComplete = variants.length > 0 && variants.every((v) => v.onRoad.onRoadTotal !== null);
   const minOnRoad = variants.length ? (onRoadComplete ? variants[0].onRoad.onRoadTotal! : variants[0].onRoad.exShowroom) : model.expectedPriceMin ?? 0;
+  // Published (e.g. from the data pack) before any variant or expected price was added.
+  const priceComingSoon = variants.length === 0 && !model.expectedPriceMin;
   const priceNote = variants.length && !onRoadComplete ? `Ex-showroom · on-road price for ${currentCity.state} not available yet` : null;
   // Average of every category score across approved reviews (1–5 scale).
   const ratingValues = reviewList.flatMap((r) => Object.values(r.ratings).filter((v): v is number => typeof v === "number"));
@@ -264,6 +266,7 @@ export function ModelDetailClient({
         priceMin={minOnRoad}
         priceMax={maxOnRoad}
         priceNote={priceNote}
+        priceComingSoon={priceComingSoon}
         baseVariantId={variants[0]?.id ?? null}
         breakup={variants[0]?.onRoad ?? null}
         expertScore={model.expertScore}
@@ -364,6 +367,12 @@ export function ModelDetailClient({
           )}
 
           {/* Variants Table */}
+          {variants.length === 0 ? (
+            <section id="variants" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-2">
+              <h2 className="font-display font-bold text-xl">Variants &amp; Prices</h2>
+              <p className="text-sm text-muted">Variants and prices for the {model.brandName} {model.name} are coming soon.</p>
+            </section>
+          ) : (
           <section id="variants" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-display font-bold text-xl">Variants &amp; Prices</h2>
@@ -413,6 +422,7 @@ export function ModelDetailClient({
               </table>
             </div>
           </section>
+          )}
 
           {/* Image Gallery by Category */}
           <section id="gallery" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
@@ -631,7 +641,7 @@ export function ModelDetailClient({
           </section>
 
           {/* EMI Calculator */}
-          <EmiCalculatorWidget vehiclePrice={minOnRoad} modelName={`${model.brandName} ${model.name}`} />
+          {minOnRoad > 0 && <EmiCalculatorWidget vehiclePrice={minOnRoad} modelName={`${model.brandName} ${model.name}`} />}
 
           {/* FAQs */}
           <section id="faqs" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-3">

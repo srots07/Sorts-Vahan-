@@ -12,6 +12,9 @@ export async function GET() {
   if (!session || !isAdminRole(session.role)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  if (!session.twoFaVerified) {
+    return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
+  }
 
   const [user, sessions, loginHistory, permissions] = await Promise.all([
     prisma.user.findUnique({
@@ -65,6 +68,10 @@ export async function PATCH(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
   const action = body.action as string;
+
+  if (!session.twoFaVerified && action !== "setup2fa" && action !== "verify2fa") {
+    return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
+  }
 
   if (action === "updateProfile") {
     const prev = await prisma.user.findUnique({
