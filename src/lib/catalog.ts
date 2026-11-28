@@ -140,15 +140,18 @@ export type CatalogModel = {
   baseSpecs: Record<string, string | number | boolean>;
 };
 
+/** Public catalogue excludes drafts: they are admin work in progress (e.g. imported, not yet published). */
+const PUBLIC_MODEL = { deletedAt: null, status: { not: "DRAFT" } } as const;
+
 /**
- * Every non-deleted model in one cached entry, ordered by popularity.
+ * Every published (non-deleted, non-draft) model in one cached entry, ordered by popularity.
  * The catalogue is small (tens to low hundreds of models), so pages filter
  * it in memory instead of issuing their own queries.
  */
 export const getCatalogModels = unstable_cache(
   async (): Promise<CatalogModel[]> => {
     const rows = await prisma.model.findMany({
-      where: { deletedAt: null },
+      where: PUBLIC_MODEL,
       select: {
         id: true,
         brandId: true,
@@ -208,7 +211,7 @@ export const getCatalogModels = unstable_cache(
       };
     });
   },
-  ["catalog-models-v3"],
+  ["catalog-models-v4"], // v4: drafts excluded (key bump so no pre-fix cached copy is served)
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -217,7 +220,7 @@ export const getCatalogModels = unstable_cache(
 export const getModelDetail = unstable_cache(
   async (brandSlug: string, slug: string, type: VehicleType) => {
     const m = await prisma.model.findFirst({
-      where: { slug, type, deletedAt: null, brand: { slug: brandSlug } },
+      where: { slug, type, ...PUBLIC_MODEL, brand: { slug: brandSlug } },
       include: {
         brand: { select: { name: true, slug: true } },
         variants: {
@@ -267,7 +270,7 @@ export const getModelDetail = unstable_cache(
       })),
     };
   },
-  ["model-detail-v1"],
+  ["model-detail-v2"], // v2: drafts excluded
   { tags: [CACHE_TAGS.models, CACHE_TAGS.reviews, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
