@@ -13,6 +13,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 | `src/modules/pricing/` | **Location-based on-road pricing engine** (see “On-road pricing” below). The single source of truth for every price on the site. |
 | `src/lib/onroad.ts` | Legacy flat-percentage calculator — deprecated, kept only for its unit tests. |
 | `src/lib/emi.ts` | EMI maths. |
+| `src/lib/env.ts` | **Server env**, zod-validated; fails fast at boot (`src/instrumentation.ts`). Every variable is listed in `.env.example`. Never import it from client code. |
 | `src/lib/settings.ts` | Admin-editable settings (`SiteSetting` table), zod-validated with safe defaults: budget/body groups, social links. |
 | `src/lib/hero-slides.ts` | Home hero slides (`HeroSlide` table): zod input schema, date-window filter, cached read (tag `hero-slides`) with a brand-banner fallback. |
 | `src/lib/otp.ts` | Phone OTP for lead forms (hashed codes, expiry, attempt and send limits, signed 15-minute token). |
@@ -115,4 +116,20 @@ Monthly refresh: `POST /api/v1/jobs/pincode-refresh` with `Authorization: Bearer
 
 **APIs:** `/api/v1/locations/{states,cities,pincodes/:pin,rtos,nearest,select}`, `/api/v1/pricing/{on-road/calculate,variants/:id/ex-showroom,offers,history,rules}`, `/api/v1/insurance/quote`. Admin: `/api/admin/pricing/{rules,rtos,import,dealer-confirmed}`.
 
-**Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations. `npm run test:e2e:pricing [baseUrl]` drives the UI in local Chrome (needs the sample model `/tata-cars/nexon` to be live). `npm run test:e2e:media [baseUrl]` checks the hero slider and the model gallery; it creates a temporary car and hero slide through the admin APIs and deletes both afterwards.
+**Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations.
+
+## Testing & CI
+
+```
+npm run ci                 # lint → typecheck → unit → prisma migrate deploy → next build → e2e (pricing, media)
+npm run ci -- --no-e2e     # first four steps only
+npm run test:e2e:pricing [baseUrl]   # against a running server (default http://localhost:3000)
+npm run test:e2e:media   [baseUrl]
+```
+
+- E2E suites (`scripts/e2e/*.e2e.mjs`, harness in `lib.mjs`) drive headless Chrome over the DevTools protocol, with no extra dependencies. **They never use sample data:** each creates its own fixtures through the admin APIs (brand, car, RTOs, PIN links, pricing rules made by one admin and verified by another, hero slide), using Prisma only where no admin API exists (insurance rates), and removes them at the end, newest first.
+- Fixtures are scoped so they can't affect real pricing: a unique body type with `body_types` rule conditions at priority 917, a 7777 cc engine for the insurance rates, and RTO codes `MH999`/`TG999`/`AP999` linked as non-default.
+- They sign in as two fixed service accounts, `e2e-maker@e2e.invalid` and `e2e-checker@e2e.invalid` (ADMIN). Each run sets a random password and scrambles it again at the end. The accounts are kept because audit-log rows reference them.
+- Reference data is required: India Post PIN codes and cities (`npm run import:pincodes`).
+- Unit tests run with `SKIP_ENV_VALIDATION=1` (set in `vitest.config.ts`); `env.test.ts` tests the validation itself.
+

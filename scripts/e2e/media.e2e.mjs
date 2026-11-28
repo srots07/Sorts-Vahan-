@@ -1,108 +1,26 @@
-// E2E: image-only hero + model gallery (no 3D), driven through the real UI in local Chrome (DevTools protocol, no deps).
+// E2E: image-only hero + model gallery (no 3D), driven through the real UI in local Chrome. Own fixtures, no sample data.
 //
 //   node --env-file=.env scripts/e2e/media.e2e.mjs [baseUrl]   (default http://localhost:3000)
-//   CHROME_PATH="…/chrome.exe" to override the browser.
-//   E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD (default: the seeded super admin).
 //
-// Creates a temporary car (via the admin catalog API, with colour-tagged photos) and a temporary hero slide,
-// and hard-deletes both at the end (DATABASE_URL needed for the cleanup).
+// Fixtures (removed at the end): an e2e admin account (see lib.mjs), a hero slide, a brand + car with
+// general and colour-tagged photos (admin APIs).
 //
 // Checks:
-//  1. Home hero: an admin-created slide (headline + CTA) shows above the search card; it is deleted afterwards.
-//  2. Model page: category pills, thumbnails, colour swatch, fullscreen lightbox (zoom, Esc).
+//  1. Home hero: the admin-created slide (headline + CTA) shows above the search card.
+//  2. Model page: category pills, thumbnails, colour swatch swaps photos, fullscreen lightbox (zoom, Esc).
 //  3. No WebGL: no <canvas>, no .glb/.gltf/draco/basis/.hdr requests.
-import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
+import { RUN, api, check, click, e2eAdmins, finish, goto, js, loginAs, onCleanup, requested, send, startBrowser, waitFor } from "./lib.mjs";
 
-const BASE = process.argv[2] || "http://localhost:3000";
-const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const ADMIN = { email: process.env.E2E_ADMIN_EMAIL || "admin@gaadihub.in", password: process.env.E2E_ADMIN_PASSWORD || "Admin@123" };
 const IMG = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=70`;
-const PORT = 9400 + Math.floor(Math.random() * 400);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const profile = mkdtempSync(path.join(tmpdir(), "sv-e2e-"));
-const chrome = spawn(CHROME, [`--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, "--headless=new", "--no-first-run", "--window-size=1280,900", "about:blank"], { stdio: "ignore" });
 
-let ws;
-let seq = 0;
-const pending = new Map();
-const requested = [];
-const results = [];
-const check = (name, ok, detail = "") => {
-  results.push({ name, ok: !!ok, detail });
-  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` — ${detail}` : ""}`);
-};
-
-async function connect() {
-  for (let i = 0; i < 60; i++) {
-    await sleep(200);
-    try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
-      const page = list.find((t) => t.type === "page");
-      if (page) {
-        ws = new WebSocket(page.webSocketDebuggerUrl);
-        await new Promise((r) => ws.addEventListener("open", r));
-        ws.addEventListener("message", (e) => {
-          const m = JSON.parse(e.data);
-          if (m.method === "Network.requestWillBeSent") requested.push(m.params.request.url);
-          if (m.id && pending.has(m.id)) {
-            pending.get(m.id)(m);
-            pending.delete(m.id);
-          }
-        });
-        return;
-      }
-    } catch {}
-  }
-  throw new Error("Chrome did not start");
-}
-const send = (method, params = {}) =>
-  new Promise((res) => {
-    const id = ++seq;
-    pending.set(id, res);
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-const js = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
-async function waitFor(expr, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await js(`(() => { try { return !!(${expr}) } catch { return false } })()`)) return true;
-    await sleep(250);
-  }
-  return false;
-}
-const goto = async (p) => {
-  await send("Page.navigate", { url: BASE + p });
-  await waitFor(`document.readyState === "complete"`);
-  await sleep(1200);
-};
-const click = (selectorExpr) => js(`(() => { const el = ${selectorExpr}; if (!el) return false; el.scrollIntoView({block:"center"}); el.click(); return true; })()`);
-const api = (method, url, body) =>
-  js(`fetch(${JSON.stringify(url)}, { method: ${JSON.stringify(method)}, headers: { "Content-Type": "application/json" }, body: ${body ? JSON.stringify(JSON.stringify(body)) : "undefined"} }).then(async r => ({ status: r.status, body: await r.json().catch(() => null) }))`);
-async function brandId() {
-  const { PrismaClient } = await import("@prisma/client");
-  const prisma = new PrismaClient();
-  const b = await prisma.brand.findFirst({ where: { type: { in: ["CAR", "BOTH"] } }, orderBy: { name: "asc" }, select: { id: true } });
-  await prisma.$disconnect();
-  return b?.id;
-}
-const no3dRequests = () => requested.filter((u) => /\.(glb|gltf|hdr|usdz)(\?|$)|draco|basis_transcoder/i.test(u));
-
-let slideId = null;
-let modelId = null;
 try {
-  await connect();
-  await send("Page.enable");
-  await send("Runtime.enable");
-  await send("Network.enable");
+  await startBrowser();
+  await goto("/");
+  const [admin] = await e2eAdmins(["maker"]);
+  await loginAs(admin);
 
   // 1. Home hero managed in admin
-  await goto("/");
-  const login = await api("POST", "/api/auth/login", ADMIN);
-  check("admin login", login?.status === 200, `HTTP ${login?.status}`);
-  const headline = `E2E hero ${Date.now()}`;
+  const headline = `E2E hero ${RUN}`;
   const created = await api("POST", "/api/admin/hero-slides", {
     imageDesktop: "/brand/hero-banner.jpg",
     alt: "E2E hero banner",
@@ -111,7 +29,11 @@ try {
     link: "/offers",
     order: 0,
   });
-  slideId = created?.body?.slide?.id ?? null;
+  const slideId = created?.body?.slide?.id ?? null;
+  if (slideId) onCleanup("delete test hero slide (admin API)", async () => {
+    const del = await api("DELETE", `/api/admin/hero-slides/${slideId}`);
+    if (del?.status !== 200) throw new Error(`HTTP ${del?.status}`);
+  });
   check("admin creates a hero slide", created?.status === 201 && slideId, `HTTP ${created?.status}`);
   const invalid = await api("POST", "/api/admin/hero-slides", { imageDesktop: "javascript:alert(1)", alt: "x" });
   check("invalid hero slide rejected", invalid?.status === 400, invalid?.body?.error);
@@ -124,10 +46,20 @@ try {
   check("home has no <canvas>", await js(`document.querySelectorAll("canvas").length === 0`));
 
   // 2. Model gallery — temporary car with general + colour-tagged photos
-  const slug = `e2e-gallery-${Date.now()}`;
+  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Media ${RUN}`, type: "CAR", country: "India", about: "Temporary e2e brand." });
+  const brand = brandRes?.body?.brand;
+  if (!check("admin creates a brand", brandRes?.status === 200 && brand, brandRes?.body?.error)) throw new Error("brand");
+  let modelId = null;
+  // Brand delete cascades to the car, its colours and media.
+  onCleanup("delete test brand + car (admin API)", async () => {
+    if (modelId) await api("DELETE", `/api/admin/vehicles?id=${encodeURIComponent(modelId)}`); // revalidates listings
+    const r = await api("DELETE", `/api/admin/brands?id=${encodeURIComponent(brand.id)}`);
+    if (r?.status !== 200) throw new Error(r?.body?.error ?? `HTTP ${r?.status}`);
+  });
+  const slug = `e2e-gallery-${RUN}`;
   const saved = await api("POST", "/api/admin/catalog", {
     type: "CAR",
-    brandId: process.env.E2E_BRAND_ID || (await brandId()),
+    brandId: brand.id,
     name: "E2E Gallery",
     slug,
     bodyType: "SUV",
@@ -151,7 +83,7 @@ try {
   modelId = saved?.body?.model?.id ?? null;
   check("admin saves a car with colour-tagged photos", saved?.status === 200 && modelId, saved?.body?.error ?? `HTTP ${saved?.status}`);
   const detail = await api("GET", `/api/admin/catalog?id=${encodeURIComponent(modelId ?? "")}`);
-  const brandSlug = detail?.body?.model?.brand?.slug;
+  const brandSlug = brand.slug;
   const redId = detail?.body?.model?.colours?.find((c) => c.name === "E2E Red")?.id;
   check("photos linked to the colour by name", detail?.body?.model?.media?.filter((m) => m.colourId && m.colourId === redId).length === 2);
 
@@ -187,37 +119,10 @@ try {
   check("Esc closes the lightbox", await waitFor(`!document.querySelector('[role=dialog][aria-modal=true] [aria-label="Close photos"]')`, 3000));
 
   // 3. No 3D assets requested anywhere
-  const bad = no3dRequests();
+  const bad = requested.filter((u) => /\.(glb|gltf|hdr|usdz)(\?|$)|draco|basis_transcoder/i.test(u));
   check("no 3D asset requests", bad.length === 0, bad.slice(0, 3).join(", "));
 } catch (e) {
-  check("e2e run", false, String(e));
+  check("e2e run", false, String(e?.message ?? e));
 } finally {
-  if (modelId) {
-    try {
-      // Admin delete first (soft delete + revalidates listings), then remove the row for good.
-      await api("DELETE", `/api/admin/vehicles?id=${encodeURIComponent(modelId)}`);
-      const { PrismaClient } = await import("@prisma/client");
-      const prisma = new PrismaClient();
-      await prisma.model.delete({ where: { id: modelId } });
-      await prisma.$disconnect();
-      check("temporary car deleted", true);
-    } catch (e) {
-      check("temporary car deleted", false, String(e));
-    }
-  }
-  if (slideId) {
-    const del = await api("DELETE", `/api/admin/hero-slides/${slideId}`).catch(() => null);
-    check("test hero slide deleted", del?.status === 200, `HTTP ${del?.status}`);
-  }
-  try {
-    ws?.close();
-  } catch {}
-  chrome.kill();
-  await sleep(300);
-  try {
-    rmSync(profile, { recursive: true, force: true });
-  } catch {}
-  const failed = results.filter((r) => !r.ok).length;
-  console.log(`\n${results.length - failed}/${results.length} checks passed`);
-  process.exit(failed ? 1 : 0);
+  await finish();
 }
