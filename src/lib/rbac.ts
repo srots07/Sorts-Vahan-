@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getSession, type SessionPayload } from "@/lib/auth";
+import { getSession, isAdminRole, type SessionPayload } from "@/lib/auth";
 
 export interface PermissionDef {
   key: string;
@@ -209,6 +209,9 @@ export async function requirePermission(permissionKey: string): Promise<SessionP
   const session = await getSession();
   if (!session) {
     throw new Error("Unauthorized: login required");
+  }
+  if (isAdminRole(session.role) && !session.twoFaVerified) {
+    throw new Error("Forbidden: 2FA verification required");
   }
   const ok = await hasPermission(session, permissionKey);
   if (!ok) {
