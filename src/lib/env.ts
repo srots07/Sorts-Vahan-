@@ -10,6 +10,8 @@ import { z } from "zod";
 
 const DEV_AUTH_SECRET = "sorts-vahan-dev-auth-secret-change-in-production-0000";
 const DEV_OTP_SECRET = "sorts-vahan-dev-otp-secret-change-in-production-00000";
+// 32-byte base64 dev key (only used outside production when ENCRYPTION_KEY is unset)
+const DEV_ENCRYPTION_KEY = "c29ydHMtdmFoYW4tZGV2LWVuY3J5cHRpb24ta2V5LTE=";
 
 const optional = z
   .string()
@@ -41,7 +43,21 @@ const EnvSchema = z
     // Auth & OTP
     AUTH_SECRET: secret("AUTH_SECRET"),
     OTP_SECRET: secret("OTP_SECRET"),
-    OTP_PROVIDER: z.enum(["console"]).default("console"),
+    OTP_PROVIDER: z.enum(["console", "resend"]).default("console"),
+    OTP_STUB_ENABLED: z
+      .string()
+      .optional()
+      .transform((v) => v === "true"),
+    // 32-byte base64 AES-256-GCM key — back up securely; losing it disables all admin 2FA.
+    ENCRYPTION_KEY: optional.pipe(
+      z
+        .string()
+        .refine((v) => Buffer.from(v, "base64").length === 32, "ENCRYPTION_KEY must decode to exactly 32 bytes (openssl rand -base64 32)")
+        .optional()
+    ),
+    RESEND_API_KEY: optional,
+    GOOGLE_CLIENT_ID: optional,
+    GOOGLE_CLIENT_SECRET: optional,
 
     // Public site URL (sitemap, absolute links)
     NEXT_PUBLIC_SITE_URL: z.string().trim().url().default("http://localhost:3000"),
@@ -77,12 +93,15 @@ const EnvSchema = z
     together(["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"], "Upstash");
     together(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_STORAGE_BUCKET"], "Supabase");
     if (e.NODE_ENV === "production" && !e.AUTH_SECRET) ctx.addIssue({ code: "custom", path: ["AUTH_SECRET"], message: "required in production" });
+    if (e.NODE_ENV === "production" && !e.ENCRYPTION_KEY) ctx.addIssue({ code: "custom", path: ["ENCRYPTION_KEY"], message: "required in production (back up securely; losing it disables all admin 2FA)" });
   })
   .transform((e) => ({
     ...e,
-    // Development-only fallbacks; production refuses to start without AUTH_SECRET (see superRefine).
+    // Development-only fallbacks; production refuses to start without AUTH_SECRET / ENCRYPTION_KEY.
     AUTH_SECRET: e.AUTH_SECRET ?? DEV_AUTH_SECRET,
     OTP_SECRET: e.OTP_SECRET ?? e.AUTH_SECRET ?? DEV_OTP_SECRET,
+    ENCRYPTION_KEY: e.ENCRYPTION_KEY ?? DEV_ENCRYPTION_KEY,
+    ENCRYPTION_KEY_ID: "k1",
     supabaseStorageEnabled: !!(e.SUPABASE_URL && e.SUPABASE_SERVICE_ROLE_KEY && e.SUPABASE_STORAGE_BUCKET),
     upstashEnabled: !!(e.UPSTASH_REDIS_REST_URL && e.UPSTASH_REDIS_REST_TOKEN),
   }));

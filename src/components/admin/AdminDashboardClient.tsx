@@ -22,9 +22,11 @@ import {
   X,
   RotateCcw,
   FileSpreadsheet,
+  ShieldCheck,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { VehicleWizardModal } from "./VehicleWizardModal";
+import { AdminAccountPanel } from "./AdminAccountPanel";
 
 interface ModelRow {
   id: string;
@@ -63,6 +65,7 @@ interface AdRow {
 
 interface AdminProps {
   user: { name: string; role: string };
+  canManageUsers?: boolean;
   kpis: {
     brandsCount: number;
     modelsCount: number;
@@ -121,7 +124,7 @@ interface AdminProps {
 
 export function AdminDashboardClient(props: AdminProps) {
   const router = useRouter();
-  const [tab, setTab] = useState<"overview" | "cars" | "bikes" | "brands" | "content" | "ads" | "moderation" | "audit">("overview");
+  const [tab, setTab] = useState<"overview" | "cars" | "bikes" | "brands" | "content" | "ads" | "moderation" | "audit" | "account">("overview");
   const [msg, setMsg] = useState("");
   const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE">("CAR");
 
@@ -481,6 +484,7 @@ export function AdminDashboardClient(props: AdminProps) {
           { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
           { id: "moderation", label: `Leads & Moderation (${props.leads.length})`, icon: Users },
           { id: "audit", label: "Audit Log", icon: History },
+          { id: "account", label: "Account & RBAC", icon: ShieldCheck },
         ].map((t) => (
           <button
             key={t.id}
@@ -1000,6 +1004,9 @@ export function AdminDashboardClient(props: AdminProps) {
           </div>
         </div>
       )}
+
+      {/* Account, Security & RBAC Tab */}
+      {tab === "account" && <AdminAccountPanel canManageUsers={Boolean(props.canManageUsers)} />}
 
       {/* Edit Model Modal */}
       {editingModel && (

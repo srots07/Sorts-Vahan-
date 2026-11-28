@@ -12,6 +12,9 @@ export async function proxy(request: NextRequest) {
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
+    if (!session.twoFaVerified && pathname !== "/admin/setup-2fa") {
+      return NextResponse.redirect(new URL("/admin/setup-2fa", request.url));
+    }
   }
 
   return NextResponse.next();
@@ -20,4 +23,3 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: ["/admin/:path*"],
 };
-

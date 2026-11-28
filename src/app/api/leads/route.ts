@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { readOtpToken } from "@/lib/otp";
+import { readOtpToken, isOtpConfigured } from "@/lib/otp";
 
 const LeadSchema = z.object({
   kind: z.enum(["OFFER", "TEST_DRIVE", "ONROAD", "LOAN"]),
@@ -13,7 +13,7 @@ const LeadSchema = z.object({
   email: z.string().email().optional(),
   consent: z.literal(true),
   source: z.string().optional(),
-  otpToken: z.string().min(10),
+  otpToken: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -23,10 +23,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 });
   }
 
-  // The phone must have been verified by OTP (see /api/otp) within the last 15 minutes.
-  const verifiedPhone = await readOtpToken(parsed.data.otpToken);
-  if (verifiedPhone !== parsed.data.phone) {
-    return NextResponse.json({ error: "Please verify your mobile number with the OTP." }, { status: 401 });
+  let otpVerified = false;
+  if (isOtpConfigured()) {
+    const verifiedPhone = parsed.data.otpToken ? await readOtpToken(parsed.data.otpToken) : null;
+    if (verifiedPhone !== parsed.data.phone) {
+      return NextResponse.json({ error: "Please verify your mobile number with the OTP." }, { status: 401 });
+    }
+    otpVerified = true;
   }
 
   const model = await prisma.model.findUnique({ where: { id: parsed.data.modelId } });
@@ -51,7 +54,7 @@ export async function POST(req: NextRequest) {
       dealerId: dealer?.id,
       status: dealer ? "SENT" : "NEW",
       source: parsed.data.source || "web",
-      otpVerified: true,
+      otpVerified,
     },
   });
 

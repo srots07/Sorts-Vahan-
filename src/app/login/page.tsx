@@ -1,20 +1,30 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
+import { Mail, ShieldCheck } from "lucide-react";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/";
+  const urlError = searchParams.get("error") || "";
 
+  const [mode, setMode] = useState<"password" | "otp">("password");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [totpCode, setTotpCode] = useState("");
+  const [requires2fa, setRequires2fa] = useState(false);
+
+  const [otpSent, setOtpSent] = useState(false);
+  const [emailCode, setEmailCode] = useState("");
+  const [devCodeHint, setDevCodeHint] = useState("");
+
+  const [error, setError] = useState(urlError);
   const [loading, setLoading] = useState(false);
 
-  const submit = async (e: React.FormEvent) => {
+  const submitPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -22,10 +32,22 @@ function LoginForm() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, ...(requires2fa ? { totpCode } : {}) }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Login failed");
+      if (!res.ok) {
+        if (data.requires2fa) setRequires2fa(true);
+        throw new Error(data.error || "Login failed");
+      }
+      if (data.requires2fa) {
+        setRequires2fa(true);
+        return;
+      }
+      if (data.requires2faSetup) {
+        router.push("/admin/setup-2fa");
+        router.refresh();
+        return;
+      }
       router.push(next);
       router.refresh();
     } catch (err) {
@@ -35,71 +57,201 @@ function LoginForm() {
     }
   };
 
+  const sendOtpCode = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/email-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "send", email, purpose: "LOGIN" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not send code");
+      setOtpSent(true);
+      if (data.devCode) setDevCodeHint(data.devCode);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send code");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const verifyOtpCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/email-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", email, code: emailCode, purpose: "LOGIN" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Verification failed");
+      router.push(next === "/" ? "/account" : next);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Verification failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
+    <div className="mx-auto max-w-md px-4 py-12">
       <div className="rounded-[14px] border border-border bg-surface p-6 space-y-5 shadow-lg">
         <div className="flex items-center gap-2 text-cobalt">
           <ShieldCheck className="w-6 h-6" />
           <h1 className="font-display font-extrabold text-2xl text-foreground">Sign in to Sorts Vahan</h1>
         </div>
 
-        <form onSubmit={submit} className="space-y-4 text-sm">
-          <div>
-            <label className="block text-xs font-semibold mb-1">Email</label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@gaadihub.in"
-              className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold mb-1">Password</label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
-            />
-          </div>
-          {error && <p className="text-xs font-semibold text-danger">{error}</p>}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full h-11 rounded-[10px] bg-cobalt hover:bg-cobalt-hover text-white font-bold transition"
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-        </form>
+        <button
+          type="button"
+          onClick={() => window.location.assign("/api/auth/google")}
+          className="flex items-center justify-center gap-2 w-full h-11 rounded-[10px] border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
+        >
+          <span>Continue with Google</span>
+        </button>
 
-        <div className="border-t border-border pt-4 space-y-2 text-xs">
-          <div className="font-bold text-muted uppercase">Accounts (Click to Fill)</div>
-          <div className="grid grid-cols-2 gap-2">
+        <div className="flex items-center gap-3 text-xs text-muted">
+          <div className="h-px flex-1 bg-border" />
+          <span>or</span>
+          <div className="h-px flex-1 bg-border" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-[10px] bg-surface-2 border border-border text-xs font-semibold">
+          <button
+            type="button"
+            onClick={() => { setMode("password"); setError(""); }}
+            className={`h-8 rounded-lg transition-colors ${mode === "password" ? "bg-surface text-foreground shadow-sm" : "text-muted"}`}
+          >
+            Password
+          </button>
+          <button
+            type="button"
+            onClick={() => { setMode("otp"); setError(""); }}
+            className={`h-8 rounded-lg transition-colors flex items-center justify-center gap-1 ${mode === "otp" ? "bg-surface text-foreground shadow-sm" : "text-muted"}`}
+          >
+            <Mail className="w-3.5 h-3.5" />
+            Email OTP
+          </button>
+        </div>
+
+        {mode === "password" ? (
+          <form onSubmit={submitPassword} className="space-y-4 text-sm">
+            <div>
+              <label className="block text-xs font-semibold mb-1">Email</label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+              />
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-semibold">Password</label>
+                <Link href="/forgot-password" className="text-xs text-cobalt hover:underline">
+                  Forgot password?
+                </Link>
+              </div>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+              />
+            </div>
+            {requires2fa && (
+              <div className="p-3 rounded-[10px] bg-cobalt/10 border border-cobalt/30 space-y-1.5">
+                <label className="block text-xs font-bold text-cobalt">Authenticator 2FA Code</label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  value={totpCode}
+                  onChange={(e) => setTotpCode(e.target.value)}
+                  placeholder="6-digit code or recovery code"
+                  className="w-full h-10 px-3 rounded-lg bg-surface border border-border text-sm"
+                />
+              </div>
+            )}
+            {error && <p className="text-xs font-semibold text-danger">{error}</p>}
             <button
-              type="button"
-              onClick={() => {
-                setEmail("admin@gaadihub.in");
-                setPassword("Admin@123");
-              }}
-              className="rounded-lg bg-cobalt/10 text-cobalt hover:bg-cobalt hover:text-white px-3 py-2 font-bold transition"
+              type="submit"
+              disabled={loading}
+              className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
             >
-              Admin Account
+              {loading ? "Signing in..." : requires2fa ? "Verify 2FA & Sign in" : "Sign in"}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEmail("rahul@example.com");
-                setPassword("User@123");
-              }}
-              className="rounded-lg bg-surface-2 hover:bg-cobalt hover:text-white px-3 py-2 font-bold transition"
-            >
-              Customer Account
-            </button>
-          </div>
+          </form>
+        ) : (
+          <form onSubmit={verifyOtpCode} className="space-y-4 text-sm">
+            <div>
+              <label className="block text-xs font-semibold mb-1">Email Address</label>
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="flex-1 h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+                />
+                <button
+                  type="button"
+                  disabled={loading || !email}
+                  onClick={sendOtpCode}
+                  className="px-4 h-11 rounded-[10px] bg-surface-2 border border-border font-semibold text-xs hover:bg-surface disabled:opacity-50"
+                >
+                  {otpSent ? "Resend" : "Send Code"}
+                </button>
+              </div>
+            </div>
+
+            {otpSent && (
+              <div className="space-y-2">
+                <label className="block text-xs font-semibold">6-digit Email Code</label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  maxLength={6}
+                  value={emailCode}
+                  onChange={(e) => setEmailCode(e.target.value)}
+                  placeholder="Enter 6-digit code"
+                  className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border tracking-widest font-mono"
+                />
+                {devCodeHint && (
+                  <p className="text-[11px] text-amber-600 font-mono">Dev OTP code: {devCodeHint}</p>
+                )}
+              </div>
+            )}
+
+            {error && <p className="text-xs font-semibold text-danger">{error}</p>}
+
+            {otpSent && (
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
+              >
+                {loading ? "Verifying..." : "Verify & Sign in"}
+              </button>
+            )}
+          </form>
+        )}
+
+        <div className="text-center text-xs text-muted pt-2 border-t border-border">
+          New to Sorts Vahan?{" "}
+          <Link href="/register" className="font-semibold text-cobalt hover:underline">
+            Create an account
+          </Link>
         </div>
       </div>
     </div>
@@ -108,9 +260,8 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm text-muted">Loading...</div>}>
+    <Suspense fallback={<div className="mx-auto max-w-md px-4 py-16 text-sm text-muted">Loading...</div>}>
       <LoginForm />
     </Suspense>
   );
 }
-
