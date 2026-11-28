@@ -95,7 +95,7 @@ export async function GET() {
       {
         modelSlug: "curvv",
         kind: "EXTERIOR",
-        url: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
+        url: "/brand/article-default.svg",
         alt: "Tata Curvv exterior front view",
       },
     ]),

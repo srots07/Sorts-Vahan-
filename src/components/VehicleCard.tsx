@@ -66,6 +66,8 @@ export function VehicleCard(v: VehicleCardProps) {
           image={v.image}
           brandLogo={v.brandLogo}
           brandName={v.brandName}
+          bodyType={v.bodyType}
+          type={v.type}
           alt={`${v.brandName} ${v.name}`}
           sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
           className="group-hover:scale-105 transition-transform duration-500"

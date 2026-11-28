@@ -44,6 +44,8 @@ export default async function CompareSlugsPage({
       slug: m.slug,
       brandName: m.brand.name,
       brandSlug: m.brand.slug,
+      brandLogo: m.brand.logo,
+      bodyType: m.bodyType,
       type: m.type,
       image: m.image,
       onRoadPrice: onRoad?.onRoadTotal ?? null,

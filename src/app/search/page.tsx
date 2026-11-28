@@ -4,7 +4,7 @@ import { fuzzyScore } from "@/lib/search-fuzzy";
 import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
 import { formatINR, getModelUrl } from "@/lib/utils";
 import { AdSlot } from "@/components/AdSlot";
-import { SmartImage } from "@/components/SmartImage";
+import { ModelThumb } from "@/components/ModelThumb";
 
 export default async function SearchPage({
   searchParams,
@@ -60,13 +60,17 @@ export default async function SearchPage({
                     href={getModelUrl(m.type, m.brand.slug, m.slug)}
                     className="rounded-[14px] border border-border bg-surface p-4 flex items-center gap-4 hover:border-cobalt transition"
                   >
-                    <SmartImage
-                      width={192}
-                      height={128}
-                      src={m.image}
-                      alt={`${m.brand.name} ${m.name}`}
-                      className="w-24 h-16 object-cover rounded-lg shrink-0"
-                    />
+                    <div className="relative w-24 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-2">
+                      <ModelThumb
+                        image={m.image}
+                        brandLogo={m.brand.logo}
+                        brandName={m.brand.name}
+                        bodyType={m.bodyType}
+                        type={m.type}
+                        alt={`${m.brand.name} ${m.name}`}
+                        sizes="96px"
+                      />
+                    </div>
                     <div>
                       <div className="text-[11px] font-bold uppercase text-muted">{m.brand.name} · {m.type}</div>
                       <div className="font-display font-bold text-base">{m.name}</div>

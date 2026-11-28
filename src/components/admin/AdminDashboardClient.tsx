@@ -358,7 +358,7 @@ export function AdminDashboardClient(props: AdminProps) {
         title: cTitle,
         summary: cSummary,
         bodyMDX: cBody,
-        coverUrl: "https://images.unsplash.com/photo-1549317661-bd82d83b72df?auto=format&fit=crop&w=1200&q=80",
+        coverUrl: "/brand/article-default.svg",
         status: cStatus,
       }),
     });
@@ -405,7 +405,7 @@ export function AdminDashboardClient(props: AdminProps) {
         text: aText,
         cta: "Explore Offer",
         link: "https://sortsvahan.in/offers",
-        imageDesktop: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=80",
+        imageDesktop: "/brand/hero-banner.jpg",
         placement: aPlacement,
         targetType: aTargetType,
         targetCity: aTargetCity,

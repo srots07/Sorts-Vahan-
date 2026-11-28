@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Share2, Trophy, Check } from "lucide-react";
 import { formatINR, getModelUrl } from "@/lib/utils";
-import { SmartImage } from "@/components/SmartImage";
+import { ModelThumb } from "@/components/ModelThumb";
 
 interface CompareVehicle {
   id: string;
@@ -12,6 +12,8 @@ interface CompareVehicle {
   slug: string;
   brandName: string;
   brandSlug: string;
+  brandLogo?: string | null;
+  bodyType?: string;
   type: "CAR" | "BIKE";
   image: string;
   /** null when on-road pricing is not available for the selected state. */
@@ -80,7 +82,17 @@ export function CompareTableClient({
               {vehicles.map((v) => (
                 <th key={v.id} className="p-4 align-top">
                   <Link href={getModelUrl(v.type, v.brandSlug, v.slug)} className="block group space-y-2">
-                    <SmartImage width={480} height={224} sizes="300px" src={v.image} alt={`${v.brandName} ${v.name}`} className="w-full h-28 object-cover rounded-lg" />
+                    <div className="relative w-full h-28 rounded-lg overflow-hidden bg-surface-2">
+                      <ModelThumb
+                        image={v.image}
+                        brandLogo={v.brandLogo}
+                        brandName={v.brandName}
+                        bodyType={v.bodyType}
+                        type={v.type}
+                        alt={`${v.brandName} ${v.name}`}
+                        sizes="300px"
+                      />
+                    </div>
                     <div className="text-[11px] text-muted font-semibold">{v.brandName}</div>
                     <div className="font-display font-bold text-sm group-hover:text-cobalt">{v.name}</div>
                     <div className="text-cobalt font-bold">{v.onRoadPrice !== null ? formatINR(v.onRoadPrice) : formatINR(v.exShowroomPrice)}</div>
