@@ -7,6 +7,8 @@ const normalise = (p: string) => p.replace(/^([a-z]):/, (_, d: string) => `${d.t
 export default defineConfig({
   test: {
     environment: "node",
+    // Unit tests never touch the DB; env.ts fills placeholders (validation itself is tested in env.test.ts).
+    env: { SKIP_ENV_VALIDATION: "1" },
     include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
   },
   resolve: {

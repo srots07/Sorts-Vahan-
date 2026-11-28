@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
 import { importPincodes, normaliseRows, parseCsv } from "../src/modules/pricing/server/pincode-import";
 import { DATAGOV_SAMPLE_KEY, fetchDataGovPincodes } from "../src/modules/pricing/server/datagov";
+import { env } from "../src/lib/env";
 
 const MIRROR_URL = "https://raw.githubusercontent.com/dropdevrahul/pincodes-india/main/pincode.csv";
 
@@ -21,7 +22,7 @@ async function main() {
   const arg = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
   const flag = (name: string) => args.includes(name);
 
-  const apiKey = flag("--sample-key") ? DATAGOV_SAMPLE_KEY : process.env.DATA_GOV_IN_API_KEY ?? "";
+  const apiKey = flag("--sample-key") ? DATAGOV_SAMPLE_KEY : env.DATA_GOV_IN_API_KEY ?? "";
   const source = arg("--source") ?? (arg("--file") ? "file" : arg("--url") ? "url" : apiKey ? "datagov" : "url");
   const maxRecords = arg("--max-records") ? Number(arg("--max-records")) : undefined;
 
@@ -31,7 +32,7 @@ async function main() {
   } else if (source === "file") {
     table = parseCsv(readFileSync(arg("--file")!, "utf8"));
   } else {
-    const url = arg("--url") ?? process.env.PINCODE_CSV_URL ?? MIRROR_URL;
+    const url = arg("--url") ?? env.PINCODE_CSV_URL ?? MIRROR_URL;
     console.log(`downloading ${url}`);
     const res = await fetch(url);
     if (!res.ok) throw new Error(`download failed: ${res.status}`);

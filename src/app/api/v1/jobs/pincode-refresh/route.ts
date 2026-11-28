@@ -7,6 +7,7 @@ import { importPincodes, normaliseRows, parseCsv } from "@/modules/pricing/serve
 import { fetchDataGovPincodes } from "@/modules/pricing/server/datagov";
 import { PRICING_TAG } from "@/modules/pricing/server/data";
 import { json } from "@/modules/pricing/server/http";
+import { env } from "@/lib/env";
 
 export const maxDuration = 300;
 
@@ -16,7 +17,7 @@ export const maxDuration = 300;
  * `Authorization: Bearer $JOB_SECRET`. Disabled when JOB_SECRET is not set.
  */
 export async function POST(req: NextRequest) {
-  const secret = process.env.JOB_SECRET;
+  const secret = env.JOB_SECRET;
   if (!secret) return json({ error: "Jobs are disabled (JOB_SECRET not set)" }, 503);
   const given = Buffer.from(req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "");
   const want = Buffer.from(secret);
@@ -26,11 +27,11 @@ export async function POST(req: NextRequest) {
   let table: string[][];
   let source: string;
   try {
-    if (process.env.DATA_GOV_IN_API_KEY) {
-      ({ table } = await fetchDataGovPincodes({ apiKey: process.env.DATA_GOV_IN_API_KEY }));
+    if (env.DATA_GOV_IN_API_KEY) {
+      ({ table } = await fetchDataGovPincodes({ apiKey: env.DATA_GOV_IN_API_KEY }));
       source = "data.gov.in API";
     } else {
-      const url = process.env.PINCODE_CSV_URL || "https://raw.githubusercontent.com/dropdevrahul/pincodes-india/main/pincode.csv";
+      const url = env.PINCODE_CSV_URL || "https://raw.githubusercontent.com/dropdevrahul/pincodes-india/main/pincode.csv";
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) return json({ error: `Download failed (${res.status})` }, 502);
       table = parseCsv(await res.text());
