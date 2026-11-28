@@ -13,6 +13,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 | `src/modules/pricing/` | **Location-based on-road pricing engine** (see “On-road pricing” below). The single source of truth for every price on the site. |
 | `src/lib/onroad.ts` | Legacy flat-percentage calculator — deprecated, kept only for its unit tests. |
 | `src/lib/emi.ts` | EMI maths. |
+| `src/lib/env.ts` | **Server env**, zod-validated; fails fast at boot (`src/instrumentation.ts`). Every variable is listed in `.env.example`. Never import it from client code. |
 | `src/lib/settings.ts` | Admin-editable settings (`SiteSetting` table), zod-validated with safe defaults: budget/body groups, social links. |
 | `src/lib/hero-slides.ts` | Home hero slides (`HeroSlide` table): zod input schema, date-window filter, cached read (tag `hero-slides`) with a brand-banner fallback. |
 | `src/lib/otp.ts` | Phone OTP for lead forms (hashed codes, expiry, attempt and send limits, signed 15-minute token). |
@@ -21,7 +22,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 | `src/components/model/` | Model page header (`ModelHeader`) and the photo gallery: `MediaViewer` (category pills, colour swatches, thumbnails, swipe, optional 360° photo frames), `Lightbox` (fullscreen, swipe, pinch/wheel/double-click zoom), `gallery.ts` (pure logic, unit-tested). |
 | `src/components/admin/HeroSlidesManager.tsx` | `/admin/settings`: add / edit / reorder / schedule hero slides; social links and budget groups below it. |
 | `prisma/schema.prisma` | Data model. |
-| `prisma/sql/<date>_<n>_<name>/{up,down}.sql` | Reversible SQL migrations (see “Schema changes”). |
+| `prisma/migrations/` | Prisma Migrate history (see “Schema changes”); rollback SQL in `docs/ROLLBACK.md`. |
 
 ## Data flow
 
@@ -41,16 +42,18 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 - `Media.colourId` → `Colour` (nullable, `ON DELETE SET NULL`): photos of one paint colour. The admin wizard links photos to a colour by name (colours are recreated on each save).
 - Removed (20261128_01): `Model.glbUrl`, `Model.usdzUrl`, `Model.hotspots`, `MediaKind.DEPTH`.
 
-## Schema changes
+## Schema changes (Prisma Migrate)
 
-The database is managed with `prisma db push` (no Prisma Migrate history). Destructive or structural changes also ship as a reversible SQL pair under `prisma/sql/`, applied with:
+Migrations live in `prisma/migrations/`. `0000_baseline` is the schema as it was before Prisma Migrate was adopted (it still has the 3D columns); `20261128000001_remove_3d` and `20261128000002_hero_slides` follow it. The dev database on Neon was baselined with `migrate resolve --applied`, with no reset and no data loss.
 
 ```
-npx prisma db execute --schema prisma/schema.prisma --file prisma/sql/<migration>/up.sql    # down.sql to revert
-npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script   # must print an empty migration
+npm run db:migrate -- --name <change>   # dev: prisma migrate dev (creates + applies a migration; uses a temporary shadow DB)
+npm run db:deploy                       # CI / production: prisma migrate deploy
+npm run db:status                       # prisma migrate status
 ```
 
-Back up data a migration drops first: `npx tsx --env-file=.env scripts/db/backup-3d.ts backup` (writes `backups/`, git-ignored; `restore` after `down.sql`).
+- Never use `prisma db push` or `migrate reset` against Neon. Migrate uses `DIRECT_URL` (unpooled); the app uses the pooled `DATABASE_URL`.
+- A migration that drops data needs a backup step first (see `scripts/db/backup-3d.ts`). Rollback SQL for every migration is in `docs/ROLLBACK.md`.
 
 ## Search
 
@@ -113,4 +116,20 @@ Monthly refresh: `POST /api/v1/jobs/pincode-refresh` with `Authorization: Bearer
 
 **APIs:** `/api/v1/locations/{states,cities,pincodes/:pin,rtos,nearest,select}`, `/api/v1/pricing/{on-road/calculate,variants/:id/ex-showroom,offers,history,rules}`, `/api/v1/insurance/quote`. Admin: `/api/admin/pricing/{rules,rtos,import,dealer-confirmed}`.
 
-**Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations. `npm run test:e2e:pricing [baseUrl]` drives the UI in local Chrome (needs the sample model `/tata-cars/nexon` to be live). `npm run test:e2e:media [baseUrl]` checks the hero slider and the model gallery; it creates a temporary car and hero slide through the admin APIs and deletes both afterwards.
+**Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations.
+
+## Testing & CI
+
+```
+npm run ci                 # lint → typecheck → unit → prisma migrate deploy → next build → e2e (pricing, media)
+npm run ci -- --no-e2e     # first four steps only
+npm run test:e2e:pricing [baseUrl]   # against a running server (default http://localhost:3000)
+npm run test:e2e:media   [baseUrl]
+```
+
+- E2E suites (`scripts/e2e/*.e2e.mjs`, harness in `lib.mjs`) drive headless Chrome over the DevTools protocol, with no extra dependencies. **They never use sample data:** each creates its own fixtures through the admin APIs (brand, car, RTOs, PIN links, pricing rules made by one admin and verified by another, hero slide), using Prisma only where no admin API exists (insurance rates), and removes them at the end, newest first.
+- Fixtures are scoped so they can't affect real pricing: a unique body type with `body_types` rule conditions at priority 917, a 7777 cc engine for the insurance rates, and RTO codes `MH999`/`TG999`/`AP999` linked as non-default.
+- They sign in as two fixed service accounts, `e2e-maker@e2e.invalid` and `e2e-checker@e2e.invalid` (ADMIN). Each run sets a random password and scrambles it again at the end. The accounts are kept because audit-log rows reference them.
+- Reference data is required: India Post PIN codes and cities (`npm run import:pincodes`).
+- Unit tests run with `SKIP_ENV_VALIDATION=1` (set in `vitest.config.ts`); `env.test.ts` tests the validation itself.
+

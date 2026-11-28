@@ -1,6 +1,6 @@
--- 20261128_02_hero_slides — admin-managed home hero slides + per-colour gallery photos (additive).
--- APPLY: npx prisma db execute --schema prisma/schema.prisma --file prisma/sql/20261128_02_hero_slides/up.sql
--- UNDO:  down.sql
+-- hero_slides — admin-managed home hero slides + per-colour gallery photos (additive).
+-- Rollback: docs/ROLLBACK.md
+
 BEGIN;
 
 CREATE TABLE IF NOT EXISTS "HeroSlide" (

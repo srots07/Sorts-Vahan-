@@ -2,10 +2,9 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import type { UserRole } from "@prisma/client";
+import { env } from "@/lib/env";
 
-const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "gaadihub-super-secret-dev-key-change-in-production-2026"
-);
+const SECRET = new TextEncoder().encode(env.AUTH_SECRET);
 
 export const SESSION_COOKIE = "gh_session";
 

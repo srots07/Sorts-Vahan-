@@ -10,37 +10,7 @@ import { CITY_DISTRICTS, STATES, slugify, stateCodeByName, titleCase } from "../
  * and default PIN → RTO links rebuilt for RTOs that have a district.
  */
 
-export function parseCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(field);
-      field = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      field = "";
-      if (row.some((x) => x !== "")) rows.push(row);
-      row = [];
-    } else field += c;
-  }
-  if (field || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows;
-}
+export { parseCsv } from "@/lib/csv";
 
 export type PinRow = { pin: string; office: string; district: string; stateCode: string; lat: number | null; lng: number | null };
 

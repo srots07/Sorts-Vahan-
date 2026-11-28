@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import type { z } from "zod";
+import { env } from "@/lib/env";
 
 /* ------------------------------------------------------------------ */
 /* Cache + rate-limit stores: in-memory by default, Upstash Redis REST  */
@@ -65,9 +66,7 @@ class UpstashStore implements KvStore {
 const globalStore = globalThis as unknown as { __svKv?: KvStore };
 export function kv(): KvStore {
   if (!globalStore.__svKv) {
-    const url = process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-    globalStore.__svKv = url && token ? new UpstashStore(url, token) : new MemoryStore();
+    globalStore.__svKv = env.upstashEnabled ? new UpstashStore(env.UPSTASH_REDIS_REST_URL!, env.UPSTASH_REDIS_REST_TOKEN!) : new MemoryStore();
   }
   return globalStore.__svKv;
 }

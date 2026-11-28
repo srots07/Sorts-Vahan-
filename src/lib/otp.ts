@@ -1,6 +1,7 @@
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { prisma } from "./prisma";
+import { env } from "@/lib/env";
 
 /**
  * Phone OTP for lead forms.
@@ -18,7 +19,7 @@ const SEND_WINDOW_MS = 10 * 60_000;
 const MAX_SENDS_PER_WINDOW = 3;
 export const PHONE_RE = /^[6-9]\d{9}$/;
 
-const SECRET_RAW = process.env.OTP_SECRET || process.env.AUTH_SECRET || "sorts-vahan-dev-otp-secret-change-me";
+const SECRET_RAW = env.OTP_SECRET;
 const TOKEN_KEY = new TextEncoder().encode(SECRET_RAW);
 
 interface SmsProvider {
@@ -35,7 +36,7 @@ const consoleProvider: SmsProvider = {
 };
 
 function getProvider(): SmsProvider {
-  switch (process.env.OTP_PROVIDER || "console") {
+  switch (env.OTP_PROVIDER) {
     // case "msg91": return msg91Provider;   // add real providers here
     default:
       return consoleProvider;
@@ -66,7 +67,7 @@ export async function sendOtp(phone: string): Promise<SendResult> {
   await provider.send(phone, code);
 
   // Development convenience only: echo the code when using the console stub outside production.
-  const devCode = provider.name === "console" && process.env.NODE_ENV !== "production" ? code : undefined;
+  const devCode = provider.name === "console" && env.NODE_ENV !== "production" ? code : undefined;
   return { ok: true, devCode };
 }
 

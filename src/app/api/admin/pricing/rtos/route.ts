@@ -55,7 +55,11 @@ export async function PATCH(req: NextRequest) {
     if (!pin) return json({ error: "Unknown PIN" }, 400);
     if (!rto || rto.stateCode !== pin.stateCode) return json({ error: "RTO is not in the PIN's state" }, 400);
     if (m.isDefault) await prisma.pinRtoMap.updateMany({ where: { pin: m.pin }, data: { isDefault: false } });
-    await prisma.pinRtoMap.upsert({ where: { pin_rtoCode: { pin: m.pin, rtoCode: m.rtoCode } }, create: m, update: { isDefault: m.isDefault } });
+    await prisma.pinRtoMap.upsert({
+      where: { pin_rtoCode: { pin: m.pin, rtoCode: m.rtoCode } },
+      create: { pin: m.pin, rtoCode: m.rtoCode, isDefault: m.isDefault }, // not `m`: it also carries the `remove` flag
+      update: { isDefault: m.isDefault },
+    });
   }
   await audit(s.userId, m.remove ? "PIN_RTO_REMOVE" : "PIN_RTO_SET", "PinRtoMap", `${m.pin}:${m.rtoCode}`, m);
   bustPricing();

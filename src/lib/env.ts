@@ -1,0 +1,117 @@
+/**
+ * Server environment: validated once with zod, fails fast at boot (src/instrumentation.ts) and on first import.
+ *
+ * - Server-only. Never import this from a client component: secrets must not reach the browser.
+ *   (Only NEXT_PUBLIC_* values are safe on the client, and they are read at build time by Next itself.)
+ * - Every variable is listed in .env.example. Add new ones here first, then to .env.example.
+ * - SKIP_ENV_VALIDATION=1 skips validation (e.g. lint/typecheck-only CI jobs or Docker image builds).
+ */
+import { z } from "zod";
+
+const DEV_AUTH_SECRET = "sorts-vahan-dev-auth-secret-change-in-production-0000";
+const DEV_OTP_SECRET = "sorts-vahan-dev-otp-secret-change-in-production-00000";
+
+const optional = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => v || undefined);
+const optionalUrl = optional.pipe(z.string().url().optional());
+const secret = (name: string) =>
+  optional.pipe(
+    z
+      .string()
+      .min(32, `${name} must be at least 32 characters (openssl rand -base64 48)`)
+      .optional(),
+  );
+const postgresUrl = z
+  .string()
+  .trim()
+  .min(1, "required")
+  .refine((v) => /^postgres(ql)?:\/\//.test(v), "must be a postgres:// URL");
+
+const EnvSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+
+    // Database: Neon Postgres. Pooled URL for the app, direct (unpooled) URL for Prisma Migrate.
+    DATABASE_URL: postgresUrl,
+    DIRECT_URL: postgresUrl,
+
+    // Auth & OTP
+    AUTH_SECRET: secret("AUTH_SECRET"),
+    OTP_SECRET: secret("OTP_SECRET"),
+    OTP_PROVIDER: z.enum(["console"]).default("console"),
+
+    // Public site URL (sitemap, absolute links)
+    NEXT_PUBLIC_SITE_URL: z.string().trim().url().default("http://localhost:3000"),
+
+    // Scheduled jobs (Authorization: Bearer $JOB_SECRET)
+    JOB_SECRET: optional.pipe(z.string().min(16, "JOB_SECRET must be at least 16 characters").optional()),
+
+    // data.gov.in (India Post PIN directory import)
+    DATA_GOV_IN_API_KEY: optional,
+    PINCODE_CSV_URL: optionalUrl,
+
+    // Upstash Redis REST (rate limit + cache); in-memory fallback when unset
+    UPSTASH_REDIS_REST_URL: optionalUrl,
+    UPSTASH_REDIS_REST_TOKEN: optional,
+
+    // Supabase Storage only (images / brochures we have rights to store). The database stays on Neon.
+    SUPABASE_URL: optionalUrl,
+    SUPABASE_SERVICE_ROLE_KEY: optional,
+    SUPABASE_STORAGE_BUCKET: optional.pipe(
+      z
+        .string()
+        .regex(/^[a-z0-9][a-z0-9._-]{2,62}$/, "bucket names are 3-63 chars: a-z 0-9 . _ -")
+        .optional(),
+    ),
+  })
+  .superRefine((e, ctx) => {
+    const together = (keys: Array<keyof typeof e>, label: string) => {
+      const set = keys.filter((k) => e[k] !== undefined);
+      if (set.length && set.length !== keys.length) {
+        for (const k of keys.filter((k) => e[k] === undefined)) ctx.addIssue({ code: "custom", path: [k], message: `required when other ${label} variables are set` });
+      }
+    };
+    together(["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"], "Upstash");
+    together(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_STORAGE_BUCKET"], "Supabase");
+    if (e.NODE_ENV === "production" && !e.AUTH_SECRET) ctx.addIssue({ code: "custom", path: ["AUTH_SECRET"], message: "required in production" });
+  })
+  .transform((e) => ({
+    ...e,
+    // Development-only fallbacks; production refuses to start without AUTH_SECRET (see superRefine).
+    AUTH_SECRET: e.AUTH_SECRET ?? DEV_AUTH_SECRET,
+    OTP_SECRET: e.OTP_SECRET ?? e.AUTH_SECRET ?? DEV_OTP_SECRET,
+    supabaseStorageEnabled: !!(e.SUPABASE_URL && e.SUPABASE_SERVICE_ROLE_KEY && e.SUPABASE_STORAGE_BUCKET),
+    upstashEnabled: !!(e.UPSTASH_REDIS_REST_URL && e.UPSTASH_REDIS_REST_TOKEN),
+  }));
+
+export type Env = z.infer<typeof EnvSchema>;
+
+/** Parses an env object; throws one readable error listing every problem. Exported for tests. */
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const parsed = EnvSchema.safeParse(source);
+  if (!parsed.success) {
+    const lines = parsed.error.issues.map((i) => `  - ${i.path.join(".") || "env"}: ${i.message}`);
+    throw new Error(`Invalid environment variables (see .env.example):\n${lines.join("\n")}`);
+  }
+  return parsed.data;
+}
+
+function load(): Env {
+  if (typeof window !== "undefined") throw new Error("src/lib/env.ts is server-only and was imported in the browser");
+  if (process.env.SKIP_ENV_VALIDATION === "1") {
+    // Typecheck/lint-only runs: no validation, only safe placeholders.
+    const placeholder = "postgresql://skip-env-validation@localhost/skip";
+    return EnvSchema.parse({
+      ...process.env,
+      DATABASE_URL: process.env.DATABASE_URL || placeholder,
+      DIRECT_URL: process.env.DIRECT_URL || placeholder,
+      AUTH_SECRET: process.env.AUTH_SECRET || "skip-env-validation-placeholder-secret-000000",
+    });
+  }
+  return parseEnv(process.env);
+}
+
+export const env = load();

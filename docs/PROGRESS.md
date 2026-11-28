@@ -13,10 +13,22 @@
 
 **Follow-ups**
 - `VehicleWizardModal` resets its state in effects (3 lint suppressions). Remount it with a `key` instead.
-- `npm run test:e2e:pricing` fails 8/12 on the current dev DB because all sample models (incl. `/tata-cars/nexon`) were soft-deleted on 2026-11-28 12:31 via “delete samples”. Not caused by Part A. The e2e needs its own fixture model, like `media.e2e.mjs`.
 - Admin vehicle DELETE revalidates the listings but not the model page path or the `models` cache tag.
-- `npm install` needs `--legacy-peer-deps` (`@types/node@^20` vs `vitest@5`, which wants ≥ 22). Bump `@types/node`.
-- No `src/lib/env.ts` or `.env.example` exists, and there were no 3D env keys. Part B adds `lib/env.ts`.
+
+## 2026-11-28 — Prerequisites for Part B (steps 0–5)
+
+- **0. State check:** code, schema and the Neon dev DB agree. The 3D columns are dropped, `MediaKind` has no `DEPTH`, `HeroSlide` and `Media.colourId` exist, the hero is `HomeHero` + `getHeroSlides()`, the package manager is npm, and the unit count was 43 + 1 skipped (34 was the count before Part A).
+- **1. Git:** Part A committed (`chore: remove 3D (Part A)`). Work continues on `feature/data-integration`. `.env*` (except `.env.example`) and `backups/` are git-ignored.
+- **2. Prisma Migrate:** `0000_baseline` (the pre-Part-A schema), then `20261128000001_remove_3d` and `20261128000002_hero_slides`. A shadow-DB replay matches both `schema.prisma` and the dev DB. The dev DB was marked applied with `migrate resolve` (no reset, no data loss). `db:push` is gone; the scripts are `db:migrate`, `db:deploy` and `db:status`. Rollback SQL is in `docs/ROLLBACK.md`.
+- **3. Env:** `src/lib/env.ts` (zod, fails fast at boot via `src/instrumentation.ts`) and `.env.example`, including `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_STORAGE_BUCKET` (Storage only; the DB stays on Neon).
+- **4. Deps:** `@types/node` is now `^24`, so `npm install` and `npm ci` work without `--legacy-peer-deps` (checked on a fresh clone).
+- **5. Tests:** both e2e suites create and delete their own fixtures (pricing 31/31, media 27/27). `npm run ci` passes end to end.
+  - Bug fixed along the way: `PATCH /api/admin/pricing/rtos` (link a PIN to an RTO) always failed because the `remove` flag was passed to Prisma `create`.
+
+**Open**
+- Steps 6–7 of the prerequisites brief were cut off and haven't been received.
+- `npm audit`: 5 high (`xlsx` has no fixed release on npm; `effect` and `deepmerge-ts` come from Prisma's tooling). Not addressed yet.
+- Insurance OD / third-party rates have no admin API (seed + e2e fixtures only).
 
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.
