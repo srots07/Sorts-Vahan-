@@ -216,6 +216,7 @@ export async function DELETE(req: NextRequest) {
       await prisma.auditLog.create({
         data: { userId: session.userId, action: "DELETE_ALL_SAMPLES", entity: "Model", entityId: "samples", diff: { count: res.count } },
       });
+      revalidateCatalog("models"); // deleted models must leave the cached catalogue now, not in 5 minutes
       revalidatePath("/");
       revalidatePath("/new-cars");
       revalidatePath("/new-bikes");
@@ -233,6 +234,7 @@ export async function DELETE(req: NextRequest) {
       data: { userId: session.userId, action: "DELETE", entity: "Model", entityId: id },
     });
 
+    revalidateCatalog("models"); // deleted models must leave the cached catalogue now, not in 5 minutes
     revalidatePath("/");
     revalidatePath("/new-cars");
     revalidatePath("/new-bikes");

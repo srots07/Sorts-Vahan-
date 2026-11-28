@@ -135,7 +135,8 @@ export function toVehicleCard(
     seating: Number(specs.seating) || null,
     bodyType: m.bodyType,
   });
-  const basis: VehicleCardProps["priceBasis"] = prices ? (prices.complete ? "ON_ROAD" : "EX_SHOWROOM") : "EXPECTED";
+  // NONE: published without variants or an expected price yet → the card says "Price coming soon".
+  const basis: VehicleCardProps["priceBasis"] = prices ? (prices.complete ? "ON_ROAD" : "EX_SHOWROOM") : m.expectedPriceMin ? "EXPECTED" : "NONE";
   return {
     id: m.id,
     name: m.name,
@@ -146,6 +147,7 @@ export function toVehicleCard(
     bodyType: m.bodyType,
     status: m.status,
     image: m.image,
+    brandLogo: m.brand.logo,
     // When the on-road price is unavailable the card shows the ex-showroom range, labelled as such.
     onRoadMin: prices ? prices.onRoadMin ?? prices.exMin : m.expectedPriceMin ?? 0,
     onRoadMax: prices ? prices.onRoadMax ?? prices.exMax : m.expectedPriceMax ?? 0,
@@ -153,7 +155,8 @@ export function toVehicleCard(
     priceBasis: basis,
     priceNote: prices?.note ?? null,
     cityName: city.name,
-    fuel: m.baseFuel || "Petrol",
+    // Unpriced models carry the fuels their data source listed; "" when unknown (no chip, no guess).
+    fuel: m.baseFuel || m.fuels.join(" / "),
     powerBhp: specs.powerBhp,
     mileage: specs.mileageArai || specs.mileage,
     rangeKm: specs.rangeKm,

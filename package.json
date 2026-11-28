@@ -16,9 +16,12 @@
     "db:seed": "tsx prisma/seed.ts",
     "import:pincodes": "tsx --env-file=.env scripts/import-pincodes.ts",
     "import:data-pack": "tsx --env-file=.env scripts/import-data-pack.ts",
+    "publish:models": "tsx --env-file=.env scripts/publish-models.ts",
+    "rbac:seed": "tsx --env-file=.env scripts/rbac-seed.ts",
     "seed:pricing": "tsx --env-file=.env prisma/seed-pricing.ts",
-    "test:e2e:pricing": "node --env-file=.env scripts/e2e/pricing.e2e.mjs",
-    "test:e2e:media": "node --env-file=.env scripts/e2e/media.e2e.mjs"
+    "test:e2e:pricing": "node --import tsx --env-file=.env scripts/e2e/pricing.e2e.mjs",
+    "test:e2e:media": "node --import tsx --env-file=.env scripts/e2e/media.e2e.mjs",
+    "test:e2e:publish": "node --import tsx --env-file=.env scripts/e2e/publish.e2e.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

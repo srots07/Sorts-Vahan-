@@ -144,6 +144,16 @@ export async function ensureRbacSeeded() {
       }
     }
   }
+
+  // SUPER_ADMIN holds every permission by definition. Other roles keep admin edits (seeded only when empty),
+  // but a SUPER_ADMIN seeded before newer permissions existed must still get them.
+  const superAdmin = await prisma.roleRecord.findUnique({ where: { key: "SUPER_ADMIN" }, select: { id: true } });
+  if (superAdmin) {
+    await prisma.rolePermission.createMany({
+      data: allPerms.map((p) => ({ roleId: superAdmin.id, permissionId: p.id })),
+      skipDuplicates: true,
+    });
+  }
 }
 
 /**

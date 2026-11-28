@@ -11,8 +11,9 @@
  */
 import { parseCsv } from "@/lib/csv";
 import { RuleInputSchema, type RuleInput } from "@/modules/pricing/rules/schema";
+import { PACK_TAG, packDataSource } from "./pack-meta";
 
-export const PACK_TAG = "Sorts Vahan data pack (Nov 2026)";
+export { PACK_TAG };
 /** Rules are dated to the pack's compilation date; they stay DRAFT until verified anyway. */
 export const PACK_EFFECTIVE_FROM = new Date("2026-11-28T00:00:00.000Z");
 
@@ -137,7 +138,7 @@ export function planModels(pack: PackModel[], packBrands: PackBrand[], brandPlan
         status: "DRAFT",
         summary: `${m.brand} ${m.model}: ${m.body_type.toLowerCase()}, ${m.fuel || "fuel not listed"}.${launch}`,
         // Tells the admin what the pack listed it as, so they publish it with the right status.
-        dataSource: `${PACK_TAG}; listed as ${upcoming ? `UPCOMING${m.expected_launch ? ` (${m.expected_launch})` : ""}` : "LAUNCHED"}; fuel ${m.fuel || "n/a"}`,
+        dataSource: packDataSource({ upcoming, expectedLaunch: m.expected_launch, fuel: m.fuel }),
         isSample: false,
       },
     };

@@ -30,5 +30,27 @@
 - `npm audit`: 5 high (`xlsx` has no fixed release on npm; `effect` and `deepmerge-ts` come from Prisma's tooling). Not addressed yet.
 - Insurance OD / third-party rates have no admin API (seed + e2e fixtures only).
 
+## 2026-11-29 — Listings show published models without prices (branch feature/vehicle-data-pack)
+
+- **Admin "Publish selected"** in Cars / Bikes (brand + status filters, select all, confirm), plus `npm run publish:models`. It needs `vehicles.publish` and a 2FA-verified session, and is audit-logged.
+- **Unpriced published models on public pages:**
+  - "Price coming soon", with a brand-logo tile instead of a stock photo.
+  - Listed fuels drive the `/electric` and fuel filters.
+  - Budget "Any" keeps them; a set budget excludes them. Price sort puts them last.
+  - The model page shows "On-road price coming soon" with no breakup.
+  - Home cards, `/search`, metadata and JSON-LD no longer show ₹0.
+- **First batch published (12, all LAUNCHED, no prices yet):** Hero Splendor Plus, Honda Activa, Honda Shine 100, Bajaj Pulsar 150, Royal Enfield Classic 350, TVS Apache RTR 160, TVS Jupiter, Maruti Swift, Hyundai Creta, Tata Nexon, Tata Punch, Mahindra Scorpio N. The 60 sample models stay hidden (step 3 skipped by decision).
+- **Fixes along the way:**
+  - The `?budget=` deep link never applied (the regex lacked `\d`).
+  - The RBAC seeder left SUPER_ADMIN with 4 of 26 permissions; nobody held `vehicles.publish`.
+  - Deleting a brand or model didn't invalidate the cached catalogue (deleted models stayed listed for up to 5 min).
+- **Tests:** unit 95 (+ pack-line parsing, budget/sort rules, unpriced card, publish plan). E2E pricing 31/31, media 27/27, new publish suite 19/19. The harness now does real 2FA logins.
+
+**Open**
+- **Security (pre-existing):** `/api/admin/*` routes don't check `twoFaVerified`, so a password-only admin session can call them; only `/admin` pages enforce 2FA. The new publish endpoint does check it.
+- Hero, Bajaj, TVS and Royal Enfield still have generated text-avatar "logos" (the pack only had placeholders); upload real logos.
+- `/electric` is empty until an EV is published.
+- The default article cover image (an Unsplash photo) returns 404 upstream.
+
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.

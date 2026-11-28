@@ -26,7 +26,8 @@ export async function getListingPageData(opts: {
       (!opts.status || m.status === opts.status) &&
       (!opts.onlyScooters || m.bodyType.toLowerCase().includes("scooter")) &&
       (!opts.brandSlug || m.brand.slug === opts.brandSlug) &&
-      (!opts.onlyElectric || m.variants.some((v) => v.fuel.toLowerCase() === "electric"))
+      // fuels = variant fuels, or the listed fuels of a model that has no variants yet
+      (!opts.onlyElectric || m.fuels.some((f) => f.toLowerCase() === "electric"))
   );
 
   const brands = allBrands
@@ -39,6 +40,8 @@ export async function getListingPageData(opts: {
     transmission: m.baseTransmission || "Manual",
     engineCc: Number(m.baseSpecs.engineCc) || 0,
     createdAtMs: m.createdAtMs,
+    fuels: m.fuels,
+    priced: m.variants.length > 0,
   }));
 
   return { items, brands, inlineAd, currentCity };

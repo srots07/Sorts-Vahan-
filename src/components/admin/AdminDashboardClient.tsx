@@ -23,6 +23,7 @@ import {
   RotateCcw,
   FileSpreadsheet,
   ShieldCheck,
+  Send,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { VehicleWizardModal } from "./VehicleWizardModal";
@@ -143,6 +144,10 @@ export function AdminDashboardClient(props: AdminProps) {
   const [wizardEditId, setWizardEditId] = useState<string | null>(null);
   const [modelSearch, setModelSearch] = useState("");
   const [modelStatusFilter, setModelStatusFilter] = useState("ALL");
+  const [modelBrandFilter, setModelBrandFilter] = useState("ALL");
+  // Bulk "Publish selected": ids ticked in the Cars / Bikes table (cleared when the tab changes).
+  const [selectedModels, setSelectedModels] = useState<Set<string>>(() => new Set());
+  const [publishing, setPublishing] = useState(false);
 
   // Multi-sheet Catalog Import State
   const [catalogFile, setCatalogFile] = useState<File | null>(null);
@@ -211,6 +216,35 @@ export function AdminDashboardClient(props: AdminProps) {
     const data = await safeFetch(`/api/admin/vehicles?id=${encodeURIComponent(id)}`, { method: "DELETE" });
     if (data) {
       setMsg(`Deleted ${name}`);
+      router.refresh();
+    }
+  };
+
+  const publishSelected = async (rows: ModelRow[]) => {
+    const drafts = rows.filter((m) => selectedModels.has(m.id) && m.status === "DRAFT");
+    if (!drafts.length) {
+      setMsg("Select at least one DRAFT model to publish.");
+      return;
+    }
+    const unpriced = drafts.filter((m) => !m.variantCount).length;
+    const ok = window.confirm(
+      `Publish ${drafts.length} model${drafts.length > 1 ? "s" : ""} to the live site?` +
+        (unpriced ? `\n\n${unpriced} ha${unpriced > 1 ? "ve" : "s"} no variants yet and will show "Price coming soon".` : ""),
+    );
+    if (!ok) return;
+    setPublishing(true);
+    const data = await safeFetch("/api/admin/vehicles/publish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: drafts.map((m) => m.id) }),
+    });
+    setPublishing(false);
+    if (data) {
+      setMsg(
+        `Published ${data.published} model${data.published === 1 ? "" : "s"} (${data.launched} launched, ${data.upcoming} upcoming)` +
+          (data.skipped?.length ? `; skipped ${data.skipped.length} that were no longer drafts.` : "."),
+      );
+      setSelectedModels(new Set());
       router.refresh();
     }
   };
@@ -489,7 +523,11 @@ export function AdminDashboardClient(props: AdminProps) {
           <button
             key={t.id}
             type="button"
-            onClick={() => setTab(t.id as typeof tab)}
+            onClick={() => {
+              setTab(t.id as typeof tab);
+              setSelectedModels(new Set());
+              setModelBrandFilter("ALL");
+            }}
             className={`inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 transition ${
               tab === t.id ? "bg-cobalt text-white" : "bg-surface border border-border hover:bg-surface-2"
             }`}
@@ -533,6 +571,23 @@ export function AdminDashboardClient(props: AdminProps) {
       {(tab === "cars" || tab === "bikes") && (() => {
         const isCar = tab === "cars";
         const activeList = isCar ? carModels : bikeModels;
+        const brandNames = Array.from(new Set(activeList.map((m) => m.brandName))).sort((a, b) => a.localeCompare(b));
+        const visibleModels = activeList.filter((m) => {
+          if (modelStatusFilter !== "ALL" && m.status !== modelStatusFilter) return false;
+          if (modelBrandFilter !== "ALL" && m.brandName !== modelBrandFilter) return false;
+          if (modelSearch.trim() && !`${m.brandName} ${m.name}`.toLowerCase().includes(modelSearch.toLowerCase())) return false;
+          return true;
+        });
+        const selectedVisible = visibleModels.filter((m) => selectedModels.has(m.id));
+        const selectedDrafts = selectedVisible.filter((m) => m.status === "DRAFT").length;
+        const allVisibleSelected = visibleModels.length > 0 && selectedVisible.length === visibleModels.length;
+        const toggleModel = (id: string) =>
+          setSelectedModels((prev) => {
+            const next = new Set(prev);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+          });
         return (
           <div className="space-y-6">
             <div className="rounded-[14px] border border-border bg-surface p-5 flex flex-wrap items-center justify-between gap-4">
@@ -656,6 +711,26 @@ export function AdminDashboardClient(props: AdminProps) {
                     <option value="UPCOMING">UPCOMING</option>
                     <option value="ARCHIVED">ARCHIVED</option>
                   </select>
+                  <select
+                    value={modelBrandFilter}
+                    onChange={(e) => setModelBrandFilter(e.target.value)}
+                    aria-label="Filter by brand"
+                    className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border"
+                  >
+                    <option value="ALL">All Brands</option>
+                    {brandNames.map((b) => (
+                      <option key={b} value={b}>{b}</option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => publishSelected(selectedVisible)}
+                    disabled={publishing || selectedDrafts === 0}
+                    className="inline-flex items-center gap-1 rounded-lg bg-success text-white px-3 py-2 font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition"
+                    title={selectedDrafts === 0 ? "Tick one or more DRAFT models" : undefined}
+                  >
+                    <Send className="w-3.5 h-3.5" /> {publishing ? "Publishing…" : `Publish selected (${selectedDrafts})`}
+                  </button>
                   <button
                     type="button"
                     onClick={deleteAllSamples}
@@ -669,6 +744,26 @@ export function AdminDashboardClient(props: AdminProps) {
                 <table className="w-full text-left">
                   <thead className="sticky top-0 bg-surface border-b border-border text-muted uppercase">
                     <tr>
+                      <th className="py-2 pr-2 w-8">
+                        <input
+                          type="checkbox"
+                          aria-label={`Select all ${visibleModels.length} shown`}
+                          checked={allVisibleSelected}
+                          ref={(el) => {
+                            if (el) el.indeterminate = selectedVisible.length > 0 && !allVisibleSelected;
+                          }}
+                          onChange={() =>
+                            setSelectedModels((prev) => {
+                              const next = new Set(prev);
+                              for (const m of visibleModels) {
+                                if (allVisibleSelected) next.delete(m.id);
+                                else next.add(m.id);
+                              }
+                              return next;
+                            })
+                          }
+                        />
+                      </th>
                       <th className="py-2">{isCar ? "Car Model" : "Bike / Scooter Model"}</th>
                       <th className="py-2">Body Style</th>
                       <th className="py-2">Variants</th>
@@ -678,21 +773,18 @@ export function AdminDashboardClient(props: AdminProps) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    {activeList
-                      .filter((m) => {
-                        if (modelStatusFilter !== "ALL" && m.status !== modelStatusFilter) return false;
-                        if (modelSearch.trim() && !`${m.brandName} ${m.name}`.toLowerCase().includes(modelSearch.toLowerCase())) return false;
-                        return true;
-                      })
-                      .map((m) => (
-                        <tr key={m.id} className="hover:bg-surface-2/50">
+                    {visibleModels.map((m) => (
+                        <tr key={m.id} className={`hover:bg-surface-2/50 ${selectedModels.has(m.id) ? "bg-cobalt/5" : ""}`}>
+                          <td className="py-2.5 pr-2">
+                            <input type="checkbox" aria-label={`Select ${m.brandName} ${m.name}`} checked={selectedModels.has(m.id)} onChange={() => toggleModel(m.id)} />
+                          </td>
                           <td className="py-2.5 font-bold">
                             {m.brandName} {m.name} {m.isSample && <span className="text-[10px] text-muted">(SAMPLE)</span>}
                           </td>
                           <td className="py-2.5">{m.bodyType}</td>
                           <td className="py-2.5">{m.variantCount ?? 1}</td>
                           <td className="py-2.5">{m.status}</td>
-                          <td className="py-2.5 font-semibold">{formatINR(m.exShowroomPrice)}</td>
+                          <td className="py-2.5 font-semibold">{m.exShowroomPrice > 0 ? formatINR(m.exShowroomPrice) : <span className="text-muted">—</span>}</td>
                           <td className="py-2.5 text-right space-x-2">
                             <button
                               type="button"

@@ -10,7 +10,10 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import bcrypt from "bcryptjs";
+import * as OTPAuth from "otpauth";
 import { Prisma, PrismaClient } from "@prisma/client";
+// Run under tsx (`node --import tsx …`) so the harness can reuse the app's own TOTP secret encryption.
+import { encryptSecret } from "../../src/lib/crypto.ts";
 
 export const BASE = process.argv[2] || "http://localhost:3000";
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
@@ -28,6 +31,8 @@ const pending = new Map();
 const results = [];
 const cleanups = [];
 export const requested = [];
+/** Texts of window.confirm/alert dialogs; each is accepted automatically. */
+export const dialogs = [];
 
 export function check(name, ok, detail = "") {
   results.push({ name, ok: !!ok, detail });
@@ -55,6 +60,10 @@ export async function startBrowser() {
       ws.addEventListener("message", (e) => {
         const m = JSON.parse(e.data);
         if (m.method === "Network.requestWillBeSent") requested.push(m.params.request.url);
+        if (m.method === "Page.javascriptDialogOpening") {
+          dialogs.push(m.params.message);
+          ws.send(JSON.stringify({ id: ++seq, method: "Page.handleJavaScriptDialog", params: { accept: true } }));
+        }
         if (m.id && pending.has(m.id)) {
           pending.get(m.id)(m);
           pending.delete(m.id);
@@ -105,30 +114,41 @@ export const api = (method, url, body) =>
 
 /**
  * Two fixed e2e service accounts (ADMIN), e.g. a maker and a checker for two-person verification.
- * Each run sets a fresh random password, and finish() scrambles it again, so they cannot be used between runs.
- * They are kept (not deleted) because audit-log rows reference them.
+ * Each run sets a fresh random password and a fresh TOTP secret (admin 2FA is mandatory) and assigns the ADMIN
+ * RBAC role (permissions come only from role assignments); finish() scrambles the password again, so the
+ * accounts cannot be used between runs. They are kept (not deleted) because audit-log rows reference them.
  */
 export async function e2eAdmins(names = ["maker", "checker"]) {
+  const adminRole = await prisma.roleRecord.findUnique({ where: { key: "ADMIN" }, select: { id: true, _count: { select: { permissions: true } } } });
+  if (!adminRole?._count.permissions) throw new Error("RBAC roles are not seeded — run `npm run rbac:seed` first");
   const users = [];
   for (const n of names) {
     const password = randomBytes(18).toString("base64url");
     const email = `e2e-${n}@e2e.invalid`;
     const passwordHash = await bcrypt.hash(password, 8);
-    await prisma.user.upsert({
+    const totpSecret = new OTPAuth.Secret({ size: 20 }).base32;
+    const security = { twoFaEnabled: true, totpSecretEncrypted: encryptSecret(totpSecret), recoveryCodesHash: [], status: "ACTIVE", failedLoginAttempts: 0, lockedUntil: null };
+    const u = await prisma.user.upsert({
       where: { email },
-      create: { email, name: `E2E ${n} (automated tests)`, passwordHash, role: "ADMIN" },
-      update: { passwordHash, role: "ADMIN", registrationLocation: Prisma.DbNull },
+      create: { email, name: `E2E ${n} (automated tests)`, passwordHash, role: "ADMIN", ...security },
+      update: { passwordHash, role: "ADMIN", registrationLocation: Prisma.DbNull, ...security },
+      select: { id: true },
     });
-    users.push({ email, password });
+    await prisma.userRoleAssignment.upsert({ where: { userId_roleId: { userId: u.id, roleId: adminRole.id } }, create: { userId: u.id, roleId: adminRole.id }, update: {} });
+    users.push({ email, password, totpSecret });
   }
   onCleanup("lock e2e admin accounts", async () => {
     for (const u of users) await prisma.user.update({ where: { email: u.email }, data: { passwordHash: await bcrypt.hash(randomBytes(32).toString("hex"), 8), registrationLocation: Prisma.DbNull } });
   });
   return users;
 }
+/** Current 6-digit code for an e2e account's TOTP secret. */
+export const totpCode = (user) => new OTPAuth.TOTP({ algorithm: "SHA1", digits: 6, period: 30, secret: OTPAuth.Secret.fromBase32(user.totpSecret) }).generate();
+
+/** Password + TOTP login (a 2FA-verified admin session, like a real admin's). */
 export async function loginAs(user) {
-  const r = await api("POST", "/api/auth/login", user);
-  if (r?.status !== 200) throw new Error(`login ${user.email} failed: HTTP ${r?.status}`);
+  const r = await api("POST", "/api/auth/login", { email: user.email, password: user.password, totpCode: user.totpSecret ? totpCode(user) : undefined });
+  if (r?.status !== 200 || r?.body?.requires2fa) throw new Error(`login ${user.email} failed: HTTP ${r?.status} ${r?.body?.error ?? ""}`);
 }
 
 export async function finish() {

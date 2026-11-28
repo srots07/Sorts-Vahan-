@@ -16,6 +16,8 @@ export type HomeCard = {
   brandName: string;
   href: string;
   image: string;
+  /** Shown on a white tile when the model has no photo yet. */
+  brandLogo: string;
   type: "CAR" | "BIKE";
   bodyType: string;
   status: string;
@@ -23,8 +25,8 @@ export type HomeCard = {
   priceMin: number;
   priceMax: number;
   isExpected: boolean;
-  /** What priceMin/Max are: on-road (complete), ex-showroom (state rules missing) or expected (upcoming). */
-  priceBasis: "ON_ROAD" | "EX_SHOWROOM" | "EXPECTED";
+  /** What priceMin/Max are: on-road (complete), ex-showroom (state rules missing), expected (upcoming) or NONE (no price yet). */
+  priceBasis: "ON_ROAD" | "EX_SHOWROOM" | "EXPECTED" | "NONE";
   priceNote: string | null;
   /** Ex-showroom of the cheapest variant (budget grouping). */
   exMin: number;
@@ -51,13 +53,14 @@ export function toHomeCard(m: CatalogModel, city: { stateCode: string }, ctx: Pr
     brandName: m.brand.name,
     href: getModelUrl(m.type, m.brand.slug, m.slug),
     image: m.image,
+    brandLogo: m.brand.logo,
     type: m.type,
     bodyType: m.bodyType,
     status: m.status,
     priceMin: prices ? prices.onRoadMin ?? prices.exMin : m.expectedPriceMin ?? 0,
     priceMax: prices ? prices.onRoadMax ?? prices.exMax : m.expectedPriceMax ?? 0,
     isExpected: !prices,
-    priceBasis: prices ? (prices.complete ? "ON_ROAD" : "EX_SHOWROOM") : "EXPECTED",
+    priceBasis: prices ? (prices.complete ? "ON_ROAD" : "EX_SHOWROOM") : m.expectedPriceMin ? "EXPECTED" : "NONE",
     priceNote: prices?.note ?? null,
     exMin: prices?.exMin ?? m.expectedPriceMin ?? 0,
     breakup: prices?.baseBreakup ?? null,

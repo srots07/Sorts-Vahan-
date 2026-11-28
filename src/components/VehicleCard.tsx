@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Scale, Star, Fuel, Gauge, Zap } from "lucide-react";
 import { formatINR, formatINRRange, getModelUrl } from "@/lib/utils";
 import { useCompare } from "./CompareContext";
-import { SmartImage } from "@/components/SmartImage";
+import { ModelThumb } from "@/components/ModelThumb";
 
 export interface VehicleCardProps {
   id: string;
@@ -17,11 +17,13 @@ export interface VehicleCardProps {
   bodyType: string;
   status: string;
   image: string;
+  /** Shown on a white tile when the model has no photo yet. */
+  brandLogo?: string | null;
   onRoadMin: number;
   onRoadMax: number;
   exMin: number;
-  /** What onRoadMin/Max hold: on-road, ex-showroom (state rules missing) or expected (upcoming). */
-  priceBasis?: "ON_ROAD" | "EX_SHOWROOM" | "EXPECTED";
+  /** What onRoadMin/Max hold: on-road, ex-showroom (state rules missing), expected (upcoming) or NONE (no price yet). */
+  priceBasis?: "ON_ROAD" | "EX_SHOWROOM" | "EXPECTED" | "NONE";
   priceNote?: string | null;
   cityName: string;
   fuel: string;
@@ -60,12 +62,13 @@ export function VehicleCard(v: VehicleCardProps) {
       className="group relative rounded-[14px] border border-border bg-surface overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col"
     >
       <Link href={href} className="relative aspect-[16/10] bg-surface-2 overflow-hidden block">
-        <SmartImage
-          width={640} height={400} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
-          src={v.image || "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=75"}
+        <ModelThumb
+          image={v.image}
+          brandLogo={v.brandLogo}
+          brandName={v.brandName}
           alt={`${v.brandName} ${v.name}`}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
+          sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+          className="group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
           <span className="rounded-full bg-foreground/80 text-background px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
@@ -74,6 +77,11 @@ export function VehicleCard(v: VehicleCardProps) {
           {v.status === "UPCOMING" && (
             <span className="rounded-full bg-coral text-white px-2.5 py-0.5 text-[10px] font-bold uppercase">
               Upcoming
+            </span>
+          )}
+          {v.isSample && (
+            <span className="rounded-full bg-warning text-black px-2.5 py-0.5 text-[10px] font-bold uppercase" title="Sample data for demonstration, not a real listing">
+              Sample
             </span>
           )}
         </div>
@@ -91,34 +99,38 @@ export function VehicleCard(v: VehicleCardProps) {
             <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
               {v.brandName}
             </span>
-            {v.isSample && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-2 text-muted font-medium">
-                SAMPLE
-              </span>
-            )}
           </div>
           <Link href={href} className="block mt-0.5 font-display font-bold text-lg hover:text-cobalt transition">
             {v.name}
           </Link>
 
           <div className="mt-2">
-            <div className="text-base font-bold text-foreground">
-              {v.onRoadMin > 0 ? formatINRRange(v.onRoadMin, v.onRoadMax) : "Price TBA"}
-            </div>
-            <div className="text-[11px] text-muted">
-              {v.priceBasis === "EX_SHOWROOM"
-                ? v.priceNote ?? "Ex-showroom price"
-                : v.priceBasis === "EXPECTED"
-                  ? "Expected price"
-                  : <>On-Road in {v.cityName} · Ex-showroom {formatINR(v.exMin)}</>}
-            </div>
+            {v.priceBasis === "NONE" || v.onRoadMin <= 0 ? (
+              <>
+                <div className="text-base font-bold text-foreground">Price coming soon</div>
+                <div className="text-[11px] text-muted">We&apos;re confirming prices for {v.cityName}</div>
+              </>
+            ) : (
+              <>
+                <div className="text-base font-bold text-foreground">{formatINRRange(v.onRoadMin, v.onRoadMax)}</div>
+                <div className="text-[11px] text-muted">
+                  {v.priceBasis === "EX_SHOWROOM"
+                    ? v.priceNote ?? "Ex-showroom price"
+                    : v.priceBasis === "EXPECTED"
+                      ? "Expected price"
+                      : <>On-Road in {v.cityName} · Ex-showroom {formatINR(v.exMin)}</>}
+                </div>
+              </>
+            )}
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-muted">
-            <span className="inline-flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1">
-              {v.fuel === "Electric" ? <Zap className="w-3 h-3 text-success" /> : <Fuel className="w-3 h-3 text-cobalt" />}
-              {v.fuel}
-            </span>
+            {v.fuel && (
+              <span className="inline-flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1">
+                {v.fuel === "Electric" ? <Zap className="w-3 h-3 text-success" /> : <Fuel className="w-3 h-3 text-cobalt" />}
+                {v.fuel}
+              </span>
+            )}
             {v.powerBhp ? (
               <span className="inline-flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1">
                 <Gauge className="w-3 h-3 text-coral" /> {v.powerBhp} bhp

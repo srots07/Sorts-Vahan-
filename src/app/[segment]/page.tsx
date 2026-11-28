@@ -24,7 +24,8 @@ export default async function SegmentPage({
       status: "LAUNCHED",
       pagePath: `/${segment}`,
     });
-    const filtered = items.filter((i) => i.exMin <= maxBudget);
+    // Unpriced models can't be "under ₹X lakh": leave them out.
+    const filtered = items.filter((i) => i.priced && i.exMin <= maxBudget);
     return (
       <ListingClient
         title={`Best ${type === "CAR" ? "Cars" : "Bikes"} Under ₹${lakhs} Lakh in ${currentCity.name}`}

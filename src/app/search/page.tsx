@@ -71,7 +71,9 @@ export default async function SearchPage({
                       <div className="text-[11px] font-bold uppercase text-muted">{m.brand.name} · {m.type}</div>
                       <div className="font-display font-bold text-base">{m.name}</div>
                       <div className="text-xs text-cobalt font-semibold">
-                        From {formatINR(m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0)}
+                        {(m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0) > 0
+                          ? `From ${formatINR(m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0)}`
+                          : "Price coming soon"}
                       </div>
                     </div>
                   </Link>

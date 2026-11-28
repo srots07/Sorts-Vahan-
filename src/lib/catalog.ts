@@ -1,6 +1,7 @@
 import { revalidateTag, unstable_cache } from "next/cache";
 import type { AdPlacement, ArticleKind, ModelStatus, VehicleType } from "@prisma/client";
 import { prisma } from "./prisma";
+import { packListedFuels } from "@/modules/catalog/pack-meta";
 
 /**
  * Cached read layer.
@@ -127,12 +128,13 @@ export type CatalogModel = {
   launchDateMs: number | null;
   createdAtMs: number;
   updatedAtMs: number;
-  brand: { name: string; slug: string };
+  brand: { name: string; slug: string; logo: string };
   image: string;
-  /** Sorted by exShowroomPrice ascending. */
+  /** Sorted by exShowroomPrice ascending. Empty for a published model that has no prices yet. */
   variants: CatalogVariant[];
-  /** Distinct fuels / transmissions across variants (for filters). */
+  /** Distinct fuels across variants; for a model without variants, the fuels its data source listed. */
   fuels: string[];
+  /** Distinct transmissions across variants (for filters). */
   transmissions: string[];
   /** Cheapest variant details (what cards/compare show). */
   baseFuel: string | null;
@@ -170,7 +172,8 @@ export const getCatalogModels = unstable_cache(
         launchDate: true,
         createdAt: true,
         updatedAt: true,
-        brand: { select: { name: true, slug: true } },
+        dataSource: true,
+        brand: { select: { name: true, slug: true, logo: true } },
         media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
         variants: {
           select: { id: true, exShowroomPrice: true, fuel: true, transmission: true, specs: true },
@@ -203,7 +206,7 @@ export const getCatalogModels = unstable_cache(
         brand: m.brand,
         image: m.media[0]?.url ?? "",
         variants: m.variants.map((v) => ({ id: v.id, exShowroomPrice: v.exShowroomPrice, fuel: v.fuel })),
-        fuels: [...new Set(m.variants.map((v) => v.fuel))],
+        fuels: m.variants.length ? [...new Set(m.variants.map((v) => v.fuel))] : packListedFuels(m.dataSource),
         transmissions: [...new Set(m.variants.map((v) => v.transmission))],
         baseFuel: base?.fuel ?? null,
         baseTransmission: base?.transmission ?? null,
@@ -211,7 +214,7 @@ export const getCatalogModels = unstable_cache(
       };
     });
   },
-  ["catalog-models-v4"], // v4: drafts excluded (key bump so no pre-fix cached copy is served)
+  ["catalog-models-v5"], // v5: brand logo + listed fuels for unpriced models (key bump: new shape)
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
