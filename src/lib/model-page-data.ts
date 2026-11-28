@@ -1,0 +1,92 @@
+import { cache } from "react";
+import { notFound } from "next/navigation";
+import { computeModelPriceRange, getCitiesAndCurrent, getOnRoadRules, getTargetedAd, quoteBreakup, toVehicleCard } from "./queries";
+import { getCatalogModels, getDealers, getLiveArticles, getModelDetail } from "./catalog";
+
+/**
+ * Deduplicated per request — generateMetadata and the page both call it.
+ * All reads come from the data cache.
+ */
+export const loadModelPage = cache(async (segment: string, modelSlug: string, cityOverrideSlug?: string) => {
+  const isCarSeg = segment.endsWith("-cars");
+  const isBikeSeg = segment.endsWith("-bikes");
+  if (!isCarSeg && !isBikeSeg) notFound();
+
+  const brandSlug = segment.replace(/-(cars|bikes)$/, "");
+  const expectedType = isCarSeg ? "CAR" : "BIKE";
+
+  const [{ cities, currentCity: cookieCity }, ctx, model, catalog, allDealers, articles] = await Promise.all([
+    getCitiesAndCurrent(),
+    getOnRoadRules(),
+    getModelDetail(brandSlug, modelSlug, expectedType),
+    getCatalogModels(),
+    getDealers(),
+    getLiveArticles(),
+  ]);
+
+  if (!model) notFound();
+
+  const currentCity =
+    (cityOverrideSlug ? cities.find((c) => c.slug === cityOverrideSlug) : null) ?? cookieCity;
+
+  const sidebarAd = await getTargetedAd("MODEL_SIDEBAR", {
+    type: model.type,
+    citySlug: currentCity.slug,
+    brandId: model.brandId,
+  });
+
+  const dealers = allDealers.filter((d) => d.brandId === model.brandId && d.cityId === currentCity.id);
+  const relatedArticles = articles.filter((a) => a.modelIds.includes(model.id)).slice(0, 4);
+
+  const variantsWithOnRoad = model.variants.map((v) => ({
+    id: v.id,
+    name: v.name,
+    fuel: v.fuel,
+    transmission: v.transmission,
+    exShowroomPrice: v.exShowroomPrice,
+    onRoad: quoteBreakup(ctx, { id: v.id, exShowroomPrice: v.exShowroomPrice, fuel: v.fuel }, model.type, currentCity.stateCode ?? ctx.loc.stateCode, {
+      modelId: model.id,
+      cc: Number((v.specs as Record<string, unknown>)?.engineCc) || null,
+      seating: Number((v.specs as Record<string, unknown>)?.seating) || null,
+      bodyType: model.bodyType,
+    }),
+    specs: (v.specs || {}) as Record<string, string | number | boolean>,
+    features: (v.features || {}) as Record<string, boolean>,
+  }));
+
+  const similar = catalog
+    .filter((m) => m.type === model.type && m.id !== model.id && m.status === "LAUNCHED")
+    .slice(0, 4)
+    .map((m) => {
+      const card = toVehicleCard(m, currentCity, ctx);
+      // Keep previous behaviour: similar cards don't fall back to expected prices.
+      return m.variants.length ? card : { ...card, onRoadMin: 0, onRoadMax: 0, exMin: 0 };
+    });
+
+  // "Price in other cities": same engine, popular cities (each in its own state).
+  const baseSpecs = (model.variants[0]?.specs ?? {}) as Record<string, unknown>;
+  const pricingVariants = model.variants.map((v) => ({ id: v.id, exShowroomPrice: v.exShowroomPrice, fuel: v.fuel }));
+  const cityPrices = cities
+    .filter((c) => (c.isPopular || c.id === currentCity.id) && c.stateCode)
+    .map((c) => {
+      const range = computeModelPriceRange(pricingVariants, model.type, c.stateCode!, ctx, {
+        modelId: model.id,
+        cc: Number(baseSpecs.engineCc) || null,
+        seating: Number(baseSpecs.seating) || null,
+        bodyType: model.bodyType,
+      });
+      return { id: c.id, name: c.name, slug: c.slug, onRoadMin: range?.onRoadMin ?? null, exMin: range?.exMin ?? null, note: range?.note ?? null };
+    });
+
+  return {
+    cityPrices,
+    model,
+    variantsWithOnRoad,
+    dealers,
+    articles: relatedArticles,
+    similar,
+    cities: cities.filter((c) => c.isPopular || c.id === currentCity.id),
+    currentCity,
+    sidebarAd,
+  };
+});

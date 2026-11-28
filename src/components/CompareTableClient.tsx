@@ -1,0 +1,145 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { Share2, Trophy, Check } from "lucide-react";
+import { formatINR, getModelUrl } from "@/lib/utils";
+import { SmartImage } from "@/components/SmartImage";
+
+interface CompareVehicle {
+  id: string;
+  name: string;
+  slug: string;
+  brandName: string;
+  brandSlug: string;
+  type: "CAR" | "BIKE";
+  image: string;
+  /** null when on-road pricing is not available for the selected state. */
+  onRoadPrice: number | null;
+  exShowroomPrice: number;
+  fuel: string;
+  transmission: string;
+  expertScore: number | null;
+  specs: Record<string, string | number | boolean>;
+}
+
+export function CompareTableClient({
+  vehicles,
+  cityName,
+}: {
+  vehicles: CompareVehicle[];
+  cityName: string;
+}) {
+  const [diffOnly, setDiffOnly] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const allKeys = Array.from(
+    new Set(vehicles.flatMap((v) => Object.keys(v.specs)))
+  ).filter((k) => vehicles.some((v) => v.specs[k] !== undefined && v.specs[k] !== 0));
+
+  const visibleKeys = diffOnly
+    ? allKeys.filter((k) => new Set(vehicles.map((v) => String(v.specs[k] ?? ""))).size > 1)
+    : allKeys;
+
+  const copyShareLink = () => {
+    if (typeof window !== "undefined") {
+      navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+          <input
+            type="checkbox"
+            checked={diffOnly}
+            onChange={(e) => setDiffOnly(e.target.checked)}
+            className="accent-cobalt w-4 h-4"
+          />
+          Highlight Differences Only
+        </label>
+
+        <button
+          type="button"
+          onClick={copyShareLink}
+          className="inline-flex items-center gap-1.5 rounded-[10px] border border-border bg-surface px-4 py-2 text-xs font-bold hover:bg-surface-2"
+        >
+          {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Share2 className="w-3.5 h-3.5" />}
+          {copied ? "Link Copied!" : "Share Comparison"}
+        </button>
+      </div>
+
+      <div className="overflow-x-auto rounded-[14px] border border-border bg-surface">
+        <table className="w-full text-left text-xs min-w-[640px]">
+          <thead className="sticky top-0 bg-surface border-b border-border">
+            <tr>
+              <th className="p-4 w-44 text-muted uppercase">Specification</th>
+              {vehicles.map((v) => (
+                <th key={v.id} className="p-4 align-top">
+                  <Link href={getModelUrl(v.type, v.brandSlug, v.slug)} className="block group space-y-2">
+                    <SmartImage width={480} height={224} sizes="300px" src={v.image} alt={`${v.brandName} ${v.name}`} className="w-full h-28 object-cover rounded-lg" />
+                    <div className="text-[11px] text-muted font-semibold">{v.brandName}</div>
+                    <div className="font-display font-bold text-sm group-hover:text-cobalt">{v.name}</div>
+                    <div className="text-cobalt font-bold">{v.onRoadPrice !== null ? formatINR(v.onRoadPrice) : formatINR(v.exShowroomPrice)}</div>
+                    <div className="text-[10px] text-muted font-normal">{v.onRoadPrice !== null ? `On-road ${cityName}` : "Ex-showroom · on-road not available"}</div>
+                  </Link>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border/60">
+            <tr>
+              <td className="p-3.5 font-semibold text-muted">Ex-Showroom</td>
+              {vehicles.map((v) => (
+                <td key={v.id} className="p-3.5 font-semibold">{formatINR(v.exShowroomPrice)}</td>
+              ))}
+            </tr>
+            <tr>
+              <td className="p-3.5 font-semibold text-muted">Fuel / Transmission</td>
+              {vehicles.map((v) => (
+                <td key={v.id} className="p-3.5">{v.fuel} · {v.transmission}</td>
+              ))}
+            </tr>
+            <tr>
+              <td className="p-3.5 font-semibold text-muted">Expert Score</td>
+              {vehicles.map((v) => (
+                <td key={v.id} className="p-3.5 font-bold text-cobalt">{v.expertScore ? `${v.expertScore}/10` : "—"}</td>
+              ))}
+            </tr>
+            {visibleKeys.map((key) => {
+              const numericVals = vehicles.map((v) =>
+                typeof v.specs[key] === "number" ? (v.specs[key] as number) : -Infinity
+              );
+              const maxVal = Math.max(...numericVals);
+              const hasWinner = Number.isFinite(maxVal) && maxVal > 0 && new Set(numericVals).size > 1;
+
+              return (
+                <tr key={key} className="hover:bg-surface-2/40">
+                  <td className="p-3.5 font-semibold text-muted capitalize">
+                    {key.replace(/([A-Z])/g, " $1")}
+                  </td>
+                  {vehicles.map((v, idx) => {
+                    const val = v.specs[key];
+                    const isWinner = hasWinner && numericVals[idx] === maxVal;
+                    return (
+                      <td key={v.id} className={`p-3.5 ${isWinner ? "font-bold text-success" : ""}`}>
+                        <span className="inline-flex items-center gap-1">
+                          {val !== undefined && val !== 0 ? String(val) : "—"}
+                          {isWinner && <Trophy className="w-3.5 h-3.5 text-warning" />}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+

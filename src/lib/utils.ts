@@ -1,0 +1,69 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+/**
+ * Formats an integer amount in INR with Lakh / Crore shorthand or full Indian comma grouping.
+ */
+export function formatINR(amount: number, compact = true): string {
+  if (!Number.isFinite(amount)) return "₹0";
+  if (compact) {
+    if (amount >= 10000000) {
+      return `₹${(amount / 10000000).toFixed(2)} Cr`;
+    }
+    if (amount >= 100000) {
+      return `₹${(amount / 100000).toFixed(2)} Lakh`;
+    }
+  }
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(Math.round(amount));
+}
+
+export function formatINRRange(min: number, max: number): string {
+  if (min === max) return formatINR(min, true);
+  if (min >= 100000 && max >= 100000 && max < 10000000) {
+    return `₹${(min / 100000).toFixed(2)} - ${(max / 100000).toFixed(2)} Lakh`;
+  }
+  return `${formatINR(min, true)} - ${formatINR(max, true)}`;
+}
+
+export function slugify(input: string): string {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function getModelUrl(type: "CAR" | "BIKE", brandSlug: string, modelSlug: string): string {
+  return type === "CAR" ? `/${brandSlug}-cars/${modelSlug}` : `/${brandSlug}-bikes/${modelSlug}`;
+}
+
+export function getBrandUrl(type: "CAR" | "BIKE", brandSlug: string): string {
+  return type === "CAR" ? `/${brandSlug}-cars` : `/${brandSlug}-bikes`;
+}
+
+
+/** "₹14.19 – 26.73 Lakh", "₹1.05 – 1.32 Cr", "₹74,000 – ₹89,500". */
+export function formatPriceRange(min: number, max: number): string {
+  if (!min && !max) return "Price TBA";
+  if (!max || min === max) return formatINR(min || max, true);
+  const lakh = (n: number) => (n / 100000).toFixed(2);
+  const cr = (n: number) => (n / 10000000).toFixed(2);
+  if (min >= 100000 && max < 10000000) return `₹${lakh(min)} – ${lakh(max)} Lakh`;
+  if (min >= 10000000) return `₹${cr(min)} – ${cr(max)} Cr`;
+  return `${formatINR(min, true)} – ${formatINR(max, true)}`;
+}
+
+export function formatCount(n: number): string {
+  if (n >= 10000000) return `${(n / 10000000).toFixed(1)}Cr`;
+  if (n >= 100000) return `${(n / 100000).toFixed(1)}L`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+  return String(n);
+}

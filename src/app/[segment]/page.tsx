@@ -1,0 +1,88 @@
+import { notFound } from "next/navigation";
+import { getBrandBySlug } from "@/lib/catalog";
+import { getListingPageData } from "@/lib/listing-data";
+import { ListingClient } from "@/components/ListingClient";
+import { SmartImage } from "@/components/SmartImage";
+
+export const revalidate = 60;
+
+export default async function SegmentPage({
+  params,
+}: {
+  params: Promise<{ segment: string }>;
+}) {
+  const { segment } = await params;
+
+  // Programmatic SEO: /cars-under-10-lakh or /bikes-under-2-lakh
+  const underMatch = segment.match(/^(cars|bikes)-under-(\d+)-lakh$/);
+  if (underMatch) {
+    const type = underMatch[1] === "cars" ? "CAR" : "BIKE";
+    const lakhs = Number(underMatch[2]);
+    const maxBudget = lakhs * 100000;
+    const { items, brands, inlineAd, currentCity } = await getListingPageData({
+      type,
+      status: "LAUNCHED",
+      pagePath: `/${segment}`,
+    });
+    const filtered = items.filter((i) => i.exMin <= maxBudget);
+    return (
+      <ListingClient
+        title={`Best ${type === "CAR" ? "Cars" : "Bikes"} Under ₹${lakhs} Lakh in ${currentCity.name}`}
+        subtitle={`Explore ${filtered.length} ${type === "CAR" ? "cars" : "bikes"} priced under ₹${lakhs} Lakh ex-showroom.`}
+        items={filtered}
+        brands={brands}
+        mode={type}
+        inlineAd={inlineAd}
+        pagePath={`/${segment}`}
+        citySlug={currentCity.slug}
+        initialMaxBudget={maxBudget}
+      />
+    );
+  }
+
+  // Brand page: /tata-cars or /royal-enfield-bikes
+  const isCar = segment.endsWith("-cars");
+  const isBike = segment.endsWith("-bikes");
+  if (!isCar && !isBike) notFound();
+
+  const brandSlug = segment.replace(/-(cars|bikes)$/, "");
+  const type = isCar ? "CAR" : "BIKE";
+
+  const brand = await getBrandBySlug(brandSlug);
+  if (!brand) notFound();
+
+  const { items, brands, inlineAd, currentCity } = await getListingPageData({
+    type,
+    brandSlug,
+    pagePath: `/${segment}`,
+  });
+
+  return (
+    <div>
+      <div className="mx-auto max-w-7xl px-4 pt-8">
+        <div className="rounded-[14px] border border-border bg-surface p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <SmartImage width={128} height={128} src={brand.logo} alt={brand.name} className="w-16 h-16 rounded-2xl object-cover shrink-0" />
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-coral">{brand.country}</div>
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">
+              {brand.name} {type === "CAR" ? "Cars" : "Bikes & Scooters"}
+            </h1>
+            <p className="text-sm text-muted mt-1">{brand.about}</p>
+          </div>
+        </div>
+      </div>
+
+      <ListingClient
+        title={`${brand.name} Models in ${currentCity.name}`}
+        subtitle={`All ${items.length} ${brand.name} models with live on-road prices.`}
+        items={items}
+        brands={brands}
+        mode={type}
+        inlineAd={inlineAd}
+        pagePath={`/${segment}`}
+        citySlug={currentCity.slug}
+      />
+    </div>
+  );
+}
+

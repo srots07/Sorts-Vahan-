@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sorts Vahan theme — dark first (html.dark is the default, set server-side from the gh_theme cookie). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F5F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1F8;      /* panel-raised */
+  --ink: #0B1B4D;
+  --ink-muted: #4E597A;
+  --border: #E2E5EE;
+  --accent: #0077A3;         /* link / active text — darker cyan for AA contrast on white */
+  --accent-soft: #E0F6FD;    /* active pill fill */
+  --cobalt: #1B3FC4;
+  --cobalt-hover: #1532A1;
+  --violet: #5A12D4;
+  --cyan: #00C2F0;
+  --navy: #0B1B4D;
+  --coral: #5A12D4;
+  --coral-hover: #480EB0;
+  --success: #14A05A;
+  --warning: #F5A623;
+  --danger: #D62839;
+  --shadow-card: 0 10px 30px -12px rgba(11, 27, 77, 0.18);
+  --radius-card: 18px;
+  --radius-input: 12px;
+}
+
+.dark {
+  --bg: #050B1A;
+  --surface: #0E1629;
+  --surface-2: #16203A;
+  --ink: #E8ECF7;
+  --ink-muted: #93A0BF;
+  --border: #1F2A44;
+  --accent: #00C2F0;
+  --accent-soft: rgba(0, 194, 240, 0.14);
+  --cobalt: #3B62F6;
+  --cobalt-hover: #5778FF;
+  --violet: #7B3FE4;
+  --coral: #7B3FE4;
+  --coral-hover: #8F59EE;
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-cobalt: var(--cobalt);
+  --color-coral: var(--coral);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-navy: var(--navy);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.bg-vahan-gradient {
+  background: linear-gradient(100deg, #5A12D4 0%, #1B3FC4 52%, #00C2F0 100%);
+}
+
+/* Visible 3px cyan focus ring */
+*:focus-visible {
+  outline: 3px solid #00C2F0;
+  outline-offset: 2px;
+}
+
+/* Light motion: keyed fade-in for gallery / lightbox swaps (no animation library) */
+@keyframes sv-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: sv-fade-in 240ms ease-out both;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ---------- Layout primitives ---------- */
+.container-sv {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .container-sv { padding-inline: 24px; }
+}
+
+.bg-cta {
+  background-image: linear-gradient(100deg, #5A12D4 0%, #1B3FC4 100%);
+}
+
+/* Hide scrollbars on rails but keep them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Dotted underline used for inline "city" links */
+.link-dotted {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Below-the-fold panels: skip style/layout/paint until near the viewport (big win on slow phones).
+   contain-intrinsic-size "auto" remembers the real height once rendered, so scrolling stays stable. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+/* ---------- Section reveal: 12px fade-up, pure CSS (no hidden content without JS) ---------- */
+@keyframes sv-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: sv-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* ---------- Card hover: lift + image zoom (tilt is applied inline by TiltCard) ---------- */
+.card-media img { transition: transform 400ms ease; }
+/* Placeholder behind images: visible if an image link is dead (PageEnhancers hides broken <img>). */
+.card-media, [data-img-fallback] {
+  background-color: var(--surface-2);
+  background-image: radial-gradient(ellipse at center, rgba(27, 63, 196, 0.22), transparent 70%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift { transition: transform 200ms ease, box-shadow 200ms ease; will-change: transform; }
+  .card-lift:hover { box-shadow: var(--shadow-card); }
+  .card-lift:hover .card-media img { transform: scale(1.04); }
 }

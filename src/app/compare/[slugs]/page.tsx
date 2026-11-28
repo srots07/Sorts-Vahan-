@@ -1,0 +1,67 @@
+import { notFound } from "next/navigation";
+import { getCatalogModels } from "@/lib/catalog";
+import { getCitiesAndCurrent, getOnRoadRules, quoteBreakup } from "@/lib/queries";
+import { CompareTableClient } from "@/components/CompareTableClient";
+
+export default async function CompareSlugsPage({
+  params,
+}: {
+  params: Promise<{ slugs: string }>;
+}) {
+  const { slugs } = await params;
+  const parts = slugs.split("-vs-").slice(0, 4);
+  if (parts.length < 2) notFound();
+
+  const [{ currentCity }, rules, allModels] = await Promise.all([
+    getCitiesAndCurrent(),
+    getOnRoadRules(),
+    getCatalogModels(),
+  ]);
+
+  const matched = parts
+    .map((p) =>
+      allModels.find((m) => `${m.brand.slug}-${m.slug}` === p || m.slug === p)
+    )
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
+  if (matched.length < 2) notFound();
+
+  const vehicles = matched.map((m) => {
+    const ex = m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0;
+    const fuel = m.baseFuel || "Petrol";
+    const base = m.variants[0];
+    const onRoad = base
+      ? quoteBreakup(rules, base, m.type, currentCity.stateCode ?? rules.loc.stateCode, {
+          modelId: m.id,
+          cc: Number(m.baseSpecs.engineCc) || null,
+          seating: Number(m.baseSpecs.seating) || null,
+          bodyType: m.bodyType,
+        })
+      : null;
+    return {
+      id: m.id,
+      name: m.name,
+      slug: m.slug,
+      brandName: m.brand.name,
+      brandSlug: m.brand.slug,
+      type: m.type,
+      image: m.image,
+      onRoadPrice: onRoad?.onRoadTotal ?? null,
+      exShowroomPrice: ex,
+      fuel,
+      transmission: m.baseTransmission || "Manual",
+      expertScore: m.expertScore,
+      specs: m.baseSpecs,
+    };
+  });
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
+      <h1 className="font-display font-extrabold text-2xl sm:text-4xl">
+        {vehicles.map((v) => `${v.brandName} ${v.name}`).join(" vs ")}
+      </h1>
+      <CompareTableClient vehicles={vehicles} cityName={currentCity.name} />
+    </div>
+  );
+}
+

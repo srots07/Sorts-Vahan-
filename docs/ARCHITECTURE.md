@@ -1,0 +1,116 @@
+# Sorts Vahan — Architecture
+
+Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · Tailwind 4. Image-only media — no WebGL / 3D (ADR-001, ADR-002).
+
+## Directory map
+
+| Path | What lives there |
+| --- | --- |
+| `src/app/` | Routes. Pages are server components; `api/` holds route handlers. |
+| `src/lib/catalog.ts` | **Cached read layer.** Every public page reads through these `unstable_cache` helpers (cities, on-road rules, brands, slim model catalogue, model detail, dealers, ads, articles). Values are JSON-safe (dates as ms/ISO). |
+| `src/lib/queries.ts` | Per-request helpers on top of the cache: current city (cookie), on-road rules, `computeModelPriceRange`, `getTargetedAd`, `toVehicleCard`. |
+| `src/lib/home-data.ts` | Home-page data: `HomeCard` shape, trending (views in the last 7 days), recommendations, search-card facets. |
+| `src/modules/pricing/` | **Location-based on-road pricing engine** (see “On-road pricing” below). The single source of truth for every price on the site. |
+| `src/lib/onroad.ts` | Legacy flat-percentage calculator — deprecated, kept only for its unit tests. |
+| `src/lib/emi.ts` | EMI maths. |
+| `src/lib/settings.ts` | Admin-editable settings (`SiteSetting` table), zod-validated with safe defaults: budget/body groups, social links. |
+| `src/lib/hero-slides.ts` | Home hero slides (`HeroSlide` table): zod input schema, date-window filter, cached read (tag `hero-slides`) with a brand-banner fallback. |
+| `src/lib/otp.ts` | Phone OTP for lead forms (hashed codes, expiry, attempt and send limits, signed 15-minute token). |
+| `src/components/shell/` | App-wide client providers and UI: city picker, ⌘K command palette, theme cookie helpers, `PageEnhancers` (delegated card tilt + broken-image guard). |
+| `src/components/home/` | Home sections (`sections.tsx`, server) and their building blocks (rails, tabs, cards, hero, search card). |
+| `src/components/model/` | Model page header (`ModelHeader`) and the photo gallery: `MediaViewer` (category pills, colour swatches, thumbnails, swipe, optional 360° photo frames), `Lightbox` (fullscreen, swipe, pinch/wheel/double-click zoom), `gallery.ts` (pure logic, unit-tested). |
+| `src/components/admin/HeroSlidesManager.tsx` | `/admin/settings`: add / edit / reorder / schedule hero slides; social links and budget groups below it. |
+| `prisma/schema.prisma` | Data model. |
+| `prisma/sql/<date>_<n>_<name>/{up,down}.sql` | Reversible SQL migrations (see “Schema changes”). |
+
+## Data flow
+
+1. A page (server component) calls `src/lib/*` helpers. They read from the **data cache** (`unstable_cache`), not Prisma directly. Cold misses query Neon; warm reads are in-memory.
+2. **Registration location** = `gh_city` cookie (city → state) + `gh_loc` cookie (PIN, RTO), also saved on the signed-in user. Changing it (`/api/v1/locations/select` + `router.refresh()`) re-prices everything on the page.
+3. **Invalidation:** admin write routes call `revalidateCatalog(...tags)` / `revalidateTag("site-settings")`, so the next request reads fresh data. Otherwise entries refresh every 2–60 minutes.
+4. **Personal data** (recently viewed, recommendations) is client-side: model ids in `localStorage` (`sv_recent`) → `/api/personal` returns cards priced for the visitor's city.
+5. **Trending** = `ViewEvent` rows (one per model page per browser session, via `/api/views`) counted over 7 days. It falls back to the editorial `popularity` score when there's no traffic.
+
+## Database additions (additive)
+
+- `ViewEvent` — model views (trending).
+- `SiteSetting` — admin settings (JSON, validated).
+- `OtpChallenge` — OTP codes (hash only).
+- `MediaKind`: `SPIN_360` (plain 360° photo frames). `Article`: `durationSec`, `viewCount`. `Lead`: `otpVerified`.
+- `HeroSlide` — home hero banners: desktop/mobile image, optional muted video, headline, sub-headline, CTA + link, order, active, `startsAt`/`endsAt`.
+- `Media.colourId` → `Colour` (nullable, `ON DELETE SET NULL`): photos of one paint colour. The admin wizard links photos to a colour by name (colours are recreated on each save).
+- Removed (20261128_01): `Model.glbUrl`, `Model.usdzUrl`, `Model.hotspots`, `MediaKind.DEPTH`.
+
+## Schema changes
+
+The database is managed with `prisma db push` (no Prisma Migrate history). Destructive or structural changes also ship as a reversible SQL pair under `prisma/sql/`, applied with:
+
+```
+npx prisma db execute --schema prisma/schema.prisma --file prisma/sql/<migration>/up.sql    # down.sql to revert
+npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script   # must print an empty migration
+```
+
+Back up data a migration drops first: `npx tsx --env-file=.env scripts/db/backup-3d.ts backup` (writes `backups/`, git-ignored; `restore` after `down.sql`).
+
+## Search
+
+`/api/search` searches the cached catalogue (fuzzy). The command palette (`shell/CommandPalette.tsx` → `searchCatalogue`) and the home search card (`home/SearchAutocomplete.tsx`) are the only callers, so swapping in Meilisearch means changing those fetchers. The UI stays the same.
+
+## Leads & OTP
+
+`LeadModal` → `POST /api/otp {action:"send"}` → code via the SMS provider → `POST /api/otp {action:"verify"}` → token → `POST /api/leads {…, otpToken}`. The lead API rejects submissions without a valid token for the same phone number. The default provider is a **console stub** (`OTP_PROVIDER=console`); add a real one in `getProvider()` in `src/lib/otp.ts`. Set `OTP_SECRET` in production.
+
+## Theme
+
+Dark first. The server renders `<html class="dark">` unless the `gh_theme` cookie is `light` (no flash). Colours are CSS variables in `globals.css` (`--bg`, `--surface`, `--surface-2` = panel-raised, `--border`, `--ink`, `--ink-muted`, `--accent`). Links and active pills use `--accent`: cyan `#00C2F0` in dark mode, `#0077A3` in light mode for AA contrast.
+
+## Performance rules
+
+- Pages stream: each home panel is its own `<Suspense>` with a same-size skeleton (no layout shift).
+- Cards and images are server-rendered. Tilt and broken-image handling are one delegated client listener (`PageEnhancers`), not per-card components.
+- Tabbed rails pass **card data** to the client `CardRail` and mount panels on first open, which keeps the HTML/RSC payload small.
+- Below-the-fold panels use `content-visibility: auto` (`.cv-auto`).
+- No WebGL and no animation library. Motion is CSS only: hero slides crossfade by opacity, gallery/lightbox swaps use the `.animate-fade-in` keyframe, cards hover-lift; all of it is disabled under `prefers-reduced-motion`.
+- The first hero slide's `<img>` (inside an art-directed `<picture>`) is the LCP element: `loading=eager`, `fetchPriority=high`. Later slides mount only when first shown; a slide's video plays only while it is the current slide, desktop only, and never under reduced motion.
+- Images: `SmartImage` resizes known hosts through the Next optimizer and serves other hosts as-is.
+
+## On-road pricing (`src/modules/pricing`)
+
+```
+types.ts            shared types; money = integer paise; rule JSON amounts are rupees
+rules/calc.ts       calc types: percent, slab (WHOLE | MARGINAL), fixed, cc_slab, kw_slab, percent_of_component, exempt
+rules/select.ts     rule matching (state/national, vehicle type, fuel, usage, conditions, effective dates) + conflict detection
+rules/schema.ts     zod schemas for rule JSON (admin editor, XLSX import)
+insurance.ts        insurer quote (InsuranceQuoteProvider) → else estimate (OD on IDV + TP table + add-ons + GST)
+engine.ts           calculateOnRoad(): pure, no I/O
+location-data.ts    states (registration codes, Telangana = TG), city → district mapping, demo RTO seeds
+server/data.ts      cached dataset (tag "pricing"), ex-showroom resolution, offers, registration location
+server/calculate.ts POST /api/v1/pricing/on-road/calculate: validation, insurance quote, dealer-confirmed override, snapshot, cache
+server/http.ts      rate limit + cache store (memory; Upstash Redis REST when UPSTASH_REDIS_REST_URL/TOKEN are set)
+server/pincode-import.ts  India Post PIN directory import (states, districts, PINs, district cities, PIN→RTO defaults)
+server/admin.ts     admin auth (DATA_ENTRY drafts, ADMIN verifies), audit, cache busting
+```
+
+**Order:** ex-showroom → road tax (+cess, green tax) → registration / RC / HSRP / hypothecation → insurance → TCS → FASTag → other → accessories → offers. Each component is computed once.
+
+**Rule selection:** ACTIVE rules in force on the date that match state (or national), vehicle type, fuel, usage and conditions. For each component the highest priority wins, and a state rule beats a national rule at equal priority. Two equally ranked matches are a **conflict**: the component is reported as missing, never guessed.
+
+**INCOMPLETE:** if road tax, registration or insurance has no rule (or conflicts), the result is `INCOMPLETE` with `missing[]` and **no total**. Cards fall back to a labelled ex-showroom price.
+
+**Versioning:** rules, ex-showroom prices and offers carry `effective_from/effective_to`. Active rules are never edited: “New version” creates a DRAFT, and verifying it (a second person, ADMIN/SUPER_ADMIN) ends the overlapping rule at the new start date.
+
+**Sample data:** the legacy `OnRoadRule` rows were migrated as ACTIVE rules with `is_sample = true` (badge “Estimate · sample rates”). Replace them state by state with verified rules in `/admin/pricing`.
+
+**Data loading:**
+
+```
+npm run import:pincodes   # India Post PIN directory → states, districts, pin_codes, district cities
+                          # source: data.gov.in API (resource 5c2f62fe-…) when DATA_GOV_IN_API_KEY is set, else CSV
+npm run seed:pricing      # RTO demo seeds, sample rules, TCS, ex-showroom rows (idempotent)
+```
+
+Monthly refresh: `POST /api/v1/jobs/pincode-refresh` with `Authorization: Bearer $JOB_SECRET`. Call it from Inngest, Vercel Cron or any scheduler.
+
+**APIs:** `/api/v1/locations/{states,cities,pincodes/:pin,rtos,nearest,select}`, `/api/v1/pricing/{on-road/calculate,variants/:id/ex-showroom,offers,history,rules}`, `/api/v1/insurance/quote`. Admin: `/api/admin/pricing/{rules,rtos,import,dealer-confirmed}`.
+
+**Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations. `npm run test:e2e:pricing [baseUrl]` drives the UI in local Chrome (needs the sample model `/tata-cars/nexon` to be live). `npm run test:e2e:media [baseUrl]` checks the hero slider and the model gallery; it creates a temporary car and hero slide through the admin APIs and deletes both afterwards.

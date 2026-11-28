@@ -1,0 +1,72 @@
+import { NextRequest, NextResponse } from "next/server";
+import { fuzzyScore } from "@/lib/search-fuzzy";
+import { getActiveBrands, getCatalogModels, getLiveArticles, type CatalogModel } from "@/lib/catalog";
+
+function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE") {
+  return models
+    .filter((m) => m.type === type)
+    .map((m) => ({
+      id: m.id,
+      name: `${m.brand.name} ${m.name}`,
+      slug: m.slug,
+      brandSlug: m.brand.slug,
+      type: m.type,
+      price: m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0,
+      image: m.image,
+      score: Math.max(fuzzyScore(q, m.name), fuzzyScore(q, `${m.brand.name} ${m.name}`)),
+    }))
+    .filter((m) => m.score > 25)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+}
+
+export async function GET(req: NextRequest) {
+  const q = (req.nextUrl.searchParams.get("q") || "").trim().slice(0, 80);
+  if (!q) {
+    return NextResponse.json({ cars: [], bikes: [], brands: [], news: [] });
+  }
+
+  // Served from the data cache — typing no longer hits the database per keystroke.
+  const [models, brands, articles] = await Promise.all([
+    getCatalogModels(),
+    getActiveBrands(),
+    getLiveArticles(),
+  ]);
+
+  const scoredBrands = brands
+    .map((b) => ({
+      id: b.id,
+      name: b.name,
+      slug: b.slug,
+      type: b.type,
+      logo: b.logo,
+      score: fuzzyScore(q, b.name),
+    }))
+    .filter((b) => b.score > 30)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+
+  const scoredNews = articles
+    .slice(0, 30)
+    .map((a) => ({
+      id: a.id,
+      title: a.title,
+      slug: a.slug,
+      kind: a.kind,
+      coverUrl: a.coverUrl,
+      score: fuzzyScore(q, a.title),
+    }))
+    .filter((a) => a.score > 25)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+
+  return NextResponse.json(
+    {
+      cars: scoreModels(q, models, "CAR"),
+      bikes: scoreModels(q, models, "BIKE"),
+      brands: scoredBrands,
+      news: scoredNews,
+    },
+    { headers: { "Cache-Control": "public, max-age=30, stale-while-revalidate=300" } }
+  );
+}

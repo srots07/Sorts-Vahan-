@@ -1,0 +1,212 @@
+"use client";
+
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, SlidersHorizontal, Wallet, X } from "lucide-react";
+import type { Facet } from "@/lib/home-data";
+
+type Range = { label: string; min: number; max: number | null };
+
+const BUDGETS: Record<"CAR" | "BIKE", Range[]> = {
+  CAR: [
+    { label: "Under ₹5 Lakh", min: 0, max: 500_000 },
+    { label: "₹5–10 Lakh", min: 500_000, max: 1_000_000 },
+    { label: "₹10–15 Lakh", min: 1_000_000, max: 1_500_000 },
+    { label: "₹15–20 Lakh", min: 1_500_000, max: 2_000_000 },
+    { label: "₹20–35 Lakh", min: 2_000_000, max: 3_500_000 },
+    { label: "Above ₹35 Lakh", min: 3_500_000, max: null },
+  ],
+  BIKE: [
+    { label: "Under ₹1 Lakh", min: 0, max: 100_000 },
+    { label: "₹1–1.5 Lakh", min: 100_000, max: 150_000 },
+    { label: "₹1.5–2.5 Lakh", min: 150_000, max: 250_000 },
+    { label: "₹2.5–5 Lakh", min: 250_000, max: 500_000 },
+    { label: "Above ₹5 Lakh", min: 500_000, max: null },
+  ],
+};
+
+/** Same buckets as the listing page's cc filter (ids are passed through the URL). */
+const CC_BUCKETS = [
+  { id: "0-110", label: "Up to 110cc", test: (cc: number) => cc <= 110 },
+  { id: "110-160", label: "110–160cc", test: (cc: number) => cc > 110 && cc <= 160 },
+  { id: "160-250", label: "160–250cc", test: (cc: number) => cc > 160 && cc <= 250 },
+  { id: "250-500", label: "250–500cc", test: (cc: number) => cc > 250 && cc <= 500 },
+  { id: "500+", label: "500cc +", test: (cc: number) => cc > 500 },
+];
+
+type Sel = { budget?: number; body?: string; fuel?: string; trans?: string; cc?: string };
+type ChipKey = "budget" | "body" | "fuel" | "trans" | "cc";
+
+function matches(f: Facet, s: Sel, type: "CAR" | "BIKE") {
+  if (f.t !== type) return false;
+  if (s.budget !== undefined) {
+    const r = BUDGETS[type][s.budget];
+    if (f.p < r.min || (r.max !== null && f.p > r.max)) return false;
+  }
+  if (s.body && f.b !== s.body) return false;
+  if (s.fuel && !f.f.includes(s.fuel)) return false;
+  if (s.trans && !f.tr.includes(s.trans)) return false;
+  if (s.cc) {
+    const b = CC_BUCKETS.find((x) => x.id === s.cc);
+    if (b && !b.test(f.cc)) return false;
+  }
+  return true;
+}
+
+function listingUrl(type: "CAR" | "BIKE", s: Sel) {
+  const p = new URLSearchParams();
+  if (s.budget !== undefined) {
+    const r = BUDGETS[type][s.budget];
+    p.set("budget", `${r.min}-${r.max ?? ""}`);
+  }
+  if (s.body) p.set("body", s.body);
+  if (s.fuel) p.set("fuel", s.fuel);
+  if (s.trans) p.set("trans", s.trans);
+  if (s.cc) p.set("cc", s.cc);
+  const qs = p.toString();
+  return `${type === "CAR" ? "/new-cars" : "/new-bikes"}${qs ? `?${qs}` : ""}`;
+}
+
+export function FilterChips({ type, facets }: { type: "CAR" | "BIKE"; facets: Facet[] }) {
+  const [sel, setSel] = useState<Sel>({});
+  const [open, setOpen] = useState<ChipKey | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const popId = useId();
+
+  // Reset selections when switching Cars ↔ Bikes.
+  const [lastType, setLastType] = useState(type);
+  if (lastType !== type) {
+    setLastType(type);
+    setSel({});
+    setOpen(null);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => wrapRef.current && !wrapRef.current.contains(e.target as Node) && setOpen(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const typed = useMemo(() => facets.filter((f) => f.t === type), [facets, type]);
+  const uniq = (vals: string[]) => [...new Set(vals)].sort();
+  const options: Record<ChipKey, Array<{ value: string; label: string }>> = useMemo(
+    () => ({
+      budget: BUDGETS[type].map((r, i) => ({ value: String(i), label: r.label })),
+      body: uniq(typed.map((f) => f.b)).map((v) => ({ value: v, label: v })),
+      fuel: uniq(typed.flatMap((f) => f.f)).map((v) => ({ value: v, label: v })),
+      trans: uniq(typed.flatMap((f) => f.tr)).map((v) => ({ value: v, label: v })),
+      cc: CC_BUCKETS.map((b) => ({ value: b.id, label: b.label })),
+    }),
+    [typed, type]
+  );
+
+  const count = useMemo(() => facets.filter((f) => matches(f, sel, type)).length, [facets, sel, type]);
+
+  const chips: Array<{ key: ChipKey; label: string; Icon: React.ComponentType<{ className?: string }> }> =
+    type === "CAR"
+      ? [
+          { key: "budget", label: "Budget", Icon: Wallet },
+          { key: "body", label: "Body type", Icon: CarFront },
+          { key: "fuel", label: "Fuel type", Icon: Fuel },
+          { key: "trans", label: "Transmission", Icon: Cog },
+        ]
+      : [
+          { key: "budget", label: "Budget", Icon: Wallet },
+          { key: "cc", label: "Engine (cc)", Icon: Gauge },
+          { key: "body", label: "Style", Icon: Bike },
+          { key: "fuel", label: "Fuel type", Icon: Fuel },
+        ];
+
+  const valueLabel = (key: ChipKey) => {
+    const v = key === "budget" ? (sel.budget !== undefined ? String(sel.budget) : undefined) : sel[key];
+    return v === undefined ? null : options[key].find((o) => o.value === v)?.label ?? null;
+  };
+
+  const setValue = (key: ChipKey, value: string | undefined) =>
+    setSel((s) => ({ ...s, [key]: key === "budget" ? (value === undefined ? undefined : Number(value)) : value }));
+
+  return (
+    <div ref={wrapRef} className="relative">
+      <ul className="flex flex-wrap gap-2" aria-label="Filters">
+        {chips.map(({ key, label, Icon }) => {
+          const v = valueLabel(key);
+          return (
+            <li key={key}>
+              <button
+                type="button"
+                aria-expanded={open === key}
+                aria-controls={open === key ? popId : undefined}
+                onClick={() => setOpen(open === key ? null : key)}
+                className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border text-sm font-semibold transition ${
+                  v ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60"
+                }`}
+              >
+                <Icon className="w-4 h-4" aria-hidden="true" />
+                <span className="max-w-[140px] truncate">{v ?? label}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition ${open === key ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+            </li>
+          );
+        })}
+        <li>
+          <Link href={listingUrl(type, sel)} className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-border text-sm font-semibold hover:border-accent/60">
+            <SlidersHorizontal className="w-4 h-4" aria-hidden="true" /> All filters
+          </Link>
+        </li>
+      </ul>
+
+      {open && (
+        <div
+          id={popId}
+          role="dialog"
+          aria-label={chips.find((c) => c.key === open)?.label}
+          className="absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 sm:w-[420px] rounded-[18px] bg-surface border border-border shadow-2xl p-4"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-bold">{chips.find((c) => c.key === open)?.label}</span>
+            <button type="button" onClick={() => setOpen(null)} className="p-1.5 rounded-full hover:bg-surface-2" aria-label="Close">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group">
+            {options[open].map((o) => {
+              const current = open === "budget" ? (sel.budget !== undefined ? String(sel.budget) : undefined) : sel[open];
+              const on = current === o.value;
+              return (
+                <button
+                  key={o.value}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setValue(open, on ? undefined : o.value)}
+                  className={`rounded-full px-3.5 py-2 text-sm font-semibold border transition ${
+                    on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60"
+                  }`}
+                >
+                  {o.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <button type="button" onClick={() => setValue(open, undefined)} className="text-sm font-semibold text-muted hover:text-foreground">
+              Clear
+            </button>
+            <Link
+              href={listingUrl(type, sel)}
+              aria-disabled={count === 0}
+              className={`inline-flex h-11 items-center rounded-full px-5 text-sm font-bold text-white bg-cta ${count === 0 ? "opacity-50 pointer-events-none" : "hover:brightness-110"}`}
+            >
+              Show {count} result{count === 1 ? "" : "s"}
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

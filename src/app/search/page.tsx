@@ -1,0 +1,106 @@
+import Link from "next/link";
+import { getCatalogModels, getLiveArticles } from "@/lib/catalog";
+import { fuzzyScore } from "@/lib/search-fuzzy";
+import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
+import { formatINR, getModelUrl } from "@/lib/utils";
+import { AdSlot } from "@/components/AdSlot";
+import { SmartImage } from "@/components/SmartImage";
+
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q = "" } = await searchParams;
+  const query = q.trim();
+  const [{ currentCity }, models, liveArticles] = await Promise.all([
+    getCitiesAndCurrent(),
+    getCatalogModels(),
+    getLiveArticles(),
+  ]);
+  const topAd = await getTargetedAd("SEARCH_TOP", { citySlug: currentCity.slug });
+  const articles = liveArticles.slice(0, 30);
+
+  const matchedModels = query
+    ? models
+        .map((m) => ({
+          m,
+          score: Math.max(fuzzyScore(query, m.name), fuzzyScore(query, `${m.brand.name} ${m.name}`)),
+        }))
+        .filter((x) => x.score > 25)
+        .sort((a, b) => b.score - a.score)
+    : [];
+
+  const matchedArticles = query
+    ? articles
+        .map((a) => ({ a, score: fuzzyScore(query, a.title) }))
+        .filter((x) => x.score > 25)
+        .sort((a, b) => b.score - a.score)
+    : [];
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
+      <h1 className="font-display font-extrabold text-2xl sm:text-3xl">
+        Search results for &ldquo;{query}&rdquo;
+      </h1>
+
+      {topAd && <AdSlot ad={topAd} page="/search" citySlug={currentCity.slug} />}
+
+      {matchedModels.length === 0 && matchedArticles.length === 0 ? (
+        <p className="text-muted text-sm">No matching cars, bikes, or news found. Try another keyword like &ldquo;Nexon&rdquo; or &ldquo;Classic 350&rdquo;.</p>
+      ) : (
+        <div className="space-y-8">
+          {matchedModels.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="font-display font-bold text-xl">Vehicles ({matchedModels.length})</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {matchedModels.map(({ m }) => (
+                  <Link
+                    key={m.id}
+                    href={getModelUrl(m.type, m.brand.slug, m.slug)}
+                    className="rounded-[14px] border border-border bg-surface p-4 flex items-center gap-4 hover:border-cobalt transition"
+                  >
+                    <SmartImage
+                      width={192}
+                      height={128}
+                      src={m.image}
+                      alt={`${m.brand.name} ${m.name}`}
+                      className="w-24 h-16 object-cover rounded-lg shrink-0"
+                    />
+                    <div>
+                      <div className="text-[11px] font-bold uppercase text-muted">{m.brand.name} · {m.type}</div>
+                      <div className="font-display font-bold text-base">{m.name}</div>
+                      <div className="text-xs text-cobalt font-semibold">
+                        From {formatINR(m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0)}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {matchedArticles.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="font-display font-bold text-xl">News &amp; Reviews ({matchedArticles.length})</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {matchedArticles.map(({ a }) => (
+                  <Link
+                    key={a.id}
+                    href={`/news/${a.slug}`}
+                    className="rounded-[14px] border border-border bg-surface p-4 hover:border-cobalt transition"
+                  >
+                    <div className="text-[10px] font-bold uppercase text-coral">{a.kind}</div>
+                    <div className="font-display font-bold text-base mt-1">{a.title}</div>
+                    <p className="text-xs text-muted mt-1 line-clamp-2">{a.summary}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+

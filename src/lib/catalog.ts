@@ -1,0 +1,418 @@
+import { revalidateTag, unstable_cache } from "next/cache";
+import type { AdPlacement, ArticleKind, ModelStatus, VehicleType } from "@prisma/client";
+import { prisma } from "./prisma";
+
+/**
+ * Cached read layer.
+ *
+ * The database is a remote Neon instance (~90 ms per round trip), so every
+ * public page reads through these cached helpers instead of querying Prisma
+ * directly. Values pass through JSON in the data cache, so dates are stored
+ * as epoch milliseconds / ISO strings.
+ *
+ * Admin writes call `revalidateCatalog(...)` with the matching tags.
+ */
+
+export const CACHE_TAGS = {
+  cities: "cities",
+  rules: "onroad-rules",
+  brands: "brands",
+  models: "models",
+  ads: "ads",
+  articles: "articles",
+  reviews: "reviews",
+  dealers: "dealers",
+  settings: "site-settings",
+  trending: "trending",
+} as const;
+
+export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];
+
+const REVALIDATE = 300; // seconds; admin writes invalidate sooner via tags
+
+// ---------- Cities ----------
+
+export type CityItem = { id: string; name: string; slug: string; state: string; stateCode: string | null; isPopular: boolean };
+
+export const getCities = unstable_cache(
+  async (): Promise<CityItem[]> =>
+    prisma.city.findMany({
+      select: { id: true, name: true, slug: true, state: true, stateCode: true, isPopular: true },
+      orderBy: [{ isPopular: "desc" }, { name: "asc" }],
+    }),
+  ["cities-v2"],
+  { tags: [CACHE_TAGS.cities], revalidate: 3600 }
+);
+
+// ---------- On-road rules ----------
+
+export const getCachedOnRoadRules = unstable_cache(
+  async () =>
+    prisma.onRoadRule.findMany({
+      select: {
+        state: true,
+        type: true,
+        fuel: true,
+        priceFrom: true,
+        priceTo: true,
+        rtoPct: true,
+        insurancePct: true,
+        fixedFees: true,
+      },
+    }),
+  ["onroad-rules-v1"],
+  { tags: [CACHE_TAGS.rules], revalidate: 3600 }
+);
+
+// ---------- Brands ----------
+
+export type BrandItem = {
+  id: string;
+  name: string;
+  slug: string;
+  type: "CAR" | "BIKE" | "BOTH";
+  logo: string;
+  country: string;
+  about: string;
+  updatedAtMs: number;
+};
+
+export const getActiveBrands = unstable_cache(
+  async (): Promise<BrandItem[]> => {
+    const rows = await prisma.brand.findMany({
+      where: { isActive: true },
+      select: { id: true, name: true, slug: true, type: true, logo: true, country: true, about: true, updatedAt: true },
+      orderBy: { name: "asc" },
+    });
+    return rows.map(({ updatedAt, ...b }) => ({ ...b, updatedAtMs: updatedAt.getTime() }));
+  },
+  ["brands-v1"],
+  { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
+);
+
+/** Includes inactive brands (brand pages resolve by slug regardless of status). */
+export const getBrandBySlug = unstable_cache(
+  async (slug: string): Promise<BrandItem | null> => {
+    const b = await prisma.brand.findUnique({
+      where: { slug },
+      select: { id: true, name: true, slug: true, type: true, logo: true, country: true, about: true, updatedAt: true },
+    });
+    if (!b) return null;
+    const { updatedAt, ...rest } = b;
+    return { ...rest, updatedAtMs: updatedAt.getTime() };
+  },
+  ["brand-by-slug-v1"],
+  { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
+);
+
+// ---------- Model catalogue (lean) ----------
+
+export type CatalogVariant = { id: string; exShowroomPrice: number; fuel: string };
+
+export type CatalogModel = {
+  id: string;
+  brandId: string;
+  name: string;
+  slug: string;
+  type: VehicleType;
+  bodyType: string;
+  segment: string;
+  status: ModelStatus;
+  heroFeatured: boolean;
+  popularity: number;
+  expertScore: number | null;
+  isSample: boolean;
+  expectedPriceMin: number | null;
+  expectedPriceMax: number | null;
+  launchDateMs: number | null;
+  createdAtMs: number;
+  updatedAtMs: number;
+  brand: { name: string; slug: string };
+  image: string;
+  /** Sorted by exShowroomPrice ascending. */
+  variants: CatalogVariant[];
+  /** Distinct fuels / transmissions across variants (for filters). */
+  fuels: string[];
+  transmissions: string[];
+  /** Cheapest variant details (what cards/compare show). */
+  baseFuel: string | null;
+  baseTransmission: string | null;
+  baseSpecs: Record<string, string | number | boolean>;
+};
+
+/**
+ * Every non-deleted model in one cached entry, ordered by popularity.
+ * The catalogue is small (tens to low hundreds of models), so pages filter
+ * it in memory instead of issuing their own queries.
+ */
+export const getCatalogModels = unstable_cache(
+  async (): Promise<CatalogModel[]> => {
+    const rows = await prisma.model.findMany({
+      where: { deletedAt: null },
+      select: {
+        id: true,
+        brandId: true,
+        name: true,
+        slug: true,
+        type: true,
+        bodyType: true,
+        segment: true,
+        status: true,
+        heroFeatured: true,
+        popularity: true,
+        expertScore: true,
+        isSample: true,
+        expectedPriceMin: true,
+        expectedPriceMax: true,
+        launchDate: true,
+        createdAt: true,
+        updatedAt: true,
+        brand: { select: { name: true, slug: true } },
+        media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
+        variants: {
+          select: { id: true, exShowroomPrice: true, fuel: true, transmission: true, specs: true },
+          orderBy: { exShowroomPrice: "asc" },
+        },
+      },
+      orderBy: { popularity: "desc" },
+    });
+
+    return rows.map((m) => {
+      const base = m.variants[0];
+      return {
+        id: m.id,
+        brandId: m.brandId,
+        name: m.name,
+        slug: m.slug,
+        type: m.type,
+        bodyType: m.bodyType,
+        segment: m.segment,
+        status: m.status,
+        heroFeatured: m.heroFeatured,
+        popularity: m.popularity,
+        expertScore: m.expertScore,
+        isSample: m.isSample,
+        expectedPriceMin: m.expectedPriceMin,
+        expectedPriceMax: m.expectedPriceMax,
+        launchDateMs: m.launchDate ? m.launchDate.getTime() : null,
+        createdAtMs: m.createdAt.getTime(),
+        updatedAtMs: m.updatedAt.getTime(),
+        brand: m.brand,
+        image: m.media[0]?.url ?? "",
+        variants: m.variants.map((v) => ({ id: v.id, exShowroomPrice: v.exShowroomPrice, fuel: v.fuel })),
+        fuels: [...new Set(m.variants.map((v) => v.fuel))],
+        transmissions: [...new Set(m.variants.map((v) => v.transmission))],
+        baseFuel: base?.fuel ?? null,
+        baseTransmission: base?.transmission ?? null,
+        baseSpecs: ((base?.specs ?? {}) as Record<string, string | number | boolean>) || {},
+      };
+    });
+  },
+  ["catalog-models-v3"],
+  { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
+);
+
+// ---------- Model detail ----------
+
+export const getModelDetail = unstable_cache(
+  async (brandSlug: string, slug: string, type: VehicleType) => {
+    const m = await prisma.model.findFirst({
+      where: { slug, type, deletedAt: null, brand: { slug: brandSlug } },
+      include: {
+        brand: { select: { name: true, slug: true } },
+        variants: {
+          select: { id: true, name: true, fuel: true, transmission: true, exShowroomPrice: true, specs: true, features: true },
+          orderBy: { exShowroomPrice: "asc" },
+        },
+        colours: { select: { id: true, name: true, hex: true, hex2: true, priceDelta: true, imageUrl: true } },
+        media: { select: { id: true, kind: true, url: true, alt: true, colourId: true }, orderBy: { order: "asc" } },
+        faqs: { select: { id: true, question: true, answer: true }, orderBy: { order: "asc" } },
+        reviews: {
+          where: { status: "APPROVED" },
+          select: {
+            id: true,
+            title: true,
+            body: true,
+            ownershipMonths: true,
+            kmDriven: true,
+            reportedMileage: true,
+            helpful: true,
+            ratings: true,
+            createdAt: true,
+            user: { select: { name: true } },
+          },
+          orderBy: { helpful: "desc" },
+        },
+      },
+    });
+    if (!m) return null;
+    const { launchDate, createdAt, updatedAt, deletedAt, reviews, ...rest } = m;
+    void createdAt;
+    void updatedAt;
+    void deletedAt;
+    return {
+      ...rest,
+      launchDate: launchDate ? launchDate.toISOString() : null,
+      reviews: reviews.map((r) => ({
+        id: r.id,
+        userName: r.user.name,
+        title: r.title,
+        body: r.body,
+        ownershipMonths: r.ownershipMonths,
+        kmDriven: r.kmDriven,
+        reportedMileage: r.reportedMileage,
+        helpful: r.helpful,
+        ratings: (r.ratings || {}) as Record<string, number>,
+        createdAt: r.createdAt.toISOString(),
+      })),
+    };
+  },
+  ["model-detail-v1"],
+  { tags: [CACHE_TAGS.models, CACHE_TAGS.reviews, CACHE_TAGS.brands], revalidate: REVALIDATE }
+);
+
+export type ModelDetail = NonNullable<Awaited<ReturnType<typeof getModelDetail>>>;
+
+// ---------- Dealers ----------
+
+export const getDealers = unstable_cache(
+  async () =>
+    prisma.dealer.findMany({
+      select: { id: true, brandId: true, cityId: true, name: true, address: true, phone: true, hours: true },
+      orderBy: { name: "asc" },
+    }),
+  ["dealers-v1"],
+  { tags: [CACHE_TAGS.dealers], revalidate: 3600 }
+);
+
+// ---------- Ads ----------
+
+export type CachedAd = {
+  id: string;
+  advertiser: string;
+  title: string;
+  text: string;
+  cta: string;
+  link: string;
+  imageDesktop: string;
+  imageMobile: string;
+  placement: AdPlacement;
+  targeting: { type?: string; citySlugs?: string[]; brandIds?: string[] };
+  priority: number;
+  startAtMs: number;
+  endAtMs: number;
+};
+
+/** All ACTIVE ads; the time window is checked per request so scheduling stays accurate. */
+export const getActiveAds = unstable_cache(
+  async (): Promise<CachedAd[]> => {
+    const rows = await prisma.ad.findMany({
+      where: { status: "ACTIVE", endAt: { gte: new Date() } },
+      orderBy: { priority: "desc" },
+    });
+    return rows.map((a) => ({
+      id: a.id,
+      advertiser: a.advertiser,
+      title: a.title,
+      text: a.text,
+      cta: a.cta,
+      link: a.link,
+      imageDesktop: a.imageDesktop,
+      imageMobile: a.imageMobile,
+      placement: a.placement,
+      targeting: (a.targeting || {}) as CachedAd["targeting"],
+      priority: a.priority,
+      startAtMs: a.startAt.getTime(),
+      endAtMs: a.endAt.getTime(),
+    }));
+  },
+  ["active-ads-v1"],
+  { tags: [CACHE_TAGS.ads], revalidate: 120 }
+);
+
+// ---------- Articles (list metadata, no body) ----------
+
+export type ArticleListItem = {
+  id: string;
+  kind: ArticleKind;
+  title: string;
+  slug: string;
+  summary: string;
+  coverUrl: string;
+  readingMinutes: number;
+  durationSec: number | null;
+  viewCount: number;
+  modelIds: string[];
+  authorName: string;
+  publishAtMs: number;
+  updatedAtMs: number;
+};
+
+/** Every PUBLISHED article, newest first. Callers filter `publishAtMs <= now`. */
+export const getPublishedArticles = unstable_cache(
+  async (): Promise<ArticleListItem[]> => {
+    const rows = await prisma.article.findMany({
+      where: { status: "PUBLISHED" },
+      select: {
+        id: true,
+        kind: true,
+        title: true,
+        slug: true,
+        summary: true,
+        coverUrl: true,
+        readingMinutes: true,
+        durationSec: true,
+        viewCount: true,
+        modelIds: true,
+        publishAt: true,
+        updatedAt: true,
+        author: { select: { name: true } },
+      },
+      orderBy: { publishAt: "desc" },
+    });
+    return rows.map(({ author, publishAt, updatedAt, ...a }) => ({
+      ...a,
+      authorName: author.name,
+      publishAtMs: publishAt.getTime(),
+      updatedAtMs: updatedAt.getTime(),
+    }));
+  },
+  ["published-articles-v2"],
+  { tags: [CACHE_TAGS.articles], revalidate: REVALIDATE }
+);
+
+export async function getLiveArticles(): Promise<ArticleListItem[]> {
+  const now = Date.now();
+  return (await getPublishedArticles()).filter((a) => a.publishAtMs <= now);
+}
+
+// ---------- Article detail ----------
+
+export const getArticleBySlug = unstable_cache(
+  async (slug: string) => {
+    const a = await prisma.article.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        kind: true,
+        title: true,
+        summary: true,
+        bodyMDX: true,
+        coverUrl: true,
+        videoUrl: true,
+        readingMinutes: true,
+        publishAt: true,
+        author: { select: { name: true } },
+      },
+    });
+    if (!a) return null;
+    return { ...a, publishAt: a.publishAt.toISOString() };
+  },
+  ["article-by-slug-v1"],
+  { tags: [CACHE_TAGS.articles], revalidate: REVALIDATE }
+);
+
+/** Call after admin writes so the next request reads fresh data instead of the cached copy. */
+export function revalidateCatalog(...tags: CacheTag[]) {
+  for (const tag of tags) revalidateTag(tag, { expire: 0 });
+}

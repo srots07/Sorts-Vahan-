@@ -1,0 +1,1028 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum VehicleType {
+  CAR
+  BIKE
+}
+
+enum BrandType {
+  CAR
+  BIKE
+  BOTH
+}
+
+enum ModelStatus {
+  DRAFT
+  RUMOURED
+  UPCOMING
+  LAUNCHED
+  DISCONTINUED
+  ARCHIVED
+}
+
+enum MediaKind {
+  OVERVIEW
+  EXTERIOR
+  INTERIOR
+  INFOTAINMENT
+  DASHBOARD
+  SEATS
+  BOOT
+  ENGINE
+  WHEELS
+  SPY
+  VIDEO
+  SPIN_360
+}
+
+enum FeatureValueType {
+  BOOLEAN
+  NUMBER
+  TEXT
+  ENUM
+}
+
+enum FeatureAvailability {
+  AVAILABLE
+  NOT_AVAILABLE
+  NOT_APPLICABLE
+  NOT_VERIFIED
+}
+
+enum NcapAgency {
+  BHARAT_NCAP
+  GLOBAL_NCAP
+  ASEAN_NCAP
+  NONE
+}
+
+enum ArticleKind {
+  NEWS
+  EXPERT_REVIEW
+  VIDEO
+}
+
+enum PublishStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AdPlacement {
+  HOME_HERO
+  HOME_RAIL
+  LISTING_INLINE
+  MODEL_SIDEBAR
+  NEWS_INLINE
+  SEARCH_TOP
+}
+
+enum AdStatus {
+  ACTIVE
+  PAUSED
+  ENDED
+}
+
+enum AdEventKind {
+  IMPRESSION
+  CLICK
+}
+
+enum LeadKind {
+  OFFER
+  TEST_DRIVE
+  ONROAD
+  LOAN
+}
+
+enum LeadStatus {
+  NEW
+  SENT
+  CONTACTED
+  CLOSED
+}
+
+enum UserRole {
+  USER
+  EDITOR
+  AD_MANAGER
+  DATA_ENTRY
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  type      BrandType
+  logo      String
+  country   String
+  about     String
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  models  Model[]
+  dealers Dealer[]
+}
+
+model Model {
+  id               String      @id @default(cuid())
+  brandId          String
+  type             VehicleType
+  name             String
+  slug             String      @unique
+  bodyType         String
+  segment          String
+  status           ModelStatus @default(LAUNCHED)
+  launchDate       DateTime?
+  expectedPriceMin Int?
+  expectedPriceMax Int?
+  heroFeatured     Boolean     @default(false)
+  popularity       Int         @default(50)
+  expertScore      Float?
+  expertScores     Json?
+  summary          String
+  pros             String[]
+  cons             String[]
+  verdict          String?
+  spin360Frames    String[]
+  brochureUrl      String?
+  seoTitle         String?
+  seoDesc          String?
+  seoKeywords      String[]    @default([])
+  modelYear        Int?
+  generation       String?
+  description      String?
+  seating          Int?
+  showroomChannel  String?
+  dimensions       Json?
+  chassis          Json?
+  sectionReviews   Json?
+  dataSource       String?
+  lastVerifiedAt   DateTime?
+  isSample         Boolean     @default(true)
+  deletedAt        DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  brand        Brand         @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  variants     Variant[]
+  powertrains  Powertrain[]
+  safetyRating SafetyRating?
+  highlights   Highlight[]
+  updates      ModelUpdate[]
+  colours      Colour[]
+  media        Media[]
+  reviews      Review[]
+  faqs         FAQ[]
+  leads        Lead[]
+  launchAlerts LaunchAlert[]
+  specReports  SpecReport[]
+  viewEvents   ViewEvent[]
+
+  @@index([type, status])
+  @@index([brandId])
+}
+
+model Variant {
+  id              String        @id @default(cuid())
+  modelId         String
+  name            String
+  code            String?
+  trimRank        Int           @default(1)
+  fuel            String
+  transmission    String
+  transmissionId  String?
+  drivetrain      String?
+  availability    String?
+  description     String?
+  exShowroomPrice Int
+  isBase          Boolean       @default(false)
+  isTop           Boolean       @default(false)
+  status          PublishStatus @default(PUBLISHED)
+  specs           Json
+  features        Json
+  overrides       Json?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  model           Model          @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  transmissionRef Transmission?  @relation(fields: [transmissionId], references: [id], onDelete: SetNull)
+  featureValues   FeatureValue[]
+  leads           Lead[]
+  priceHistory    PriceHistory[]
+
+  @@index([modelId])
+}
+
+model PriceHistory {
+  id        String   @id @default(cuid())
+  variantId String
+  oldPrice  Int
+  newPrice  Int
+  changedBy String
+  changedAt DateTime @default(now())
+
+  variant Variant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+}
+
+model Colour {
+  id         String  @id @default(cuid())
+  modelId    String
+  name       String
+  hex        String
+  hex2       String?
+  imageUrl   String?
+  priceDelta Int     @default(0)
+
+  model Model   @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  media Media[]
+
+  @@index([modelId])
+}
+
+model Media {
+  id        String    @id @default(cuid())
+  modelId   String?
+  articleId String?
+  /// Set for photos of one paint colour; the gallery swaps to these when the swatch is picked.
+  colourId  String?
+  kind      MediaKind
+  url       String
+  alt       String
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  model   Model?   @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  article Article? @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  colour  Colour?  @relation(fields: [colourId], references: [id], onDelete: SetNull)
+
+  @@index([modelId])
+  @@index([colourId])
+}
+
+/// Home hero banner slide, managed in /admin (Settings → Home hero).
+model HeroSlide {
+  id           String    @id @default(cuid())
+  imageDesktop String
+  imageMobile  String?
+  /// Optional muted looping MP4/WebM; the desktop image is its poster.
+  videoUrl     String?
+  alt          String
+  headline     String?
+  subheadline  String?
+  ctaLabel     String?
+  link         String?
+  order        Int       @default(0)
+  active       Boolean   @default(true)
+  startsAt     DateTime?
+  endsAt       DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([active, order])
+}
+
+model City {
+  id         String  @id @default(cuid())
+  name       String
+  slug       String  @unique
+  state      String
+  isPopular  Boolean @default(false)
+  /// Links into the location tables (nullable until backfilled).
+  stateCode  String?
+  districtId String?
+
+  dealers  Dealer[]
+  leads    Lead[]
+  stateRef State?    @relation(fields: [stateCode], references: [code])
+  district District? @relation(fields: [districtId], references: [id])
+
+  @@index([stateCode])
+}
+
+model OnRoadRule {
+  id           String      @id @default(cuid())
+  state        String
+  type         VehicleType
+  fuel         String
+  priceFrom    Int
+  priceTo      Int
+  rtoPct       Float
+  insurancePct Float
+  fixedFees    Int
+
+  @@index([state, type])
+}
+
+model Dealer {
+  id      String @id @default(cuid())
+  brandId String
+  cityId  String
+  name    String
+  address String
+  lat     Float
+  lng     Float
+  phone   String
+  hours   String
+  email   String
+
+  brand Brand  @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  city  City   @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  leads Lead[]
+
+  @@index([brandId, cityId])
+}
+
+model Article {
+  id             String        @id @default(cuid())
+  kind           ArticleKind
+  title          String
+  slug           String        @unique
+  summary        String
+  bodyMDX        String
+  coverUrl       String
+  videoUrl       String?
+  authorId       String
+  status         PublishStatus @default(PUBLISHED)
+  publishAt      DateTime      @default(now())
+  tags           String[]
+  modelIds       String[]
+  brandIds       String[]
+  readingMinutes Int           @default(4)
+  durationSec    Int?
+  viewCount      Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  author User    @relation(fields: [authorId], references: [id])
+  media  Media[]
+
+  @@index([kind, status, publishAt])
+}
+
+model Review {
+  id              String       @id @default(cuid())
+  modelId         String
+  userId          String
+  ratings         Json
+  title           String
+  body            String
+  ownershipMonths Int          @default(6)
+  kmDriven        Int          @default(5000)
+  reportedMileage Float?
+  helpful         Int          @default(0)
+  status          ReviewStatus @default(PENDING)
+  rejectReason    String?
+  createdAt       DateTime     @default(now())
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([modelId, status])
+}
+
+model FAQ {
+  id       String @id @default(cuid())
+  modelId  String
+  question String
+  answer   String
+  order    Int    @default(0)
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([modelId])
+}
+
+model Ad {
+  id           String      @id @default(cuid())
+  advertiser   String
+  title        String
+  text         String
+  cta          String
+  link         String
+  imageDesktop String
+  imageMobile  String
+  placement    AdPlacement
+  targeting    Json
+  startAt      DateTime
+  endAt        DateTime
+  priority     Int         @default(1)
+  dailyCap     Int         @default(10000)
+  status       AdStatus    @default(ACTIVE)
+  createdAt    DateTime    @default(now())
+
+  events AdEvent[]
+
+  @@index([placement, status])
+}
+
+model AdEvent {
+  id   String      @id @default(cuid())
+  adId String
+  kind AdEventKind
+  ts   DateTime    @default(now())
+  page String
+  city String?
+
+  ad Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+
+  @@index([adId, kind, ts])
+}
+
+model Lead {
+  id          String     @id @default(cuid())
+  kind        LeadKind
+  modelId     String
+  variantId   String?
+  cityId      String
+  name        String
+  phone       String
+  email       String?
+  consent     Boolean    @default(true)
+  dealerId    String?
+  status      LeadStatus @default(NEW)
+  source      String     @default("web")
+  otpVerified Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+
+  model   Model    @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  variant Variant? @relation(fields: [variantId], references: [id])
+  city    City     @relation(fields: [cityId], references: [id])
+  dealer  Dealer?  @relation(fields: [dealerId], references: [id])
+
+  @@index([status, createdAt])
+}
+
+model LaunchAlert {
+  id        String   @id @default(cuid())
+  modelId   String
+  userId    String?
+  phone     String?
+  email     String?
+  channel   String   @default("EMAIL")
+  createdAt DateTime @default(now())
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id])
+
+  @@index([modelId])
+}
+
+model User {
+  id                   String   @id @default(cuid())
+  name                 String
+  email                String   @unique
+  phone                String?
+  passwordHash         String?
+  twoFaEnabled         Boolean  @default(false)
+  role                 UserRole @default(USER)
+  savedModelIds        String[]
+  /// Last chosen registration location { stateCode, citySlug, pin, rtoCode }.
+  registrationLocation Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  articles     Article[]
+  reviews      Review[]
+  launchAlerts LaunchAlert[]
+  auditLogs    AuditLog[]
+}
+
+model AuditLog {
+  id       String   @id @default(cuid())
+  userId   String
+  action   String
+  entity   String
+  entityId String
+  diff     Json?
+  ts       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([entity, ts])
+}
+
+model SpecReport {
+  id        String       @id @default(cuid())
+  modelId   String
+  field     String
+  message   String
+  status    ReportStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+}
+
+/// One row per model-page view (deduplicated per browser session). Drives "Trending" (last 7 days).
+model ViewEvent {
+  id       String   @id @default(cuid())
+  modelId  String
+  citySlug String?
+  ts       DateTime @default(now())
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([ts, modelId])
+}
+
+/// Admin-editable site settings (budget groups, hero media, social links). Value is validated JSON.
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+/// Phone OTP challenge for lead forms. Only a hash of the code is stored.
+model OtpChallenge {
+  id         String    @id @default(cuid())
+  phone      String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+}
+
+/**
+ * =====================================================================
+ */
+/**
+ * Location (India Post PIN directory + admin-maintained RTOs)
+ */
+/**
+ * =====================================================================
+ */
+
+model State {
+  code String @id /// Vehicle-registration prefix, e.g. "AP", "MH", "TG"
+  name String @unique
+
+  districts District[]
+  cities    City[]
+  rtos      RtoOffice[]
+
+  @@map("states")
+}
+
+model District {
+  id        String @id @default(cuid())
+  stateCode String @map("state_code")
+  name      String
+  slug      String
+
+  state    State       @relation(fields: [stateCode], references: [code])
+  cities   City[]
+  pinCodes PinCode[]
+  rtos     RtoOffice[]
+
+  @@unique([stateCode, slug])
+  @@map("districts")
+}
+
+/// One row per post office (several offices can share a PIN).
+model PinCode {
+  id         String @id @default(cuid())
+  pin        String
+  officeName String @map("office_name")
+  districtId String @map("district_id")
+  stateCode  String @map("state_code")
+  lat        Float?
+  lng        Float?
+
+  district District @relation(fields: [districtId], references: [id])
+
+  @@index([pin])
+  @@index([districtId])
+  @@map("pin_codes")
+}
+
+model RtoOffice {
+  code       String   @id /// e.g. "AP04"
+  name       String
+  stateCode  String   @map("state_code")
+  districtId String?  @map("district_id")
+  active     Boolean  @default(true)
+  /// Where the code came from. Demo seeds are marked so admins verify them.
+  source     String   @default("admin")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  state    State       @relation(fields: [stateCode], references: [code])
+  district District?   @relation(fields: [districtId], references: [id])
+  pins     PinRtoMap[]
+
+  @@index([stateCode])
+  @@map("rto_offices")
+}
+
+model PinRtoMap {
+  pin       String
+  rtoCode   String  @map("rto_code")
+  isDefault Boolean @default(false) @map("is_default")
+
+  rto RtoOffice @relation(fields: [rtoCode], references: [code], onDelete: Cascade)
+
+  @@id([pin, rtoCode])
+  @@index([pin])
+  @@map("pin_rto_map")
+}
+
+/**
+ * =====================================================================
+ */
+/**
+ * Pricing (money in integer paise; every row versioned by dates)
+ */
+/**
+ * =====================================================================
+ */
+
+enum PricingComponent {
+  ROAD_TAX
+  REGISTRATION
+  RC_CARD
+  HSRP
+  HYPOTHECATION
+  FASTAG
+  TCS
+  CESS
+  GREEN_TAX
+  OTHER
+}
+
+enum VehicleUsage {
+  PRIVATE
+  COMMERCIAL
+}
+
+enum RuleStatus {
+  DRAFT
+  ACTIVE
+  RETIRED
+}
+
+enum OfferType {
+  MANUFACTURER
+  DEALER
+  EXCHANGE
+  CORPORATE
+  FESTIVAL
+  CASH
+  SCRAPPAGE
+  EV_INCENTIVE
+}
+
+enum SnapshotStatus {
+  ESTIMATE
+  DEALER_CONFIRMED
+}
+
+enum InsuranceAddon {
+  ZERO_DEP
+  ENGINE_PROTECT
+  RSA
+  PA_COVER
+}
+
+model ExShowroomPrice {
+  id            String    @id @default(cuid())
+  variantId     String    @map("variant_id")
+  stateCode     String?   @map("state_code") /// null = all-India price
+  pricePaise    BigInt    @map("price_paise")
+  effectiveFrom DateTime  @map("effective_from")
+  effectiveTo   DateTime? @map("effective_to")
+  source        String
+  sourceUrl     String?   @map("source_url")
+  updatedBy     String?   @map("updated_by")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@index([variantId, stateCode, effectiveFrom])
+  @@map("ex_showroom_prices")
+}
+
+model PricingRule {
+  id             String           @id @default(cuid())
+  component      PricingComponent
+  stateCode      String?          @map("state_code") /// null = national
+  vehicleType    VehicleType?     @map("vehicle_type")
+  fuels          String[] /// empty = any fuel
+  usage          VehicleUsage     @default(PRIVATE)
+  conditions     Json             @default("{}")
+  calc           Json
+  label          String?
+  effectiveFrom  DateTime         @map("effective_from")
+  effectiveTo    DateTime?        @map("effective_to")
+  priority       Int              @default(0)
+  sourceTitle    String           @map("source_title")
+  sourceUrl      String?          @map("source_url")
+  notificationNo String?          @map("notification_no")
+  isSample       Boolean          @default(false) @map("is_sample")
+  status         RuleStatus       @default(DRAFT)
+  createdBy      String?          @map("created_by")
+  verifiedBy     String?          @map("verified_by")
+  verifiedAt     DateTime?        @map("verified_at")
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  @@index([status, component, stateCode])
+  @@map("pricing_rules")
+}
+
+model InsuranceTpRate {
+  id            String      @id @default(cuid())
+  vehicleType   VehicleType @map("vehicle_type")
+  unit          String      @default("CC") /// "CC" or "KW"
+  rangeFrom     Int         @map("cc_or_kw_from")
+  rangeTo       Int?        @map("cc_or_kw_to")
+  termYears     Int         @map("term_years")
+  premiumPaise  BigInt      @map("premium_paise")
+  effectiveFrom DateTime    @map("effective_from")
+  effectiveTo   DateTime?   @map("effective_to")
+  source        String
+
+  @@map("insurance_tp_rates")
+}
+
+/// Used only when no real insurer quote exists.
+model InsuranceOdEstimateRule {
+  id              String      @id @default(cuid())
+  vehicleType     VehicleType @map("vehicle_type")
+  stateCode       String?     @map("state_code")
+  zone            String      @default("ALL")
+  ccFrom          Int         @default(0) @map("cc_from")
+  ccTo            Int?        @map("cc_to")
+  ageBand         String      @default("NEW") @map("age_band")
+  fuels           String[]
+  ratePct         Float       @map("rate_pct")
+  /// IDV = ex-showroom x (1 - depreciation).
+  depreciationPct Float       @default(0) @map("depreciation_pct")
+  /// Legacy combined-premium estimates already include third-party cover.
+  includesTp      Boolean     @default(false) @map("includes_tp")
+  gstPct          Float       @default(0) @map("gst_pct")
+  effectiveFrom   DateTime    @map("effective_from")
+  effectiveTo     DateTime?   @map("effective_to")
+  source          String
+  isSample        Boolean     @default(false) @map("is_sample")
+
+  @@map("insurance_od_estimate_rules")
+}
+
+model InsuranceAddonRate {
+  id            String         @id @default(cuid())
+  vehicleType   VehicleType    @map("vehicle_type")
+  addon         InsuranceAddon
+  calc          Json /// same calc types as pricing rules (base = IDV)
+  effectiveFrom DateTime       @map("effective_from")
+  effectiveTo   DateTime?      @map("effective_to")
+  source        String
+
+  @@map("insurance_addon_rates")
+}
+
+model InsuranceQuote {
+  id           String   @id @default(cuid())
+  variantId    String   @map("variant_id")
+  rtoCode      String?  @map("rto_code")
+  stateCode    String   @map("state_code")
+  insurer      String
+  idvPaise     BigInt   @map("idv_paise")
+  odPaise      BigInt   @map("od_paise")
+  tpPaise      BigInt   @map("tp_paise")
+  paCoverPaise BigInt   @default(0) @map("pa_cover_paise")
+  addons       Json     @default("{}")
+  gstPaise     BigInt   @map("gst_paise")
+  totalPaise   BigInt   @map("total_paise")
+  validUntil   DateTime @map("valid_until")
+  providerRef  String?  @map("provider_ref")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([variantId, stateCode, validUntil])
+  @@map("insurance_quotes")
+}
+
+model VehicleOffer {
+  id          String    @id @default(cuid())
+  variantId   String?   @map("variant_id")
+  modelId     String?   @map("model_id")
+  type        OfferType
+  title       String
+  amountPaise BigInt?   @map("amount_paise")
+  pct         Float?
+  stateCodes  String[]  @map("state_codes") /// empty = all states
+  cityIds     String[]  @map("city_ids") /// empty = all cities
+  eligibility Json      @default("{}")
+  validFrom   DateTime  @map("valid_from")
+  validTo     DateTime  @map("valid_to")
+  stackable   Boolean   @default(false)
+  source      String
+  active      Boolean   @default(true)
+
+  @@index([modelId, validTo])
+  @@map("vehicle_offers")
+}
+
+model Accessory {
+  id         String  @id @default(cuid())
+  variantId  String  @map("variant_id")
+  name       String
+  pricePaise BigInt  @map("price_paise")
+  optional   Boolean @default(true)
+
+  @@index([variantId])
+  @@map("accessories")
+}
+
+/// Price history: every quote can be reproduced from its inputs and rule ids.
+model OnroadPriceSnapshot {
+  id           String         @id @default(cuid())
+  variantId    String         @map("variant_id")
+  stateCode    String         @map("state_code")
+  rtoCode      String?        @map("rto_code")
+  inputs       Json
+  lines        Json
+  totalPaise   BigInt?        @map("total_paise")
+  ruleIds      String[]       @map("rule_ids")
+  status       SnapshotStatus
+  createdBy    String?        @map("created_by")
+  calculatedAt DateTime       @default(now()) @map("calculated_at")
+
+  @@index([variantId, stateCode, calculatedAt])
+  @@map("onroad_price_snapshots")
+}
+
+/**
+ * ------------------------------------------------------------------
+ */
+/**
+ * Normalized Vehicle Catalog: Powertrains, Features, Safety, Imports
+ */
+/**
+ * ------------------------------------------------------------------
+ */
+
+model Powertrain {
+  id                   String   @id @default(cuid())
+  modelId              String   @map("model_id")
+  fuel                 String
+  engineName           String   @map("engine_name")
+  engineCc             Int?     @map("engine_cc")
+  cylinders            Int?
+  powerBhp             Float?   @map("power_bhp")
+  powerRpm             Int?     @map("power_rpm")
+  torqueNm             Float?   @map("torque_nm")
+  torqueRpm            Int?     @map("torque_rpm")
+  emissionNorm         String?  @map("emission_norm")
+  turbo                Boolean  @default(false)
+  idleStartStop        Boolean  @default(false)
+  batteryKwh           Float?   @map("battery_kwh")
+  motorKw              Float?   @map("motor_kw")
+  rangeKmClaimed       Int?     @map("range_km_claimed")
+  chargeAcHours        Float?   @map("charge_ac_hours")
+  chargeDcMins         Int?     @map("charge_dc_mins")
+  chargerType          String?  @map("charger_type")
+  cngTankLitresWaterEq Float?   @map("cng_tank_litres")
+  petrolTankLitres     Float?   @map("petrol_tank_litres")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  model         Model          @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  transmissions Transmission[]
+
+  @@index([modelId])
+  @@map("powertrains")
+}
+
+model Transmission {
+  id               String  @id @default(cuid())
+  powertrainId     String  @map("powertrain_id")
+  type             String
+  gears            Int?
+  paddleShifters   Boolean @default(false) @map("paddle_shifters")
+  araiMileage      Float?  @map("arai_mileage")
+  realWorldMileage Float?  @map("real_world_mileage")
+  zeroTo60         Float?  @map("zero_to_60")
+  zeroTo100        Float?  @map("zero_to_100")
+  topSpeed         Int?    @map("top_speed")
+
+  powertrain Powertrain @relation(fields: [powertrainId], references: [id], onDelete: Cascade)
+  variants   Variant[]
+
+  @@index([powertrainId])
+  @@map("transmissions")
+}
+
+model FeatureCatalog {
+  id        String           @id @default(cuid())
+  key       String           @unique
+  label     String
+  group     String
+  type      FeatureValueType @default(BOOLEAN)
+  unit      String?
+  options   String[]         @default([])
+  appliesTo String           @default("BOTH") @map("applies_to")
+  isKey     Boolean          @default(false) @map("is_key")
+  order     Int              @default(0)
+
+  values FeatureValue[]
+
+  @@index([group, order])
+  @@map("feature_catalog")
+}
+
+model FeatureValue {
+  id           String              @id @default(cuid())
+  variantId    String              @map("variant_id")
+  featureKey   String              @map("feature_key")
+  value        String?
+  availability FeatureAvailability @default(AVAILABLE)
+
+  variant Variant        @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  feature FeatureCatalog @relation(fields: [featureKey], references: [key], onDelete: Cascade)
+
+  @@unique([variantId, featureKey])
+  @@index([variantId])
+  @@map("feature_values")
+}
+
+model SafetyRating {
+  id         String     @id @default(cuid())
+  modelId    String     @unique @map("model_id")
+  agency     NcapAgency @default(NONE)
+  adultStars Float?     @map("adult_stars")
+  childStars Float?     @map("child_stars")
+  testedYear Int?       @map("tested_year")
+  reportUrl  String?    @map("report_url")
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@map("safety_ratings")
+}
+
+model Highlight {
+  id       String @id @default(cuid())
+  modelId  String @map("model_id")
+  image    String
+  caption  String
+  category String
+  type     String @default("HIGHLIGHT")
+  order    Int    @default(0)
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([modelId])
+  @@map("model_highlights")
+}
+
+model ModelUpdate {
+  id          String   @id @default(cuid())
+  modelId     String   @map("model_id")
+  date        DateTime @default(now())
+  headline    String
+  description String
+  kind        String   @default("OTHER")
+
+  model Model @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([modelId, date])
+  @@map("model_updates")
+}
+
+model VehicleImportJob {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  fileName     String   @map("file_name")
+  totalRows    Int      @map("total_rows")
+  createdCount Int      @default(0) @map("created_count")
+  updatedCount Int      @default(0) @map("updated_count")
+  errorCount   Int      @default(0) @map("error_count")
+  errors       Json     @default("[]")
+  status       String   @default("COMPLETED")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("vehicle_import_jobs")
+}

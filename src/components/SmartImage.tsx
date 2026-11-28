@@ -1,0 +1,29 @@
+import Image, { type ImageProps } from "next/image";
+
+/**
+ * Hosts sent through the Next.js image optimizer (must also be in next.config.ts remotePatterns).
+ * ui-avatars.com is served directly: it sometimes returns SVG, which the optimizer (correctly) rejects.
+ */
+const OPTIMIZED_HOSTS = new Set(["images.unsplash.com"]);
+
+function canOptimize(src: string) {
+  if (src.startsWith("/")) return true; // local files in public/
+  try {
+    return OPTIMIZED_HOSTS.has(new URL(src).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Drop-in replacement for <img>: resized, modern-format, lazy-loaded images for known hosts;
+ * any other URL (e.g. admin-entered) is served untouched. Server-renderable (no client JS per image).
+ * Broken links are hidden by the global handler in <BrokenImageGuard/>, revealing the
+ * `data-img-fallback` placeholder background instead of alt text.
+ */
+export function SmartImage({ src, alt, className, fill, ...rest }: Omit<ImageProps, "src"> & { src: string }) {
+  if (!src) {
+    return <span aria-hidden="true" data-img-fallback className={`${className ?? ""} ${fill ? "absolute inset-0" : "block"}`} />;
+  }
+  return <Image src={src} alt={alt} className={className} fill={fill} unoptimized={!canOptimize(src)} data-img-fallback suppressHydrationWarning {...rest} />;
+}

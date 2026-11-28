@@ -1,0 +1,26 @@
+import { getListingPageData } from "@/lib/listing-data";
+import { ListingClient } from "@/components/ListingClient";
+
+export const revalidate = 60;
+
+export default async function UpcomingCarsPage() {
+  const { items, brands, inlineAd, currentCity } = await getListingPageData({
+    type: "CAR",
+    status: "UPCOMING",
+    pagePath: "/upcoming-cars",
+  });
+
+  return (
+    <ListingClient
+      title="Upcoming Cars in India"
+      subtitle="Expected prices, launch timelines, and instant launch alerts."
+      items={items}
+      brands={brands}
+      mode="CAR"
+      inlineAd={inlineAd}
+      pagePath="/upcoming-cars"
+      citySlug={currentCity.slug}
+    />
+  );
+}
+

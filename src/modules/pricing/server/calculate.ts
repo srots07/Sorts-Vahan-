@@ -1,0 +1,234 @@
+import { z } from "zod";
+import { prisma } from "@/lib/prisma";
+import { getPricingDataset, quoteWithDataset, resolveExShowroom } from "./data";
+import { hashKey, kv } from "./http";
+import { noInsuranceProvider, type InsuranceQuoteProvider } from "../insurance";
+import type { CalculationResult } from "../types";
+
+/** Request body for POST /api/v1/pricing/on-road/calculate. */
+export const CalculateSchema = z.object({
+  vehicle_variant_id: z.string().min(1).max(64),
+  registration_location: z.object({
+    state_code: z.string().regex(/^[A-Z]{2}$/),
+    city_id: z.string().max(64).optional(),
+    pin: z.string().regex(/^\d{6}$/).optional(),
+    rto_code: z.string().regex(/^[A-Z]{2}\d{1,3}[A-Z]?$/).optional(),
+  }),
+  usage: z.enum(["PRIVATE", "COMMERCIAL"]).default("PRIVATE"),
+  buyer_type: z.enum(["INDIVIDUAL", "COMPANY"]).default("INDIVIDUAL"),
+  insurance: z
+    .object({
+      type: z.enum(["COMPREHENSIVE", "THIRD_PARTY"]).default("COMPREHENSIVE"),
+      addons: z.array(z.enum(["ZERO_DEP", "ENGINE_PROTECT", "RSA", "PA_COVER"])).max(4).default([]),
+    })
+    .default({ type: "COMPREHENSIVE", addons: [] }),
+  accessories: z.array(z.string().max(64)).max(30).default([]),
+  apply_offers: z.boolean().default(true),
+  offer_flags: z.object({ exchange: z.boolean().optional(), scrappage: z.boolean().optional() }).default({}),
+  is_financed: z.boolean().default(false),
+  /** Store a price-history snapshot (default true). */
+  snapshot: z.boolean().default(true),
+});
+export type CalculateRequest = z.infer<typeof CalculateSchema>;
+
+export type CalculateResponse = {
+  status: "ESTIMATE" | "DEALER_CONFIRMED" | "INCOMPLETE";
+  missing: string[];
+  errors: string[];
+  lines: Array<{
+    component: string;
+    label: string;
+    amount_paise: number;
+    base_paise: number | null;
+    rate: number | null;
+    rule_id: string | null;
+    source_title: string | null;
+    source_url: string | null;
+    effective_from: string | null;
+    status: "SAMPLE" | "OK";
+    refundable?: boolean;
+    details?: Array<{ label: string; amount_paise: number }>;
+  }>;
+  subtotal_paise: number;
+  discounts_paise: number;
+  total_paise: number | null;
+  tcs_paise: number;
+  uses_sample_data: boolean;
+  insurance_label: string | null;
+  unavailable_addons: string[];
+  ineligible_offers: Array<{ id: string; title: string; reason: string }>;
+  vehicle: { variant_id: string; model_id: string; name: string; variant: string; type: "CAR" | "BIKE"; fuel: string; transmission: string; image: string | null };
+  location: { state_code: string; state_name: string; rto_code: string | null; rto_name: string | null; pin: string | null };
+  model_variants: Array<{ id: string; name: string; fuel: string; transmission: string }>;
+  available_accessories: Array<{ id: string; name: string; price_paise: number; selected: boolean }>;
+  dealer_confirmed: { total_paise: number; calculated_at: string } | null;
+  calculated_at: string;
+  snapshot_id: string | null;
+  rules_version: string;
+};
+
+const toResponseLines = (r: CalculationResult): CalculateResponse["lines"] =>
+  r.lines.map((l) => ({
+    component: l.component,
+    label: l.label,
+    amount_paise: l.amountPaise,
+    base_paise: l.basePaise,
+    rate: l.rate,
+    rule_id: l.ruleId,
+    source_title: l.sourceTitle,
+    source_url: l.sourceUrl,
+    effective_from: l.effectiveFrom,
+    status: l.isSample ? "SAMPLE" : "OK",
+    ...(l.refundable ? { refundable: true } : {}),
+    ...(l.details ? { details: l.details.map((d) => ({ label: d.label, amount_paise: d.amountPaise })) } : {}),
+  }));
+
+export class CalculateError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
+/** Insurance provider seam: plug a licensed broker/aggregator in here. */
+export const insuranceProvider: InsuranceQuoteProvider = noInsuranceProvider;
+
+export async function calculateForRequest(req: CalculateRequest, actor: string | null = null): Promise<CalculateResponse> {
+  const ds = await getPricingDataset();
+  const cacheKey = `onroad:${hashKey(req, ds.version)}`;
+  const cached = await kv().get(cacheKey).catch(() => null);
+  if (cached) return JSON.parse(cached) as CalculateResponse;
+
+  const variant = await prisma.variant.findUnique({
+    where: { id: req.vehicle_variant_id },
+    include: { model: { select: { id: true, name: true, type: true, bodyType: true, deletedAt: true, brand: { select: { name: true } }, media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 } } } },
+  });
+  if (!variant || variant.model.deletedAt) throw new CalculateError("Variant not found", 404);
+
+  const loc = req.registration_location;
+  const state = await prisma.state.findUnique({ where: { code: loc.state_code } });
+  if (!state) throw new CalculateError("Unknown state code", 400);
+  const rtoRow = loc.rto_code ? await prisma.rtoOffice.findUnique({ where: { code: loc.rto_code } }) : null;
+  if (loc.rto_code && (!rtoRow || rtoRow.stateCode !== loc.state_code)) throw new CalculateError("RTO does not belong to the selected state", 400);
+  const [modelVariants, allAccessories] = await Promise.all([
+    prisma.variant.findMany({ where: { modelId: variant.model.id }, orderBy: { exShowroomPrice: "asc" }, select: { id: true, name: true, fuel: true, transmission: true } }),
+    prisma.accessory.findMany({ where: { variantId: variant.id }, orderBy: { name: "asc" } }),
+  ]);
+
+  const specs = (variant.specs ?? {}) as Record<string, unknown>;
+  const accessories = allAccessories.filter((a) => req.accessories.includes(a.id)).map((a) => ({ id: a.id, name: a.name, pricePaise: Number(a.pricePaise) }));
+
+  const now = new Date();
+  const ex = resolveExShowroom(ds, variant.id, loc.state_code, now, variant.exShowroomPrice);
+  const stored = await prisma.insuranceQuote.findFirst({
+    where: { variantId: variant.id, stateCode: loc.state_code, validUntil: { gt: now }, ...(loc.rto_code ? { OR: [{ rtoCode: loc.rto_code }, { rtoCode: null }] } : {}) },
+    orderBy: { createdAt: "desc" },
+  });
+  const providerQuote =
+    stored === null && ex
+      ? await insuranceProvider
+          .getQuote({ variantId: variant.id, stateCode: loc.state_code, rtoCode: loc.rto_code ?? null, exShowroomPaise: ex.pricePaise, choice: req.insurance })
+          .catch(() => null)
+      : null;
+  const quote = stored
+    ? {
+        insurer: stored.insurer,
+        idvPaise: Number(stored.idvPaise),
+        odPaise: Number(stored.odPaise),
+        tpPaise: Number(stored.tpPaise),
+        paCoverPaise: Number(stored.paCoverPaise),
+        addonsPaise: stored.addons as Record<string, number>,
+        gstPaise: Number(stored.gstPaise),
+        totalPaise: Number(stored.totalPaise),
+        validUntil: stored.validUntil,
+      }
+    : providerQuote;
+
+  const result = quoteWithDataset(ds, {
+    vehicle: {
+      variantId: variant.id,
+      type: variant.model.type,
+      fuel: variant.fuel,
+      transmission: variant.transmission,
+      cc: Number(specs.engineCc) || null,
+      kw: Number(specs.motorKw) || null,
+      seating: Number(specs.seating) || null,
+      bodyType: variant.model.bodyType,
+    },
+    modelId: variant.model.id,
+    exShowroomFallbackRupees: variant.exShowroomPrice,
+    stateCode: loc.state_code,
+    rtoCode: loc.rto_code ?? null,
+    cityId: loc.city_id ?? null,
+    usage: req.usage,
+    buyerType: req.buyer_type,
+    isFinanced: req.is_financed,
+    insurance: req.insurance,
+    accessories,
+    applyOffers: req.apply_offers,
+    offerFlags: req.offer_flags,
+    date: now,
+    insuranceQuote: quote,
+  });
+  if (!result) throw new CalculateError("No ex-showroom price for this variant", 404);
+
+  // A dealer-confirmed price for the same variant + RTO (entered in admin) overrides the badge.
+  const confirmed = loc.rto_code
+    ? await prisma.onroadPriceSnapshot.findFirst({
+        where: { variantId: variant.id, rtoCode: loc.rto_code, status: "DEALER_CONFIRMED", calculatedAt: { gte: new Date(now.getTime() - 30 * 86_400_000) } },
+        orderBy: { calculatedAt: "desc" },
+      })
+    : null;
+
+  let snapshotId: string | null = null;
+  if (req.snapshot) {
+    const snap = await prisma.onroadPriceSnapshot.create({
+      data: {
+        variantId: variant.id,
+        stateCode: loc.state_code,
+        rtoCode: loc.rto_code ?? null,
+        inputs: req,
+        lines: toResponseLines(result),
+        totalPaise: result.totalPaise === null ? null : BigInt(result.totalPaise),
+        ruleIds: result.ruleIds,
+        status: "ESTIMATE",
+        createdBy: actor,
+      },
+    });
+    snapshotId = snap.id;
+  }
+
+  const confirmedLines = confirmed ? (confirmed.lines as CalculateResponse["lines"]) : null;
+  const response: CalculateResponse = {
+    status: confirmed && confirmed.totalPaise != null ? "DEALER_CONFIRMED" : result.status,
+    missing: confirmed && confirmed.totalPaise != null ? [] : result.missing,
+    errors: result.errors,
+    lines: confirmedLines ?? toResponseLines(result),
+    subtotal_paise: result.subtotalPaise,
+    discounts_paise: result.discountsPaise,
+    total_paise: confirmed?.totalPaise != null ? Number(confirmed.totalPaise) : result.totalPaise,
+    tcs_paise: result.tcsPaise,
+    uses_sample_data: result.usesSampleData,
+    insurance_label: result.insuranceLabel,
+    unavailable_addons: result.unavailableAddons,
+    ineligible_offers: result.ineligibleOffers,
+    vehicle: {
+      variant_id: variant.id,
+      model_id: variant.model.id,
+      name: `${variant.model.brand.name} ${variant.model.name}`,
+      variant: variant.name,
+      type: variant.model.type,
+      fuel: variant.fuel,
+      transmission: variant.transmission,
+      image: variant.model.media[0]?.url ?? null,
+    },
+    location: { state_code: loc.state_code, state_name: state.name, rto_code: loc.rto_code ?? null, rto_name: rtoRow?.name ?? null, pin: loc.pin ?? null },
+    model_variants: modelVariants,
+    available_accessories: allAccessories.map((a) => ({ id: a.id, name: a.name, price_paise: Number(a.pricePaise), selected: req.accessories.includes(a.id) })),
+    dealer_confirmed: confirmed?.totalPaise != null ? { total_paise: Number(confirmed.totalPaise), calculated_at: confirmed.calculatedAt.toISOString() } : null,
+    calculated_at: now.toISOString(),
+    snapshot_id: snapshotId,
+    rules_version: ds.version,
+  };
+  await kv().set(cacheKey, JSON.stringify(response), 24 * 3600).catch(() => {});
+  return response;
+}

@@ -1,0 +1,17 @@
+{
+  "_note": "Admin-verified dealer quotes. Each entry pins the engine to a real quotation: the golden test fails if the engine output differs. Only add quotes an admin has verified (set verified_by and verified_at). Rules must be the ones in force on quote_date, listed in `rules` using the pricing_rules JSON shape.",
+  "quotes": [],
+  "_example": {
+    "name": "Example — replace with a real verified quote",
+    "verified_by": "admin@example",
+    "verified_at": "2026-11-28",
+    "quote_date": "2026-11-28T00:00:00Z",
+    "state_code": "AP",
+    "rto_code": "AP04",
+    "vehicle": { "variantId": "…", "type": "CAR", "fuel": "Petrol", "cc": 1462 },
+    "ex_showroom_rupees": 0,
+    "insurance_rupees": 0,
+    "rules": [],
+    "dealer_total_rupees": 0
+  }
+}
