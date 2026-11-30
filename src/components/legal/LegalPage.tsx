@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, Printer } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import type { LegalBlock, LegalDoc } from "@/content/legal/types";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -177,22 +177,12 @@ export function LegalPage({
             <h1 className="font-display font-extrabold text-3xl md:text-4xl text-foreground">
               {doc.title}
             </h1>
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-              <span className="flex flex-wrap items-center gap-1.5">
-                <span>{t(locale, "lastUpdated")}:</span>
-                <span className="font-medium text-foreground/85">{formatLegalDate(doc.lastUpdated)}</span>
-                <span aria-hidden="true">·</span>
-                <span>{t(locale, "effective")}:</span>
-                <span className="font-medium text-foreground/85">{formatLegalDate(doc.effectiveDate)}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="no-print inline-flex items-center gap-1.5 font-semibold text-cobalt hover:underline"
-              >
-                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t(locale, "printSavePdf")}</span>
-              </button>
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+              <span>{t(locale, "lastUpdated")}:</span>
+              <span className="font-medium text-foreground/85">{formatLegalDate(doc.lastUpdated)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{t(locale, "effective")}:</span>
+              <span className="font-medium text-foreground/85">{formatLegalDate(doc.effectiveDate)}</span>
             </div>
           </header>
 
