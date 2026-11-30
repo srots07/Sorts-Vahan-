@@ -10,6 +10,8 @@ const SECRET = new TextEncoder().encode(env.AUTH_SECRET);
 
 export const SESSION_COOKIE = "gh_session";
 
+export const TWO_FA_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+
 export interface SessionPayload {
   userId: string;
   email: string;
@@ -17,6 +19,21 @@ export interface SessionPayload {
   role: UserRole;
   tokenId?: string;
   twoFaVerified?: boolean;
+  twoFaVerifiedAt?: number;
+}
+
+export function isAllowedAdminEmail(email?: string | null): boolean {
+  if (env.adminEmails.length === 0) return true;
+  if (!email) return false;
+  return env.adminEmails.includes(email.trim().toLowerCase());
+}
+
+export function isTwoFaValid(session?: SessionPayload | null): boolean {
+  if (!session?.twoFaVerified) return false;
+  if (typeof session.twoFaVerifiedAt === "number") {
+    return Date.now() - session.twoFaVerifiedAt < TWO_FA_MAX_AGE_MS;
+  }
+  return true;
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -102,8 +119,13 @@ export async function requireRole(allowed: UserRole[]): Promise<SessionPayload> 
   if (!allowed.includes(session.role)) {
     throw new HttpError(403, "Forbidden: insufficient permissions");
   }
-  if (isAdminRole(session.role) && !session.twoFaVerified) {
-    throw new HttpError(403, "Forbidden: 2FA verification required");
+  if (isAdminRole(session.role)) {
+    if (!isAllowedAdminEmail(session.email)) {
+      throw new HttpError(403, "Forbidden: email not in ADMIN_EMAILS allowlist");
+    }
+    if (!isTwoFaValid(session)) {
+      throw new HttpError(403, "Forbidden: 2FA verification required");
+    }
   }
   return session;
 }

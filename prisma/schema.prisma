@@ -1280,3 +1280,37 @@ model ContactMessage {
   @@index([topic, createdAt])
   @@map("contact_messages")
 }
+
+/* ------------------------------------------------------------------ */
+/* Security Hardening: DB Rate Limiter & Admin Audit Log              */
+/* ------------------------------------------------------------------ */
+
+model RateLimit {
+  key       String   @id
+  count     Int      @default(0)
+  resetAt   DateTime @map("reset_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([resetAt])
+  @@map("rate_limits")
+}
+
+model AdminAuditLog {
+  id          String   @id @default(cuid())
+  adminUserId String   @map("admin_user_id")
+  /// CREATE | UPDATE | DELETE | PUBLISH | UNPUBLISH | LOGIN
+  action      String
+  /// car | bike | variant | news | ad | media | brand | pricing | user | auth | privacy
+  entityType  String   @map("entity_type")
+  entityId    String   @map("entity_id")
+  summary     String
+  ipAddress   String?  @map("ip_address")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([adminUserId, createdAt])
+  @@index([action, createdAt])
+  @@index([entityType, createdAt])
+  @@map("admin_audit_logs")
+}
+
+

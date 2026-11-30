@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid } from "@/lib/auth";
 import { getUserPermissions } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
 import { maskPhone } from "@/lib/mask";
@@ -9,10 +9,10 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const session = await getSession();
-  if (!session || !isAdminRole(session.role)) {
+  if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) {
     redirect("/login?next=/admin");
   }
-  if (!session.twoFaVerified) {
+  if (!isTwoFaValid(session)) {
     redirect("/admin/setup-2fa");
   }
 

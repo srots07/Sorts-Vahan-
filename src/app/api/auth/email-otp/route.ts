@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { rateLimit } from "@/modules/pricing/server/http";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import {
   sendEmailOtp,
   verifyEmailOtp,
@@ -52,9 +52,9 @@ async function signInWithVerifiedEmail(email: string, req: NextRequest): Promise
 }
 
 export async function POST(req: NextRequest) {
-  // Per-IP limit (account lockouts and OTP limits only protect one account/email at a time).
-  const limited = await rateLimit(req, "email-otp", 15, 600);
-  if (limited) return limited;
+  const ip = getClientIp(req);
+  const ipRL = await checkRateLimit({ key: `email-otp-post:ip:${ip}`, limit: 15, windowSec: 600 });
+  if (!ipRL.ok) return rateLimitResponse(ipRL.retryAfterSec);
 
   const body = (await req.json().catch(() => ({}))) as {
     action?: string;
@@ -69,10 +69,26 @@ export async function POST(req: NextRequest) {
     : "LOGIN") as EmailOtpPurpose;
 
   if (body.action === "send") {
+    const ip = getClientIp(req);
+    const ipLimit = await checkRateLimit({ key: `email-otp:ip:${ip}`, limit: 10, windowSec: 3600 });
+    if (!ipLimit.ok) return rateLimitResponse(ipLimit.retryAfterSec);
+
+    if (email) {
+      const idLimit =
+        purpose === "RESET_PASSWORD"
+          ? await checkRateLimit({ key: `reset:id:${email}`, limit: 3, windowSec: 3600 })
+          : await checkRateLimit({ key: `email-otp:id:${email}`, limit: 3, windowSec: 600 });
+      if (!idLimit.ok) return rateLimitResponse(idLimit.retryAfterSec);
+    }
+
     const origin = req.nextUrl.origin;
     const res = await sendEmailOtp(email, purpose, origin);
-    if (!res.ok) return NextResponse.json({ error: res.error }, { status: res.status });
-    return NextResponse.json({ ok: true, devCode: res.devCode });
+    if (!res.ok && res.status === 400) return NextResponse.json({ error: res.error }, { status: 400 });
+    return NextResponse.json({
+      ok: true,
+      message: "If an account exists, we've sent a code.",
+      ...(res.ok && res.devCode ? { devCode: res.devCode } : {}),
+    });
   }
 
   if (body.action === "verify") {

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole, type SessionPayload } from "@/lib/auth";
+import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid, type SessionPayload } from "@/lib/auth";
 import { HttpError } from "@/lib/http-error";
 
 export interface PermissionDef {
@@ -213,10 +213,10 @@ export async function requireStaffSession(): Promise<{ session: SessionPayload; 
   if (!session) {
     throw new HttpError(401, "Unauthorized: login required");
   }
-  if (!isAdminRole(session.role)) {
+  if (!isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) {
     throw new HttpError(403, "Forbidden: staff account required");
   }
-  if (!session.twoFaVerified) {
+  if (!isTwoFaValid(session)) {
     throw new HttpError(403, "Forbidden: 2FA verification required");
   }
   return { session, permissions: new Set(await getUserPermissions(session.userId)) };

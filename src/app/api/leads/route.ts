@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { readOtpToken, isOtpConfigured } from "@/lib/otp";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { rateLimit } from "@/modules/pricing/server/http";
 import { emailLayout, escapeHtml, sendEmail } from "@/lib/mailer";
 
@@ -20,9 +21,9 @@ const LeadSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  // Leads go to real dealers: stop floods even when SMS OTP isn't configured.
-  const limited = await rateLimit(req, "lead", 6, 600);
-  if (limited) return limited;
+  const ip = getClientIp(req);
+  const rl = await checkRateLimit({ key: `leads:ip:${ip}`, limit: 10, windowSec: 3600 });
+  if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
 
   const body = await req.json().catch(() => null);
   const parsed = LeadSchema.safeParse(body);

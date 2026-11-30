@@ -173,6 +173,7 @@ export async function PATCH(req: NextRequest) {
       role: session.role,
       tokenId: session.tokenId,
       twoFaVerified: true,
+      twoFaVerifiedAt: Date.now(),
     });
     const res = NextResponse.json({ ok: true, recoveryCodes });
     res.cookies.set(SESSION_COOKIE, newToken, sessionCookieOptions());

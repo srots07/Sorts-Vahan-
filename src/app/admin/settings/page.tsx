@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid } from "@/lib/auth";
 import { getUserPermissions } from "@/lib/rbac";
 import { getSetting } from "@/lib/settings";
 import { HERO_PERMISSION } from "@/lib/hero-slides-admin";
@@ -13,8 +13,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
   const session = await getSession();
-  if (!session || !isAdminRole(session.role)) redirect("/login?next=/admin/settings");
-  if (!session.twoFaVerified) redirect("/admin/setup-2fa");
+  if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) redirect("/login?next=/admin/settings");
+  if (!isTwoFaValid(session)) redirect("/admin/setup-2fa");
 
   // Hero slides are content (content.manage); budgets and social links are site settings (settings.manage).
   const permissions = new Set(await getUserPermissions(session.userId));

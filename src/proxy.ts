@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { verifySession, isAdminRole, SESSION_COOKIE } from "@/lib/auth";
+import { verifySession, isAdminRole, isAllowedAdminEmail, isTwoFaValid, SESSION_COOKIE } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -10,7 +10,10 @@ export async function proxy(request: NextRequest) {
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    if (!session.twoFaVerified && pathname !== "/api/admin/profile") {
+    if (!isAllowedAdminEmail(session.email)) {
+      return NextResponse.json({ error: "Forbidden: email not in ADMIN_EMAILS allowlist." }, { status: 403 });
+    }
+    if (!isTwoFaValid(session) && pathname !== "/api/admin/profile") {
       return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
     }
   }
@@ -18,12 +21,12 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/admin")) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const session = token ? await verifySession(token) : null;
-    if (!session || !isAdminRole(session.role)) {
+    if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
-    if (!session.twoFaVerified && pathname !== "/admin/setup-2fa") {
+    if (!isTwoFaValid(session) && pathname !== "/admin/setup-2fa") {
       return NextResponse.redirect(new URL("/admin/setup-2fa", request.url));
     }
   }

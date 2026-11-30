@@ -138,11 +138,16 @@ export async function verifyEmailOtp(
   const match = expected.length === actual.length && timingSafeEqual(expected, actual);
 
   if (!match) {
+    const nextAttempts = row.attempts + 1;
     await prisma.emailOtpToken.update({
       where: { id: row.id },
-      data: { attempts: { increment: 1 } },
+      data: nextAttempts >= MAX_ATTEMPTS ? { attempts: nextAttempts, usedAt: new Date() } : { attempts: nextAttempts },
     });
-    return { ok: false, error: "Incorrect verification code.", status: 400 };
+    return {
+      ok: false,
+      error: nextAttempts >= MAX_ATTEMPTS ? "Too many failed attempts. This code has been invalidated; please request a new one." : "Incorrect verification code.",
+      status: nextAttempts >= MAX_ATTEMPTS ? 429 : 400,
+    };
   }
 
   await prisma.emailOtpToken.update({

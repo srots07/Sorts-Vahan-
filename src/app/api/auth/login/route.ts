@@ -3,8 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyPassword, signSession, isAdminRole, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { checkSecondFactor } from "@/lib/totp";
-import { extractRequestMeta } from "@/lib/audit";
-import { rateLimit } from "@/modules/pricing/server/http";
+import { extractRequestMeta, recordAudit } from "@/lib/audit";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MS = 15 * 60 * 1000;
@@ -19,9 +19,9 @@ function parseDeviceLabel(ua: string | null): string {
 }
 
 export async function POST(req: NextRequest) {
-  // Per-IP limit (account lockouts and OTP limits only protect one account/email at a time).
-  const limited = await rateLimit(req, "login", 20, 60);
-  if (limited) return limited;
+  const ip = getClientIp(req);
+  const ipLimit = await checkRateLimit({ key: `login:ip:${ip}`, limit: 20, windowSec: 60 });
+  if (!ipLimit.ok) return rateLimitResponse(ipLimit.retryAfterSec);
 
   const body = await req.json().catch(() => ({}));
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -30,6 +30,11 @@ export async function POST(req: NextRequest) {
 
   if (!email || !password) {
     return NextResponse.json({ error: "Email and password required" }, { status: 400 });
+  }
+
+  const failCheck = await checkRateLimit({ key: `login:fail:${email}`, limit: 5, windowSec: 15 * 60 });
+  if (!failCheck.ok) {
+    return rateLimitResponse(failCheck.retryAfterSec, "Too many failed login attempts. Try again later.");
   }
 
   const { ipAddress, userAgent } = extractRequestMeta(req);
@@ -126,6 +131,10 @@ export async function POST(req: NextRequest) {
     data: { userId: user.id, email, success: true, reason: "Authenticated", ipAddress, userAgent },
   });
 
+  if (isAdminRole(user.role)) {
+    await recordAudit({ userId: user.id, action: "LOGIN", entity: "auth", entityId: user.id, req });
+  }
+
   const token = await signSession({
     userId: user.id,
     email: user.email,
@@ -133,6 +142,7 @@ export async function POST(req: NextRequest) {
     role: user.role,
     tokenId,
     twoFaVerified: user.twoFaEnabled,
+    ...(user.twoFaEnabled ? { twoFaVerifiedAt: Date.now() } : {}),
   });
 
   const requires2faSetup = isAdminRole(user.role) && !user.twoFaEnabled;

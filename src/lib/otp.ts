@@ -111,8 +111,16 @@ export async function verifyOtp(phone: string, code: string): Promise<VerifyResu
   const match = expected.length === actual.length && timingSafeEqual(expected, actual);
 
   if (!match) {
-    await prisma.otpChallenge.update({ where: { id: challenge.id }, data: { attempts: { increment: 1 } } });
-    return { ok: false, error: "Incorrect code. Please try again.", status: 401 };
+    const nextAttempts = challenge.attempts + 1;
+    await prisma.otpChallenge.update({
+      where: { id: challenge.id },
+      data: nextAttempts >= MAX_ATTEMPTS ? { attempts: nextAttempts, expiresAt: new Date(0) } : { attempts: nextAttempts },
+    });
+    return {
+      ok: false,
+      error: nextAttempts >= MAX_ATTEMPTS ? "Too many failed attempts. This code has been invalidated; request a new one." : "Incorrect code. Please try again.",
+      status: nextAttempts >= MAX_ATTEMPTS ? 429 : 401,
+    };
   }
 
   await prisma.otpChallenge.update({ where: { id: challenge.id }, data: { verifiedAt: new Date() } });

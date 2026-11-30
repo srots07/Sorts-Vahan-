@@ -196,6 +196,50 @@ export function AdminDashboardClient(props: AdminProps) {
   // Brand Add & Bulk Select State
   const [newCarBrand, setNewCarBrand] = useState({ name: "", country: "India", about: "", logo: "" });
   const [newBikeBrand, setNewBikeBrand] = useState({ name: "", country: "India", about: "", logo: "" });
+  // Audit Log filter & pagination state
+  const [auditAdminFilter, setAuditAdminFilter] = useState("");
+  const [auditActionFilter, setAuditActionFilter] = useState("");
+  const [auditEntityFilter, setAuditEntityFilter] = useState("");
+  const [auditFrom, setAuditFrom] = useState("");
+  const [auditTo, setAuditTo] = useState("");
+  const [auditPage, setAuditPage] = useState(1);
+  const [auditData, setAuditData] = useState<{
+    total: number;
+    totalPages: number;
+    admins: Array<{ id: string; name: string; email: string }>;
+    logs: Array<{
+      id: string;
+      adminUserId: string;
+      adminName: string;
+      action: string;
+      entityType: string;
+      entityId: string;
+      summary: string;
+      ipAddress: string | null;
+      createdAt: string;
+    }>;
+  } | null>(null);
+
+  useEffect(() => {
+    if (tab !== "audit") return;
+    let active = true;
+    const params = new URLSearchParams({ page: String(auditPage), limit: "25" });
+    if (auditAdminFilter) params.set("adminUserId", auditAdminFilter);
+    if (auditActionFilter) params.set("action", auditActionFilter);
+    if (auditEntityFilter) params.set("entityType", auditEntityFilter);
+    if (auditFrom) params.set("from", auditFrom);
+    if (auditTo) params.set("to", auditTo);
+    fetch(`/api/admin/audit-logs?${params.toString()}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (active && d && Array.isArray(d.logs)) setAuditData(d);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [tab, auditAdminFilter, auditActionFilter, auditEntityFilter, auditFrom, auditTo, auditPage]);
+
   const [selectedCarBrands, setSelectedCarBrands] = useState<Set<string>>(() => new Set());
   const [selectedBikeBrands, setSelectedBikeBrands] = useState<Set<string>>(() => new Set());
   const [selectedArticles, setSelectedArticles] = useState<Set<string>>(() => new Set());
@@ -1669,18 +1713,115 @@ export function AdminDashboardClient(props: AdminProps) {
 
       {/* Audit Log Tab */}
       {tab === "audit" && (
-        <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3 text-xs">
-          <h2 className="font-display font-bold text-lg">Audit Log (latest {props.auditLogs.length})</h2>
-          <div className="divide-y divide-border">
-            {props.auditLogs.map((log) => (
-              <div key={log.id} className="py-2.5 flex justify-between">
-                <span>
-                  <strong>{log.userName}</strong> performed <code>{log.action}</code> on {log.entity} ({log.entityId})
-                </span>
-                <span className="text-muted">{new Date(log.ts).toLocaleString()}</span>
-              </div>
-            ))}
+        <div className="rounded-[14px] border border-border bg-surface p-6 space-y-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display font-bold text-lg">
+              Audit Log {auditData ? `(${auditData.total})` : `(latest ${props.auditLogs.length})`}
+            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={auditAdminFilter}
+                onChange={(e) => { setAuditAdminFilter(e.target.value); setAuditPage(1); }}
+                aria-label="Filter by admin"
+                className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border"
+              >
+                <option value="">All Admins</option>
+                {(auditData?.admins ?? []).map((a) => (
+                  <option key={a.id} value={a.id}>{a.name}</option>
+                ))}
+              </select>
+              <select
+                value={auditActionFilter}
+                onChange={(e) => { setAuditActionFilter(e.target.value); setAuditPage(1); }}
+                aria-label="Filter by action"
+                className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border"
+              >
+                <option value="">All Actions</option>
+                {["CREATE", "UPDATE", "DELETE", "BULK_DELETE", "PUBLISH", "UNPUBLISH", "LOGIN", "ENABLE_2FA"].map((act) => (
+                  <option key={act} value={act}>{act}</option>
+                ))}
+              </select>
+              <select
+                value={auditEntityFilter}
+                onChange={(e) => { setAuditEntityFilter(e.target.value); setAuditPage(1); }}
+                aria-label="Filter by entity type"
+                className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border"
+              >
+                <option value="">All Entities</option>
+                {["car", "bike", "variant", "news", "ad", "media", "brand", "pricing", "auth", "privacy"].map((ent) => (
+                  <option key={ent} value={ent}>{ent}</option>
+                ))}
+              </select>
+              <input
+                type="date"
+                value={auditFrom}
+                onChange={(e) => { setAuditFrom(e.target.value); setAuditPage(1); }}
+                aria-label="From date"
+                className="h-9 px-2 rounded-lg bg-surface-2 border border-border"
+              />
+              <input
+                type="date"
+                value={auditTo}
+                onChange={(e) => { setAuditTo(e.target.value); setAuditPage(1); }}
+                aria-label="To date"
+                className="h-9 px-2 rounded-lg bg-surface-2 border border-border"
+              />
+            </div>
           </div>
+
+          <div className="divide-y divide-border">
+            {auditData ? (
+              auditData.logs.length === 0 ? (
+                <p className="py-4 text-muted">No matching audit log entries.</p>
+              ) : (
+                auditData.logs.map((log) => (
+                  <div key={log.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      <strong>{log.adminName}</strong> · <code>{log.action}</code> ·{" "}
+                      <span className="text-cobalt font-semibold">{log.entityType}</span> ({log.entityId}) — {log.summary}
+                    </span>
+                    <span className="text-muted">
+                      {log.ipAddress ? `${log.ipAddress} · ` : ""}
+                      {new Date(log.createdAt).toLocaleString()}
+                    </span>
+                  </div>
+                ))
+              )
+            ) : (
+              props.auditLogs.map((log) => (
+                <div key={log.id} className="py-2.5 flex justify-between">
+                  <span>
+                    <strong>{log.userName}</strong> performed <code>{log.action}</code> on {log.entity} ({log.entityId})
+                  </span>
+                  <span className="text-muted">{new Date(log.ts).toLocaleString()}</span>
+                </div>
+              ))
+            )}
+          </div>
+
+          {auditData && auditData.totalPages > 1 && (
+            <div className="flex items-center justify-between pt-2 border-t border-border">
+              <button
+                type="button"
+                disabled={auditPage <= 1}
+                onClick={() => setAuditPage((p) => Math.max(1, p - 1))}
+                className="px-3 py-1.5 rounded-lg border border-border bg-surface-2 font-semibold disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="text-muted">
+                Page {auditPage} of {auditData.totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={auditPage >= auditData.totalPages}
+                onClick={() => setAuditPage((p) => Math.min(auditData.totalPages, p + 1))}
+                className="px-3 py-1.5 rounded-lg border border-border bg-surface-2 font-semibold disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
       )}
 

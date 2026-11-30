@@ -64,6 +64,9 @@ const EnvSchema = z
     // Public site URL (sitemap, absolute links)
     NEXT_PUBLIC_SITE_URL: z.string().trim().url().default("http://localhost:3000"),
 
+    // Admin allowlist (comma-separated emails). When set, only these emails can access /admin & /api/admin/*.
+    ADMIN_EMAILS: optional,
+
     // Scheduled jobs (Authorization: Bearer $JOB_SECRET)
     JOB_SECRET: optional.pipe(z.string().min(16, "JOB_SECRET must be at least 16 characters").optional()),
 
@@ -104,6 +107,10 @@ const EnvSchema = z
     OTP_SECRET: e.OTP_SECRET ?? e.AUTH_SECRET ?? DEV_OTP_SECRET,
     ENCRYPTION_KEY: e.ENCRYPTION_KEY ?? DEV_ENCRYPTION_KEY,
     ENCRYPTION_KEY_ID: "k1",
+    adminEmails: (e.ADMIN_EMAILS ?? "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
     supabaseStorageEnabled: !!(e.SUPABASE_URL && e.SUPABASE_SERVICE_ROLE_KEY && e.SUPABASE_STORAGE_BUCKET),
     upstashEnabled: !!(e.UPSTASH_REDIS_REST_URL && e.UPSTASH_REDIS_REST_TOKEN),
   }));

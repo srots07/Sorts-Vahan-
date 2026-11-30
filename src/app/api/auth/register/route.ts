@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
 import { assignUserRoleIfExists, createCustomerSession } from "@/lib/email-otp";
 import { extractRequestMeta } from "@/lib/audit";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { rateLimit } from "@/modules/pricing/server/http";
 
 const registerSchema = z.object({
@@ -20,9 +21,9 @@ const registerSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  // Per-IP limit (account lockouts and OTP limits only protect one account/email at a time).
-  const limited = await rateLimit(req, "register", 5, 600);
-  if (limited) return limited;
+  const ip = getClientIp(req);
+  const rl = await checkRateLimit({ key: `register:ip:${ip}`, limit: 5, windowSec: 3600 });
+  if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
 
   const raw = await req.json().catch(() => ({}));
   const parsed = registerSchema.safeParse(raw);

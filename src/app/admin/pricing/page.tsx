@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid } from "@/lib/auth";
 import { getUserPermissions } from "@/lib/rbac";
 import { AdminPricingClient, type CoverageCell } from "@/components/admin/AdminPricingClient";
 import { PricingExtrasManager } from "@/components/admin/PricingExtrasManager";
@@ -11,8 +11,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPricingPage() {
   const session = await getSession();
-  if (!session || !isAdminRole(session.role)) redirect("/login?next=/admin/pricing");
-  if (!session.twoFaVerified) redirect("/admin/setup-2fa");
+  if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) redirect("/login?next=/admin/pricing");
+  if (!isTwoFaValid(session)) redirect("/admin/setup-2fa");
   const permissions = new Set(await getUserPermissions(session.userId));
   const canRules = permissions.has("pricing.rule.view") || permissions.has("rto.view");
   const extras = {
