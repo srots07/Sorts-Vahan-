@@ -85,6 +85,37 @@ export function findProtectedTarget(names, env = process.env) {
 }
 
 /**
+ * Throws unless DATABASE_URL (and DIRECT_URL, when set) point at exactly `expectedEndpoint` and nothing protected.
+ * For scripts that may only ever touch one known database (e.g. the dev-branch anonymiser).
+ * @param {string} script
+ * @param {string | undefined} expectedEndpoint Neon endpoint id (or host) the script is allowed to touch
+ * @param {Env} [env]
+ * @returns {{ url: string, host: string, endpoint: string, database: string, local: boolean }} the target to connect to
+ */
+export function assertExactTarget(script, expectedEndpoint, env = process.env) {
+  const fail = (why) => {
+    throw new Error(`${script} refused: ${why}.`);
+  };
+  const expected = (expectedEndpoint ?? "").trim().toLowerCase();
+  if (env.NODE_ENV === "production") fail("NODE_ENV is production");
+  if (!expected) fail("the allowed endpoint is not configured");
+  if (list(env.PROTECTED_DATABASE_ENDPOINTS).includes(expected)) fail(`the allowed endpoint ${expected} is listed in PROTECTED_DATABASE_ENDPOINTS`);
+  if (!env.DATABASE_URL) fail("DATABASE_URL is not set");
+
+  for (const name of ["DATABASE_URL", "DIRECT_URL"]) {
+    const url = env[name];
+    if (!url) continue;
+    const t = describeTarget(url);
+    if (!t) fail(`${name} could not be parsed`);
+    const reason = protectedReason(url, env);
+    if (reason) fail(`${name}: ${reason}`);
+    if (t.endpoint !== expected && t.host !== expected) fail(`${name} points at ${t.endpoint}/${t.database}, not ${expected}`);
+  }
+  const url = env.DIRECT_URL || env.DATABASE_URL;
+  return { url, ...describeTarget(url) };
+}
+
+/**
  * Throws unless every URL Prisma could use is a safe place to wipe and seed.
  * Loads .env first (without overriding variables already set) so it checks exactly what Prisma will use.
  * @param {string} script

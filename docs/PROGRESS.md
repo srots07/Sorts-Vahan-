@@ -114,5 +114,13 @@
 - Neon branch `dev` created from production: 9 migrations applied, no schema diff, has the `USER` role. Its URLs are in the git-ignored `.env.dev`. Local `.env` must point at `dev`, never at production (`.env.example`, `docs/DATABASE.md`, README).
 - `PROTECTED_DATABASE_ENDPOINTS` (the production endpoint) is set in local `.env`. `npm run ci` now refuses `migrate deploy` (and so build + e2e) against a protected endpoint.
 
+## 2026-12-01 (later) — dev branch hardening
+
+- `public/brand-logos/` restored (76 files had been deleted in the working tree; never committed).
+- Local `.env` now points at `dev`. The production URLs are in the git-ignored `.env.production.local`, commented out, because Next.js loads that file for `next build` / `next start`. Checked with `@next/env`: `next dev` and `next build`/`next start` both resolve to `dev`, and so does the Prisma CLI.
+- `npm run db:anonymize-dev` (`scripts/db/anonymize-dev.mjs`) runs only against exactly `DEV_DATABASE_ENDPOINT` and never a protected endpoint. Run on `dev`: 1 customer anonymised (password removed), 35 `login_history` and 33 `admin_sessions` rows deleted. Production checked unchanged.
+- Dev-only role `sv_dev`, created with SQL on `dev` (`scripts/db/dev-role.sql`). It owns all 60 tables and 24 enums there, and is used in `.env`. Its login is refused by production. `GRANT neondb_owner TO sv_dev` isn't possible on Postgres 16+ / Neon, hence the ownership transfer.
+- The repository is public: the Neon project, endpoint and branch ids were replaced with placeholders in the docs. That change was folded into the unpushed commit, so the ids never reached GitHub.
+
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.

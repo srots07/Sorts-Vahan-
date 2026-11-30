@@ -22,12 +22,56 @@ The repository is public, so the real project and endpoint ids are kept out of i
 
 The source of truth for the structure is `prisma/schema.prisma`. `prisma/migrations/` holds the SQL that builds it, in order.
 
-**Local `.env` must point at `dev`, never at `production`.** Every Prisma command and script you run on your laptop (`migrate deploy`, `npm run ci`, e2e suites, import scripts) acts on whatever `.env` points at. Also keep `PROTECTED_DATABASE_ENDPOINTS=<production-endpoint-id>` in every local `.env`: the seed, the drift check and `npm run ci` then refuse production even if a production URL slips into `.env`.
+**Local `.env` must point at `dev`, never at `production`.** Every Prisma command and script you run on your laptop (`migrate deploy`, `npm run ci`, e2e suites, import scripts) acts on whatever `.env` points at. Also keep these in every local `.env`:
 
-`dev` is a full copy of production, **including customer personal data**: keep its credentials private. Neon branches share roles, so its password is the production password. To refresh it from production (this discards everything done on `dev`):
+- `PROTECTED_DATABASE_ENDPOINTS=<production-endpoint-id>`: the seed, the drift check, the anonymiser and `npm run ci` then refuse production, even if a production URL slips into `.env`;
+- `DEV_DATABASE_ENDPOINT=<dev-endpoint-id>`: the only database `npm run db:anonymize-dev` will touch.
+
+### Credentials
+
+| File (all git-ignored) | Holds |
+|---|---|
+| `.env` | `dev` URLs for the dev-only role `sv_dev` |
+| `.env.dev` | the same `dev` URLs, for reference |
+| `.env.production.local` | the production URLs, **commented out** |
+
+`sv_dev` was created with SQL on the `dev` branch (`scripts/db/dev-role.sql`) and owns every object in `public` there, so it can run the app, seeds and migrations. It does not exist on production, so its password can't open the production database. On `dev`, `neondb_owner` still has the production password: don't use it for daily work.
+
+The production URLs in `.env.production.local` are commented out on purpose. Next.js loads that file automatically for `next build` and `next start`, so active values would point a local production-mode server at production. For a deliberate production task, set them in that one shell only, e.g. in PowerShell:
+
+```
+$env:DIRECT_URL = "<production direct URL>"; $env:DATABASE_URL = "<production pooled URL>"; npm run db:deploy
+```
+
+### Keeping `dev` safe and fresh
+
+`dev` started as a full copy of production, including customer personal data. Anonymise it after every refresh:
+
+```
+npm run db:anonymize-dev -- --dry-run   # counts only
+npm run db:anonymize-dev                # anonymise (one transaction; prints counts before and after)
+```
+
+It refuses unless `DATABASE_URL` and `DIRECT_URL` both point at exactly `DEV_DATABASE_ENDPOINT`, and never at a protected endpoint. It changes:
+
+- customers (`USER`, `DEALER`): fake name, email (`user_<id>@example.test`) and phone; password hash, TOTP secret and recovery codes cleared. Staff accounts are kept;
+- leads, contact messages and launch alerts: fake name, email and phone;
+- deleted: `login_history`, `admin_sessions`, `email_otp_tokens`, `OtpChallenge`, `consent_logs`, `privacy_requests`, `rate_limits`.
+
+Free text (contact message bodies, review text, lead notes) and avatars, saved searches and preferred locations are not changed.
+
+To refresh `dev` from production (this discards everything done on `dev`):
 
 ```
 neon branches reset dev --parent --project-id <project-id>
+```
+
+Then recreate `sv_dev` (the reset brings back production's roles and owners) and anonymise:
+
+```
+psql -1 -v ON_ERROR_STOP=1 -v password=<new random password> -f scripts/db/dev-role.sql "<dev neondb_owner direct URL>"
+# put the new password in .env, then:
+npm run db:anonymize-dev
 ```
 
 ## Rules
