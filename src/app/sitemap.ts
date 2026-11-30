@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getActiveBrands, getCatalogModels, getPublishedArticles } from "@/lib/catalog";
+import { getActiveBrands, getCatalogModels, getLiveArticles } from "@/lib/catalog";
 import { getModelUrl } from "@/lib/utils";
 import { env } from "@/lib/env";
 
@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [models, brands, articles] = await Promise.all([
     getCatalogModels(),
     getActiveBrands(),
-    getPublishedArticles(),
+    getLiveArticles(), // scheduled stories join the sitemap once they go live
   ]);
 
   const staticRoutes = [
@@ -24,15 +24,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/compare",
     "/news",
     "/offers",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
   }));
 
-  const brandRoutes = brands.map((b) => ({
-    url: `${baseUrl}/${b.slug}-${b.type === "BIKE" ? "bikes" : "cars"}`,
-    lastModified: new Date(b.updatedAtMs),
-  }));
+  // Only brands with at least one public model (empty brand pages are thin content), both segments for BOTH brands.
+  const liveBrandTypes = new Set(models.map((m) => `${m.brand.slug}:${m.type}`));
+  const brandRoutes = brands.flatMap((b) =>
+    (["CAR", "BIKE"] as const)
+      .filter((t) => (b.type === "BOTH" || b.type === t) && liveBrandTypes.has(`${b.slug}:${t}`))
+      .map((t) => ({ url: `${baseUrl}/${b.slug}-${t === "BIKE" ? "bikes" : "cars"}`, lastModified: new Date(b.updatedAtMs) })),
+  );
 
   const modelRoutes = models.map((m) => ({
     url: `${baseUrl}${getModelUrl(m.type, m.brand.slug, m.slug)}`,

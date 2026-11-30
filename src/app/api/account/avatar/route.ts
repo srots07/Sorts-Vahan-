@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { env } from "@/lib/env";
 import { validateAvatarFile } from "@/lib/customer-account";
+import { detectMediaType } from "@/lib/media-sniff";
 
 export async function POST(req: NextRequest) {
   const session = await getSession();
@@ -28,17 +29,21 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : file.type === "image/avif" ? "avif" : "jpg";
-  const objectPath = `avatars/${session.userId}-${Date.now()}.${ext}`;
+  // Decide the type from the file's bytes (the browser's claim can be faked); photos only, no SVG.
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const detected = detectMediaType(buffer);
+  if (!detected || detected.kind !== "image" || detected.mime === "image/svg+xml") {
+    return NextResponse.json({ error: "Please upload a JPG, PNG, WebP or AVIF photo." }, { status: 400 });
+  }
+  const objectPath = `avatars/${session.userId}-${Date.now()}${detected.ext}`;
   const bucket = env.SUPABASE_STORAGE_BUCKET || "avatars";
   const uploadUrl = `${env.SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/${bucket}/${objectPath}`;
 
-  const buffer = Buffer.from(await file.arrayBuffer());
   const uploadRes = await fetch(uploadUrl, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-      "Content-Type": file.type,
+      "Content-Type": detected.mime,
       "x-upsert": "true",
     },
     body: buffer,

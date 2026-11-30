@@ -67,3 +67,11 @@ export function formatCount(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
   return String(n);
 }
+
+/**
+ * JSON for a <script type="application/ld+json"> tag. JSON.stringify leaves "<" alone, so text like
+ * "</script><script>…" in an article title or FAQ would end the tag and run as code; escape it.
+ */
+export function jsonLdString(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}

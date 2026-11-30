@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { SmartImage } from "@/components/SmartImage";
+import { safeHref } from "@/lib/validation";
 
 /** Trending-row sponsored pill (Ad placement HOME_RAIL). Neutral "Ad" badge; impressions/clicks tracked. */
 export function SponsoredPill({
@@ -33,7 +34,7 @@ export function SponsoredPill({
   return (
     <a
       ref={ref}
-      href={ad.link}
+      href={safeHref(ad.link) ?? "#"}
       target="_blank"
       rel="sponsored noopener noreferrer"
       onClick={() =>

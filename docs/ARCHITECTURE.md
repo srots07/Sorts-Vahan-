@@ -114,6 +114,18 @@ npm run seed:pricing      # RTO demo seeds, sample rules, TCS, ex-showroom rows 
 
 Monthly refresh: `POST /api/v1/jobs/pincode-refresh` with `Authorization: Bearer $JOB_SECRET`. Call it from Inngest, Vercel Cron or any scheduler.
 
+Daily DPDP job: `POST /api/v1/jobs/privacy-deletions` (same header) erases customer accounts whose 30-day deletion grace period has ended (`src/lib/privacy.ts`).
+
+Hourly launch-alert job: `POST /api/v1/jobs/launch-alerts` (same header) emails "notify me" subscribers once their model is LAUNCHED (`src/lib/launch-alerts.ts`, sent once per alert via `LaunchAlert.notifiedAt`).
+
+**Email** (`src/lib/mailer.ts`): Resend when `RESEND_API_KEY` is set, otherwise printed to the server console (and reported as not delivered). Used for leads (dealer + customer confirmation; a lead becomes `SENT` only after the dealer email is delivered), launch alerts, and a copy of Contact / Advertise messages to `SUPPORT_EMAIL`.
+
+**Contact & inbox:** `/contact` and `/advertise` post to `/api/contact` → `contact_messages` → Admin → Inbox (`/api/admin/inbox`; advertising → `ads.manage`, dealer enquiries → `dealers.manage`, the rest → `customers.view`).
+
+**Uploads:** `/api/admin/upload` decides the file type from the bytes (`src/lib/media-sniff.ts`), rejects unsafe SVGs, and stores in Supabase Storage (dev fallback: `public/uploads/`, served with a sandboxing CSP). **Links** typed by staff are checked with `httpUrl` / `imageRef` / `linkRef` / `videoRef` (`src/lib/validation.ts`) and rendered through `safeHref`. Security headers, `robots.txt` and per-IP rate limits (`rateLimit` in `src/modules/pricing/server/http.ts`) cover the public APIs.
+
+**Admin access:** every `/api/admin/*` handler calls `requirePermission(key)` / `requireStaffSession()` from `src/lib/rbac.ts` (RBAC role assignments only; `User.role` is display-only) and returns errors through `errorResponse()` (`src/lib/http-error.ts`). The permission per area is listed in `docs/PROGRESS.md` (2026-11-30).
+
 **APIs:** `/api/v1/locations/{states,cities,pincodes/:pin,rtos,nearest,select}`, `/api/v1/pricing/{on-road/calculate,variants/:id/ex-showroom,offers,history,rules}`, `/api/v1/insurance/quote`. Admin: `/api/admin/pricing/{rules,rtos,import,dealer-confirmed}`.
 
 **Tests:** `npm test` runs the engine unit tests and the golden tests (`tests/fixtures/pricing`: Kadapa AP04, Hyderabad TG09, Bengaluru KA01, Mumbai MH01). Add admin-verified dealer quotes to `dealer-quotes.json` to pin the engine to real quotations.

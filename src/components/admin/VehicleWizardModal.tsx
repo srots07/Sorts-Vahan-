@@ -98,6 +98,8 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   // Step 3: Variants
   const [variants, setVariants] = useState([
     {
+      /** Existing variant id when editing; the API updates that variant instead of replacing it. */
+      id: undefined as string | undefined,
       name: "Smart",
       code: "SM-MT",
       trimRank: 1,
@@ -205,7 +207,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
         },
       ]);
       setVariants((prev) => [
-        { ...prev[0], name: "Standard", code: "STD", fuel: "Petrol", transmission: "Manual", drivetrain: "Chain Drive", exShowroomPrice: 195000 },
+        { ...prev[0], id: undefined, name: "Standard", code: "STD", fuel: "Petrol", transmission: "Manual", drivetrain: "Chain Drive", exShowroomPrice: 195000 },
       ]);
       setDims((d) => ({ ...d, lengthMm: 2145, widthMm: 785, heightMm: 1090, wheelbaseMm: 1390, groundClearanceMm: 170, kerbWeightKg: 195, seatHeightMm: 805, fuelTankLitres: 13, bootLitres: 0 }));
       setChassis((c) => ({ ...c, frontSuspension: "41mm Telescopic Forks", rearSuspension: "Twin Tube Emulsion Shock", frontBrake: "300mm Disc", rearBrake: "270mm Disc", absType: "DUAL", wheelType: "SPOKE", wheelSizeInch: 19 }));
@@ -256,15 +258,24 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
           if (m.safetyRating) setSafetyRating(m.safetyRating);
           if (m.powertrains?.length) setPowertrains(m.powertrains);
           if (m.variants?.length) {
+            // Point each variant back at its own powertrain/transmission (by transmission id), not always the first.
+            const ptList = (m.powertrains ?? []) as Array<{ transmissions?: Array<{ id: string }> }>;
+            const locate = (trId: unknown) => {
+              for (let p = 0; p < ptList.length; p++) {
+                const t = (ptList[p].transmissions ?? []).findIndex((x) => x.id === trId);
+                if (t !== -1) return { powertrainIdx: p, transmissionIdx: t };
+              }
+              return { powertrainIdx: 0, transmissionIdx: 0 };
+            };
             setVariants(
               m.variants.map((v: Record<string, unknown>, idx: number) => ({
+                id: String(v.id),
                 name: String(v.name),
                 code: (v.code as string) || "",
                 trimRank: Number(v.trimRank || idx + 1),
                 fuel: String(v.fuel),
                 transmission: String(v.transmission),
-                powertrainIdx: 0,
-                transmissionIdx: 0,
+                ...locate(v.transmissionId),
                 drivetrain: (v.drivetrain as string) || "FWD",
                 availability: (v.availability as string) || "In Stock",
                 description: (v.description as string) || "",
@@ -605,7 +616,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
                   onClick={() =>
                     setVariants((v) => [
                       ...v,
-                      { ...v[v.length - 1], name: `Trim ${v.length + 1}`, trimRank: v.length + 1, isBase: false, isTop: true, exShowroomPrice: v[v.length - 1].exShowroomPrice + 100000 },
+                      { ...v[v.length - 1], id: undefined, name: `Trim ${v.length + 1}`, trimRank: v.length + 1, isBase: false, isTop: true, exShowroomPrice: v[v.length - 1].exShowroomPrice + 100000 },
                     ])
                   }
                   className="inline-flex items-center gap-1 rounded-lg bg-cobalt text-white px-3 py-2 font-bold"
@@ -644,7 +655,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
                           <input type="number" value={v.exShowroomPrice} onChange={(e) => setVariants((prev) => prev.map((x, i) => (i === idx ? { ...x, exShowroomPrice: Number(e.target.value) } : x)))} className="w-28 h-8 px-2 rounded bg-surface-2 border border-border" />
                         </td>
                         <td className="py-2 text-right space-x-2">
-                          <button type="button" onClick={() => setVariants((prev) => [...prev, { ...v, name: `${v.name} Copy`, trimRank: prev.length + 1 }])} title="Duplicate" className="text-cobalt"><Copy className="w-3.5 h-3.5 inline" /></button>
+                          <button type="button" onClick={() => setVariants((prev) => [...prev, { ...v, id: undefined, name: `${v.name} Copy`, trimRank: prev.length + 1 }])} title="Duplicate" className="text-cobalt"><Copy className="w-3.5 h-3.5 inline" /></button>
                           {variants.length > 1 && (
                             <button type="button" onClick={() => setVariants((prev) => prev.filter((_, i) => i !== idx))} title="Delete" className="text-danger"><Trash2 className="w-3.5 h-3.5 inline" /></button>
                           )}
@@ -818,8 +829,8 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
                     className="h-9 px-2 rounded bg-surface-2 border border-border"
                   >
                     <option value="">Any colour (general)</option>
-                    {colours.filter((c) => c.name.trim()).map((c) => (
-                      <option key={c.name} value={c.name}>
+                    {colours.filter((c) => c.name.trim()).map((c, i) => (
+                      <option key={`${c.name}-${i}`} value={c.name}>
                         {c.name} only
                       </option>
                     ))}

@@ -1,7 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { getSession } from "@/lib/auth";
 import { readOtpToken, isOtpConfigured } from "@/lib/otp";
+import { rateLimit } from "@/modules/pricing/server/http";
+import { emailLayout, escapeHtml, sendEmail } from "@/lib/mailer";
 
 const LeadSchema = z.object({
   kind: z.enum(["OFFER", "TEST_DRIVE", "ONROAD", "LOAN"]),
@@ -17,6 +20,10 @@ const LeadSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // Leads go to real dealers: stop floods even when SMS OTP isn't configured.
+  const limited = await rateLimit(req, "lead", 6, 600);
+  if (limited) return limited;
+
   const body = await req.json().catch(() => null);
   const parsed = LeadSchema.safeParse(body);
   if (!parsed.success) {
@@ -32,17 +39,33 @@ export async function POST(req: NextRequest) {
     otpVerified = true;
   }
 
-  const model = await prisma.model.findUnique({ where: { id: parsed.data.modelId } });
+  const [model, city, variant] = await Promise.all([
+    prisma.model.findFirst({
+      where: { id: parsed.data.modelId, deletedAt: null, status: { not: "DRAFT" } },
+      include: { brand: { select: { name: true } } },
+    }),
+    prisma.city.findUnique({ where: { id: parsed.data.cityId }, select: { id: true, name: true } }),
+    parsed.data.variantId ? prisma.variant.findUnique({ where: { id: parsed.data.variantId }, select: { modelId: true, name: true } }) : null,
+  ]);
   if (!model) {
     return NextResponse.json({ error: "Model not found" }, { status: 404 });
+  }
+  if (!city) {
+    return NextResponse.json({ error: "Please choose your city again." }, { status: 400 });
+  }
+  if (parsed.data.variantId && variant?.modelId !== model.id) {
+    return NextResponse.json({ error: "That variant doesn't belong to this model." }, { status: 400 });
   }
 
   const dealer = await prisma.dealer.findFirst({
     where: { brandId: model.brandId, cityId: parsed.data.cityId },
   });
 
+  const session = await getSession();
+
   const lead = await prisma.lead.create({
     data: {
+      userId: session?.userId ?? null,
       kind: parsed.data.kind,
       modelId: parsed.data.modelId,
       variantId: parsed.data.variantId,
@@ -52,10 +75,43 @@ export async function POST(req: NextRequest) {
       email: parsed.data.email,
       consent: parsed.data.consent,
       dealerId: dealer?.id,
-      status: dealer ? "SENT" : "NEW",
+      // NEW until the dealer has actually been emailed (see below); then SENT.
+      status: "NEW",
       source: parsed.data.source || "web",
       otpVerified,
     },
+  });
+
+  // After the response: email the dealer the lead and send the customer a confirmation.
+  const vehicle = `${model.brand.name} ${model.name}${variant?.name ? ` ${variant.name}` : ""}`;
+  const kindLabel = { OFFER: "Best offer", TEST_DRIVE: "Test drive", ONROAD: "On-road price", LOAN: "Car/bike loan" }[parsed.data.kind];
+  const d = parsed.data;
+  after(async () => {
+    if (dealer?.email) {
+      const sent = await sendEmail({
+        to: dealer.email,
+        subject: `New ${kindLabel} enquiry: ${vehicle} (${city.name})`,
+        replyTo: d.email,
+        html: emailLayout(
+          `New ${kindLabel.toLowerCase()} enquiry`,
+          `<p><strong>${escapeHtml(vehicle)}</strong> · ${escapeHtml(city.name)}</p>
+           <p>Customer: <strong>${escapeHtml(d.name)}</strong><br/>Phone: ${escapeHtml(d.phone)}${otpVerified ? " (verified by OTP)" : ""}${d.email ? `<br/>Email: ${escapeHtml(d.email)}` : ""}</p>
+           <p>Please contact the customer within 24 hours.</p>`,
+        ),
+      });
+      if (sent.delivered) await prisma.lead.update({ where: { id: lead.id }, data: { status: "SENT" } }).catch(() => {});
+    }
+    if (d.email) {
+      await sendEmail({
+        to: d.email,
+        subject: `We received your ${kindLabel.toLowerCase()} request for the ${vehicle}`,
+        html: emailLayout(
+          "Thanks — your request is in",
+          `<p>Hi ${escapeHtml(d.name)}, we received your ${escapeHtml(kindLabel.toLowerCase())} request for the <strong>${escapeHtml(vehicle)}</strong> in ${escapeHtml(city.name)}.</p>
+           <p>${dealer ? `${escapeHtml(dealer.name)} will contact you shortly on ${escapeHtml(d.phone)}.` : "We'll connect you with a dealer in your city shortly."}</p>`,
+        ),
+      });
+    }
   });
 
   return NextResponse.json({ ok: true, id: lead.id, dealerAssigned: dealer?.name ?? null });

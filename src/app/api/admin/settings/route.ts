@@ -2,16 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
+import { requirePermission } from "@/lib/rbac";
+import { errorResponse } from "@/lib/http-error";
 import { SETTING_SCHEMAS, SETTINGS_TAG, type SettingKey } from "@/lib/settings";
 
 /** PUT { key, value } — validated against the setting's schema, audit-logged. */
 export async function PUT(req: NextRequest) {
   let session;
   try {
-    session = await requireRole(["SUPER_ADMIN", "ADMIN"]);
-  } catch {
-    return NextResponse.json({ error: "Only admins can change site settings." }, { status: 403 });
+    session = await requirePermission("settings.manage");
+  } catch (err) {
+    return errorResponse(err);
   }
 
   const body = (await req.json().catch(() => null)) as { key?: string; value?: unknown } | null;

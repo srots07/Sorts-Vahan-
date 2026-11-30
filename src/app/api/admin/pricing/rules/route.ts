@@ -2,13 +2,14 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { RuleInputSchema } from "@/modules/pricing/rules/schema";
-import { PRICING_VERIFIERS, audit, bustPricing, pricingSession } from "@/modules/pricing/server/admin";
+import { audit, bustPricing, pricingGuard } from "@/modules/pricing/server/admin";
 import { json, zodError } from "@/modules/pricing/server/http";
 
 /** POST — create a DRAFT rule. Rules are versioned: active rules are never edited in place. */
 export async function POST(req: NextRequest) {
-  const s = await pricingSession();
-  if (!s) return json({ error: "Not allowed" }, 403);
+  const g = await pricingGuard("pricing.rule.edit");
+  if (!g.ok) return g.res;
+  const s = g.session;
   const parsed = RuleInputSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
   const r = parsed.data;
@@ -29,8 +30,9 @@ const Patch = z.discriminatedUnion("action", [
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.map((y) => y.toUpperCase()).includes(x.toUpperCase()));
 
 export async function PATCH(req: NextRequest) {
-  const s = await pricingSession();
-  if (!s) return json({ error: "Not allowed" }, 403);
+  const g = await pricingGuard("pricing.rule.edit");
+  if (!g.ok) return g.res;
+  const s = g.session;
   const parsed = Patch.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
   const body = parsed.data;
@@ -58,6 +60,10 @@ export async function PATCH(req: NextRequest) {
   }
 
   if (body.action === "retire") {
+    // Retiring a live rule changes prices on the site: same level as verifying.
+    if (rule.status === "ACTIVE" && !g.permissions.has("pricing.rule.approve")) {
+      return json({ error: 'Retiring an active rule needs the "pricing.rule.approve" permission' }, 403);
+    }
     const updated = await prisma.pricingRule.update({ where: { id: rule.id }, data: { status: "RETIRED", effectiveTo: rule.effectiveTo ?? new Date() } });
     await audit(s.userId, "PRICING_RULE_RETIRE", "PricingRule", rule.id);
     bustPricing();
@@ -65,7 +71,7 @@ export async function PATCH(req: NextRequest) {
   }
 
   // verify → ACTIVE (second person)
-  if (!PRICING_VERIFIERS.includes(s.role)) return json({ error: "Only admins can verify rules" }, 403);
+  if (!g.permissions.has("pricing.rule.approve")) return json({ error: 'Verifying needs the "pricing.rule.approve" permission' }, 403);
   if (rule.status !== "DRAFT") return json({ error: "Only DRAFT rules can be verified" }, 409);
   if (rule.createdBy && rule.createdBy === s.userId) return json({ error: "A second person must verify this rule (you created it)" }, 409);
 

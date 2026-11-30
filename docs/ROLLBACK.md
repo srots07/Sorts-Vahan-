@@ -9,6 +9,22 @@ npx prisma migrate resolve --rolled-back <migration_name>
 
 Roll back newest first. Take a Neon branch or snapshot of the database before any rollback.
 
+## 20261130150100_launch_alert_notified
+
+Drops the "launch email sent" timestamps (subscribers may be emailed again).
+
+```sql
+ALTER TABLE "LaunchAlert" DROP COLUMN IF EXISTS "notified_at";
+```
+
+## 20261130150000_contact_messages
+
+Deletes every Contact / Advertise form message. Export them first if they matter.
+
+```sql
+DROP TABLE IF EXISTS "contact_messages";
+```
+
 ## 20261128000002_hero_slides
 
 Deletes all hero slides and the colour links on gallery photos.

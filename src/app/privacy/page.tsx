@@ -1,11 +1,27 @@
-import { InfoPage } from "@/components/info/InfoPage";
+import type { Metadata } from "next";
+import { hasUnfilledLegalPlaceholders } from "@/config/legal";
+import { PRIVACY_DOC } from "@/content/legal/privacy";
+import { LegalPage } from "@/components/legal/LegalPage";
+import { env } from "@/lib/env";
+import { getSelectedLocale } from "@/lib/city";
 
-export const metadata = { title: "Privacy policy" };
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  description: "How Sorts Vahan collects, uses, shares and protects your personal data under India's DPDP Act.",
+  alternates: {
+    canonical: `${env.NEXT_PUBLIC_SITE_URL}/privacy`,
+  },
+};
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const locale = await getSelectedLocale();
+  const showPlaceholderBanner = process.env.NODE_ENV !== "production" && hasUnfilledLegalPlaceholders();
+
   return (
-    <InfoPage title="Privacy policy">
-      <p>Our privacy policy is being prepared and will be published on this page before launch.</p>
-    </InfoPage>
+    <LegalPage
+      doc={PRIVACY_DOC}
+      locale={locale}
+      showPlaceholderBanner={showPlaceholderBanner}
+    />
   );
 }

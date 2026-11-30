@@ -53,8 +53,19 @@ function Msg({ m }: { m: { ok: boolean; text: string } | null }) {
 
 /* ================================================================== */
 
+/** What the signed-in staff member may do here (from RBAC permissions); the APIs enforce the same rules. */
+export type PricingMe = {
+  id: string;
+  canVerify: boolean;
+  canViewRules?: boolean;
+  canEditRules?: boolean;
+  canViewRto?: boolean;
+  canEditRto?: boolean;
+  canConfirm?: boolean;
+};
+
 export function AdminPricingClient(props: {
-  me: { id: string; canVerify: boolean };
+  me: PricingMe;
   coverage: CoverageCell[];
   states: Array<{ code: string; name: string }>;
   districts: Array<{ id: string; name: string; stateCode: string }>;
@@ -63,7 +74,6 @@ export function AdminPricingClient(props: {
   variants: Array<{ id: string; label: string }>;
   confirmed: Array<{ id: string; variantId: string; rtoCode: string | null; total: number | null; at: string }>;
 }) {
-  const [tab, setTab] = useState<"coverage" | "rules" | "test" | "rtos" | "import" | "dealer">("coverage");
   const tabs = [
     ["coverage", "Coverage"],
     ["rules", "Rules"],
@@ -72,10 +82,21 @@ export function AdminPricingClient(props: {
     ["import", "XLSX import"],
     ["dealer", "Dealer-confirmed price"],
   ] as const;
+  const me = props.me;
+  const allowed: Record<(typeof tabs)[number][0], boolean> = {
+    coverage: me.canViewRules !== false,
+    rules: me.canViewRules !== false,
+    test: me.canViewRules !== false,
+    rtos: me.canViewRto !== false,
+    import: me.canEditRules !== false,
+    dealer: me.canConfirm !== false,
+  };
+  const visibleTabs = tabs.filter(([id]) => allowed[id]);
+  const [tab, setTab] = useState(visibleTabs[0]?.[0] ?? "coverage");
   return (
     <div className="space-y-5">
       <div role="tablist" className="flex flex-wrap gap-2">
-        {tabs.map(([id, label]) => (
+        {visibleTabs.map(([id, label]) => (
           <button
             key={id}
             role="tab"
@@ -90,7 +111,7 @@ export function AdminPricingClient(props: {
       {tab === "coverage" && <Coverage cells={props.coverage} />}
       {tab === "rules" && <Rules rules={props.rules} states={props.states} me={props.me} />}
       {tab === "test" && <TestCalculator variants={props.variants} states={props.states} rtos={props.rtos} />}
-      {tab === "rtos" && <Rtos rtos={props.rtos} states={props.states} districts={props.districts} />}
+      {tab === "rtos" && <Rtos rtos={props.rtos} states={props.states} districts={props.districts} canEdit={me.canEditRto !== false} />}
       {tab === "import" && <ImportXlsx />}
       {tab === "dealer" && <DealerConfirmed variants={props.variants} rtos={props.rtos} confirmed={props.confirmed} />}
     </div>
@@ -163,7 +184,7 @@ const EMPTY_RULE = {
   notificationNo: "",
 };
 
-function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: string; name: string }>; me: { id: string; canVerify: boolean } }) {
+function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: string; name: string }>; me: PricingMe }) {
   const router = useRouter();
   const [filterState, setFilterState] = useState("");
   const [filterStatus, setFilterStatus] = useState<"" | Rule["status"]>("");
@@ -277,7 +298,7 @@ function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: str
                 {r.verifiedAt ? ` · verified ${r.verifiedAt.slice(0, 10)}` : ""}
               </div>
               <div className="flex gap-2 pt-1">
-                {r.status === "DRAFT" && (
+                {r.status === "DRAFT" && me.canEditRules !== false && (
                   <button className="text-accent font-semibold" onClick={() => edit(r)}>
                     Edit
                   </button>
@@ -287,12 +308,12 @@ function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: str
                     Verify & activate
                   </button>
                 )}
-                {r.status === "ACTIVE" && (
+                {r.status === "ACTIVE" && me.canEditRules !== false && (
                   <button className="text-accent font-semibold" onClick={() => act(r.id, "supersede")}>
                     New version
                   </button>
                 )}
-                {r.status !== "RETIRED" && (
+                {r.status !== "RETIRED" && me.canEditRules !== false && (r.status !== "ACTIVE" || me.canVerify) && (
                   <button className="text-danger font-semibold" onClick={() => confirm("Retire this rule?") && act(r.id, "retire")}>
                     Retire
                   </button>
@@ -303,6 +324,7 @@ function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: str
         </ul>
       </section>
 
+      {me.canEditRules !== false && (
       <section className={box} aria-labelledby="rule-form">
         <h2 id="rule-form" className="font-display font-bold text-lg">{editingId ? "Edit draft" : "New rule (draft)"}</h2>
         <div className="grid grid-cols-2 gap-2 text-xs">
@@ -407,6 +429,7 @@ function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: str
 {"type":"exempt"}`}</pre>
         </details>
       </section>
+      )}
     </div>
   );
 }
@@ -524,7 +547,7 @@ function TestCalculator({ variants, states, rtos }: { variants: Array<{ id: stri
 
 /* ---------------- RTOs ---------------- */
 
-function Rtos({ rtos, states, districts }: { rtos: Rto[]; states: Array<{ code: string; name: string }>; districts: Array<{ id: string; name: string; stateCode: string }> }) {
+function Rtos({ rtos, states, districts, canEdit = true }: { rtos: Rto[]; states: Array<{ code: string; name: string }>; districts: Array<{ id: string; name: string; stateCode: string }>; canEdit?: boolean }) {
   const router = useRouter();
   const [stateCode, setStateCode] = useState("AP");
   const [form, setForm] = useState({ code: "", name: "", districtId: "", active: true });
@@ -574,6 +597,7 @@ function Rtos({ rtos, states, districts }: { rtos: Rto[]; states: Array<{ code: 
           ))}
         </ul>
       </section>
+      {canEdit && (
       <section className={box} aria-labelledby="rto-form">
         <h2 id="rto-form" className="font-display font-bold text-lg">Add / edit RTO</h2>
         <div className="grid grid-cols-2 gap-2 text-xs">
@@ -627,6 +651,7 @@ function Rtos({ rtos, states, districts }: { rtos: Rto[]; states: Array<{ code: 
         </div>
         <Msg m={msg} />
       </section>
+      )}
     </div>
   );
 }

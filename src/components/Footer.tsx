@@ -7,6 +7,7 @@ import { getSetting } from "@/lib/settings";
 import type { Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { FooterLanguageSwitch } from "./FooterLanguageSwitch";
+import { CookieSettingsButton } from "./shell/CookieSettingsButton";
 
 const COLUMNS = [
   {
@@ -101,6 +102,11 @@ export async function Footer({ locale }: { locale: Locale }) {
                   </Link>
                 </li>
               ))}
+              {col.title === "Legal" && (
+                <li>
+                  <CookieSettingsButton />
+                </li>
+              )}
             </ul>
           </nav>
         ))}

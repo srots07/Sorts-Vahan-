@@ -40,6 +40,8 @@ interface ProfileData {
     createdAt: string;
   }>;
   permissions: string[];
+  accessRequests?: Array<{ id: string; requestedRoleKey: string; reason: string; status: string; createdAt: string }>;
+  requestableRoles?: Array<{ key: string; name: string; description: string }>;
 }
 
 interface UsersData {
@@ -79,6 +81,28 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
   const [usersData, setUsersData] = useState<UsersData | null>(null);
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
+  const [disableCode, setDisableCode] = useState("");
+  const [reqRole, setReqRole] = useState("");
+  const [reqReason, setReqReason] = useState("");
+
+  /** PATCH /api/admin/users and report the outcome (errors used to be silently ignored). */
+  const patchUsers = async (payload: Record<string, unknown>, successMsg: string) => {
+    setErr("");
+    setMsg("");
+    const res = await fetch("/api/admin/users", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setErr(d.error || `Request failed (${res.status})`);
+      return false;
+    }
+    setMsg(successMsg);
+    await loadUsers();
+    return true;
+  };
 
   // Profile form
   const [name, setName] = useState("");
@@ -200,30 +224,14 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
   };
 
   const updateAdminUser = async (userId: string, patch: Record<string, unknown>) => {
-    const res = await fetch("/api/admin/users", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "updateUser", userId, ...patch }),
-    });
-    if (res.ok) {
-      setMsg("Updated admin account");
-      loadUsers();
-    }
+    await patchUsers({ action: "updateUser", userId, ...patch }, "Updated admin account");
   };
 
   const toggleRolePermission = async (roleId: string, permKey: string, currentKeys: string[]) => {
     const nextKeys = currentKeys.includes(permKey)
       ? currentKeys.filter((k) => k !== permKey)
       : [...currentKeys, permKey];
-    const res = await fetch("/api/admin/users", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "setRolePermissions", roleId, permissionKeys: nextKeys }),
-    });
-    if (res.ok) {
-      setMsg("Updated role permissions");
-      loadUsers();
-    }
+    await patchUsers({ action: "setRolePermissions", roleId, permissionKeys: nextKeys }, "Updated role permissions");
   };
 
   const activeRole = usersData?.roles.find((r) => r.id === selectedRoleId);
@@ -284,7 +292,41 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
               {profile.permissions.map((p) => (
                 <span key={p} className="rounded-md bg-surface-2 px-2.5 py-1 font-mono text-[11px]">{p}</span>
               ))}
+              {profile.permissions.length === 0 && <span className="text-muted">No permissions yet. Request a role below.</span>}
             </div>
+
+            {profile.requestableRoles && (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const r = await callProfile({ action: "requestAccess", roleKey: reqRole, reason: reqReason }, "Access request sent to the admins.");
+                  if (r) {
+                    setReqRole("");
+                    setReqReason("");
+                  }
+                }}
+                className="border-t border-border pt-3 space-y-2"
+              >
+                <div className="font-bold">Need more access?</div>
+                <select required value={reqRole} onChange={(e) => setReqRole(e.target.value)} className="w-full h-9 px-2 rounded-lg bg-surface-2 border border-border">
+                  <option value="">Choose a role…</option>
+                  {profile.requestableRoles.map((r) => (
+                    <option key={r.key} value={r.key}>{r.name} — {r.description}</option>
+                  ))}
+                </select>
+                <input required minLength={5} value={reqReason} onChange={(e) => setReqReason(e.target.value)} placeholder="Why do you need it?" className="w-full h-9 px-3 rounded-lg bg-surface-2 border border-border" />
+                <button type="submit" className="rounded-[10px] bg-cobalt text-white px-4 py-2 font-bold">Request access</button>
+                {profile.accessRequests && profile.accessRequests.length > 0 && (
+                  <ul className="text-muted space-y-0.5">
+                    {profile.accessRequests.map((ar) => (
+                      <li key={ar.id}>
+                        {ar.requestedRoleKey} — <strong>{ar.status}</strong> ({new Date(ar.createdAt).toLocaleDateString()})
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </form>
+            )}
           </div>
         </div>
       )}
@@ -316,9 +358,26 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
               <h3 className="font-display font-bold text-lg flex items-center gap-2"><Smartphone className="w-4 h-4 text-coral" /> Authenticator 2FA (TOTP)</h3>
               <p className="text-muted">Status: <strong className={profile.user.twoFaEnabled ? "text-success" : "text-warning"}>{profile.user.twoFaEnabled ? "Enabled" : "Not Enabled"}</strong></p>
               {profile.user.twoFaEnabled ? (
-                <button type="button" onClick={() => callProfile({ action: "disable2fa" }, "2FA disabled")} className="rounded-lg bg-danger/10 text-danger px-4 py-2 font-bold">
-                  Disable 2FA
-                </button>
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (!window.confirm("Move 2FA to a new authenticator? Your old app and recovery codes stop working, and you must scan a new QR code right away.")) return;
+                    const r = await callProfile({ action: "disable2fa", code: disableCode }, "Old authenticator removed. Set up the new one now.");
+                    if (r?.redirect) {
+                      router.push(r.redirect);
+                      router.refresh();
+                    }
+                  }}
+                  className="space-y-2"
+                >
+                  <p className="text-muted">To move to a new phone, confirm with a current code (or a recovery code).</p>
+                  <div className="flex gap-2">
+                    <input required value={disableCode} onChange={(e) => setDisableCode(e.target.value)} placeholder="Current 6-digit code" className="h-9 px-3 rounded bg-surface-2 border border-border" />
+                    <button type="submit" className="rounded-lg bg-danger/10 text-danger px-4 py-2 font-bold">
+                      Reset authenticator
+                    </button>
+                  </div>
+                </form>
               ) : (
                 <div className="space-y-3">
                   <button
@@ -533,8 +592,8 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
                   </div>
                   {ar.status === "PENDING" && (
                     <div className="flex gap-2">
-                      <button onClick={() => fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "reviewAccessRequest", requestId: ar.id, decision: "APPROVED" }) }).then(() => loadUsers())} className="text-success font-bold inline-flex items-center gap-1"><CheckCircle className="w-4 h-4" /> Approve</button>
-                      <button onClick={() => fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "reviewAccessRequest", requestId: ar.id, decision: "REJECTED" }) }).then(() => loadUsers())} className="text-danger font-bold inline-flex items-center gap-1"><XCircle className="w-4 h-4" /> Reject</button>
+                      <button type="button" onClick={() => patchUsers({ action: "reviewAccessRequest", requestId: ar.id, decision: "APPROVED" }, `Approved: ${ar.user.name} is now ${ar.requestedRoleKey}`)} className="text-success font-bold inline-flex items-center gap-1"><CheckCircle className="w-4 h-4" /> Approve</button>
+                      <button type="button" onClick={() => patchUsers({ action: "reviewAccessRequest", requestId: ar.id, decision: "REJECTED" }, "Request rejected")} className="text-danger font-bold inline-flex items-center gap-1"><XCircle className="w-4 h-4" /> Reject</button>
                     </div>
                   )}
                 </div>

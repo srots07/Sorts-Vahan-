@@ -1,69 +1,94 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { revalidateCatalog } from "@/lib/catalog";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
+import { requirePermission } from "@/lib/rbac";
+import { revalidateCatalog } from "@/lib/catalog";
+import { errorResponse } from "@/lib/http-error";
+import { imageRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 
 const BrandSchema = z.object({
   id: z.string().optional(),
-  name: z.string().min(2, "Brand name required"),
+  name: z.string().trim().min(2, "Brand name required"),
   type: z.enum(["CAR", "BIKE", "BOTH"]),
-  country: z.string().min(2).default("India"),
-  about: z.string().min(5).default("Automotive manufacturer."),
-  logo: z.string().optional(),
+  country: z.string().trim().min(2).default("India"),
+  about: z.string().trim().min(5).default("Automotive manufacturer."),
+  logo: z.string().trim().optional(),
 });
+
+const BrandUpdateSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().trim().min(2).optional(),
+  type: z.enum(["CAR", "BIKE", "BOTH"]).optional(),
+  country: z.string().trim().min(2).optional(),
+  about: z.string().trim().min(5).optional(),
+  logo: imageRef.optional(),
+});
+
+function refreshBrands() {
+  revalidateCatalog("brands", "models"); // brand name/logo appear on every model card
+  revalidatePath("/");
+  revalidatePath("/new-cars");
+  revalidatePath("/new-bikes");
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "DATA_ENTRY"]);
-    const body = await req.json();
-    const parsed = BrandSchema.safeParse(body);
+    const session = await requirePermission("vehicles.edit");
+    const parsed = BrandSchema.safeParse(await req.json());
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid brand" }, { status: 400 });
     }
     const d = parsed.data;
-    const slug = slugify(d.name);
+    if (d.logo && !imageRef.safeParse(d.logo).success) {
+      return NextResponse.json({ error: "Logo must be a path starting with / or a full https:// URL" }, { status: 400 });
+    }
     const logo =
-      d.logo && d.logo.trim()
-        ? d.logo.trim()
-        : `https://ui-avatars.com/api/?name=${encodeURIComponent(d.name)}&background=${d.type === "BIKE" ? "5A12D4" : "1B3FC4"}&color=fff&bold=true&size=128`;
+      d.logo ||
+      `https://ui-avatars.com/api/?name=${encodeURIComponent(d.name)}&background=${d.type === "BIKE" ? "5A12D4" : "1B3FC4"}&color=fff&bold=true&size=128`;
 
     const brand = await prisma.brand.create({
-      data: {
-        name: d.name.trim(),
-        slug,
-        type: d.type,
-        country: d.country.trim(),
-        about: d.about.trim(),
-        logo,
-      },
+      data: { name: d.name, slug: slugify(d.name), type: d.type, country: d.country, about: d.about, logo },
     });
 
     await prisma.auditLog.create({
-      data: {
-        userId: session.userId,
-        action: "CREATE",
-        entity: "Brand",
-        entityId: brand.id,
-        diff: { name: brand.name, type: brand.type },
-      },
+      data: { userId: session.userId, action: "CREATE", entity: "Brand", entityId: brand.id, diff: { name: brand.name, type: brand.type } },
     });
 
-    revalidateCatalog("brands", "models"); // a brand delete cascades to its models
-    revalidatePath("/");
-    revalidatePath("/new-cars");
-    revalidatePath("/new-bikes");
+    refreshBrands();
     return NextResponse.json({ ok: true, brand });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed to create brand" }, { status: 400 });
+    return errorResponse(err);
   }
 }
 
+/** Edit a brand's name, logo, country or description (the slug stays, so URLs don't break). */
+export async function PUT(req: NextRequest) {
+  try {
+    const session = await requirePermission("vehicles.edit");
+    const parsed = BrandUpdateSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid brand" }, { status: 400 });
+    }
+    const { id, ...data } = parsed.data;
+    const brand = await prisma.brand.update({ where: { id }, data });
+    await prisma.auditLog.create({
+      data: { userId: session.userId, action: "UPDATE", entity: "Brand", entityId: id, diff: data },
+    });
+    refreshBrands();
+    revalidatePath(`/${brand.slug}-cars`);
+    revalidatePath(`/${brand.slug}-bikes`);
+    return NextResponse.json({ ok: true, brand });
+  } catch (err) {
+    return errorResponse(err);
+  }
+}
+
+/** Deleting a brand removes all its models from the site, so it needs the publish permission. */
 export async function DELETE(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN"]);
+    const session = await requirePermission("vehicles.publish");
     const id = req.nextUrl.searchParams.get("id");
     if (!id) return NextResponse.json({ error: "Brand id required" }, { status: 400 });
 
@@ -72,13 +97,9 @@ export async function DELETE(req: NextRequest) {
       data: { userId: session.userId, action: "DELETE", entity: "Brand", entityId: id },
     });
 
-    revalidateCatalog("brands", "models"); // a brand delete cascades to its models
-    revalidatePath("/");
-    revalidatePath("/new-cars");
-    revalidatePath("/new-bikes");
+    refreshBrands();
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed to delete brand" }, { status: 400 });
+    return errorResponse(err);
   }
 }
-

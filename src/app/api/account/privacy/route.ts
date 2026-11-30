@@ -62,10 +62,16 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Account not found" }, { status: 404 });
   }
 
-  const leads = await prisma.lead.findMany({
-    where: { userId: session.userId },
-    select: { id: true, modelId: true, variantId: true, cityId: true, status: true, createdAt: true },
-  });
+  const [leads, contactMessages] = await Promise.all([
+    prisma.lead.findMany({
+      where: { userId: session.userId },
+      select: { id: true, kind: true, modelId: true, variantId: true, cityId: true, name: true, phone: true, email: true, status: true, createdAt: true },
+    }),
+    prisma.contactMessage.findMany({
+      where: { OR: [{ userId: session.userId }, { email: user.email }] },
+      select: { id: true, topic: true, name: true, email: true, phone: true, company: true, message: true, status: true, createdAt: true },
+    }),
+  ]);
 
   const download = req.nextUrl.searchParams.get("download") === "1";
   const payload = {
@@ -75,6 +81,7 @@ export async function GET(req: NextRequest) {
       ...user,
       notificationPrefs: normalizeNotificationPrefs(user.notificationPrefs),
       leads,
+      contactMessages,
       priceSnapshots: priceSnapshots.map((s) => ({
         ...s,
         totalPaise: s.totalPaise?.toString() ?? null,

@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole, hashPassword, verifyPassword, signSession, SESSION_COOKIE } from "@/lib/auth";
+import { getSession, isAdminRole, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { encryptSecret, decryptSecret, generateRecoveryCodes, hashRecoveryCode } from "@/lib/crypto";
-import { getUserPermissions } from "@/lib/rbac";
+import { getUserPermissions, ROLE_PERMISSION_DEFAULTS } from "@/lib/rbac";
 import { recordAudit } from "@/lib/audit";
+import { buildTotp, checkSecondFactor } from "@/lib/totp";
 
 export async function GET() {
   const session = await getSession();
@@ -16,7 +17,7 @@ export async function GET() {
     return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
   }
 
-  const [user, sessions, loginHistory, permissions] = await Promise.all([
+  const [user, sessions, loginHistory, permissions, accessRequests] = await Promise.all([
     prisma.user.findUnique({
       where: { id: session.userId },
       select: {
@@ -49,6 +50,12 @@ export async function GET() {
       take: 25,
     }),
     getUserPermissions(session.userId),
+    prisma.accessRequest.findMany({
+      where: { userId: session.userId },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: { id: true, requestedRoleKey: true, reason: true, status: true, createdAt: true },
+    }),
   ]);
 
   return NextResponse.json({
@@ -57,6 +64,10 @@ export async function GET() {
     sessions,
     loginHistory,
     permissions,
+    accessRequests,
+    requestableRoles: Object.entries(ROLE_PERMISSION_DEFAULTS)
+      .filter(([key]) => key !== "SUPER_ADMIN")
+      .map(([key, def]) => ({ key, name: def.name, description: def.description })),
   });
 }
 
@@ -111,21 +122,30 @@ export async function PATCH(req: NextRequest) {
   }
 
   if (action === "setup2fa") {
-    const secret = new OTPAuth.Secret({ size: 20 });
-    const totp = new OTPAuth.TOTP({
-      issuer: "Sorts Vahan",
-      label: session.email,
-      algorithm: "SHA1",
-      digits: 6,
-      period: 30,
-      secret,
-    });
-    const uri = totp.toString();
-    const qrDataUrl = await QRCode.toDataURL(uri);
-    await prisma.user.update({
+    const existing = await prisma.user.findUnique({
       where: { id: session.userId },
-      data: { totpSecretEncrypted: encryptSecret(secret.base32), twoFaEnabled: false },
+      select: { totpSecretEncrypted: true, twoFaEnabled: true },
     });
+    // Never replace a working authenticator from here: that would let anyone holding a not-yet-2FA session
+    // (e.g. a stolen password) swap in their own app. Changing it goes through "disable2fa" (needs a current code)
+    // or a Super Admin reset.
+    if (existing?.twoFaEnabled) {
+      return NextResponse.json(
+        { error: "Two-factor authentication is already enabled. Sign in with your authenticator code, or ask a Super Admin to reset it." },
+        { status: 409 },
+      );
+    }
+    let secret: OTPAuth.Secret;
+    if (existing?.totpSecretEncrypted && !body.regenerate) {
+      secret = OTPAuth.Secret.fromBase32(decryptSecret(existing.totpSecretEncrypted));
+    } else {
+      secret = new OTPAuth.Secret({ size: 20 });
+      await prisma.user.update({
+        where: { id: session.userId },
+        data: { totpSecretEncrypted: encryptSecret(secret.base32), twoFaEnabled: false },
+      });
+    }
+    const qrDataUrl = await QRCode.toDataURL(buildTotp(session.email, secret).toString());
     return NextResponse.json({ ok: true, qrDataUrl, manualKey: secret.base32 });
   }
 
@@ -135,15 +155,11 @@ export async function PATCH(req: NextRequest) {
     if (!user?.totpSecretEncrypted) {
       return NextResponse.json({ error: "2FA setup not initiated" }, { status: 400 });
     }
-    const totp = new OTPAuth.TOTP({
-      issuer: "Sorts Vahan",
-      label: user.email,
-      algorithm: "SHA1",
-      digits: 6,
-      period: 30,
-      secret: OTPAuth.Secret.fromBase32(decryptSecret(user.totpSecretEncrypted)),
-    });
-    if (totp.validate({ token: code, window: 1 }) === null) {
+    if (user.twoFaEnabled) {
+      return NextResponse.json({ error: "Two-factor authentication is already enabled." }, { status: 409 });
+    }
+    const totp = buildTotp(user.email, decryptSecret(user.totpSecretEncrypted));
+    if (totp.validate({ token: code, window: 2 }) === null) {
       return NextResponse.json({ error: "Invalid 6-digit code" }, { status: 400 });
     }
     const recoveryCodes = generateRecoveryCodes(10);
@@ -159,18 +175,47 @@ export async function PATCH(req: NextRequest) {
       twoFaVerified: true,
     });
     const res = NextResponse.json({ ok: true, recoveryCodes });
-    res.cookies.set(SESSION_COOKIE, newToken, {
-      httpOnly: true,
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7,
-      sameSite: "lax",
-    });
+    res.cookies.set(SESSION_COOKIE, newToken, sessionCookieOptions());
     return res;
   }
 
   if (action === "disable2fa") {
-    await prisma.user.update({ where: { id: session.userId }, data: { twoFaEnabled: false, totpSecretEncrypted: null } });
+    // 2FA is mandatory for staff, so "disable" means "move to a new authenticator": it needs a current code
+    // (or recovery code), wipes the old secret + recovery codes, and sends this session back to setup.
+    const user = await prisma.user.findUnique({ where: { id: session.userId } });
+    if (!user) return NextResponse.json({ error: "Account not found" }, { status: 404 });
+    if (!checkSecondFactor(user, String(body.code || "")).ok) {
+      return NextResponse.json({ error: "Enter a current 6-digit authenticator code (or a recovery code) to reset 2FA." }, { status: 400 });
+    }
+    await prisma.user.update({
+      where: { id: session.userId },
+      data: { twoFaEnabled: false, totpSecretEncrypted: null, recoveryCodesHash: [] },
+    });
     await recordAudit({ userId: session.userId, action: "DISABLE_2FA", entity: "User", entityId: session.userId, req });
+    const downgraded = await signSession({
+      userId: session.userId,
+      email: session.email,
+      name: session.name,
+      role: session.role,
+      tokenId: session.tokenId,
+      twoFaVerified: false,
+    });
+    const res = NextResponse.json({ ok: true, redirect: "/admin/setup-2fa" });
+    res.cookies.set(SESSION_COOKIE, downgraded, sessionCookieOptions());
+    return res;
+  }
+
+  if (action === "requestAccess") {
+    const roleKey = String(body.roleKey || "").trim();
+    const reason = String(body.reason || "").trim();
+    if (!ROLE_PERMISSION_DEFAULTS[roleKey]) return NextResponse.json({ error: "Choose a valid role." }, { status: 400 });
+    if (reason.length < 5) return NextResponse.json({ error: "Please give a short reason (at least 5 characters)." }, { status: 400 });
+    const pending = await prisma.accessRequest.findFirst({ where: { userId: session.userId, status: "PENDING" } });
+    if (pending) return NextResponse.json({ error: "You already have a pending access request." }, { status: 409 });
+    const created = await prisma.accessRequest.create({
+      data: { userId: session.userId, requestedRoleKey: roleKey, reason: reason.slice(0, 500) },
+    });
+    await recordAudit({ userId: session.userId, action: "REQUEST_ACCESS", entity: "AccessRequest", entityId: created.id, newValue: { roleKey }, req });
     return NextResponse.json({ ok: true });
   }
 

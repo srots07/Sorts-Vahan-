@@ -3,7 +3,8 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Mail, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Mail } from "lucide-react";
+import { AuthSplitLayout, GoogleIcon } from "@/components/auth/AuthSplitLayout";
 
 function LoginForm() {
   const router = useRouter();
@@ -14,6 +15,7 @@ function LoginForm() {
   const [mode, setMode] = useState<"password" | "otp">("password");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [totpCode, setTotpCode] = useState("");
   const [requires2fa, setRequires2fa] = useState(false);
 
@@ -99,25 +101,16 @@ function LoginForm() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-[14px] border border-border bg-surface p-6 space-y-5 shadow-lg">
-        <div className="flex items-center gap-2 text-cobalt">
-          <ShieldCheck className="w-6 h-6" />
-          <h1 className="font-display font-extrabold text-2xl text-foreground">Sign in to Sorts Vahan</h1>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => window.location.assign("/api/auth/google")}
-          className="flex items-center justify-center gap-2 w-full h-11 rounded-[10px] border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
-        >
-          <span>Continue with Google</span>
-        </button>
-
-        <div className="flex items-center gap-3 text-xs text-muted">
-          <div className="h-px flex-1 bg-border" />
-          <span>or</span>
-          <div className="h-px flex-1 bg-border" />
+    <AuthSplitLayout>
+      <div className="space-y-5">
+        <div className="space-y-1">
+          <h1 className="font-display font-extrabold text-3xl text-foreground">Sign in</h1>
+          <p className="text-xs text-muted">
+            New to Sorts Vahan?{" "}
+            <Link href="/register" className="font-semibold text-cobalt hover:underline">
+              Create an account
+            </Link>
+          </p>
         </div>
 
         <div className="grid grid-cols-2 gap-1 p-1 rounded-[10px] bg-surface-2 border border-border text-xs font-semibold">
@@ -148,7 +141,7 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+                className="w-full h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
               />
             </div>
             <div>
@@ -158,14 +151,24 @@ function LoginForm() {
                   Forgot password?
                 </Link>
               </div>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full h-11 pl-3.5 pr-10 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-foreground"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
             {requires2fa && (
               <div className="p-3 rounded-[10px] bg-cobalt/10 border border-cobalt/30 space-y-1.5">
@@ -201,7 +204,7 @@ function LoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="flex-1 h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+                  className="flex-1 h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border"
                 />
                 <button
                   type="button"
@@ -247,14 +250,22 @@ function LoginForm() {
           </form>
         )}
 
-        <div className="text-center text-xs text-muted pt-2 border-t border-border">
-          New to Sorts Vahan?{" "}
-          <Link href="/register" className="font-semibold text-cobalt hover:underline">
-            Create an account
-          </Link>
+        <div className="flex items-center gap-3 text-xs text-muted">
+          <div className="h-px flex-1 bg-border" />
+          <span>Or continue with</span>
+          <div className="h-px flex-1 bg-border" />
         </div>
+
+        <button
+          type="button"
+          onClick={() => window.location.assign("/api/auth/google")}
+          className="flex items-center justify-center gap-2.5 w-full h-11 rounded-[10px] border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
+        >
+          <GoogleIcon />
+          <span>Google</span>
+        </button>
       </div>
-    </div>
+    </AuthSplitLayout>
   );
 }
 

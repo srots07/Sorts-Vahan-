@@ -3,6 +3,8 @@
 import React, { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
+import { safeHref } from "@/lib/validation";
+import { hasCookieConsent } from "@/components/shell/CookieConsent";
 
 export interface AdData {
   id: string;
@@ -33,6 +35,7 @@ export function AdSlot({
       (entries) => {
         if (entries[0]?.isIntersecting && !tracked.current) {
           tracked.current = true;
+          if (!hasCookieConsent("advertising")) return;
           fetch("/api/ads/event", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -49,6 +52,7 @@ export function AdSlot({
   if (!ad) return null;
 
   const handleClick = () => {
+    if (!hasCookieConsent("advertising")) return;
     fetch("/api/ads/event", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -73,7 +77,7 @@ export function AdSlot({
         <p className="text-xs text-muted mt-1 line-clamp-2">{ad.text}</p>
       </div>
       <a
-        href={ad.link}
+        href={safeHref(ad.link) ?? "#"}
         target="_blank"
         rel="sponsored noopener noreferrer"
         onClick={handleClick}

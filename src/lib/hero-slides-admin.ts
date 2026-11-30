@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import type { UserRole } from "@prisma/client";
 
-/** Roles allowed to manage home hero slides. */
-export const HERO_EDITORS: UserRole[] = ["SUPER_ADMIN", "ADMIN"];
+/** Permission needed to manage the home hero slides (banners are content). */
+export const HERO_PERMISSION = "content.manage";
 
 /** 400 response naming the first zod issue. */
 export function zodError(error: { issues: Array<{ path: PropertyKey[]; message: string }> }) {

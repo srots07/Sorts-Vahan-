@@ -48,6 +48,13 @@ export const DICTIONARY: Record<Locale, Record<string, string>> = {
     bikes: "Bikes",
     viewBreakup: "View price breakup",
     showingOnRoad: "Showing on-road price,",
+    home: "Home",
+    onThisPage: "On this page",
+    lastUpdated: "Last updated",
+    effective: "Effective",
+    printSavePdf: "Print / Save as PDF",
+    backToTop: "Back to top",
+    legalPlaceholdersBanner: "Legal placeholders not filled in",
   },
   hi: {
     brand: "सॉर्ट्स वाहन",

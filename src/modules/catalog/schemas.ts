@@ -1,4 +1,9 @@
 import { z } from "zod";
+import { httpUrl, imageRef } from "@/lib/validation";
+
+const emptyToNull = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
+/** Optional external link (brochure, NCAP report): http(s) only, "" means none. */
+const optionalHttpUrl = z.preprocess(emptyToNull, httpUrl.nullable().optional());
 
 export const PowertrainSchema = z.object({
   id: z.string().optional(),
@@ -124,7 +129,7 @@ export const FullVehicleWizardSchema = z
         adultStars: z.number().min(0).max(5).nullable().optional(),
         childStars: z.number().min(0).max(5).nullable().optional(),
         testedYear: z.number().int().min(2000).max(2030).nullable().optional(),
-        reportUrl: z.string().nullable().optional(),
+        reportUrl: optionalHttpUrl,
       })
       .default({ agency: "NONE" }),
     colours: z
@@ -133,7 +138,7 @@ export const FullVehicleWizardSchema = z
           name: z.string().min(1),
           hex: z.string().min(4),
           hex2: z.string().nullable().optional(),
-          imageUrl: z.string().nullable().optional(),
+          imageUrl: z.preprocess(emptyToNull, imageRef.nullable().optional()),
           priceDelta: z.number().int().default(0),
         })
       )
@@ -142,7 +147,7 @@ export const FullVehicleWizardSchema = z
       .array(
         z.object({
           kind: z.enum(["OVERVIEW", "EXTERIOR", "INTERIOR", "INFOTAINMENT", "DASHBOARD", "SEATS", "BOOT", "ENGINE", "WHEELS", "SPY", "VIDEO", "SPIN_360"]),
-          url: z.string().url("Valid image URL required"),
+          url: imageRef,
           alt: z.string().min(1, "Alt text is required"),
           order: z.number().int().default(0),
           /** Name of one of this model's colours: the photo then shows when that swatch is picked. */
@@ -163,7 +168,7 @@ export const FullVehicleWizardSchema = z
         })
       )
       .default([]),
-    brochureUrl: z.string().nullable().optional(),
+    brochureUrl: optionalHttpUrl,
     seoTitle: z.string().nullable().optional(),
     seoDesc: z.string().nullable().optional(),
     seoKeywords: z.array(z.string()).default([]),

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { audit, bustPricing, pricingSession } from "@/modules/pricing/server/admin";
+import { audit, bustPricing, pricingGuard } from "@/modules/pricing/server/admin";
 import { json, zodError } from "@/modules/pricing/server/http";
 
 const RtoBody = z.object({
@@ -14,8 +14,9 @@ const RtoBody = z.object({
 
 /** POST — create or update an RTO office. */
 export async function POST(req: NextRequest) {
-  const s = await pricingSession();
-  if (!s) return json({ error: "Not allowed" }, 403);
+  const g = await pricingGuard("rto.edit");
+  if (!g.ok) return g.res;
+  const s = g.session;
   const parsed = RtoBody.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
   const r = parsed.data;
@@ -43,8 +44,9 @@ const MapBody = z.object({
 
 /** PATCH — add/remove a PIN → RTO link. */
 export async function PATCH(req: NextRequest) {
-  const s = await pricingSession();
-  if (!s) return json({ error: "Not allowed" }, 403);
+  const g = await pricingGuard("rto.edit");
+  if (!g.ok) return g.res;
+  const s = g.session;
   const parsed = MapBody.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
   const m = parsed.data;

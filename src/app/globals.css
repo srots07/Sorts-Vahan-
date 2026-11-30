@@ -182,3 +182,16 @@ h1, h2, h3, h4, .font-display {
   .card-lift:hover { box-shadow: var(--shadow-card); }
   .card-lift:hover .card-media img { transform: scale(1.04); }
 }
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  [data-cookie-banner] {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

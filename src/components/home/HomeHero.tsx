@@ -8,6 +8,7 @@ import type { HeroSlideView } from "@/lib/hero-slides";
 import { CityLink } from "@/components/shell/CityPicker";
 import { SearchAutocomplete } from "./SearchAutocomplete";
 import { FilterChips } from "./FilterChips";
+import { safeHref } from "@/lib/validation";
 
 const AUTOPLAY_MS = 6500;
 
@@ -50,9 +51,9 @@ function Slide({ slide, first, playVideo }: { slide: HeroSlideView; first: boole
           <div className="max-w-xl space-y-3 text-white">
             {slide.headline && <p className="font-display font-extrabold text-2xl md:text-4xl leading-tight drop-shadow">{slide.headline}</p>}
             {slide.subheadline && <p className="text-sm md:text-base text-white/85">{slide.subheadline}</p>}
-            {slide.ctaLabel && slide.link && (
+            {slide.ctaLabel && safeHref(slide.link) && (
               <Link
-                href={slide.link}
+                href={safeHref(slide.link)!}
                 className="inline-flex items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5"
               >
                 {slide.ctaLabel} <ArrowRight className="w-4 h-4" aria-hidden="true" />

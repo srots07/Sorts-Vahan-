@@ -1,21 +1,29 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdminRole } from "@/lib/auth";
+import { getUserPermissions } from "@/lib/rbac";
 import { getSetting } from "@/lib/settings";
-import { HERO_EDITORS } from "@/lib/hero-slides-admin";
+import { HERO_PERMISSION } from "@/lib/hero-slides-admin";
 import { AdminSettings } from "@/components/admin/AdminSettings";
 import { HeroSlidesManager } from "@/components/admin/HeroSlidesManager";
 
 export const metadata = { title: "Site settings" };
+export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
   const session = await getSession();
-  if (!session) redirect("/login?next=/admin/settings");
-  if (!HERO_EDITORS.includes(session.role)) redirect("/admin");
+  if (!session || !isAdminRole(session.role)) redirect("/login?next=/admin/settings");
+  if (!session.twoFaVerified) redirect("/admin/setup-2fa");
+
+  // Hero slides are content (content.manage); budgets and social links are site settings (settings.manage).
+  const permissions = new Set(await getUserPermissions(session.userId));
+  const canHero = permissions.has(HERO_PERMISSION);
+  const canSettings = permissions.has("settings.manage");
+  if (!canHero && !canSettings) redirect("/admin");
 
   const [slides, budgets, social] = await Promise.all([
-    prisma.heroSlide.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }] }),
+    canHero ? prisma.heroSlide.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }] }) : Promise.resolve([]),
     getSetting("budgets"),
     getSetting("social"),
   ]);
@@ -30,25 +38,27 @@ export default async function AdminSettingsPage() {
           ← Back to dashboard
         </Link>
       </div>
-      <HeroSlidesManager
-        now={now}
-        slides={slides.map((s) => ({
-          id: s.id,
-          imageDesktop: s.imageDesktop,
-          imageMobile: s.imageMobile,
-          videoUrl: s.videoUrl,
-          alt: s.alt,
-          headline: s.headline,
-          subheadline: s.subheadline,
-          ctaLabel: s.ctaLabel,
-          link: s.link,
-          order: s.order,
-          active: s.active,
-          startsAt: s.startsAt?.toISOString() ?? null,
-          endsAt: s.endsAt?.toISOString() ?? null,
-        }))}
-      />
-      <AdminSettings budgets={budgets} social={social} />
+      {canHero && (
+        <HeroSlidesManager
+          now={now}
+          slides={slides.map((s) => ({
+            id: s.id,
+            imageDesktop: s.imageDesktop,
+            imageMobile: s.imageMobile,
+            videoUrl: s.videoUrl,
+            alt: s.alt,
+            headline: s.headline,
+            subheadline: s.subheadline,
+            ctaLabel: s.ctaLabel,
+            link: s.link,
+            order: s.order,
+            active: s.active,
+            startsAt: s.startsAt?.toISOString() ?? null,
+            endsAt: s.endsAt?.toISOString() ?? null,
+          }))}
+        />
+      )}
+      {canSettings && <AdminSettings budgets={budgets} social={social} />}
     </div>
   );
 }

@@ -50,24 +50,28 @@ interface Props {
     deletionScheduledFor: string | null;
     createdAt: string;
   };
-  alerts: { id: string; modelName: string; brandName: string; slug: string; channel: string }[];
+  alerts: { id: string; modelName: string; brandName: string; url: string; channel: string; status: string; notifiedAt: string | null }[];
   reviews: { id: string; modelName: string; brandName: string; rating: number; title: string; body: string; status: string }[];
-  enquiries: { id: string; vehicleName: string; slug: string | null; cityName: string; intent: string; status: string; createdAt: string }[];
+  enquiries: { id: string; vehicleName: string; url: string | null; cityName: string; intent: string; status: string; createdAt: string }[];
   priceSnapshots: {
     id: string;
     vehicleName: string;
-    slug: string;
+    url: string | null;
     cityName: string;
     stateCode: string;
-    exShowroomInr: number;
-    onRoadInr: number;
+    exShowroomInr: number | null;
+    onRoadInr: number | null;
     createdAt: string;
   }[];
   consentLogs: { id: string; kind: string; granted: boolean; createdAt: string }[];
   privacyRequests: { id: string; kind: string; status: string; scheduledFor: string | null; createdAt: string }[];
   sessions: { id: string; ipAddress: string | null; userAgent: string | null; lastActiveAt: string; isCurrent: boolean }[];
   brands: { id: string; name: string; slug: string }[];
-  cities: { name: string; state: string }[];
+  cities: { id: string; slug: string; name: string; state: string }[];
+  /** Staff accounts get a link to the admin console. */
+  isStaff?: boolean;
+  /** False for accounts created with an email code or Google (they can set a password). */
+  hasPassword?: boolean;
 }
 
 const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -93,9 +97,14 @@ export function CustomerAccountClient({
   sessions,
   brands,
   cities,
+  isStaff = false,
+  hasPassword = true,
 }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<TabId>("profile");
+  const [pwCurrent, setPwCurrent] = useState("");
+  const [pwNew, setPwNew] = useState("");
+  const [sessionList, setSessionList] = useState(sessions);
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [saving, setSaving] = useState(false);
@@ -198,6 +207,39 @@ export function CustomerAccountClient({
     router.refresh();
   };
 
+  const changePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setStatusMsg("");
+    const res = await fetch("/api/account/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "change_password", currentPassword: pwCurrent, newPassword: pwNew }),
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setErrorMsg(d.error || "Could not change the password");
+      return;
+    }
+    setPwCurrent("");
+    setPwNew("");
+    setSessionList((prev) => prev.filter((s) => s.isCurrent));
+    setStatusMsg(d.hadPassword ? "Password changed. Other devices were signed out." : "Password set. You can now sign in with email and password.");
+    router.refresh();
+  };
+
+  const revokeSession = async (id: string) => {
+    const res = await fetch("/api/account/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "revoke_session", sessionId: id }),
+    });
+    if (res.ok) {
+      setSessionList((prev) => prev.filter((s) => s.id !== id));
+      setStatusMsg("That device was signed out.");
+    } else setErrorMsg("Could not sign out that device.");
+  };
+
   const requestDeletion = async () => {
     setErrorMsg("");
     setStatusMsg("");
@@ -249,7 +291,7 @@ export function CustomerAccountClient({
             </p>
           </div>
         </div>
-        {initialUser.role !== "USER" && (
+        {isStaff && (
           <Link href="/admin" className="px-4 py-2 rounded-lg bg-cobalt text-white text-xs font-semibold">
             Admin Console →
           </Link>
@@ -295,17 +337,22 @@ export function CustomerAccountClient({
                 <div>
                   <label className="block text-xs font-semibold mb-1">Preferred City</label>
                   <select
-                    value={preferredCity}
+                    value={
+                      cities.find((c) => c.name === preferredCity && (!preferredState || c.state === preferredState))
+                        ?.slug ?? ""
+                    }
                     onChange={(e) => {
-                      setPreferredCity(e.target.value);
-                      const found = cities.find((c) => c.name === e.target.value);
-                      if (found) setPreferredState(found.state);
+                      const found = cities.find((c) => c.slug === e.target.value);
+                      setPreferredCity(found?.name ?? "");
+                      setPreferredState(found?.state ?? "");
                     }}
                     className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border"
                   >
                     <option value="">Select city</option>
                     {cities.map((c) => (
-                      <option key={c.name} value={c.name}>{c.name} ({c.state})</option>
+                      <option key={c.slug} value={c.slug}>
+                        {c.name} ({c.state})
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -369,10 +416,16 @@ export function CustomerAccountClient({
               ) : (
                 <div className="grid sm:grid-cols-2 gap-3">
                   {alerts.map((a) => (
-                    <Link key={a.id} href={`/cars/${a.slug}`} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between">
+                    <Link key={a.id} href={a.url} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between">
                       <div>
                         <p className="font-semibold text-sm">{a.brandName} {a.modelName}</p>
-                        <p className="text-[11px] text-muted">Alert via {a.channel}</p>
+                        <p className="text-[11px] text-muted">
+                          {a.notifiedAt
+                            ? `Launched — we emailed you on ${new Date(a.notifiedAt).toLocaleDateString()}`
+                            : a.status === "LAUNCHED"
+                              ? "Launched — your email is on its way"
+                              : `Launch alert by ${a.channel.toLowerCase()}`}
+                        </p>
                       </div>
                       <span className="text-xs text-cobalt font-semibold">View →</span>
                     </Link>
@@ -444,12 +497,18 @@ export function CustomerAccountClient({
                   {priceSnapshots.map((s) => (
                     <div key={s.id} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between text-xs">
                       <div>
-                        <p className="font-semibold text-sm">{s.vehicleName}</p>
+                        {s.url ? (
+                          <Link href={s.url} className="font-semibold text-sm hover:text-cobalt">{s.vehicleName}</Link>
+                        ) : (
+                          <p className="font-semibold text-sm">{s.vehicleName}</p>
+                        )}
                         <p className="text-muted">{s.cityName}, {s.stateCode} · {new Date(s.createdAt).toLocaleDateString()}</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-bold text-sm">₹{s.onRoadInr.toLocaleString("en-IN")}</p>
-                        <p className="text-muted">Ex-showroom ₹{s.exShowroomInr.toLocaleString("en-IN")}</p>
+                        <p className="font-bold text-sm">
+                          {s.onRoadInr !== null ? `₹${s.onRoadInr.toLocaleString("en-IN")}` : "On-road price incomplete"}
+                        </p>
+                        {s.exShowroomInr !== null && <p className="text-muted">Ex-showroom ₹{s.exShowroomInr.toLocaleString("en-IN")}</p>}
                       </div>
                     </div>
                   ))}
@@ -472,7 +531,7 @@ export function CustomerAccountClient({
                         <p className="text-muted">{new Date(c.savedAt).toLocaleDateString()}</p>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Link href={`/compare?models=${encodeURIComponent(c.slugs.join(","))}`} className="text-cobalt font-semibold">Open</Link>
+                        <Link href={`/compare/${c.slugs.map(encodeURIComponent).join("-vs-")}`} className="text-cobalt font-semibold">Open</Link>
                         <button
                           type="button"
                           onClick={async () => {
@@ -510,8 +569,12 @@ export function CustomerAccountClient({
                   {enquiries.map((e) => (
                     <div key={e.id} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between text-xs">
                       <div>
-                        <p className="font-semibold text-sm">{e.vehicleName}</p>
-                        <p className="text-muted">{e.cityName} · {e.intent} · {new Date(e.createdAt).toLocaleDateString()}</p>
+                        {e.url ? (
+                          <Link href={e.url} className="font-semibold text-sm hover:text-cobalt">{e.vehicleName}</Link>
+                        ) : (
+                          <p className="font-semibold text-sm">{e.vehicleName}</p>
+                        )}
+                        <p className="text-muted">{e.cityName} · {e.intent.replace("_", " ")} · {new Date(e.createdAt).toLocaleDateString()}</p>
                       </div>
                       <span className="px-2.5 py-1 rounded-full bg-cobalt/10 text-cobalt font-semibold">{e.status}</span>
                     </div>
@@ -555,6 +618,17 @@ export function CustomerAccountClient({
 
           {tab === "security" && (
             <div className="space-y-4 text-sm">
+              <form onSubmit={changePassword} className="p-4 rounded-lg bg-surface-2 border border-border space-y-2 text-xs">
+                <h2 className="font-display font-bold text-lg">{hasPassword ? "Change password" : "Set a password"}</h2>
+                {!hasPassword && <p className="text-muted">You signed up with an email code or Google. Set a password to also sign in with email + password.</p>}
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {hasPassword && (
+                    <input type="password" required value={pwCurrent} onChange={(e) => setPwCurrent(e.target.value)} placeholder="Current password" autoComplete="current-password" className="h-10 px-3 rounded-lg bg-surface border border-border" />
+                  )}
+                  <input type="password" required minLength={8} value={pwNew} onChange={(e) => setPwNew(e.target.value)} placeholder="New password (min 8 characters)" autoComplete="new-password" className="h-10 px-3 rounded-lg bg-surface border border-border" />
+                </div>
+                <button type="submit" className="px-4 h-9 rounded-lg bg-cobalt text-white font-semibold">{hasPassword ? "Change password" : "Set password"}</button>
+              </form>
               <div className="flex items-center justify-between">
                 <h2 className="font-display font-bold text-lg">Active Sessions</h2>
                 <button type="button" onClick={logoutAll} className="px-3 py-1.5 rounded-lg bg-danger/10 text-danger text-xs font-semibold">
@@ -562,15 +636,20 @@ export function CustomerAccountClient({
                 </button>
               </div>
               <div className="space-y-2 text-xs">
-                {sessions.length === 0 ? (
+                {sessionList.length === 0 ? (
                   <p className="text-muted">Current session active.</p>
                 ) : (
-                  sessions.map((s) => (
-                    <div key={s.id} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between">
+                  sessionList.map((s) => (
+                    <div key={s.id} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between gap-3">
                       <div>
                         <p className="font-semibold">{s.userAgent?.slice(0, 72) || "Browser session"} {s.isCurrent ? "(This device)" : ""}</p>
                         <p className="text-muted">IP: {s.ipAddress ?? "unknown"} · Active {new Date(s.lastActiveAt).toLocaleString()}</p>
                       </div>
+                      {!s.isCurrent && (
+                        <button type="button" onClick={() => revokeSession(s.id)} className="shrink-0 text-danger font-semibold">
+                          Sign out
+                        </button>
+                      )}
                     </div>
                   ))
                 )}

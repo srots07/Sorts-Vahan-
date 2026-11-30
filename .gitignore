@@ -48,3 +48,6 @@ next-env.d.ts
 /.cache/
 /docs/DATA-COVERAGE.offline.md
 /docs/DATA-COVERAGE.offline.md
+
+# Staff media uploads in development (production uses cloud storage)
+/public/uploads/

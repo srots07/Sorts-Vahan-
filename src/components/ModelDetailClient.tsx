@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Check,
   X,
@@ -23,6 +24,7 @@ import { useCompare } from "./CompareContext";
 import { formatINR } from "@/lib/utils";
 import type { OnRoadBreakup } from "@/lib/onroad";
 import { SmartImage } from "@/components/SmartImage";
+import { safeHref } from "@/lib/validation";
 
 interface VariantItem {
   id: string;
@@ -101,6 +103,7 @@ export function ModelDetailClient({
   cityPrices: Array<{ id: string; name: string; slug: string; onRoadMin: number | null; exMin: number | null; note: string | null }>;
 }) {
   const { addItem, hasItem } = useCompare();
+  const router = useRouter();
   // Variant switching now lives inside the price breakdown; this is the initial (base) variant.
   const [selectedVariantId] = useState(variants[0]?.id || "");
   const [fuelFilter, setFuelFilter] = useState("ALL");
@@ -125,7 +128,10 @@ export function ModelDetailClient({
   const [revTitle, setRevTitle] = useState("");
   const [revBody, setRevBody] = useState("");
   const [revMileage, setRevMileage] = useState("");
+  const [revRating, setRevRating] = useState(0);
   const [revSubmitted, setRevSubmitted] = useState(false);
+  const [revError, setRevError] = useState("");
+  const [notifyError, setNotifyError] = useState("");
 
   const selectedVariant = variants.find((v) => v.id === selectedVariantId) ?? variants[0];
   // On-road when every mandatory rule exists for the state; otherwise the (labelled) ex-showroom price.
@@ -181,12 +187,14 @@ export function ModelDetailClient({
 
   const submitAlert = async (e: React.FormEvent) => {
     e.preventDefault();
+    setNotifyError("");
     const res = await fetch("/api/alerts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ modelId: model.id, email: notifyEmail, channel: "EMAIL" }),
+      body: JSON.stringify({ modelId: model.id, email: notifyEmail || undefined, channel: "EMAIL" }),
     });
     if (res.ok) setNotifySent(true);
+    else setNotifyError((await res.json().catch(() => ({}))).error || "Could not save the alert. Please try again.");
   };
 
   const submitSpecReport = async (e: React.FormEvent) => {
@@ -204,6 +212,11 @@ export function ModelDetailClient({
 
   const submitReview = async (e: React.FormEvent) => {
     e.preventDefault();
+    setRevError("");
+    if (!revRating) {
+      setRevError("Please choose a star rating.");
+      return;
+    }
     const res = await fetch("/api/reviews", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -212,14 +225,24 @@ export function ModelDetailClient({
         title: revTitle,
         body: revBody,
         reportedMileage: revMileage ? Number(revMileage) : undefined,
-        ratings: { design: 5, performance: 4, comfort: 5, mileage: 4, value: 5, service: 4 },
+        // One overall star rating from the owner, applied to every category.
+        ratings: { design: revRating, performance: revRating, comfort: revRating, mileage: revRating, value: revRating, service: revRating },
       }),
     });
     if (res.ok) {
       setRevSubmitted(true);
       setRevTitle("");
       setRevBody("");
+      setRevMileage("");
+      setRevRating(0);
+      return;
     }
+    const data = await res.json().catch(() => ({}));
+    if (data.loginRequired) {
+      router.push(`/login?next=${encodeURIComponent(window.location.pathname + "#reviews")}`);
+      return;
+    }
+    setRevError(data.error || "Could not submit your review. Please try again.");
   };
 
   const markHelpful = async (reviewId: string) => {
@@ -229,7 +252,8 @@ export function ModelDetailClient({
       body: JSON.stringify({ action: "helpful", reviewId }),
     });
     if (res.ok) {
-      setReviewList((prev) => prev.map((r) => (r.id === reviewId ? { ...r, helpful: r.helpful + 1 } : r)));
+      const data = await res.json().catch(() => ({}));
+      setReviewList((prev) => prev.map((r) => (r.id === reviewId ? { ...r, helpful: typeof data.helpful === "number" ? data.helpful : r.helpful + 1 } : r)));
     }
   };
 
@@ -348,6 +372,7 @@ export function ModelDetailClient({
                   <button type="submit" className="rounded-[10px] bg-coral text-white px-4 py-2 text-xs font-bold">
                     Notify Me
                   </button>
+                  {notifyError && <span className="self-center text-xs font-semibold text-danger">{notifyError}</span>}
                 </form>
               )}
             </div>
@@ -606,6 +631,22 @@ export function ModelDetailClient({
 
             <form onSubmit={submitReview} className="border-t border-border pt-4 space-y-3 text-xs">
               <div className="font-bold text-sm">Write an Owner Review</div>
+              <div className="flex items-center gap-1" role="radiogroup" aria-label="Your rating">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={revRating === n}
+                    aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                    onClick={() => setRevRating(n)}
+                    className={`text-xl leading-none ${n <= revRating ? "text-amber-500" : "text-muted"}`}
+                  >
+                    ★
+                  </button>
+                ))}
+                <span className="ml-2 text-muted">{revRating ? `${revRating}/5` : "Tap to rate"}</span>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   required
@@ -634,6 +675,7 @@ export function ModelDetailClient({
               {revSubmitted && (
                 <p className="text-success font-semibold">Review submitted for moderation! It will appear once approved.</p>
               )}
+              {revError && <p className="text-danger font-semibold">{revError}</p>}
               <button type="submit" className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 font-bold">
                 Submit Review
               </button>
@@ -732,14 +774,18 @@ export function ModelDetailClient({
             </div>
           )}
 
-          {/* Brochure Download */}
-          <a
-            id="brochure"
-            href={model.brochureUrl || "#price"}
-            className="scroll-mt-36 w-full rounded-[14px] border border-border bg-surface p-4 flex items-center justify-center gap-2 text-xs font-bold hover:border-cobalt transition"
-          >
-            <Download className="w-4 h-4 text-cobalt" /> Download {model.name} Brochure
-          </a>
+          {/* Brochure Download (only when the model has a real brochure link) */}
+          {safeHref(model.brochureUrl) && (
+            <a
+              id="brochure"
+              href={safeHref(model.brochureUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="scroll-mt-36 w-full rounded-[14px] border border-border bg-surface p-4 flex items-center justify-center gap-2 text-xs font-bold hover:border-cobalt transition"
+            >
+              <Download className="w-4 h-4 text-cobalt" /> Download {model.name} Brochure
+            </a>
+          )}
         </aside>
       </div>
 

@@ -1,13 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import * as XLSX from "xlsx";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
+import { requirePermission } from "@/lib/rbac";
+import { revalidateCatalog } from "@/lib/catalog";
+import { errorResponse } from "@/lib/http-error";
+import { isImageRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
-import { PRICING_TAG } from "@/modules/pricing/server/data";
+import { bustPricing } from "@/modules/pricing/server/admin";
+import { setAllIndiaExShowroom } from "@/modules/pricing/server/ex-showroom";
 
 /** GET: Download multi-sheet Excel template for bulk vehicle import */
 export async function GET() {
+  try {
+    await requirePermission("vehicles.view");
+  } catch (err) {
+    return errorResponse(err);
+  }
   const wb = XLSX.utils.book_new();
 
   XLSX.utils.book_append_sheet(
@@ -130,7 +139,7 @@ export async function GET() {
 /** POST: Parse, validate, preview, or commit multi-sheet XLSX/CSV import */
 export async function POST(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "DATA_ENTRY"]);
+    const session = await requirePermission("vehicles.edit");
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
     const commit = formData.get("commit") === "true";
@@ -152,22 +161,39 @@ export async function POST(req: NextRequest) {
     const brands = await prisma.brand.findMany();
     const brandBySlug = new Map(brands.map((b) => [b.slug, b]));
 
+    // Model slugs are unique across all brands: an existing slug under another brand is a clash, not an update.
+    const sheetSlugs = vehiclesSheet.map((r) => slugify(String(r.name || "").trim())).filter(Boolean);
+    const existingBySlug = new Map(
+      (await prisma.model.findMany({ where: { slug: { in: sheetSlugs } }, select: { slug: true, brandId: true, deletedAt: true } })).map((m) => [m.slug, m]),
+    );
+
     const seenModels = new Set<string>();
     for (let i = 0; i < vehiclesSheet.length; i++) {
       const r = vehiclesSheet[i];
       const brandSlug = String(r.brandSlug || "").trim();
       const name = String(r.name || "").trim();
-      if (!brandSlug || !brandBySlug.has(brandSlug)) {
+      const brand = brandBySlug.get(brandSlug);
+      if (!brandSlug || !brand) {
         errors.push({ sheet: "Vehicles", row: i + 2, message: `Unknown brandSlug "${brandSlug}"` });
       }
       if (!name) {
         errors.push({ sheet: "Vehicles", row: i + 2, message: "Missing model name" });
       }
-      const key = `${brandSlug}:${slugify(name)}`;
-      if (seenModels.has(key)) {
+      const slug = slugify(name);
+      const clash = existingBySlug.get(slug);
+      if (brand && clash && clash.brandId !== brand.id) {
+        const owner = brands.find((b) => b.id === clash.brandId)?.name ?? "another brand";
+        errors.push({ sheet: "Vehicles", row: i + 2, message: `Model slug "${slug}" already belongs to ${owner}. Rename the model (e.g. "${brand.name} ${name}").` });
+      }
+      if (seenModels.has(slug)) {
         errors.push({ sheet: "Vehicles", row: i + 2, message: `Duplicate model "${name}" in sheet` });
       }
-      seenModels.add(key);
+      seenModels.add(slug);
+    }
+
+    for (let i = 0; i < imagesSheet.length; i++) {
+      const url = String(imagesSheet[i].url || "").trim();
+      if (!isImageRef(url)) errors.push({ sheet: "Images", row: i + 2, message: `Image url must start with / or http(s):// ("${url}")` });
     }
 
     const seenVariants = new Set<string>();
@@ -208,6 +234,7 @@ export async function POST(req: NextRequest) {
 
     let createdCount = 0;
     let updatedCount = 0;
+    let liveUpdatedCount = 0;
 
     await prisma.$transaction(async (tx) => {
       for (const r of vehiclesSheet) {
@@ -217,6 +244,8 @@ export async function POST(req: NextRequest) {
         const type = String(r.type || "CAR").toUpperCase() === "BIKE" ? "BIKE" : "CAR";
 
         const existing = await tx.model.findUnique({ where: { slug } });
+        // New models start as DRAFT. Existing models keep their status: importing new prices or variants for a
+        // live model must not take it off the site.
         const model = existing
           ? await tx.model.update({
               where: { id: existing.id },
@@ -224,7 +253,6 @@ export async function POST(req: NextRequest) {
                 bodyType: String(r.bodyType || existing.bodyType),
                 segment: String(r.segment || existing.segment),
                 summary: String(r.summary || existing.summary),
-                status: "DRAFT", // Imported vehicles stay DRAFT until validated/published
               },
             })
           : await tx.model.create({
@@ -241,8 +269,10 @@ export async function POST(req: NextRequest) {
               },
             });
 
-        if (existing) updatedCount++;
-        else createdCount++;
+        if (existing) {
+          updatedCount++;
+          if (existing.status !== "DRAFT" && !existing.deletedAt) liveUpdatedCount++;
+        } else createdCount++;
 
         const modelVars = variantsSheet.filter((v) => String(v.modelSlug).trim() === slug);
         for (const v of modelVars) {
@@ -260,6 +290,7 @@ export async function POST(req: NextRequest) {
             : {};
 
           const existingVar = await tx.variant.findFirst({ where: { modelId: model.id, name: vName } });
+          let variantId: string;
           if (existingVar) {
             await tx.variant.update({
               where: { id: existingVar.id },
@@ -270,8 +301,14 @@ export async function POST(req: NextRequest) {
                 specs: specsObj,
               },
             });
+            if (existingVar.exShowroomPrice !== price) {
+              await tx.priceHistory.create({
+                data: { variantId: existingVar.id, oldPrice: existingVar.exShowroomPrice, newPrice: price, changedBy: session.email },
+              });
+            }
+            variantId = existingVar.id;
           } else {
-            await tx.variant.create({
+            const created = await tx.variant.create({
               data: {
                 modelId: model.id,
                 name: vName,
@@ -284,34 +321,44 @@ export async function POST(req: NextRequest) {
                 features: {},
               },
             });
+            variantId = created.id;
           }
+          // The on-road engine reads this table first; keep it in step with the imported price.
+          await setAllIndiaExShowroom(tx, { variantId, rupees: price, source: `Excel import: ${file.name}`, updatedBy: session.email });
         }
 
+        // Colours and photos are matched by name / URL so importing the same file twice doesn't duplicate them.
         const modelColours = coloursSheet.filter((c) => String(c.modelSlug).trim() === slug);
         for (const c of modelColours) {
-          await tx.colour.create({
-            data: {
-              modelId: model.id,
-              name: String(c.name || "Standard"),
-              hex: String(c.hex || "#1B3FC4"),
-              hex2: c.hex2 ? String(c.hex2) : null,
-              priceDelta: Number(c.priceDelta || 0),
-            },
-          });
+          const colourName = String(c.name || "Standard").trim();
+          const data = {
+            hex: String(c.hex || "#1B3FC4"),
+            hex2: c.hex2 ? String(c.hex2) : null,
+            priceDelta: Number(c.priceDelta || 0),
+          };
+          const same = await tx.colour.findFirst({ where: { modelId: model.id, name: colourName } });
+          if (same) await tx.colour.update({ where: { id: same.id }, data });
+          else await tx.colour.create({ data: { modelId: model.id, name: colourName, ...data } });
         }
 
         const modelImages = imagesSheet.filter((m) => String(m.modelSlug).trim() === slug);
-        for (let idx = 0; idx < modelImages.length; idx++) {
-          const m = modelImages[idx];
-          await tx.media.create({
-            data: {
-              modelId: model.id,
-              kind: "EXTERIOR",
-              url: String(m.url),
-              alt: String(m.alt || `${brand.name} ${name}`),
-              order: idx + 1,
-            },
-          });
+        if (modelImages.length > 0) {
+          const have = new Set((await tx.media.findMany({ where: { modelId: model.id }, select: { url: true } })).map((m) => m.url));
+          let order = have.size;
+          for (const m of modelImages) {
+            const url = String(m.url).trim();
+            if (have.has(url)) continue;
+            have.add(url);
+            await tx.media.create({
+              data: {
+                modelId: model.id,
+                kind: "EXTERIOR",
+                url,
+                alt: String(m.alt || `${brand.name} ${name}`),
+                order: ++order,
+              },
+            });
+          }
         }
       }
 
@@ -333,20 +380,30 @@ export async function POST(req: NextRequest) {
           action: "MULTI_SHEET_IMPORT",
           entity: "Model",
           entityId: file.name,
-          diff: { createdCount, updatedCount },
+          diff: { createdCount, updatedCount, liveUpdatedCount },
         },
       });
-    });
+    }, { maxWait: 10_000, timeout: 120_000 });
 
-    revalidateTag(PRICING_TAG, "max");
+    // Updated live models show new prices/specs right away.
+    bustPricing();
+    revalidateCatalog("models");
+    revalidatePath("/");
+    revalidatePath("/new-cars");
+    revalidatePath("/new-bikes");
     revalidatePath("/admin");
 
     return NextResponse.json({
       ok: true,
-      report: { createdCount, updatedCount, note: "Imported models are saved as DRAFT for review before publishing." },
+      report: {
+        createdCount,
+        updatedCount,
+        liveUpdatedCount,
+        note: "New models are saved as DRAFT for review before publishing. Models that were already live stay live with the new data.",
+      },
     });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Import failed" }, { status: 400 });
+    return errorResponse(err, "Import failed");
   }
 }
 

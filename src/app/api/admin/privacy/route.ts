@@ -3,13 +3,14 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { recordAudit } from "@/lib/audit";
+import { errorResponse } from "@/lib/http-error";
+import { anonymiseCustomer } from "@/lib/privacy";
 
 export async function GET() {
   try {
     await requirePermission("customer.privacy.manage");
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Forbidden";
-    return NextResponse.json({ error: msg }, { status: msg.startsWith("Unauthorized") ? 401 : 403 });
+    return errorResponse(err);
   }
 
   const requests = await prisma.privacyRequest.findMany({
@@ -41,8 +42,7 @@ export async function PATCH(req: NextRequest) {
   try {
     session = await requirePermission("customer.privacy.manage");
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Forbidden";
-    return NextResponse.json({ error: msg }, { status: msg.startsWith("Unauthorized") ? 401 : 403 });
+    return errorResponse(err);
   }
 
   const parsed = actionSchema.safeParse(await req.json().catch(() => ({})));
@@ -53,6 +53,10 @@ export async function PATCH(req: NextRequest) {
   const pr = await prisma.privacyRequest.findUnique({ where: { id: parsed.data.requestId } });
   if (!pr) {
     return NextResponse.json({ error: "Privacy request not found" }, { status: 404 });
+  }
+  // Only a pending account-deletion request can be completed or cancelled (not exports, not finished ones).
+  if (pr.kind !== "DELETE" || pr.status !== "PENDING") {
+    return NextResponse.json({ error: `This ${pr.kind.toLowerCase()} request is already ${pr.status.toLowerCase()}.` }, { status: 409 });
   }
 
   if (parsed.data.action === "CANCEL") {
@@ -76,38 +80,8 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const anonEmail = `deleted-${pr.userId.slice(-8)}@anonymised.local`;
-  await prisma.$transaction([
-    prisma.lead.updateMany({
-      where: { userId: pr.userId },
-      data: { userId: null, name: "Deleted Customer", phone: "0000000000", email: "deleted@anonymised.local" },
-    }),
-    prisma.adminSession.updateMany({
-      where: { userId: pr.userId, revokedAt: null },
-      data: { revokedAt: new Date() },
-    }),
-    prisma.user.update({
-      where: { id: pr.userId },
-      data: {
-        name: "Deleted User",
-        email: anonEmail,
-        phone: null,
-        avatarUrl: null,
-        passwordHash: null,
-        status: "SUSPENDED",
-        preferredState: null,
-        preferredCity: null,
-        preferredPin: null,
-        preferredBrands: [],
-        savedComparisons: [],
-        recentSearches: [],
-      },
-    }),
-    prisma.privacyRequest.update({
-      where: { id: pr.id },
-      data: { status: "COMPLETED", completedAt: new Date() },
-    }),
-  ]);
+  const result = await anonymiseCustomer(pr.userId, pr.id);
+  if (!result.ok) return NextResponse.json({ error: result.error }, { status: 400 });
 
   await recordAudit({
     userId: session.userId,

@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
+import { requirePermission } from "@/lib/rbac";
+import { errorResponse } from "@/lib/http-error";
 import { HERO_SLIDES_TAG, HeroSlideInput } from "@/lib/hero-slides";
-import { HERO_EDITORS, zodError } from "@/lib/hero-slides-admin";
+import { HERO_PERMISSION, zodError } from "@/lib/hero-slides-admin";
 
 /** GET — all slides (admin list, including inactive and scheduled). */
 export async function GET() {
   try {
-    await requireRole(HERO_EDITORS);
-  } catch {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    await requirePermission(HERO_PERMISSION);
+  } catch (err) {
+    return errorResponse(err);
   }
   const slides = await prisma.heroSlide.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }] });
   return NextResponse.json({ slides });
@@ -20,9 +21,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   let session;
   try {
-    session = await requireRole(HERO_EDITORS);
-  } catch {
-    return NextResponse.json({ error: "Only admins can manage the home hero." }, { status: 403 });
+    session = await requirePermission(HERO_PERMISSION);
+  } catch (err) {
+    return errorResponse(err);
   }
   const parsed = HeroSlideInput.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);

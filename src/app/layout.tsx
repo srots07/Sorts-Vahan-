@@ -8,12 +8,13 @@ import { Footer } from "@/components/Footer";
 import { CompareProvider } from "@/components/CompareContext";
 import { getCitiesAndCurrent } from "@/lib/queries";
 import { getSelectedLocale } from "@/lib/city";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdminRole } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { CityPickerProvider } from "@/components/shell/CityPicker";
 import { CommandPaletteProvider } from "@/components/shell/CommandPalette";
 import { THEME_COOKIE } from "@/components/shell/theme";
 import { PageEnhancers } from "@/components/shell/PageEnhancers";
+import { CookieConsent } from "@/components/shell/CookieConsent";
 import { getRegistrationLocation } from "@/modules/pricing/server/data";
 
 const archivo = Archivo({
@@ -70,13 +71,14 @@ export default async function RootLayout({
             <CompareProvider>
               <Header
                 locale={locale}
-                user={session ? { name: session.name, role: session.role } : null}
+                user={session ? { name: session.name, role: session.role, isStaff: isAdminRole(session.role) } : null}
                 logoSrc={logoSrc()}
                 initialDark={dark}
               />
               <main className="flex-1">{children}</main>
               <Footer locale={locale} />
               <PageEnhancers />
+              <CookieConsent />
             </CompareProvider>
           </CommandPaletteProvider>
         </CityPickerProvider>

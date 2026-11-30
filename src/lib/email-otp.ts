@@ -3,8 +3,9 @@ import { NextRequest } from "next/server";
 import type { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { env } from "@/lib/env";
-import { signSession, SESSION_COOKIE } from "@/lib/auth";
+import { signSession, isAdminRole, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { extractRequestMeta } from "@/lib/audit";
+import { isOtpStubAllowed } from "@/lib/otp";
 
 const CODE_TTL_MS = 10 * 60_000;
 const MAX_ATTEMPTS = 5;
@@ -88,9 +89,27 @@ export async function sendEmailOtp(
   }
 
   console.info(`[email-otp:console] ${purpose} for ${email}: code=${code}${magicLink ? ` link=${magicLink}` : ""}`);
-  const devCode = env.NODE_ENV !== "production" ? code : undefined;
+  // Only echo the code back to the browser when the OTP stub is explicitly switched on (never in production);
+  // otherwise anyone could request a code for any email and read it from the response. Never for staff accounts:
+  // a password-reset code for an admin must only reach that admin's inbox (or the server console).
+  let devCode: string | undefined;
+  if (isOtpStubAllowed()) {
+    const owner = await prisma.user.findUnique({ where: { email }, select: { role: true } });
+    devCode = owner && isAdminRole(owner.role) ? undefined : code;
+  }
   return { ok: true, devCode };
 }
+
+/**
+ * Staff (admin roles) must sign in with password + authenticator app. Passwordless sign-in (email code, magic link,
+ * Google) would skip both, so those flows refuse staff accounts.
+ */
+export function passwordlessBlocked(role: UserRole): boolean {
+  return isAdminRole(role);
+}
+
+export const STAFF_PASSWORDLESS_MESSAGE =
+  "Staff accounts must sign in with email + password and the authenticator code.";
 
 export async function verifyEmailOtp(
   emailRaw: string,
@@ -148,6 +167,9 @@ export async function createCustomerSession(
   user: { id: string; name: string | null; email: string; role: UserRole },
   req?: NextRequest | Request,
 ) {
+  // Defence in depth: this session never carries 2FA, so it must never be issued to a staff account.
+  if (passwordlessBlocked(user.role)) throw new Error(STAFF_PASSWORDLESS_MESSAGE);
+
   const meta = extractRequestMeta(req);
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const tokenId = randomBytes(16).toString("hex");
@@ -188,12 +210,6 @@ export async function createCustomerSession(
   return {
     token,
     cookieName: SESSION_COOKIE,
-    cookieOptions: {
-      httpOnly: true,
-      sameSite: "lax" as const,
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7,
-      secure: process.env.NODE_ENV === "production",
-    },
+    cookieOptions: sessionCookieOptions(),
   };
 }

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { AlertTriangle, BadgeCheck, ChevronDown, Info, Loader2, MapPin, X } from "lucide-react";
 import { useCityPicker } from "@/components/shell/CityPicker";
 import { SmartImage } from "@/components/SmartImage";
@@ -92,6 +93,45 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
   const [error, setError] = useState("");
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [lead, setLead] = useState(false);
+  const router = useRouter();
+  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  /** Saves this exact quote to the signed-in customer's account (Account → Price calculations). */
+  const saveToAccount = async () => {
+    setSaving(true);
+    setSaveMsg(null);
+    try {
+      const res = await fetch("/api/v1/pricing/on-road/calculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          vehicle_variant_id: variantId,
+          registration_location: {
+            state_code: registration.stateCode,
+            ...(city.id ? { city_id: city.id } : {}),
+            ...(registration.pin ? { pin: registration.pin } : {}),
+            ...(registration.rto ? { rto_code: registration.rto.code } : {}),
+          },
+          insurance: { type: insType, addons },
+          accessories,
+          apply_offers: true,
+          offer_flags: flags,
+          is_financed: financed,
+          snapshot: false,
+          save_to_account: true,
+        }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+        return;
+      }
+      setSaveMsg(res.ok ? { ok: true, text: "Saved to your account." } : { ok: false, text: d.error || "Could not save. Please try again." });
+    } finally {
+      setSaving(false);
+    }
+  };
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -340,6 +380,15 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
       <button type="button" onClick={() => setLead(true)} className="w-full h-12 rounded-full bg-cta text-white font-bold hover:brightness-110">
         Get best offer
       </button>
+      <button
+        type="button"
+        onClick={saveToAccount}
+        disabled={saving}
+        className="w-full h-10 rounded-full border border-border text-sm font-semibold hover:border-accent disabled:opacity-60"
+      >
+        {saving ? "Saving…" : "Save this price to my account"}
+      </button>
+      {saveMsg && <p className={`text-xs font-semibold ${saveMsg.ok ? "text-success" : "text-danger"}`} role="status">{saveMsg.text}</p>}
       {lead && (
         <LeadModal
           open

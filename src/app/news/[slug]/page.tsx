@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getArticleBySlug } from "@/lib/catalog";
+import { getLiveArticleBySlug } from "@/lib/catalog";
 import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
 import { AdSlot } from "@/components/AdSlot";
 import { SmartImage } from "@/components/SmartImage";
+import { jsonLdString } from "@/lib/utils";
+import { videoEmbed } from "@/lib/validation";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const article = await getLiveArticleBySlug(slug);
   return {
     title: article?.title || "Article",
     description: article?.summary || "",
@@ -18,9 +20,11 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const [{ currentCity }, article] = await Promise.all([
     getCitiesAndCurrent(),
-    getArticleBySlug(slug),
+    getLiveArticleBySlug(slug),
   ]);
   if (!article) notFound();
+  // Only real video files or YouTube/Vimeo embeds; anything else falls back to the cover image.
+  const video = videoEmbed(article.videoUrl);
 
   const inlineAd = await getTargetedAd("NEWS_INLINE", { citySlug: currentCity.slug });
   const jsonLd = {
@@ -34,7 +38,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-8 space-y-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <div className="text-xs text-muted">
         <Link href="/news" className="hover:text-cobalt">News &amp; Reviews</Link> / {article.kind.replace("_", " ")}
       </div>
@@ -45,9 +49,21 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
         <span>{article.readingMinutes} min read</span>
       </div>
 
-      {article.videoUrl ? (
+      {video ? (
         <div className="aspect-video rounded-[14px] overflow-hidden border border-border bg-black">
-          <iframe src={article.videoUrl} title={article.title} className="w-full h-full" allowFullScreen />
+          {video.kind === "file" ? (
+            <video src={video.src} controls preload="metadata" poster={article.coverUrl} className="w-full h-full" />
+          ) : (
+            <iframe
+              src={video.src}
+              title={article.title}
+              className="w-full h-full"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+            />
+          )}
         </div>
       ) : (
         <SmartImage priority width={1200} height={675} sizes="(min-width:896px) 896px, 100vw" src={article.coverUrl} alt={article.title} className="w-full aspect-[16/9] object-cover rounded-[14px]" />

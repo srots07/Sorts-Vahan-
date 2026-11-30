@@ -214,7 +214,7 @@ export const getCatalogModels = unstable_cache(
       };
     });
   },
-  ["catalog-models-v5"], // v5: brand logo + listed fuels for unpriced models (key bump: new shape)
+  ["catalog-models-v7"], // v7: force refresh after rematched gallery photos
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -273,7 +273,7 @@ export const getModelDetail = unstable_cache(
       })),
     };
   },
-  ["model-detail-v2"], // v2: drafts excluded
+  ["model-detail-v3"], // v3: rematched gallery photos / colours from sample seed
   { tags: [CACHE_TAGS.models, CACHE_TAGS.reviews, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -354,11 +354,14 @@ export type ArticleListItem = {
   updatedAtMs: number;
 };
 
-/** Every PUBLISHED article, newest first. Callers filter `publishAtMs <= now`. */
+/**
+ * Every PUBLISHED or SCHEDULED article, newest first. A scheduled story goes live by itself at its publish time,
+ * so callers must filter `publishAtMs <= now` (use getLiveArticles).
+ */
 export const getPublishedArticles = unstable_cache(
   async (): Promise<ArticleListItem[]> => {
     const rows = await prisma.article.findMany({
-      where: { status: "PUBLISHED" },
+      where: { status: { in: ["PUBLISHED", "SCHEDULED"] } },
       select: {
         id: true,
         kind: true,
@@ -383,7 +386,7 @@ export const getPublishedArticles = unstable_cache(
       updatedAtMs: updatedAt.getTime(),
     }));
   },
-  ["published-articles-v2"],
+  ["published-articles-v3"], // v3: scheduled stories included (time-filtered by callers)
   { tags: [CACHE_TAGS.articles], revalidate: REVALIDATE }
 );
 
@@ -408,15 +411,24 @@ export const getArticleBySlug = unstable_cache(
         videoUrl: true,
         readingMinutes: true,
         publishAt: true,
+        status: true,
         author: { select: { name: true } },
       },
     });
-    if (!a) return null;
+    // Drafts are never public, even by direct link.
+    if (!a || a.status === "DRAFT") return null;
     return { ...a, publishAt: a.publishAt.toISOString() };
   },
-  ["article-by-slug-v1"],
+  ["article-by-slug-v2"], // v2: drafts excluded
   { tags: [CACHE_TAGS.articles], revalidate: REVALIDATE }
 );
+
+/** An article page is public only once its publish time has passed (scheduled stories 404 until then). */
+export async function getLiveArticleBySlug(slug: string) {
+  const a = await getArticleBySlug(slug);
+  if (!a || new Date(a.publishAt).getTime() > Date.now()) return null;
+  return a;
+}
 
 /** Call after admin writes so the next request reads fresh data instead of the cached copy. */
 export function revalidateCatalog(...tags: CacheTag[]) {

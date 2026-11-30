@@ -52,5 +52,44 @@
 - `/electric` is empty until an EV is published.
 - The default article cover image (an Unsplash photo) returns 404 upstream.
 
+## 2026-11-30 — Audit fixes: admin ↔ customer ↔ site wiring
+
+**Security**
+- Passwordless sign-in (email code, magic link, Google) is refused for staff accounts, and `setup2fa` no longer replaces an enabled authenticator — together these allowed an admin takeover with only the email inbox. "Disable 2FA" is now "reset authenticator": it needs a current code and sends the session back to setup.
+- Every session has a revocable `admin_sessions` row (customers too — password login for customers was broken because the row was missing). Wrong 2FA codes count toward the lockout; a lockout no longer ends existing sessions. Session cookies are `secure` in production.
+- The email-OTP `devCode` is returned only with `OTP_STUB_ENABLED=true` outside production, and never for staff accounts.
+
+**Admin permissions (RBAC is now the only source)**
+- All `/api/admin/*` routes use `requirePermission` (`src/lib/rbac.ts`); the role enum grants nothing. Map: vehicles/brands/catalog/import → `vehicles.view|edit|publish` (status changes and deletes need `publish`); articles + hero slides → `content.manage`; ads → `ads.manage`; site settings → `settings.manage`; leads → `leads.manage`; reviews → `content.manage`; spec reports → `vehicles.edit`; customers → `customers.view` (+ `customer.pii.view` to unmask, `customer.privacy.manage` to suspend); dealers → `dealers.manage`; pricing rules → `pricing.rule.edit|approve`; RTOs → `rto.edit`; dealer quotes → `vehicles.price.approve`; offers → `pricing.rule.edit`; insurance → `insurance.manage`; accessories → `charges.manage`; cities → `rto.edit`.
+- The dashboard shows only permitted tabs; lead phone numbers are masked without `customer.pii.view`. Approving an access request assigns the RBAC role. Errors come back as 400/401/403/404/409/500 (`src/lib/http-error.ts`) and show in red.
+
+**Admin features**
+- Fixed: Create Article / Create Ad always failed (relative image paths). Ads now have image, link, CTA, targeting and dates; articles have cover image and publish date.
+- New tabs: Customers (search, suspend/reactivate, launch-alert subscribers) and Dealers (add/edit/delete). Pricing page: offers, insurance TP/OD rates, accessories, cities (`/api/admin/pricing/extras`). Staff can request a role from Account.
+- Price edits (quick edit, bulk XLSX with server-side preview, wizard, Excel import) also write `ex_showroom_prices`, so on-road prices change. The wizard keeps variant ids (price history, leads, quotes survive an edit) and remounts fresh on each open. The Excel import no longer sets live models back to DRAFT and rejects a slug owned by another brand.
+- Admin writes invalidate the cached catalogue (`revalidateCatalog`) so edits show at once.
+
+**Customer account ↔ site**
+- Reviews need a login (anonymous reviews were filed under a real customer) and use the stars the owner picks; "helpful" counts once per browser, approved reviews only.
+- Launch alerts, saved price calculations ("Save this price" on the breakdown), saved comparisons ("Save comparison" on /compare) and recent searches (/search) are now saved to the account; account links fixed.
+- DPDP: daily `POST /api/v1/jobs/privacy-deletions` (Bearer `JOB_SECRET`) erases accounts after the 30-day grace period; admin completion only for pending DELETE requests, never staff.
+
+**Site**
+- /compare presets only show models that are live; `/honda-bikes` shows Honda Two-Wheelers; DRAFT variants are not priced for the public; the header's Admin link is staff-only.
+
+**Tests:** unit 109 (+10), e2e pricing 31/31, media 27/27, publish 19/19, admin-2fa 30/30, plus a 23-check smoke run of the fixed flows.
+
+**Open**
+- All 600 models are DRAFT after the 2026-11-30 19:56 IST data-pack re-import; publish them from Admin → Cars / Bikes.
+- No model has variants or prices yet; add them with the wizard or the catalogue import.
+- Set `JOB_SECRET` and schedule the daily privacy job; set `OTP_STUB_ENABLED=false` when not testing; the Super Admin account has no 2FA yet.
+
+## 2026-11-30 (later) — Second pass: what was still missing
+
+- **New:** Contact + Advertise forms → Admin → Inbox (migration `20261130150000_contact_messages`); dealer emails for leads and customer confirmations; launch-alert emails (job + migration `20261130150100_launch_alert_notified`); "Needs attention" counters on the admin overview; customers can change/set a password and sign out one device; pricing page shows only the tabs and buttons the person may use.
+- **Security:** upload type from file bytes (no HTML/script disguised as images, safe SVG only, CSP on `/uploads`); `javascript:` links blocked in brochure, NCAP report, rule source, ad, hero and article video fields (zod `url()` allowed them) and at render time; JSON-LD escaped (`</script>` in a title could inject code); login `?next=` limited to site paths; per-IP rate limits on login, register, reset, email codes, leads, alerts, reviews, spec reports, contact and ad events; ad impressions/clicks deduplicated per visitor per hour; security headers + `robots.txt`.
+- **Fixes:** draft and not-yet-due stories were readable by direct link; "Scheduled" stories never went live; sitemap listed future stories and empty brands; spec reports / ad events / leads with bad ids returned 500.
+- **Tests:** unit 115, e2e 107/107 on a production build, 39 smoke checks.
+
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.

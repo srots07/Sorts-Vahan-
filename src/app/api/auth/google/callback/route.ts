@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { env } from "@/lib/env";
-import { assignUserRoleIfExists, createCustomerSession } from "@/lib/email-otp";
+import { assignUserRoleIfExists, createCustomerSession, passwordlessBlocked, STAFF_PASSWORDLESS_MESSAGE } from "@/lib/email-otp";
 
 export async function GET(req: NextRequest) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
@@ -58,6 +58,11 @@ export async function GET(req: NextRequest) {
 
   const email = profile.email.toLowerCase();
   let user = await prisma.user.findUnique({ where: { email } });
+  if (user && passwordlessBlocked(user.role)) {
+    const res = NextResponse.redirect(new URL(`/login?error=${encodeURIComponent(STAFF_PASSWORDLESS_MESSAGE)}`, req.url));
+    res.cookies.delete("gh_oauth_state");
+    return res;
+  }
   if (!user) {
     user = await prisma.user.create({
       data: {

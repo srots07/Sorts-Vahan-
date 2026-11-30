@@ -1,11 +1,27 @@
-import { InfoPage } from "@/components/info/InfoPage";
+import type { Metadata } from "next";
+import { hasUnfilledLegalPlaceholders } from "@/config/legal";
+import { TERMS_DOC } from "@/content/legal/terms";
+import { LegalPage } from "@/components/legal/LegalPage";
+import { env } from "@/lib/env";
+import { getSelectedLocale } from "@/lib/city";
 
-export const metadata = { title: "Terms of use" };
+export const metadata: Metadata = {
+  title: "Terms of use",
+  description: "Terms of use governing access to and use of the Sorts Vahan website, tools and services.",
+  alternates: {
+    canonical: `${env.NEXT_PUBLIC_SITE_URL}/terms`,
+  },
+};
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const locale = await getSelectedLocale();
+  const showPlaceholderBanner = process.env.NODE_ENV !== "production" && hasUnfilledLegalPlaceholders();
+
   return (
-    <InfoPage title="Terms of use">
-      <p>Our terms of use are being prepared and will be published on this page before launch.</p>
-    </InfoPage>
+    <LegalPage
+      doc={TERMS_DOC}
+      locale={locale}
+      showPlaceholderBanner={showPlaceholderBanner}
+    />
   );
 }

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { audit, bustPricing, pricingSession } from "@/modules/pricing/server/admin";
+import { audit, bustPricing, pricingGuard } from "@/modules/pricing/server/admin";
 import { json, zodError } from "@/modules/pricing/server/http";
 
 const Body = z.object({
@@ -19,8 +19,9 @@ const Body = z.object({
  * "Dealer confirmed" badge instead of the estimate.
  */
 export async function POST(req: NextRequest) {
-  const s = await pricingSession();
-  if (!s) return json({ error: "Not allowed" }, 403);
+  const g = await pricingGuard("vehicles.price.approve");
+  if (!g.ok) return g.res;
+  const s = g.session;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
   const b = parsed.data;

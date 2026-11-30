@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdminRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { normalizeNotificationPrefs } from "@/lib/customer-account";
+import { getModelUrl } from "@/lib/utils";
 import { CustomerAccountClient } from "@/components/account/CustomerAccountClient";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +52,7 @@ export default async function AccountPage() {
       prisma.lead.findMany({
         where: { userId: session.userId },
         include: {
-          model: { select: { name: true, slug: true, brand: { select: { name: true } } } },
+          model: { select: { name: true, slug: true, type: true, brand: { select: { name: true, slug: true } } } },
           city: { select: { name: true } },
         },
         orderBy: { createdAt: "desc" },
@@ -76,17 +77,19 @@ export default async function AccountPage() {
         where: { userId: session.userId, revokedAt: null, expiresAt: { gt: new Date() } },
         orderBy: { lastActiveAt: "desc" },
       }),
-      prisma.brand.findMany({ select: { id: true, name: true, slug: true }, orderBy: { name: "asc" }, take: 40 }),
+      prisma.brand.findMany({ select: { id: true, name: true, slug: true }, orderBy: { name: "asc" } }),
+      // Every city (popular first), so a saved preferred city is always in the list.
       prisma.city.findMany({
-        select: { name: true, state: true },
+        select: { id: true, slug: true, name: true, state: true },
         orderBy: [{ isPopular: "desc" }, { name: "asc" }],
-        take: 50,
       }),
     ]);
 
   if (!user) {
     redirect("/login?next=/account");
   }
+  // Only a yes/no goes to the browser, never the hash itself.
+  const hasPassword = Boolean((await prisma.user.findUnique({ where: { id: session.userId }, select: { passwordHash: true } }))?.passwordHash);
 
   const variantIds = Array.from(new Set(snapshots.map((s) => s.variantId)));
   const variants = variantIds.length
@@ -95,7 +98,7 @@ export default async function AccountPage() {
         select: {
           id: true,
           name: true,
-          model: { select: { name: true, slug: true, brand: { select: { name: true } } } },
+          model: { select: { name: true, slug: true, type: true, brand: { select: { name: true, slug: true } } } },
         },
       })
     : [];
@@ -120,12 +123,15 @@ export default async function AccountPage() {
         id: a.id,
         modelName: a.model.name,
         brandName: a.model.brand.name,
-        slug: a.model.slug,
+        url: getModelUrl(a.model.type, a.model.brand.slug, a.model.slug),
         channel: a.channel,
+        status: a.model.status,
+        notifiedAt: a.notifiedAt?.toISOString() ?? null,
       }))}
       reviews={reviews.map((r) => {
-        const ratings = (r.ratings ?? {}) as Record<string, number>;
-        const overall = typeof ratings.overall === "number" ? ratings.overall : 5;
+        // Reviews store per-category stars (design, comfort, …); show their average.
+        const values = Object.values((r.ratings ?? {}) as Record<string, unknown>).filter((v): v is number => typeof v === "number");
+        const overall = values.length ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10 : 0;
         return {
           id: r.id,
           modelName: r.model.name,
@@ -139,22 +145,24 @@ export default async function AccountPage() {
       enquiries={leads.map((l) => ({
         id: l.id,
         vehicleName: l.model ? `${l.model.brand.name} ${l.model.name}` : "General Enquiry",
-        slug: l.model?.slug ?? null,
+        url: l.model ? getModelUrl(l.model.type, l.model.brand.slug, l.model.slug) : null,
         cityName: l.city?.name ?? "—",
-        intent: "ENQUIRY",
+        intent: l.kind,
         status: l.status,
         createdAt: l.createdAt.toISOString(),
       }))}
       priceSnapshots={snapshots.map((s) => {
         const v = variantMap.get(s.variantId);
+        const lines = Array.isArray(s.lines) ? (s.lines as Array<{ component?: string; amount_paise?: number }>) : [];
+        const exPaise = lines.find((l) => l.component === "EX_SHOWROOM")?.amount_paise ?? null;
         return {
           id: s.id,
-          vehicleName: v ? `${v.model.brand.name} ${v.model.name} (${v.name})` : s.variantId,
-          slug: v?.model.slug ?? "",
+          vehicleName: v ? `${v.model.brand.name} ${v.model.name} (${v.name})` : "Vehicle no longer listed",
+          url: v ? getModelUrl(v.model.type, v.model.brand.slug, v.model.slug) : null,
           cityName: s.rtoCode ?? s.stateCode,
           stateCode: s.stateCode,
-          exShowroomInr: Math.round(Number(s.totalPaise ?? 0) / 100),
-          onRoadInr: Math.round(Number(s.totalPaise ?? 0) / 100),
+          exShowroomInr: exPaise === null ? null : Math.round(exPaise / 100),
+          onRoadInr: s.totalPaise === null ? null : Math.round(Number(s.totalPaise) / 100),
           createdAt: s.calculatedAt.toISOString(),
         };
       })}
@@ -180,6 +188,8 @@ export default async function AccountPage() {
       }))}
       brands={brands}
       cities={cities}
+      isStaff={isAdminRole(user.role)}
+      hasPassword={hasPassword}
     />
   );
 }

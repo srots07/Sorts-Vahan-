@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
+import { requirePermission } from "@/lib/rbac";
+import { errorResponse } from "@/lib/http-error";
 import { HERO_SLIDES_TAG, HeroSlideInput } from "@/lib/hero-slides";
-import { HERO_EDITORS, zodError } from "@/lib/hero-slides-admin";
+import { HERO_PERMISSION, zodError } from "@/lib/hero-slides-admin";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -11,9 +12,9 @@ type Ctx = { params: Promise<{ id: string }> };
 export async function PUT(req: NextRequest, { params }: Ctx) {
   let session;
   try {
-    session = await requireRole(HERO_EDITORS);
-  } catch {
-    return NextResponse.json({ error: "Only admins can manage the home hero." }, { status: 403 });
+    session = await requirePermission(HERO_PERMISSION);
+  } catch (err) {
+    return errorResponse(err);
   }
   const { id } = await params;
   const parsed = HeroSlideInput.safeParse(await req.json().catch(() => null));
@@ -34,9 +35,9 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
 export async function DELETE(_req: NextRequest, { params }: Ctx) {
   let session;
   try {
-    session = await requireRole(HERO_EDITORS);
-  } catch {
-    return NextResponse.json({ error: "Only admins can manage the home hero." }, { status: 403 });
+    session = await requirePermission(HERO_PERMISSION);
+  } catch (err) {
+    return errorResponse(err);
   }
   const { id } = await params;
   const { count } = await prisma.heroSlide.deleteMany({ where: { id } });

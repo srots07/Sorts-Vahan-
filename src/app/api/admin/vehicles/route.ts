@@ -1,246 +1,288 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidateCatalog } from "@/lib/catalog";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
-import { slugify } from "@/lib/utils";
 import type { ModelStatus } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { requirePermission, requireStaffSession } from "@/lib/rbac";
+import { revalidateCatalog } from "@/lib/catalog";
+import { HttpError, errorResponse } from "@/lib/http-error";
+import { imageRef } from "@/lib/validation";
+import { slugify } from "@/lib/utils";
+import { bustPricing } from "@/modules/pricing/server/admin";
+import { setAllIndiaExShowroom } from "@/modules/pricing/server/ex-showroom";
+
+const MODEL_STATUSES = ["DRAFT", "RUMOURED", "UPCOMING", "LAUNCHED", "DISCONTINUED", "ARCHIVED"] as const;
 
 const CreateModelSchema = z.object({
   brandId: z.string().min(1),
   type: z.enum(["CAR", "BIKE"]),
-  name: z.string().min(2),
-  bodyType: z.string().min(2),
-  segment: z.string().min(2),
-  status: z.enum(["RUMOURED", "UPCOMING", "LAUNCHED", "DISCONTINUED"]).default("LAUNCHED"),
-  summary: z.string().min(10),
+  name: z.string().trim().min(2),
+  bodyType: z.string().trim().min(2),
+  segment: z.string().trim().min(2),
+  status: z.enum(MODEL_STATUSES).default("DRAFT"),
+  summary: z.string().trim().min(10),
   exShowroomPrice: z.number().int().positive(),
-  fuel: z.string().min(2),
-  transmission: z.string().min(2),
+  fuel: z.string().trim().min(2),
+  transmission: z.string().trim().min(2),
   colourName: z.string().default("Signature Cobalt"),
   colourHex: z.string().default("#1F3FD1"),
-  imageUrl: z.string().url(),
+  imageUrl: imageRef,
 });
+
+const QuickEditSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().trim().min(2).optional(),
+  bodyType: z.string().trim().min(2).optional(),
+  segment: z.string().trim().min(2).optional(),
+  status: z.enum(MODEL_STATUSES).optional(),
+  summary: z.string().trim().optional(),
+  exShowroomPrice: z.number().int().min(0).optional(),
+});
+
+const BulkPriceSchema = z.object({
+  dryRun: z.boolean().default(false),
+  updates: z
+    .array(z.object({ variantId: z.string().min(1), newPrice: z.number().int().positive() }))
+    .max(5000, "Upload at most 5000 rows at a time"),
+});
+
+const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/upcoming-cars", "/upcoming-bikes", "/electric", "/scooters", "/just-launched"];
+
+/** Model edits show everywhere the cached catalogue is read (cards, model pages, search, compare). */
+function refreshModel(model?: { slug: string; type: string; brand: { slug: string } }) {
+  revalidateCatalog("models");
+  for (const p of LISTING_PATHS) revalidatePath(p);
+  if (model) {
+    const seg = `/${model.brand.slug}-${model.type === "CAR" ? "cars" : "bikes"}`;
+    revalidatePath(seg);
+    revalidatePath(`${seg}/${model.slug}`);
+  }
+}
+
+/** GET — every live variant with its current ex-showroom price (for the bulk price sheet download). */
+export async function GET() {
+  try {
+    await requirePermission("vehicles.view");
+    const variants = await prisma.variant.findMany({
+      where: { model: { deletedAt: null } },
+      orderBy: [{ model: { brand: { name: "asc" } } }, { model: { name: "asc" } }, { exShowroomPrice: "asc" }],
+      select: { id: true, name: true, exShowroomPrice: true, model: { select: { name: true, brand: { select: { name: true } } } } },
+    });
+    return NextResponse.json({
+      variants: variants.map((v) => ({ variantId: v.id, label: `${v.model.brand.name} ${v.model.name} - ${v.name}`, exShowroomPrice: v.exShowroomPrice })),
+    });
+  } catch (err) {
+    return errorResponse(err);
+  }
+}
+
+/** Changing whether a model is live (status) needs the publish permission on top of edit. */
+async function requireEditOrPublish(statusChange: boolean) {
+  const ctx = await requireStaffSession();
+  if (!ctx.permissions.has("vehicles.edit")) throw new HttpError(403, 'Forbidden: you need the "Create & Edit Vehicles" permission (vehicles.edit).');
+  if (statusChange && !ctx.permissions.has("vehicles.publish")) {
+    throw new HttpError(403, 'Forbidden: changing a model\'s status needs the "Publish Vehicles" permission (vehicles.publish). Save it as DRAFT instead.');
+  }
+  return ctx.session;
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "DATA_ENTRY"]);
-    const body = await req.json();
-    const parsed = CreateModelSchema.safeParse(body);
+    const raw = await req.json();
+    const parsed = CreateModelSchema.safeParse(raw);
+    const session = await requireEditOrPublish(parsed.success ? parsed.data.status !== "DRAFT" : false);
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 });
     }
 
     const d = parsed.data;
-    const slug = slugify(d.name);
     const brand = await prisma.brand.findUnique({ where: { id: d.brandId } });
     if (!brand) return NextResponse.json({ error: "Brand not found" }, { status: 404 });
 
-    const model = await prisma.model.create({
-      data: {
-        brandId: d.brandId,
-        type: d.type,
-        name: d.name,
-        slug,
-        bodyType: d.bodyType,
-        segment: d.segment,
-        status: d.status,
-        launchDate: new Date(),
-        popularity: 85,
-        expertScore: 8.5,
-        expertScores: { design: 8.5, performance: 8.5, comfort: 8.5, mileage: 8.5, value: 8.5 },
-        summary: d.summary,
-        pros: ["Fresh launch with competitive pricing", "Strong feature list"],
-        cons: ["New to market"],
-        isSample: false,
-        variants: {
-          create: {
-            name: "Standard",
-            fuel: d.fuel,
-            transmission: d.transmission,
-            exShowroomPrice: d.exShowroomPrice,
-            isBase: true,
-            isTop: true,
-            specs: { engineCc: d.type === "CAR" ? 1199 : 349, powerBhp: d.type === "CAR" ? 115 : 25, mileageArai: 18 },
-            features: { abs: true, ledHeadlamps: true },
+    const model = await prisma.$transaction(async (tx) => {
+      const created = await tx.model.create({
+        data: {
+          brandId: d.brandId,
+          type: d.type,
+          name: d.name,
+          slug: slugify(d.name),
+          bodyType: d.bodyType,
+          segment: d.segment,
+          status: d.status,
+          launchDate: new Date(),
+          popularity: 85,
+          expertScore: 8.5,
+          expertScores: { design: 8.5, performance: 8.5, comfort: 8.5, mileage: 8.5, value: 8.5 },
+          summary: d.summary,
+          pros: ["Fresh launch with competitive pricing", "Strong feature list"],
+          cons: ["New to market"],
+          isSample: false,
+          dataSource: "Admin CMS",
+          variants: {
+            create: {
+              name: "Standard",
+              fuel: d.fuel,
+              transmission: d.transmission,
+              exShowroomPrice: d.exShowroomPrice,
+              isBase: true,
+              isTop: true,
+              specs: { engineCc: d.type === "CAR" ? 1199 : 349, powerBhp: d.type === "CAR" ? 115 : 25, mileageArai: 18 },
+              features: { abs: true, ledHeadlamps: true },
+            },
+          },
+          colours: { create: { name: d.colourName, hex: d.colourHex, imageUrl: d.imageUrl, priceDelta: 0 } },
+          media: { create: { kind: "EXTERIOR", url: d.imageUrl, alt: `${brand.name} ${d.name}`, order: 1 } },
+          faqs: {
+            create: {
+              question: `What is the price of ${brand.name} ${d.name}?`,
+              answer: `Ex-showroom starts at ₹${(d.exShowroomPrice / 100000).toFixed(2)} Lakh.`,
+              order: 1,
+            },
           },
         },
-        colours: {
-          create: { name: d.colourName, hex: d.colourHex, imageUrl: d.imageUrl, priceDelta: 0 },
-        },
-        media: {
-          create: { kind: "EXTERIOR", url: d.imageUrl, alt: `${brand.name} ${d.name}`, order: 1 },
-        },
-        faqs: {
-          create: {
-            question: `What is the price of ${brand.name} ${d.name}?`,
-            answer: `Ex-showroom starts at ₹${(d.exShowroomPrice / 100000).toFixed(2)} Lakh.`,
-            order: 1,
-          },
-        },
-      },
+        include: { variants: { select: { id: true } } },
+      });
+      for (const v of created.variants) {
+        await setAllIndiaExShowroom(tx, { variantId: v.id, rupees: d.exShowroomPrice, source: "Admin CMS", updatedBy: session.email });
+      }
+      return created;
     });
 
     await prisma.auditLog.create({
-      data: {
-        userId: session.userId,
-        action: "CREATE",
-        entity: "Model",
-        entityId: model.id,
-        diff: { name: model.name, price: d.exShowroomPrice },
-      },
+      data: { userId: session.userId, action: "CREATE", entity: "Model", entityId: model.id, diff: { name: model.name, price: d.exShowroomPrice } },
     });
 
-    revalidateCatalog("models");
-    revalidatePath("/");
-    revalidatePath("/new-cars");
-    revalidatePath("/new-bikes");
-    revalidatePath(`/${brand.slug}-${d.type === "CAR" ? "cars" : "bikes"}`);
-
+    bustPricing();
+    refreshModel({ slug: model.slug, type: model.type, brand: { slug: brand.slug } });
     return NextResponse.json({ ok: true, model });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
+/** Bulk ex-showroom price update from the XLSX upload. `dryRun` returns the diff for review without saving. */
 export async function PATCH(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "DATA_ENTRY"]);
-    const body = await req.json();
-    const updates = Array.isArray(body.updates) ? body.updates : [];
+    const session = await requirePermission("vehicles.edit");
+    const parsed = BulkPriceSchema.safeParse(await req.json());
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid price file" }, { status: 400 });
+    const { dryRun, updates } = parsed.data;
 
-    let count = 0;
-    for (const u of updates) {
-      if (!u.variantId || typeof u.newPrice !== "number") continue;
-      const existing = await prisma.variant.findUnique({ where: { id: u.variantId } });
-      if (!existing || existing.exShowroomPrice === u.newPrice) continue;
+    const ids = Array.from(new Set(updates.map((u) => u.variantId)));
+    const variants = await prisma.variant.findMany({
+      where: { id: { in: ids }, model: { deletedAt: null } },
+      select: { id: true, name: true, exShowroomPrice: true, model: { select: { name: true, brand: { select: { name: true } } } } },
+    });
+    const byId = new Map(variants.map((v) => [v.id, v]));
+    const diffs = updates
+      .filter((u) => byId.has(u.variantId) && byId.get(u.variantId)!.exShowroomPrice !== u.newPrice)
+      .map((u) => {
+        const v = byId.get(u.variantId)!;
+        return { variantId: v.id, label: `${v.model.brand.name} ${v.model.name} - ${v.name}`, oldPrice: v.exShowroomPrice, newPrice: u.newPrice };
+      });
+    const unknown = ids.filter((id) => !byId.has(id));
 
-      await prisma.variant.update({
-        where: { id: existing.id },
-        data: { exShowroomPrice: u.newPrice },
+    if (dryRun) return NextResponse.json({ ok: true, diffs, unknown, unchanged: updates.length - diffs.length - unknown.length });
+
+    for (const d of diffs) {
+      await prisma.$transaction(async (tx) => {
+        await tx.variant.update({ where: { id: d.variantId }, data: { exShowroomPrice: d.newPrice } });
+        await tx.priceHistory.create({ data: { variantId: d.variantId, oldPrice: d.oldPrice, newPrice: d.newPrice, changedBy: session.email } });
+        await setAllIndiaExShowroom(tx, { variantId: d.variantId, rupees: d.newPrice, source: "Admin bulk price upload", updatedBy: session.email });
       });
-      await prisma.priceHistory.create({
-        data: {
-          variantId: existing.id,
-          oldPrice: existing.exShowroomPrice,
-          newPrice: u.newPrice,
-          changedBy: session.email,
-        },
-      });
-      count++;
     }
 
     await prisma.auditLog.create({
-      data: {
-        userId: session.userId,
-        action: "BULK_PRICE_UPDATE",
-        entity: "Variant",
-        entityId: "bulk",
-        diff: { updatedCount: count },
-      },
+      data: { userId: session.userId, action: "BULK_PRICE_UPDATE", entity: "Variant", entityId: "bulk", diff: { updatedCount: diffs.length, unknown: unknown.length } },
     });
 
-    revalidateCatalog("models");
-    revalidatePath("/");
-    revalidatePath("/new-cars");
-    revalidatePath("/new-bikes");
-
-    return NextResponse.json({ ok: true, updatedCount: count });
+    bustPricing();
+    refreshModel();
+    return NextResponse.json({ ok: true, updatedCount: diffs.length, unknown });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
+/** Quick edit from the Cars / Bikes table. */
 export async function PUT(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "DATA_ENTRY"]);
-    const body = await req.json();
-    const { id, name, bodyType, segment, status, summary, exShowroomPrice } = body;
-    if (!id) return NextResponse.json({ error: "Model id required" }, { status: 400 });
+    const parsed = QuickEditSchema.safeParse(await req.json());
+    if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 });
+    const { id, name, bodyType, segment, status, summary, exShowroomPrice } = parsed.data;
+
+    const current = await prisma.model.findUnique({ where: { id }, select: { status: true, deletedAt: true } });
+    if (!current || current.deletedAt) return NextResponse.json({ error: "Model not found" }, { status: 404 });
+    const statusChange = status !== undefined && status !== current.status;
+    const session = await requireEditOrPublish(statusChange);
 
     const model = await prisma.model.update({
       where: { id },
       data: {
-        ...(typeof name === "string" ? { name } : {}),
-        ...(typeof bodyType === "string" ? { bodyType } : {}),
-        ...(typeof segment === "string" ? { segment } : {}),
-        ...(typeof status === "string" ? { status: status as ModelStatus } : {}),
-        ...(typeof summary === "string" ? { summary } : {}),
+        ...(name !== undefined ? { name } : {}),
+        ...(bodyType !== undefined ? { bodyType } : {}),
+        ...(segment !== undefined ? { segment } : {}),
+        ...(status !== undefined ? { status: status as ModelStatus } : {}),
+        ...(summary !== undefined ? { summary } : {}),
       },
+      include: { brand: { select: { slug: true } } },
     });
 
+    let priceChanged = false;
     if (typeof exShowroomPrice === "number" && exShowroomPrice > 0) {
-      const baseVariant = await prisma.variant.findFirst({
-        where: { modelId: id },
-        orderBy: { exShowroomPrice: "asc" },
-      });
-      if (baseVariant) {
-        await prisma.variant.update({
-          where: { id: baseVariant.id },
-          data: { exShowroomPrice },
+      const baseVariant = await prisma.variant.findFirst({ where: { modelId: id }, orderBy: { exShowroomPrice: "asc" } });
+      if (baseVariant && baseVariant.exShowroomPrice !== exShowroomPrice) {
+        await prisma.$transaction(async (tx) => {
+          await tx.variant.update({ where: { id: baseVariant.id }, data: { exShowroomPrice } });
+          await tx.priceHistory.create({ data: { variantId: baseVariant.id, oldPrice: baseVariant.exShowroomPrice, newPrice: exShowroomPrice, changedBy: session.email } });
+          await setAllIndiaExShowroom(tx, { variantId: baseVariant.id, rupees: exShowroomPrice, source: "Admin quick edit", updatedBy: session.email });
         });
+        priceChanged = true;
       }
     }
 
     await prisma.auditLog.create({
-      data: {
-        userId: session.userId,
-        action: "UPDATE",
-        entity: "Model",
-        entityId: model.id,
-        diff: { name, status, exShowroomPrice },
-      },
+      data: { userId: session.userId, action: "UPDATE", entity: "Model", entityId: model.id, diff: { name, status, exShowroomPrice: priceChanged ? exShowroomPrice : undefined } },
     });
 
-    revalidatePath("/");
-    revalidatePath("/new-cars");
-    revalidatePath("/new-bikes");
+    if (priceChanged) bustPricing();
+    refreshModel(model);
     return NextResponse.json({ ok: true, model });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
+/** Soft delete (removes from the live site), so it needs the publish permission. */
 export async function DELETE(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN"]);
+    const session = await requirePermission("vehicles.publish");
     const id = req.nextUrl.searchParams.get("id");
     const sampleOnly = req.nextUrl.searchParams.get("sampleOnly") === "true";
 
     if (sampleOnly) {
-      const res = await prisma.model.updateMany({
-        where: { isSample: true, deletedAt: null },
-        data: { deletedAt: new Date() },
-      });
+      const res = await prisma.model.updateMany({ where: { isSample: true, deletedAt: null }, data: { deletedAt: new Date() } });
       await prisma.auditLog.create({
         data: { userId: session.userId, action: "DELETE_ALL_SAMPLES", entity: "Model", entityId: "samples", diff: { count: res.count } },
       });
-      revalidateCatalog("models"); // deleted models must leave the cached catalogue now, not in 5 minutes
-      revalidatePath("/");
-      revalidatePath("/new-cars");
-      revalidatePath("/new-bikes");
+      refreshModel();
       return NextResponse.json({ ok: true, count: res.count });
     }
 
     if (!id) return NextResponse.json({ error: "Model id required" }, { status: 400 });
 
-    await prisma.model.update({
+    const model = await prisma.model.update({
       where: { id },
       data: { deletedAt: new Date() },
+      include: { brand: { select: { slug: true } } },
     });
-
     await prisma.auditLog.create({
       data: { userId: session.userId, action: "DELETE", entity: "Model", entityId: id },
     });
 
-    revalidateCatalog("models"); // deleted models must leave the cached catalogue now, not in 5 minutes
-    revalidatePath("/");
-    revalidatePath("/new-cars");
-    revalidatePath("/new-bikes");
+    refreshModel(model);
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
-

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { after } from "next/server";
+import { getSession } from "@/lib/auth";
+import { recordRecentSearch } from "@/lib/recent-searches";
 import { getCatalogModels, getLiveArticles } from "@/lib/catalog";
 import { fuzzyScore } from "@/lib/search-fuzzy";
 import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
@@ -12,12 +15,18 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q = "" } = await searchParams;
-  const query = q.trim();
-  const [{ currentCity }, models, liveArticles] = await Promise.all([
+  const query = q.trim().slice(0, 80);
+  const [{ currentCity }, models, liveArticles, session] = await Promise.all([
     getCitiesAndCurrent(),
     getCatalogModels(),
     getLiveArticles(),
+    getSession(),
   ]);
+  // Signed-in customers see their searches under Account → Recent searches (written after the page is sent).
+  if (session && query.length >= 2) {
+    const userId = session.userId;
+    after(() => recordRecentSearch(userId, query).catch(() => {}));
+  }
   const topAd = await getTargetedAd("SEARCH_TOP", { citySlug: currentCity.slug });
   const articles = liveArticles.slice(0, 30);
 

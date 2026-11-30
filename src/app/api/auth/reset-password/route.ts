@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
 import { verifyEmailOtp } from "@/lib/email-otp";
+import { rateLimit } from "@/modules/pricing/server/http";
 
 const resetSchema = z.object({
   email: z.string().trim().email().transform((e) => e.toLowerCase()),
@@ -11,6 +12,10 @@ const resetSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // Per-IP limit (account lockouts and OTP limits only protect one account/email at a time).
+  const limited = await rateLimit(req, "reset-password", 10, 600);
+  if (limited) return limited;
+
   const raw = await req.json().catch(() => ({}));
   const parsed = resetSchema.safeParse(raw);
   if (!parsed.success) {

@@ -40,6 +40,15 @@ export function validateAvatarFile(file: { size: number; type: string }): { ok: 
   return { ok: true };
 }
 
+export const MAX_RECENT_SEARCHES = 20;
+
+/** Newest first, no duplicates (case-insensitive), at most MAX_RECENT_SEARCHES. */
+export function mergeRecentSearch(list: string[], query: string): string[] {
+  const q = query.trim().replace(/\s+/g, " ");
+  if (!q) return list.slice(0, MAX_RECENT_SEARCHES);
+  return [q, ...list.filter((s) => s.toLowerCase() !== q.toLowerCase())].slice(0, MAX_RECENT_SEARCHES);
+}
+
 export function computeDeletionSchedule(from = new Date()): Date {
   return new Date(from.getTime() + 30 * 24 * 60 * 60 * 1000);
 }

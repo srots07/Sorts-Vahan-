@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import * as XLSX from "xlsx";
@@ -24,10 +24,16 @@ import {
   FileSpreadsheet,
   ShieldCheck,
   Send,
+  Store,
+  UserRound,
+  Inbox,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { VehicleWizardModal } from "./VehicleWizardModal";
 import { AdminAccountPanel } from "./AdminAccountPanel";
+import { AdminCustomersPanel, type AdminLaunchAlert } from "./AdminCustomersPanel";
+import { AdminDealersPanel, type AdminDealer } from "./AdminDealersPanel";
+import { AdminInboxPanel } from "./AdminInboxPanel";
 
 interface ModelRow {
   id: string;
@@ -51,6 +57,8 @@ interface ArticleRow {
   summary: string;
   bodyMDX: string;
   status: string;
+  coverUrl: string;
+  publishAt: string;
 }
 
 interface AdRow {
@@ -58,14 +66,39 @@ interface AdRow {
   advertiser: string;
   title: string;
   text: string;
+  cta: string;
+  link: string;
+  imageDesktop: string;
   placement: string;
   status: string;
+  targetType: string;
+  targetCity: string;
+  startAt: string;
+  endAt: string;
   impressions: number;
   clicks: number;
 }
 
+/** Ad placements that a page actually renders (HOME_HERO is the hero slider: manage it under Hero & site settings). */
+const AD_PLACEMENTS = [
+  { id: "LISTING_INLINE", label: "Listing pages (inline)" },
+  { id: "HOME_RAIL", label: "Home page rail" },
+  { id: "MODEL_SIDEBAR", label: "Model page sidebar" },
+  { id: "NEWS_INLINE", label: "News article (inline)" },
+  { id: "SEARCH_TOP", label: "Search results (top)" },
+];
+
+/** "2026-11-30T10:00:00.000Z" → "2026-11-30" for <input type="date">. */
+const toDateInput = (iso: string) => iso.slice(0, 10);
+
+type TabId = "overview" | "cars" | "bikes" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
+
 interface AdminProps {
   user: { name: string; role: string };
+  /** The signed-in staff member's permission keys: tabs and data follow these. */
+  permissions: string[];
+  /** Work queues for the overview ("Needs attention"), each with the tab that handles it. */
+  attention: Array<{ label: string; count: number; tab: string }>;
   canManageUsers?: boolean;
   kpis: {
     brandsCount: number;
@@ -85,8 +118,7 @@ interface AdminProps {
   };
   models: ModelRow[];
   articles: ArticleRow[];
-  brands: Array<{ id: string; name: string; type: string }>;
-  variants: Array<{ id: string; label: string; exShowroomPrice: number }>;
+  brands: Array<{ id: string; name: string; type: string; logo?: string }>;
   cities: Array<{ id: string; name: string; slug: string }>;
   ads: AdRow[];
   leads: Array<{
@@ -96,9 +128,13 @@ interface AdminProps {
     phone: string;
     modelName: string;
     cityName: string;
+    dealerName: string | null;
+    otpVerified: boolean;
     status: string;
     createdAt: string;
   }>;
+  dealers: AdminDealer[];
+  launchAlerts: AdminLaunchAlert[];
   pendingReviews: Array<{
     id: string;
     title: string;
@@ -125,18 +161,44 @@ interface AdminProps {
 
 export function AdminDashboardClient(props: AdminProps) {
   const router = useRouter();
-  const [tab, setTab] = useState<"overview" | "cars" | "bikes" | "brands" | "content" | "ads" | "moderation" | "audit" | "account">("overview");
-  const [msg, setMsg] = useState("");
+  const [tab, setTab] = useState<TabId>("overview");
+  // One status line: green for success, red for errors (errors used to show in the green box).
+  const [notice, setNotice] = useState<{ text: string; ok: boolean } | null>(null);
+  const setMsg = (text: string) => setNotice(text ? { text, ok: true } : null);
+  const setErr = (text: string) => setNotice({ text, ok: false });
+  const onNotice = useCallback((text: string, ok: boolean) => setNotice({ text, ok }), []);
   const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE">("CAR");
+  // Bumped on every open so the wizard remounts with fresh state (no data left over from the last model).
+  const [wizardKey, setWizardKey] = useState(0);
+
+  const perms = new Set(props.permissions);
+  const can = (p: string) => perms.has(p);
+  const canSeeTab: Record<TabId, boolean> = {
+    overview: true,
+    cars: can("vehicles.view") || can("vehicles.edit"),
+    bikes: can("vehicles.view") || can("vehicles.edit"),
+    brands: can("vehicles.view") || can("vehicles.edit"),
+    content: can("content.manage"),
+    ads: can("ads.manage"),
+    moderation: can("leads.manage") || can("content.manage") || can("vehicles.edit") || can("customer.privacy.manage"),
+    customers: can("customers.view"),
+    dealers: can("dealers.manage"),
+    inbox: can("customers.view") || can("dealers.manage") || can("ads.manage"),
+    audit: can("audit.view"),
+    account: true,
+  };
 
   const carModels = props.models.filter((m) => m.type === "CAR");
   const bikeModels = props.models.filter((m) => m.type === "BIKE");
   const carBrands = props.brands.filter((b) => b.type === "CAR" || b.type === "BOTH");
   const bikeBrands = props.brands.filter((b) => b.type === "BIKE" || b.type === "BOTH");
 
-  // Brand Add State
-  const [newCarBrand, setNewCarBrand] = useState({ name: "", country: "India", about: "" });
-  const [newBikeBrand, setNewBikeBrand] = useState({ name: "", country: "India", about: "" });
+  // Brand Add & Bulk Select State
+  const [newCarBrand, setNewCarBrand] = useState({ name: "", country: "India", about: "", logo: "" });
+  const [newBikeBrand, setNewBikeBrand] = useState({ name: "", country: "India", about: "", logo: "" });
+  const [selectedCarBrands, setSelectedCarBrands] = useState<Set<string>>(() => new Set());
+  const [selectedBikeBrands, setSelectedBikeBrands] = useState<Set<string>>(() => new Set());
+  const [selectedArticles, setSelectedArticles] = useState<Set<string>>(() => new Set());
 
   // Vehicle Wizard State
   const [editingModel, setEditingModel] = useState<ModelRow | null>(null);
@@ -148,6 +210,56 @@ export function AdminDashboardClient(props: AdminProps) {
   // Bulk "Publish selected": ids ticked in the Cars / Bikes table (cleared when the tab changes).
   const [selectedModels, setSelectedModels] = useState<Set<string>>(() => new Set());
   const [publishing, setPublishing] = useState(false);
+
+  // DPDP Privacy Requests Queue (loaded when Moderation tab is opened)
+  const [privacyRequests, setPrivacyRequests] = useState<
+    Array<{
+      id: string;
+      kind: string;
+      status: string;
+      scheduledFor: string | null;
+      createdAt: string;
+      user: { id: string; name: string; email: string; deletionScheduledFor: string | null };
+    }>
+  >([]);
+
+  const [privacyError, setPrivacyError] = useState("");
+  const canPrivacy = perms.has("customer.privacy.manage");
+
+  useEffect(() => {
+    if (tab !== "moderation" || !canPrivacy) return;
+    let active = true;
+    fetch("/api/admin/privacy")
+      .then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => ({})) }))
+      .then(({ ok, d }) => {
+        if (!active) return;
+        if (!ok) setPrivacyError(d.error || "Could not load privacy requests.");
+        else if (Array.isArray(d.requests)) {
+          setPrivacyError("");
+          setPrivacyRequests(d.requests);
+        }
+      })
+      .catch(() => active && setPrivacyError("Network error — could not load privacy requests."));
+    return () => {
+      active = false;
+    };
+  }, [tab, canPrivacy]);
+
+  const handlePrivacyAction = async (requestId: string, action: "COMPLETE_DELETE" | "CANCEL") => {
+    const data = await safeFetch("/api/admin/privacy", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requestId, action }),
+    });
+    if (data) {
+      setPrivacyRequests((prev) =>
+        prev.map((r) =>
+          r.id === requestId ? { ...r, status: action === "COMPLETE_DELETE" ? "COMPLETED" : "CANCELLED" } : r
+        )
+      );
+      setMsg(action === "COMPLETE_DELETE" ? "Customer account anonymised & deleted." : "Deletion request cancelled.");
+    }
+  };
 
   // Multi-sheet Catalog Import State
   const [catalogFile, setCatalogFile] = useState<File | null>(null);
@@ -169,30 +281,40 @@ export function AdminDashboardClient(props: AdminProps) {
   const [cSummary, setCSummary] = useState("");
   const [cBody, setCBody] = useState("");
   const [cStatus, setCStatus] = useState<"PUBLISHED" | "SCHEDULED" | "DRAFT">("PUBLISHED");
+  const [cCover, setCCover] = useState("/brand/article-default.svg");
+  const [cVideoUrl, setCVideoUrl] = useState("");
+  const [cPublishAt, setCPublishAt] = useState("");
+  const [uploadingMedia, setUploadingMedia] = useState<"image" | "video" | "ad" | "carBrand" | "bikeBrand" | null>(null);
   const [editingArticle, setEditingArticle] = useState<ArticleRow | null>(null);
 
   // Ad State
   const [aAdvertiser, setAAdvertiser] = useState("");
   const [aTitle, setATitle] = useState("");
   const [aText, setAText] = useState("");
+  const [aCta, setACta] = useState("Explore Offer");
+  const [aLink, setALink] = useState("/offers");
+  const [aImage, setAImage] = useState("/brand/hero-banner.jpg");
   const [aPlacement, setAPlacement] = useState("LISTING_INLINE");
-  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE">("BIKE");
-  const [aTargetCity, setATargetCity] = useState("bangalore");
+  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE">("ALL");
+  const [aTargetCity, setATargetCity] = useState("all");
+  const [aStart, setAStart] = useState("");
+  const [aEnd, setAEnd] = useState("");
   const [editingAd, setEditingAd] = useState<AdRow | null>(null);
 
   const ctr = props.kpis.impressions > 0 ? ((props.kpis.clicks / props.kpis.impressions) * 100).toFixed(2) : "0.00";
 
+  /** fetch + JSON; shows the API's error message in red and returns null on failure. */
   const safeFetch = async (url: string, init?: RequestInit) => {
     try {
       const res = await fetch(url, init);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setMsg(data.error || `Request failed (${res.status})`);
+        setErr(data.error || `Request failed (${res.status})`);
         return null;
       }
       return data;
     } catch (err) {
-      setMsg(err instanceof Error ? err.message : "Network error — please try again.");
+      setErr(err instanceof Error ? err.message : "Network error — please try again.");
       return null;
     }
   };
@@ -220,6 +342,23 @@ export function AdminDashboardClient(props: AdminProps) {
     }
   };
 
+  const deleteSelected = async (rows: ModelRow[]) => {
+    if (rows.length === 0) return;
+    if (!window.confirm(`Delete ${rows.length} selected vehicle${rows.length === 1 ? "" : "s"}? They will be removed from the live site.`)) {
+      return;
+    }
+    const data = await safeFetch("/api/admin/vehicles/bulk-delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: rows.map((r) => r.id) }),
+    });
+    if (data) {
+      setSelectedModels(new Set());
+      setMsg(`Deleted ${data.count ?? rows.length} selected vehicle(s).`);
+      router.refresh();
+    }
+  };
+
   const publishSelected = async (rows: ModelRow[]) => {
     const drafts = rows.filter((m) => selectedModels.has(m.id) && m.status === "DRAFT");
     if (!drafts.length) {
@@ -229,7 +368,7 @@ export function AdminDashboardClient(props: AdminProps) {
     const unpriced = drafts.filter((m) => !m.variantCount).length;
     const ok = window.confirm(
       `Publish ${drafts.length} model${drafts.length > 1 ? "s" : ""} to the live site?` +
-        (unpriced ? `\n\n${unpriced} ha${unpriced > 1 ? "ve" : "s"} no variants yet and will show "Price coming soon".` : ""),
+      (unpriced ? `\n\n${unpriced} ha${unpriced > 1 ? "ve" : "s"} no variants yet and will show "Price coming soon".` : ""),
     );
     if (!ok) return;
     setPublishing(true);
@@ -242,7 +381,7 @@ export function AdminDashboardClient(props: AdminProps) {
     if (data) {
       setMsg(
         `Published ${data.published} model${data.published === 1 ? "" : "s"} (${data.launched} launched, ${data.upcoming} upcoming)` +
-          (data.skipped?.length ? `; skipped ${data.skipped.length} that were no longer drafts.` : "."),
+        (data.skipped?.length ? `; skipped ${data.skipped.length} that were no longer drafts.` : "."),
       );
       setSelectedModels(new Set());
       router.refresh();
@@ -273,12 +412,12 @@ export function AdminDashboardClient(props: AdminProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     setCatalogFile(file);
+    setCatalogPreview(null);
     const fd = new FormData();
     fd.append("file", file);
     fd.append("commit", "false");
-    const res = await fetch("/api/admin/catalog/import", { method: "POST", body: fd });
-    const data = await res.json();
-    if (data.preview) setCatalogPreview(data.preview);
+    const data = await safeFetch("/api/admin/catalog/import", { method: "POST", body: fd });
+    if (data?.preview) setCatalogPreview(data.preview);
   };
 
   const commitCatalogImport = async () => {
@@ -286,71 +425,96 @@ export function AdminDashboardClient(props: AdminProps) {
     const fd = new FormData();
     fd.append("file", catalogFile);
     fd.append("commit", "true");
-    const res = await fetch("/api/admin/catalog/import", { method: "POST", body: fd });
-    const data = await res.json();
-    if (res.ok) {
-      setMsg(`Imported ${data.report.createdCount} new & ${data.report.updatedCount} updated models (saved as DRAFT).`);
+    const data = await safeFetch("/api/admin/catalog/import", { method: "POST", body: fd });
+    if (data) {
+      setMsg(
+        `Imported ${data.report.createdCount} new model(s) as DRAFT and updated ${data.report.updatedCount}` +
+        (data.report.liveUpdatedCount ? ` (${data.report.liveUpdatedCount} already live — they stay live).` : "."),
+      );
       setCatalogPreview(null);
       setCatalogFile(null);
       router.refresh();
-    } else {
-      setMsg(data.error || "Import failed");
     }
   };
 
+  // Bulk price sheet: the server compares against every variant (not just a page of them) and returns the diff.
+  const [bulkUnknown, setBulkUnknown] = useState(0);
   const handleBulkFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf);
+    const wb = XLSX.read(await file.arrayBuffer());
     const sheet = wb.Sheets[wb.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json<{ variantId?: string; exShowroomPrice?: number }>(sheet);
-
-    const diffs: typeof diffRows = [];
-    for (const r of rows) {
-      const match = props.variants.find((v) => v.id === r.variantId);
-      if (match && typeof r.exShowroomPrice === "number" && r.exShowroomPrice !== match.exShowroomPrice) {
-        diffs.push({
-          variantId: match.id,
-          label: match.label,
-          oldPrice: match.exShowroomPrice,
-          newPrice: r.exShowroomPrice,
-        });
-      }
+    const updates = rows
+      .filter((r) => typeof r.variantId === "string" && Number.isInteger(Number(r.exShowroomPrice)) && Number(r.exShowroomPrice) > 0)
+      .map((r) => ({ variantId: String(r.variantId), newPrice: Number(r.exShowroomPrice) }));
+    if (!updates.length) {
+      setErr("No rows with a variantId and a whole-rupee exShowroomPrice were found in the first sheet.");
+      return;
     }
-    setDiffRows(diffs);
+    const data = await safeFetch("/api/admin/vehicles", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dryRun: true, updates }),
+    });
+    if (!data) return;
+    setDiffRows(data.diffs);
+    setBulkUnknown(data.unknown?.length ?? 0);
+    if (!data.diffs.length) setMsg("No price changes found in that file.");
   };
 
-  const downloadSampleXlsx = () => {
-    const sample = props.variants.slice(0, 5).map((v) => ({
-      variantId: v.id,
-      label: v.label,
-      exShowroomPrice: v.exShowroomPrice + 10000,
-    }));
-    const ws = XLSX.utils.json_to_sheet(sample);
+  const downloadSampleXlsx = async () => {
+    const data = await safeFetch("/api/admin/vehicles");
+    if (!data) return;
+    if (!data.variants.length) {
+      setErr("There are no variants yet. Add variants with the vehicle wizard or the catalogue import first.");
+      return;
+    }
+    const ws = XLSX.utils.json_to_sheet(data.variants);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Prices");
-    XLSX.writeFile(wb, "sortsvahan-price-import-sample.xlsx");
+    XLSX.writeFile(wb, "sortsvahan-current-prices.xlsx");
   };
 
   const applyBulkPrices = async () => {
-    const res = await fetch("/api/admin/vehicles", {
+    const data = await safeFetch("/api/admin/vehicles", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         updates: diffRows.map((d) => ({ variantId: d.variantId, newPrice: d.newPrice })),
       }),
     });
-    if (res.ok) {
-      setMsg(`Applied ${diffRows.length} variant price updates!`);
+    if (data) {
+      setMsg(`Applied ${data.updatedCount} variant price update(s). On-road prices refresh on the next page load.`);
       setDiffRows([]);
+      setBulkUnknown(0);
       router.refresh();
+    }
+  };
+
+    const uploadContentMedia = async (file: File, target: "image" | "video" | "ad" | "carBrand" | "bikeBrand") => {
+      setUploadingMedia(target);
+      const fd = new FormData();
+      fd.append("file", file);
+      const data = await safeFetch("/api/admin/upload", { method: "POST", body: fd });
+      setUploadingMedia(null);
+      if (data?.url) {
+        if (target === "image") setCCover(data.url);
+      else if (target === "video") setCVideoUrl(data.url);
+      else if (target === "ad") setAImage(data.url);
+      else if (target === "carBrand") setNewCarBrand((prev) => ({ ...prev, logo: data.url }));
+      else setNewBikeBrand((prev) => ({ ...prev, logo: data.url }));
+      setMsg(`Uploaded ${file.name}.`);
     }
   };
 
   const createArticle = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/admin/content", {
+    if (cStatus === "SCHEDULED" && !cPublishAt) {
+      setErr("Pick a publish date for a scheduled story.");
+      return;
+    }
+    const data = await safeFetch("/api/admin/content", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -358,15 +522,19 @@ export function AdminDashboardClient(props: AdminProps) {
         title: cTitle,
         summary: cSummary,
         bodyMDX: cBody,
-        coverUrl: "/brand/article-default.svg",
+        coverUrl: cCover.trim() || "/brand/article-default.svg",
+        ...(cVideoUrl.trim() ? { videoUrl: cVideoUrl.trim() } : {}),
         status: cStatus,
+        ...(cPublishAt ? { publishAt: new Date(cPublishAt).toISOString() } : {}),
       }),
     });
-    if (res.ok) {
+    if (data) {
       setMsg(`Article "${cTitle}" saved (${cStatus})!`);
       setCTitle("");
       setCSummary("");
       setCBody("");
+      setCVideoUrl("");
+      setCPublishAt("");
       router.refresh();
     }
   };
@@ -403,12 +571,14 @@ export function AdminDashboardClient(props: AdminProps) {
         advertiser: aAdvertiser,
         title: aTitle,
         text: aText,
-        cta: "Explore Offer",
-        link: "https://sortsvahan.in/offers",
-        imageDesktop: "/brand/hero-banner.jpg",
+        cta: aCta,
+        link: aLink,
+        imageDesktop: aImage,
         placement: aPlacement,
         targetType: aTargetType,
         targetCity: aTargetCity,
+        ...(aStart ? { startAt: new Date(aStart).toISOString() } : {}),
+        ...(aEnd ? { endAt: new Date(`${aEnd}T23:59:59`).toISOString() } : {}),
       }),
     });
     if (data) {
@@ -416,6 +586,8 @@ export function AdminDashboardClient(props: AdminProps) {
       setAAdvertiser("");
       setATitle("");
       setAText("");
+      setAStart("");
+      setAEnd("");
       router.refresh();
     }
   };
@@ -423,10 +595,17 @@ export function AdminDashboardClient(props: AdminProps) {
   const saveAdEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingAd) return;
+    const { impressions: _i, clicks: _c, startAt, endAt, ...rest } = editingAd;
+    void _i;
+    void _c;
     const data = await safeFetch("/api/admin/ads", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(editingAd),
+      body: JSON.stringify({
+        ...rest,
+        startAt: new Date(`${toDateInput(startAt)}T00:00:00`).toISOString(),
+        endAt: new Date(`${toDateInput(endAt)}T23:59:59`).toISOString(),
+      }),
     });
     if (data) {
       setMsg("Ad updated!");
@@ -454,12 +633,21 @@ export function AdminDashboardClient(props: AdminProps) {
   };
 
   const moderate = async (kind: "review" | "lead" | "specReport", id: string, status: string) => {
+    let reason: string | undefined;
+    if (kind === "review" && status === "REJECTED") {
+      const r = window.prompt("Reason for rejecting this review (optional, saved with the review):", "");
+      if (r === null) return;
+      reason = r.trim() || undefined;
+    }
     const data = await safeFetch("/api/admin/moderation", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind, id, status }),
+      body: JSON.stringify({ kind, id, status, reason }),
     });
-    if (data) router.refresh();
+    if (data) {
+      setMsg(`${kind === "specReport" ? "Spec report" : kind === "lead" ? "Lead" : "Review"} marked ${status}.`);
+      router.refresh();
+    }
   };
 
   const deleteModerationItem = async (kind: "review" | "lead" | "specReport", id: string) => {
@@ -479,8 +667,22 @@ export function AdminDashboardClient(props: AdminProps) {
     });
     if (data) {
       setMsg(`Added ${brandType === "CAR" ? "Car" : "Bike"} brand "${form.name}"!`);
-      if (brandType === "CAR") setNewCarBrand({ name: "", country: "India", about: "" });
-      else setNewBikeBrand({ name: "", country: "India", about: "" });
+      if (brandType === "CAR") setNewCarBrand({ name: "", country: "India", about: "", logo: "" });
+      else setNewBikeBrand({ name: "", country: "India", about: "", logo: "" });
+      router.refresh();
+    }
+  };
+
+  const updateBrandLogo = async (id: string, name: string, currentLogo?: string) => {
+    const logo = window.prompt(`Logo URL or /brand-logos/... path for ${name}:`, currentLogo ?? "");
+    if (logo === null || !logo.trim()) return;
+    const data = await safeFetch("/api/admin/brands", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, logo: logo.trim() }),
+    });
+    if (data) {
+      setMsg(`Updated logo for ${name}`);
       router.refresh();
     }
   };
@@ -493,6 +695,26 @@ export function AdminDashboardClient(props: AdminProps) {
     }
   };
 
+  const bulkDeleteBrands = async (brandType: "CAR" | "BIKE") => {
+    const selected = brandType === "CAR" ? selectedCarBrands : selectedBikeBrands;
+    const ids = Array.from(selected);
+    if (ids.length === 0) return;
+    if (!window.confirm(`Delete ${ids.length} selected ${brandType === "CAR" ? "car" : "bike"} brand(s) and their models?`)) {
+      return;
+    }
+    const data = await safeFetch("/api/admin/brands/bulk-delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids }),
+    });
+    if (data) {
+      if (brandType === "CAR") setSelectedCarBrands(new Set());
+      else setSelectedBikeBrands(new Set());
+      setMsg(`Deleted ${data.count ?? ids.length} brand(s).`);
+      router.refresh();
+    }
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
@@ -500,51 +722,86 @@ export function AdminDashboardClient(props: AdminProps) {
           <span className="text-xs font-bold uppercase text-coral">Sorts Vahan CMS · {props.user.role}</span>
           <h1 className="font-display font-extrabold text-3xl mt-0.5">Admin Control Center</h1>
         </div>
-        {msg && (
-          <div className="rounded-xl bg-success/15 border border-success/30 text-success px-4 py-2 text-xs font-bold">
-            {msg}
+        {notice && (
+          <div
+            role={notice.ok ? "status" : "alert"}
+            className={`flex items-center gap-3 rounded-xl border px-4 py-2 text-xs font-bold ${notice.ok ? "bg-success/15 border-success/30 text-success" : "bg-danger/15 border-danger/30 text-danger"
+              }`}
+          >
+            <span>{notice.text}</span>
+            <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss" className="opacity-70 hover:opacity-100">
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
         )}
       </div>
 
-      {/* Tabs */}
+      {/* Tabs (only the ones this account's permissions allow) */}
       <div className="flex flex-wrap gap-2 text-xs font-bold">
-        {[
-          { id: "overview", label: "Analytics", icon: BarChart3 },
-          { id: "cars", label: `Cars (${carModels.length})`, icon: Car },
-          { id: "bikes", label: `Bikes & Scooters (${bikeModels.length})`, icon: Bike },
-          { id: "brands", label: `Brands (${props.brands.length})`, icon: Building2 },
-          { id: "content", label: `News & Reviews (${props.articles.length})`, icon: Newspaper },
-          { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
-          { id: "moderation", label: `Leads & Moderation (${props.leads.length})`, icon: Users },
-          { id: "audit", label: "Audit Log", icon: History },
-          { id: "account", label: "Account & RBAC", icon: ShieldCheck },
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => {
-              setTab(t.id as typeof tab);
-              setSelectedModels(new Set());
-              setModelBrandFilter("ALL");
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 transition ${
-              tab === t.id ? "bg-cobalt text-white" : "bg-surface border border-border hover:bg-surface-2"
-            }`}
-          >
-            <t.icon className="w-4 h-4" />
-            {t.label}
-          </button>
-        ))}
-        <Link href="/admin/pricing" className="inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 bg-surface border border-border hover:bg-surface-2">
-          Pricing rules →
-        </Link>
-        <Link href="/admin/settings" className="inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 bg-surface border border-border hover:bg-surface-2">
-          Hero &amp; site settings →
-        </Link>
+        {(
+          [
+            { id: "overview", label: "Analytics", icon: BarChart3 },
+            { id: "cars", label: `Cars (${carModels.length})`, icon: Car },
+            { id: "bikes", label: `Bikes & Scooters (${bikeModels.length})`, icon: Bike },
+            { id: "brands", label: `Brands (${props.brands.length})`, icon: Building2 },
+            { id: "content", label: `News & Reviews (${props.articles.length})`, icon: Newspaper },
+            { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
+            { id: "moderation", label: `Leads & Moderation (${props.kpis.leadsCount})`, icon: Users },
+            { id: "customers", label: "Customers", icon: UserRound },
+            { id: "dealers", label: `Dealers (${props.dealers.length})`, icon: Store },
+            { id: "inbox", label: "Inbox", icon: Inbox },
+            { id: "audit", label: "Audit Log", icon: History },
+            { id: "account", label: "Account & RBAC", icon: ShieldCheck },
+          ] as Array<{ id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }>
+        )
+          .filter((t) => canSeeTab[t.id])
+          .map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setTab(t.id as typeof tab);
+                setSelectedModels(new Set());
+                setModelBrandFilter("ALL");
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 transition ${tab === t.id ? "bg-cobalt text-white" : "bg-surface border border-border hover:bg-surface-2"
+                }`}
+            >
+              <t.icon className="w-4 h-4" />
+              {t.label}
+            </button>
+          ))}
+        {(can("pricing.rule.view") || can("rto.view") || can("insurance.manage") || can("charges.manage")) && (
+          <Link href="/admin/pricing" className="inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 bg-surface border border-border hover:bg-surface-2">
+            Pricing, insurance &amp; offers →
+          </Link>
+        )}
+        {(can("content.manage") || can("settings.manage")) && (
+          <Link href="/admin/settings" className="inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2.5 bg-surface border border-border hover:bg-surface-2">
+            Hero &amp; site settings →
+          </Link>
+        )}
       </div>
 
       {/* Overview Tab */}
+      {tab === "overview" && props.attention.length > 0 && (
+        <div className="space-y-2">
+          <h2 className="font-display font-bold text-lg">Needs attention</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+            {props.attention.map((a) => (
+              <button
+                key={a.label}
+                type="button"
+                onClick={() => setTab(a.tab as TabId)}
+                className={`text-left rounded-[14px] border p-4 transition hover:border-cobalt ${a.count > 0 ? "border-coral/40 bg-coral/5" : "border-border bg-surface"}`}
+              >
+                <div className="text-xs text-muted">{a.label}</div>
+                <div className={`font-display font-extrabold text-2xl mt-1 ${a.count > 0 ? "text-coral" : "text-success"}`}>{a.count}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {tab === "overview" && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
@@ -616,11 +873,11 @@ export function AdminDashboardClient(props: AdminProps) {
                   onClick={() => {
                     setWizardInitialType(isCar ? "CAR" : "BIKE");
                     setWizardEditId(null);
+                    setWizardKey((k) => k + 1);
                     setWizardOpen(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${
-                    isCar ? "bg-cobalt hover:bg-cobalt-hover" : "bg-coral hover:bg-coral-hover"
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : "bg-coral hover:bg-coral-hover"
+                    }`}
                 >
                   <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : "Bike / Scooter"}
                 </button>
@@ -652,7 +909,7 @@ export function AdminDashboardClient(props: AdminProps) {
                       </div>
                     ) : (
                       <button type="button" onClick={commitCatalogImport} className="rounded-lg bg-success text-white px-4 py-2 font-bold">
-                        Commit Import (Draft)
+                        Commit Import (new models as Draft)
                       </button>
                     )}
                   </div>
@@ -665,10 +922,12 @@ export function AdminDashboardClient(props: AdminProps) {
                     <Upload className="w-4 h-4 text-coral" /> Quick Bulk XLSX Price Update
                   </h2>
                   <button type="button" onClick={downloadSampleXlsx} className="text-cobalt font-bold hover:underline">
-                    Download Sample XLSX
+                    Download current prices (XLSX)
                   </button>
                 </div>
+                <p className="text-muted">Edit the exShowroomPrice column and upload the sheet. Prices update the on-road calculator too.</p>
                 <input type="file" accept=".xlsx,.xls,.csv" onChange={handleBulkFile} className="block w-full text-xs" />
+                {bulkUnknown > 0 && <p className="text-warning font-semibold">{bulkUnknown} row(s) had a variantId that doesn&apos;t exist and were skipped.</p>}
                 {diffRows.length > 0 && (
                   <div className="space-y-3">
                     <div className="font-bold text-coral">Diff Preview ({diffRows.length} changes)</div>
@@ -733,6 +992,15 @@ export function AdminDashboardClient(props: AdminProps) {
                   </button>
                   <button
                     type="button"
+                    onClick={() => deleteSelected(selectedVisible)}
+                    disabled={selectedVisible.length === 0}
+                    className="inline-flex items-center gap-1 rounded-lg bg-danger text-white px-3 py-2 font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition"
+                    title={selectedVisible.length === 0 ? "Tick one or more models to delete" : undefined}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" /> Delete selected ({selectedVisible.length})
+                  </button>
+                  <button
+                    type="button"
                     onClick={deleteAllSamples}
                     className="inline-flex items-center gap-1 rounded-lg bg-danger/10 text-danger px-3 py-2 font-bold hover:bg-danger hover:text-white transition"
                   >
@@ -774,39 +1042,40 @@ export function AdminDashboardClient(props: AdminProps) {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {visibleModels.map((m) => (
-                        <tr key={m.id} className={`hover:bg-surface-2/50 ${selectedModels.has(m.id) ? "bg-cobalt/5" : ""}`}>
-                          <td className="py-2.5 pr-2">
-                            <input type="checkbox" aria-label={`Select ${m.brandName} ${m.name}`} checked={selectedModels.has(m.id)} onChange={() => toggleModel(m.id)} />
-                          </td>
-                          <td className="py-2.5 font-bold">
-                            {m.brandName} {m.name} {m.isSample && <span className="text-[10px] text-muted">(SAMPLE)</span>}
-                          </td>
-                          <td className="py-2.5">{m.bodyType}</td>
-                          <td className="py-2.5">{m.variantCount ?? 1}</td>
-                          <td className="py-2.5">{m.status}</td>
-                          <td className="py-2.5 font-semibold">{m.exShowroomPrice > 0 ? formatINR(m.exShowroomPrice) : <span className="text-muted">—</span>}</td>
-                          <td className="py-2.5 text-right space-x-2">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setWizardInitialType(isCar ? "CAR" : "BIKE");
-                                setWizardEditId(m.id);
-                                setWizardOpen(true);
-                              }}
-                              className="inline-flex items-center gap-1 text-cobalt font-bold hover:underline"
-                            >
-                              <Pencil className="w-3.5 h-3.5" /> Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => deleteModel(m.id, m.name)}
-                              className="inline-flex items-center gap-1 text-danger font-bold hover:underline"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" /> Delete
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
+                      <tr key={m.id} className={`hover:bg-surface-2/50 ${selectedModels.has(m.id) ? "bg-cobalt/5" : ""}`}>
+                        <td className="py-2.5 pr-2">
+                          <input type="checkbox" aria-label={`Select ${m.brandName} ${m.name}`} checked={selectedModels.has(m.id)} onChange={() => toggleModel(m.id)} />
+                        </td>
+                        <td className="py-2.5 font-bold">
+                          {m.brandName} {m.name} {m.isSample && <span className="text-[10px] text-muted">(SAMPLE)</span>}
+                        </td>
+                        <td className="py-2.5">{m.bodyType}</td>
+                        <td className="py-2.5">{m.variantCount ?? 1}</td>
+                        <td className="py-2.5">{m.status}</td>
+                        <td className="py-2.5 font-semibold">{m.exShowroomPrice > 0 ? formatINR(m.exShowroomPrice) : <span className="text-muted">—</span>}</td>
+                        <td className="py-2.5 text-right space-x-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setWizardInitialType(isCar ? "CAR" : "BIKE");
+                              setWizardEditId(m.id);
+                              setWizardKey((k) => k + 1);
+                              setWizardOpen(true);
+                            }}
+                            className="inline-flex items-center gap-1 text-cobalt font-bold hover:underline"
+                          >
+                            <Pencil className="w-3.5 h-3.5" /> Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteModel(m.id, m.name)}
+                            className="inline-flex items-center gap-1 text-danger font-bold hover:underline"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -820,24 +1089,79 @@ export function AdminDashboardClient(props: AdminProps) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
           {/* Car Brands */}
           <div className="rounded-[14px] border border-border bg-surface p-6 space-y-4">
-            <h2 className="font-display font-bold text-lg flex items-center gap-2 text-cobalt">
-              <Car className="w-5 h-5" /> Car Brands ({carBrands.length})
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display font-bold text-lg flex items-center gap-2 text-cobalt">
+                <Car className="w-5 h-5" /> Car Brands ({carBrands.length})
+              </h2>
+              <button
+                type="button"
+                onClick={() => bulkDeleteBrands("CAR")}
+                disabled={selectedCarBrands.size === 0}
+                className="inline-flex items-center gap-1 rounded-lg bg-danger text-white px-3 py-1.5 font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Trash2 className="w-3.5 h-3.5" /> Delete selected ({selectedCarBrands.size})
+              </button>
+            </div>
             <div className="grid grid-cols-2 gap-2">
               <input value={newCarBrand.name} onChange={(e) => setNewCarBrand({ ...newCarBrand, name: e.target.value })} placeholder="Car Brand Name" className="h-9 px-3 rounded-lg bg-surface-2 border border-border" />
               <input value={newCarBrand.country} onChange={(e) => setNewCarBrand({ ...newCarBrand, country: e.target.value })} placeholder="Country" className="h-9 px-3 rounded-lg bg-surface-2 border border-border" />
+              <div className="col-span-2 flex gap-2">
+                <input value={newCarBrand.logo} onChange={(e) => setNewCarBrand({ ...newCarBrand, logo: e.target.value })} placeholder="Logo URL or /brand-logos/cars/..." className="flex-1 min-w-0 h-9 px-3 rounded-lg bg-surface-2 border border-border" />
+                <label className="inline-flex items-center gap-1 px-3 h-9 rounded-lg bg-surface-2 border border-border font-semibold cursor-pointer hover:bg-surface shrink-0">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{uploadingMedia === "carBrand" ? "Uploading..." : "Upload Logo"}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) uploadContentMedia(f, "carBrand");
+                    }}
+                  />
+                </label>
+              </div>
               <input value={newCarBrand.about} onChange={(e) => setNewCarBrand({ ...newCarBrand, about: e.target.value })} placeholder="Short description" className="col-span-2 h-9 px-3 rounded-lg bg-surface-2 border border-border" />
               <button type="button" onClick={() => createBrand("CAR")} className="col-span-2 h-9 rounded-lg bg-cobalt text-white font-bold">
                 + Add Car Brand
               </button>
             </div>
+            <label className="flex items-center gap-2 text-muted font-semibold border-b border-border pb-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={carBrands.length > 0 && carBrands.every((b) => selectedCarBrands.has(b.id))}
+                onChange={(e) => setSelectedCarBrands(e.target.checked ? new Set(carBrands.map((b) => b.id)) : new Set())}
+              />
+              <span>Select all Car Brands</span>
+            </label>
             <div className="divide-y divide-border max-h-72 overflow-y-auto">
               {carBrands.map((b) => (
-                <div key={b.id} className="py-2 flex items-center justify-between">
-                  <span className="font-bold">{b.name}</span>
-                  <button type="button" onClick={() => deleteBrand(b.id, b.name)} className="text-danger font-bold hover:underline">
-                    Delete
-                  </button>
+                <div key={b.id} className="py-2 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <input
+                      type="checkbox"
+                      checked={selectedCarBrands.has(b.id)}
+                      onChange={(e) =>
+                        setSelectedCarBrands((prev) => {
+                          const next = new Set(prev);
+                          if (e.target.checked) next.add(b.id);
+                          else next.delete(b.id);
+                          return next;
+                        })
+                      }
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={(b as { logo?: string }).logo || "/brand/logo.png"} alt={b.name} className="w-7 h-7 rounded bg-white border border-border object-contain p-0.5 shrink-0" />
+                    <span className="font-bold truncate">{b.name}</span>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <button type="button" onClick={() => updateBrandLogo(b.id, b.name, (b as { logo?: string }).logo)} className="text-cobalt font-bold hover:underline">
+                      Logo
+                    </button>
+                    <button type="button" onClick={() => deleteBrand(b.id, b.name)} className="text-danger font-bold hover:underline">
+                      Delete
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -845,24 +1169,79 @@ export function AdminDashboardClient(props: AdminProps) {
 
           {/* Bike Brands */}
           <div className="rounded-[14px] border border-border bg-surface p-6 space-y-4">
-            <h2 className="font-display font-bold text-lg flex items-center gap-2 text-coral">
-              <Bike className="w-5 h-5" /> Bike &amp; Scooter Brands ({bikeBrands.length})
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display font-bold text-lg flex items-center gap-2 text-coral">
+                <Bike className="w-5 h-5" /> Bike &amp; Scooter Brands ({bikeBrands.length})
+              </h2>
+              <button
+                type="button"
+                onClick={() => bulkDeleteBrands("BIKE")}
+                disabled={selectedBikeBrands.size === 0}
+                className="inline-flex items-center gap-1 rounded-lg bg-danger text-white px-3 py-1.5 font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Trash2 className="w-3.5 h-3.5" /> Delete selected ({selectedBikeBrands.size})
+              </button>
+            </div>
             <div className="grid grid-cols-2 gap-2">
               <input value={newBikeBrand.name} onChange={(e) => setNewBikeBrand({ ...newBikeBrand, name: e.target.value })} placeholder="Bike Brand Name" className="h-9 px-3 rounded-lg bg-surface-2 border border-border" />
               <input value={newBikeBrand.country} onChange={(e) => setNewBikeBrand({ ...newBikeBrand, country: e.target.value })} placeholder="Country" className="h-9 px-3 rounded-lg bg-surface-2 border border-border" />
+              <div className="col-span-2 flex gap-2">
+                <input value={newBikeBrand.logo} onChange={(e) => setNewBikeBrand({ ...newBikeBrand, logo: e.target.value })} placeholder="Logo URL or /brand-logos/bikes/..." className="flex-1 min-w-0 h-9 px-3 rounded-lg bg-surface-2 border border-border" />
+                <label className="inline-flex items-center gap-1 px-3 h-9 rounded-lg bg-surface-2 border border-border font-semibold cursor-pointer hover:bg-surface shrink-0">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{uploadingMedia === "bikeBrand" ? "Uploading..." : "Upload Logo"}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) uploadContentMedia(f, "bikeBrand");
+                    }}
+                  />
+                </label>
+              </div>
               <input value={newBikeBrand.about} onChange={(e) => setNewBikeBrand({ ...newBikeBrand, about: e.target.value })} placeholder="Short description" className="col-span-2 h-9 px-3 rounded-lg bg-surface-2 border border-border" />
               <button type="button" onClick={() => createBrand("BIKE")} className="col-span-2 h-9 rounded-lg bg-coral text-white font-bold">
                 + Add Bike / Scooter Brand
               </button>
             </div>
+            <label className="flex items-center gap-2 text-muted font-semibold border-b border-border pb-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={bikeBrands.length > 0 && bikeBrands.every((b) => selectedBikeBrands.has(b.id))}
+                onChange={(e) => setSelectedBikeBrands(e.target.checked ? new Set(bikeBrands.map((b) => b.id)) : new Set())}
+              />
+              <span>Select all Bike Brands</span>
+            </label>
             <div className="divide-y divide-border max-h-72 overflow-y-auto">
               {bikeBrands.map((b) => (
-                <div key={b.id} className="py-2 flex items-center justify-between">
-                  <span className="font-bold">{b.name}</span>
-                  <button type="button" onClick={() => deleteBrand(b.id, b.name)} className="text-danger font-bold hover:underline">
-                    Delete
-                  </button>
+                <div key={b.id} className="py-2 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <input
+                      type="checkbox"
+                      checked={selectedBikeBrands.has(b.id)}
+                      onChange={(e) =>
+                        setSelectedBikeBrands((prev) => {
+                          const next = new Set(prev);
+                          if (e.target.checked) next.add(b.id);
+                          else next.delete(b.id);
+                          return next;
+                        })
+                      }
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={(b as { logo?: string }).logo || "/brand/logo.png"} alt={b.name} className="w-7 h-7 rounded bg-white border border-border object-contain p-0.5 shrink-0" />
+                    <span className="font-bold truncate">{b.name}</span>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <button type="button" onClick={() => updateBrandLogo(b.id, b.name, (b as { logo?: string }).logo)} className="text-cobalt font-bold hover:underline">
+                      Logo
+                    </button>
+                    <button type="button" onClick={() => deleteBrand(b.id, b.name)} className="text-danger font-bold hover:underline">
+                      Delete
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -890,19 +1269,108 @@ export function AdminDashboardClient(props: AdminProps) {
             <input required value={cTitle} onChange={(e) => setCTitle(e.target.value)} placeholder="Article Title" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
             <input required value={cSummary} onChange={(e) => setCSummary(e.target.value)} placeholder="Short Summary" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
             <textarea required value={cBody} onChange={(e) => setCBody(e.target.value)} rows={4} placeholder="Full article body..." className="w-full p-3 rounded-lg bg-surface-2 border border-border" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <span className="font-semibold block">Cover image</span>
+                <div className="flex gap-2">
+                  <input value={cCover} onChange={(e) => setCCover(e.target.value)} placeholder="/brand/article-default.svg or https://…" className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+                  <label className="inline-flex items-center gap-1 px-3 h-10 rounded-lg bg-surface-2 border border-border font-semibold cursor-pointer hover:bg-surface shrink-0">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploadingMedia === "image" ? "Uploading..." : "Upload"}</span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) uploadContentMedia(f, "image");
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <span className="font-semibold block">Video (optional / for Video stories)</span>
+                <div className="flex gap-2">
+                  <input value={cVideoUrl} onChange={(e) => setCVideoUrl(e.target.value)} placeholder="YouTube / MP4 URL or upload..." className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+                  <label className="inline-flex items-center gap-1 px-3 h-10 rounded-lg bg-surface-2 border border-border font-semibold cursor-pointer hover:bg-surface shrink-0">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploadingMedia === "video" ? "Uploading..." : "Upload"}</span>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) uploadContentMedia(f, "video");
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+              <label className="block sm:col-span-2">
+                <span className="font-semibold">Publish at {cStatus === "SCHEDULED" ? "(required)" : "(optional)"}</span>
+                <input type="datetime-local" value={cPublishAt} onChange={(e) => setCPublishAt(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+              </label>
+            </div>
             <button type="submit" className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 font-bold">
               Save Story
             </button>
           </form>
 
           <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
-            <h2 className="font-display font-bold text-lg">Manage Stories ({props.articles.length})</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display font-bold text-lg">Manage Stories ({props.articles.length})</h2>
+              <button
+                type="button"
+                disabled={selectedArticles.size === 0}
+                onClick={async () => {
+                  const ids = Array.from(selectedArticles);
+                  if (!window.confirm(`Delete ${ids.length} selected story/stories?`)) return;
+                  const data = await safeFetch("/api/admin/content/bulk-delete", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ids }),
+                  });
+                  if (data) {
+                    setSelectedArticles(new Set());
+                    setMsg(`Deleted ${data.count ?? ids.length} story/stories.`);
+                    router.refresh();
+                  }
+                }}
+                className="inline-flex items-center gap-1 rounded-lg bg-danger text-white px-3 py-1.5 font-bold disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Trash2 className="w-3.5 h-3.5" /> Delete selected ({selectedArticles.size})
+              </button>
+            </div>
+            <label className="flex items-center gap-2 text-muted font-semibold border-b border-border pb-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={props.articles.length > 0 && props.articles.every((a) => selectedArticles.has(a.id))}
+                onChange={(e) => setSelectedArticles(e.target.checked ? new Set(props.articles.map((a) => a.id)) : new Set())}
+              />
+              <span>Select all Stories</span>
+            </label>
             <div className="divide-y divide-border max-h-96 overflow-y-auto">
               {props.articles.map((a) => (
                 <div key={a.id} className="py-3 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-bold truncate">{a.title}</div>
-                    <div className="text-muted">{a.kind} · {a.status}</div>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <input
+                      type="checkbox"
+                      checked={selectedArticles.has(a.id)}
+                      onChange={(e) =>
+                        setSelectedArticles((prev) => {
+                          const next = new Set(prev);
+                          if (e.target.checked) next.add(a.id);
+                          else next.delete(a.id);
+                          return next;
+                        })
+                      }
+                    />
+                    <div className="min-w-0">
+                      <div className="font-bold truncate">{a.title}</div>
+                      <div className="text-muted">{a.kind} · {a.status}</div>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button type="button" onClick={() => setEditingArticle(a)} className="text-cobalt font-bold hover:underline">
@@ -927,12 +1395,35 @@ export function AdminDashboardClient(props: AdminProps) {
             <input required value={aAdvertiser} onChange={(e) => setAAdvertiser(e.target.value)} placeholder="Advertiser Name" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
             <input required value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="Ad Headline" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
             <input required value={aText} onChange={(e) => setAText(e.target.value)} placeholder="Ad Copy" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex gap-2">
+                <input required value={aImage} onChange={(e) => setAImage(e.target.value)} placeholder="Image: /brand/x.jpg or https://…" className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+                <label className="inline-flex items-center gap-1 px-3 h-10 rounded-lg bg-surface-2 border border-border font-semibold cursor-pointer hover:bg-surface shrink-0">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{uploadingMedia === "ad" ? "Uploading..." : "Upload"}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) uploadContentMedia(f, "ad");
+                    }}
+                  />
+                </label>
+              </div>
+              <input required value={aLink} onChange={(e) => setALink(e.target.value)} placeholder="Link: /offers or https://…" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+              <input required value={aCta} onChange={(e) => setACta(e.target.value)} placeholder="Button text" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+              <div className="grid grid-cols-2 gap-2">
+                <input type="date" value={aStart} onChange={(e) => setAStart(e.target.value)} aria-label="Start date (default today)" title="Start date (default today)" className="h-10 px-2 rounded-lg bg-surface-2 border border-border" />
+                <input type="date" value={aEnd} onChange={(e) => setAEnd(e.target.value)} aria-label="End date (default +30 days)" title="End date (default +30 days)" className="h-10 px-2 rounded-lg bg-surface-2 border border-border" />
+              </div>
+            </div>
             <div className="grid grid-cols-3 gap-3">
               <select value={aPlacement} onChange={(e) => setAPlacement(e.target.value)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="LISTING_INLINE">LISTING_INLINE</option>
-                <option value="HOME_HERO">HOME_HERO</option>
-                <option value="HOME_RAIL">HOME_RAIL</option>
-                <option value="MODEL_SIDEBAR">MODEL_SIDEBAR</option>
+                {AD_PLACEMENTS.map((p) => (
+                  <option key={p.id} value={p.id}>{p.label}</option>
+                ))}
               </select>
               <select value={aTargetType} onChange={(e) => setATargetType(e.target.value as typeof aTargetType)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
                 <option value="ALL">Cars + Bikes</option>
@@ -963,14 +1454,17 @@ export function AdminDashboardClient(props: AdminProps) {
                       <div className="text-muted">
                         {a.placement} · {a.impressions} imp · {a.clicks} clicks ({adCtr}%)
                       </div>
+                      <div className="text-muted">
+                        {toDateInput(a.startAt)} → {toDateInput(a.endAt)}
+                        {new Date(a.endAt) < new Date() && <span className="ml-1 text-danger font-semibold">(ended)</span>}
+                      </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => toggleAdStatus(a.id, a.status)}
-                        className={`px-2.5 py-1 rounded-full font-bold ${
-                          a.status === "ACTIVE" ? "bg-success/15 text-success" : "bg-surface-2 text-muted"
-                        }`}
+                        className={`px-2.5 py-1 rounded-full font-bold ${a.status === "ACTIVE" ? "bg-success/15 text-success" : "bg-surface-2 text-muted"
+                          }`}
                       >
                         {a.status}
                       </button>
@@ -992,98 +1486,191 @@ export function AdminDashboardClient(props: AdminProps) {
       {/* Moderation & Leads Tab */}
       {tab === "moderation" && (
         <div className="space-y-6 text-xs">
-          <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
-            <h2 className="font-display font-bold text-lg">Leads Pipeline ({props.leads.length})</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead>
-                  <tr className="border-b border-border text-muted uppercase">
-                    <th className="py-2">Customer</th>
-                    <th className="py-2">Vehicle</th>
-                    <th className="py-2">City</th>
-                    <th className="py-2">Kind</th>
-                    <th className="py-2">Status</th>
-                    <th className="py-2 text-right">Delete</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/60">
-                  {props.leads.map((l) => (
-                    <tr key={l.id}>
-                      <td className="py-2.5 font-bold">{l.name} ({l.phone})</td>
-                      <td className="py-2.5">{l.modelName}</td>
-                      <td className="py-2.5">{l.cityName}</td>
-                      <td className="py-2.5">{l.kind}</td>
-                      <td className="py-2.5">
-                        <select
-                          value={l.status}
-                          onChange={(e) => moderate("lead", l.id, e.target.value)}
-                          className="h-8 px-2 rounded bg-surface-2 border border-border"
-                        >
-                          <option value="NEW">NEW</option>
-                          <option value="SENT">SENT</option>
-                          <option value="CONTACTED">CONTACTED</option>
-                          <option value="CLOSED">CLOSED</option>
-                        </select>
-                      </td>
-                      <td className="py-2.5 text-right">
-                        <button type="button" onClick={() => deleteModerationItem("lead", l.id)} className="text-danger font-bold hover:underline">
-                          Delete
-                        </button>
-                      </td>
+          {can("leads.manage") && (
+            <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
+              <h2 className="font-display font-bold text-lg">
+                Leads Pipeline ({props.leads.length}
+                {props.kpis.leadsCount > props.leads.length ? ` latest of ${props.kpis.leadsCount}` : ""})
+              </h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="border-b border-border text-muted uppercase">
+                      <th className="py-2">Customer</th>
+                      <th className="py-2">Vehicle</th>
+                      <th className="py-2">City / dealer</th>
+                      <th className="py-2">Kind</th>
+                      <th className="py-2">Received</th>
+                      <th className="py-2">Status</th>
+                      <th className="py-2 text-right">Delete</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-border/60">
+                    {props.leads.length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="py-4 text-muted">No leads yet.</td>
+                      </tr>
+                    )}
+                    {props.leads.map((l) => (
+                      <tr key={l.id}>
+                        <td className="py-2.5 font-bold">
+                          {l.name} ({l.phone}){l.otpVerified && <span className="ml-1 text-success" title="Phone verified by OTP">✓</span>}
+                        </td>
+                        <td className="py-2.5">{l.modelName}</td>
+                        <td className="py-2.5">
+                          {l.cityName}
+                          <div className="text-muted">{l.dealerName ?? "no dealer in this city"}</div>
+                        </td>
+                        <td className="py-2.5">{l.kind.replace("_", " ")}</td>
+                        <td className="py-2.5 text-muted">{new Date(l.createdAt).toLocaleString()}</td>
+                        <td className="py-2.5">
+                          <select
+                            value={l.status}
+                            onChange={(e) => moderate("lead", l.id, e.target.value)}
+                            className="h-8 px-2 rounded bg-surface-2 border border-border"
+                          >
+                            <option value="NEW">NEW</option>
+                            <option value="SENT">SENT</option>
+                            <option value="CONTACTED">CONTACTED</option>
+                            <option value="CLOSED">CLOSED</option>
+                          </select>
+                        </td>
+                        <td className="py-2.5 text-right">
+                          <button type="button" onClick={() => deleteModerationItem("lead", l.id)} className="text-danger font-bold hover:underline">
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
-              <h2 className="font-display font-bold text-lg">Pending Reviews ({props.pendingReviews.length})</h2>
-              {props.pendingReviews.map((r) => (
-                <div key={r.id} className="rounded-xl bg-surface-2 p-3 space-y-2">
-                  <div className="font-bold">{r.modelName} — {r.title}</div>
-                  <p className="text-muted">{r.body}</p>
-                  <div className="flex gap-3">
-                    <button onClick={() => moderate("review", r.id, "APPROVED")} className="inline-flex items-center gap-1 text-success font-bold">
-                      <CheckCircle className="w-4 h-4" /> Approve
-                    </button>
-                    <button onClick={() => moderate("review", r.id, "REJECTED")} className="inline-flex items-center gap-1 text-warning font-bold">
-                      <XCircle className="w-4 h-4" /> Reject
-                    </button>
-                    <button onClick={() => deleteModerationItem("review", r.id)} className="inline-flex items-center gap-1 text-danger font-bold">
-                      <Trash2 className="w-4 h-4" /> Delete
-                    </button>
+            {can("content.manage") && (
+              <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
+                <h2 className="font-display font-bold text-lg">Pending Reviews ({props.pendingReviews.length})</h2>
+                {props.pendingReviews.length === 0 && <p className="text-muted">No reviews waiting for approval.</p>}
+                {props.pendingReviews.map((r) => (
+                  <div key={r.id} className="rounded-xl bg-surface-2 p-3 space-y-2">
+                    <div className="font-bold">{r.modelName} — {r.title}</div>
+                    <div className="text-muted">by {r.userName}</div>
+                    <p className="text-muted">{r.body}</p>
+                    <div className="flex gap-3">
+                      <button onClick={() => moderate("review", r.id, "APPROVED")} className="inline-flex items-center gap-1 text-success font-bold">
+                        <CheckCircle className="w-4 h-4" /> Approve
+                      </button>
+                      <button onClick={() => moderate("review", r.id, "REJECTED")} className="inline-flex items-center gap-1 text-warning font-bold">
+                        <XCircle className="w-4 h-4" /> Reject
+                      </button>
+                      <button onClick={() => deleteModerationItem("review", r.id)} className="inline-flex items-center gap-1 text-danger font-bold">
+                        <Trash2 className="w-4 h-4" /> Delete
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
-            <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
-              <h2 className="font-display font-bold text-lg">Spec Error Reports ({props.specReports.length})</h2>
-              {props.specReports.map((s) => (
-                <div key={s.id} className="rounded-xl bg-surface-2 p-3 space-y-1">
-                  <div className="font-bold">{s.modelName} · {s.field}</div>
-                  <p className="text-muted">{s.message}</p>
-                  <div className="flex gap-3">
-                    <button onClick={() => moderate("specReport", s.id, "RESOLVED")} className="text-cobalt font-bold">
-                      Mark Resolved ({s.status})
-                    </button>
-                    <button onClick={() => deleteModerationItem("specReport", s.id)} className="text-danger font-bold">
-                      Delete
-                    </button>
+            {can("vehicles.edit") && (
+              <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
+                <h2 className="font-display font-bold text-lg">Open Spec Error Reports ({props.specReports.length})</h2>
+                {props.specReports.length === 0 && <p className="text-muted">No open spec reports.</p>}
+                {props.specReports.map((s) => (
+                  <div key={s.id} className="rounded-xl bg-surface-2 p-3 space-y-1">
+                    <div className="font-bold">{s.modelName} · {s.field}</div>
+                    <p className="text-muted">{s.message}</p>
+                    <div className="flex gap-3">
+                      <button onClick={() => moderate("specReport", s.id, "RESOLVED")} className="text-cobalt font-bold">
+                        Mark Resolved
+                      </button>
+                      <button onClick={() => moderate("specReport", s.id, "DISMISSED")} className="text-muted font-bold">
+                        Dismiss
+                      </button>
+                      <button onClick={() => deleteModerationItem("specReport", s.id)} className="text-danger font-bold">
+                        Delete
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
+
+          {canPrivacy && (
+            <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
+              <h2 className="font-display font-bold text-lg">DPDP Privacy &amp; Deletion Queue ({privacyRequests.length})</h2>
+              <p className="text-muted">
+                Accounts are erased automatically when the 30-day grace period ends (daily job <code>/api/v1/jobs/privacy-deletions</code>). &ldquo;Anonymise &amp; Complete&rdquo; erases one now.
+              </p>
+              {privacyError ? (
+                <p className="text-danger font-bold">{privacyError}</p>
+              ) : privacyRequests.length === 0 ? (
+                <p className="text-muted">No customer privacy or account deletion requests.</p>
+              ) : (
+                <div className="space-y-2">
+                  {privacyRequests.map((pr) => (
+                    <div key={pr.id} className="rounded-xl bg-surface-2 p-3 flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <div className="font-bold">
+                          {pr.user.name} ({pr.user.email}) — {pr.kind}
+                        </div>
+                        <div className="text-muted">
+                          Status: <strong>{pr.status}</strong>
+                          {pr.scheduledFor ? ` · Scheduled: ${new Date(pr.scheduledFor).toLocaleDateString()}` : ""}
+                        </div>
+                      </div>
+                      {pr.status === "PENDING" && pr.kind === "DELETE" && (
+                        <div className="flex gap-3">
+                          <button
+                            type="button"
+                            onClick={() => handlePrivacyAction(pr.id, "COMPLETE_DELETE")}
+                            className="text-danger font-bold hover:underline"
+                          >
+                            Anonymise &amp; Complete
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handlePrivacyAction(pr.id, "CANCEL")}
+                            className="text-cobalt font-bold hover:underline"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
+      )}
+
+      {/* Customers Tab */}
+      {tab === "customers" && (
+        <AdminCustomersPanel canManage={can("customer.privacy.manage")} alerts={props.launchAlerts} onNotice={onNotice} />
+      )}
+
+      {/* Inbox Tab (Contact / Advertise forms) */}
+      {tab === "inbox" && <AdminInboxPanel onNotice={onNotice} />}
+
+      {/* Dealers Tab */}
+      {tab === "dealers" && (
+        <AdminDealersPanel
+          dealers={props.dealers}
+          brands={props.brands.map((b) => ({ id: b.id, name: b.name }))}
+          cities={props.cities.map((c) => ({ id: c.id, name: c.name }))}
+          onNotice={onNotice}
+        />
       )}
 
       {/* Audit Log Tab */}
       {tab === "audit" && (
         <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3 text-xs">
-          <h2 className="font-display font-bold text-lg">Audit Log</h2>
+          <h2 className="font-display font-bold text-lg">Audit Log (latest {props.auditLogs.length})</h2>
           <div className="divide-y divide-border">
             {props.auditLogs.map((log) => (
               <div key={log.id} className="py-2.5 flex justify-between">
@@ -1137,6 +1724,19 @@ export function AdminDashboardClient(props: AdminProps) {
             </select>
             <textarea value={editingArticle.summary} onChange={(e) => setEditingArticle({ ...editingArticle, summary: e.target.value })} rows={2} className="w-full p-3 rounded-lg bg-surface-2 border border-border" />
             <textarea value={editingArticle.bodyMDX} onChange={(e) => setEditingArticle({ ...editingArticle, bodyMDX: e.target.value })} rows={4} className="w-full p-3 rounded-lg bg-surface-2 border border-border" />
+            <label className="block">
+              <span className="font-semibold">Cover image</span>
+              <input value={editingArticle.coverUrl} onChange={(e) => setEditingArticle({ ...editingArticle, coverUrl: e.target.value })} className="mt-1 w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+            </label>
+            <label className="block">
+              <span className="font-semibold">Publish at</span>
+              <input
+                type="datetime-local"
+                value={editingArticle.publishAt.slice(0, 16)}
+                onChange={(e) => e.target.value && setEditingArticle({ ...editingArticle, publishAt: new Date(e.target.value).toISOString() })}
+                className="mt-1 w-full h-10 px-3 rounded-lg bg-surface-2 border border-border"
+              />
+            </label>
             <button type="submit" className="w-full h-10 rounded-lg bg-cobalt text-white font-bold">Save Story</button>
           </form>
         </div>
@@ -1150,18 +1750,46 @@ export function AdminDashboardClient(props: AdminProps) {
             <h3 className="font-display font-bold text-lg">Edit Ad Campaign</h3>
             <input value={editingAd.title} onChange={(e) => setEditingAd({ ...editingAd, title: e.target.value })} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
             <textarea value={editingAd.text} onChange={(e) => setEditingAd({ ...editingAd, text: e.target.value })} rows={2} className="w-full p-3 rounded-lg bg-surface-2 border border-border" />
+            <div className="grid grid-cols-2 gap-2">
+              <input value={editingAd.advertiser} onChange={(e) => setEditingAd({ ...editingAd, advertiser: e.target.value })} placeholder="Advertiser" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+              <input value={editingAd.cta} onChange={(e) => setEditingAd({ ...editingAd, cta: e.target.value })} placeholder="Button text" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+              <input value={editingAd.imageDesktop} onChange={(e) => setEditingAd({ ...editingAd, imageDesktop: e.target.value })} placeholder="Image" className="col-span-2 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+              <input value={editingAd.link} onChange={(e) => setEditingAd({ ...editingAd, link: e.target.value })} placeholder="Link" className="col-span-2 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
+            </div>
             <select value={editingAd.placement} onChange={(e) => setEditingAd({ ...editingAd, placement: e.target.value })} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border">
-              <option value="LISTING_INLINE">LISTING_INLINE</option>
-              <option value="HOME_HERO">HOME_HERO</option>
-              <option value="HOME_RAIL">HOME_RAIL</option>
-              <option value="MODEL_SIDEBAR">MODEL_SIDEBAR</option>
+              {AD_PLACEMENTS.map((p) => (
+                <option key={p.id} value={p.id}>{p.label}</option>
+              ))}
+              {!AD_PLACEMENTS.some((p) => p.id === editingAd.placement) && <option value={editingAd.placement}>{editingAd.placement} (not shown on the site)</option>}
             </select>
+            <div className="grid grid-cols-2 gap-2">
+              <select value={editingAd.targetType} onChange={(e) => setEditingAd({ ...editingAd, targetType: e.target.value })} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
+                <option value="ALL">Cars + Bikes</option>
+                <option value="CAR">Cars only</option>
+                <option value="BIKE">Bikes only</option>
+              </select>
+              <select value={editingAd.targetCity} onChange={(e) => setEditingAd({ ...editingAd, targetCity: e.target.value })} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
+                <option value="all">All cities</option>
+                {props.cities.map((c) => (
+                  <option key={c.id} value={c.slug}>{c.name}</option>
+                ))}
+              </select>
+              <label className="block">
+                <span className="font-semibold">Start</span>
+                <input type="date" value={toDateInput(editingAd.startAt)} onChange={(e) => e.target.value && setEditingAd({ ...editingAd, startAt: e.target.value })} className="mt-1 w-full h-10 px-2 rounded-lg bg-surface-2 border border-border" />
+              </label>
+              <label className="block">
+                <span className="font-semibold">End</span>
+                <input type="date" value={toDateInput(editingAd.endAt)} onChange={(e) => e.target.value && setEditingAd({ ...editingAd, endAt: e.target.value })} className="mt-1 w-full h-10 px-2 rounded-lg bg-surface-2 border border-border" />
+              </label>
+            </div>
             <button type="submit" className="w-full h-10 rounded-lg bg-coral text-white font-bold">Save Ad</button>
           </form>
         </div>
       )}
 
       <VehicleWizardModal
+        key={wizardKey}
         open={wizardOpen}
         initialType={wizardInitialType}
         editModelId={wizardEditId}

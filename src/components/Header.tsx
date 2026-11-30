@@ -43,7 +43,7 @@ export function Header({
   initialDark = true,
 }: {
   locale: Locale;
-  user: { name: string; role: string } | null;
+  user: { name: string; role: string; isStaff?: boolean } | null;
   logoSrc?: string | null;
   initialDark?: boolean;
 }) {
@@ -217,7 +217,7 @@ export function Header({
                   <LogIn className="w-4 h-4" /> {t(locale, "login")}
                 </Link>
               )}
-              {user && user.role !== "USER" && (
+              {user?.isStaff && (
                 <Link href="/admin" onClick={() => setSheet(false)} className="h-12 rounded-[14px] bg-surface-2 border border-border inline-flex items-center justify-center gap-2 text-sm font-semibold">
                   <ShieldCheck className="w-4 h-4" /> Admin
                 </Link>

@@ -1,31 +1,63 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidateCatalog } from "@/lib/catalog";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { requireRole } from "@/lib/auth";
+import { requirePermission } from "@/lib/rbac";
+import { revalidateCatalog } from "@/lib/catalog";
+import { errorResponse } from "@/lib/http-error";
+import { imageRef, videoRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
-import type { PublishStatus } from "@prisma/client";
+
+const KINDS = ["NEWS", "EXPERT_REVIEW", "VIDEO"] as const;
+const STATUSES = ["DRAFT", "SCHEDULED", "PUBLISHED"] as const;
+const DEFAULT_COVER = "/brand/article-default.svg";
+
+const dateInput = z
+  .string()
+  .trim()
+  .refine((v) => !Number.isNaN(Date.parse(v)), "Invalid publish date");
 
 const ArticleSchema = z.object({
-  kind: z.enum(["NEWS", "EXPERT_REVIEW", "VIDEO"]),
-  title: z.string().min(5),
-  summary: z.string().min(10),
-  bodyMDX: z.string().min(15),
-  coverUrl: z.string().url(),
-  videoUrl: z.string().optional(),
-  status: z.enum(["DRAFT", "SCHEDULED", "PUBLISHED"]).default("PUBLISHED"),
-  publishAt: z.string().optional(),
+  kind: z.enum(KINDS),
+  title: z.string().trim().min(5),
+  summary: z.string().trim().min(10),
+  bodyMDX: z.string().trim().min(15),
+  coverUrl: imageRef.default(DEFAULT_COVER),
+  videoUrl: videoRef.optional(),
+  status: z.enum(STATUSES).default("PUBLISHED"),
+  publishAt: dateInput.optional(),
 });
+
+const ArticleUpdateSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(KINDS).optional(),
+  title: z.string().trim().min(5).optional(),
+  summary: z.string().trim().min(10).optional(),
+  bodyMDX: z.string().trim().min(15).optional(),
+  coverUrl: imageRef.optional(),
+  videoUrl: videoRef.nullable().optional(),
+  status: z.enum(STATUSES).optional(),
+  publishAt: dateInput.optional(),
+});
+
+const firstIssue = (e: z.ZodError) => {
+  const i = e.issues[0];
+  return i ? `${i.path.join(".") || "article"}: ${i.message}` : "Invalid input";
+};
+
+/** Articles are read through the cached catalogue (news list, home rails, search, article page). */
+function refreshArticles(slug?: string) {
+  revalidateCatalog("articles");
+  revalidatePath("/news");
+  revalidatePath("/");
+  if (slug) revalidatePath(`/news/${slug}`);
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
-    const body = await req.json();
-    const parsed = ArticleSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 });
-    }
+    const session = await requirePermission("content.manage");
+    const parsed = ArticleSchema.safeParse(await req.json());
+    if (!parsed.success) return NextResponse.json({ error: firstIssue(parsed.error) }, { status: 400 });
     const d = parsed.data;
     const slug = `${slugify(d.title)}-${Date.now().toString().slice(-4)}`;
 
@@ -48,70 +80,57 @@ export async function POST(req: NextRequest) {
     });
 
     await prisma.auditLog.create({
-      data: {
-        userId: session.userId,
-        action: "CREATE",
-        entity: "Article",
-        entityId: article.id,
-        diff: { title: article.title, status: article.status },
-      },
+      data: { userId: session.userId, action: "CREATE", entity: "Article", entityId: article.id, diff: { title: article.title, status: article.status } },
     });
 
-    revalidateCatalog("articles");
-    revalidatePath("/news");
-    revalidatePath("/");
-
+    refreshArticles(article.slug);
     return NextResponse.json({ ok: true, article });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
 export async function PUT(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
-    const body = await req.json();
-    const { id, title, summary, bodyMDX, status } = body;
-    if (!id) return NextResponse.json({ error: "Article id required" }, { status: 400 });
+    const session = await requirePermission("content.manage");
+    const parsed = ArticleUpdateSchema.safeParse(await req.json());
+    if (!parsed.success) return NextResponse.json({ error: firstIssue(parsed.error) }, { status: 400 });
+    const { id, publishAt, videoUrl, ...rest } = parsed.data;
 
     const article = await prisma.article.update({
       where: { id },
       data: {
-        ...(typeof title === "string" ? { title } : {}),
-        ...(typeof summary === "string" ? { summary } : {}),
-        ...(typeof bodyMDX === "string" ? { bodyMDX } : {}),
-        ...(typeof status === "string" ? { status: status as PublishStatus } : {}),
+        ...rest,
+        ...(videoUrl !== undefined ? { videoUrl: videoUrl || null } : {}),
+        ...(publishAt ? { publishAt: new Date(publishAt) } : {}),
       },
     });
 
     await prisma.auditLog.create({
-      data: { userId: session.userId, action: "UPDATE", entity: "Article", entityId: article.id, diff: { title, status } },
+      data: { userId: session.userId, action: "UPDATE", entity: "Article", entityId: article.id, diff: { title: article.title, status: article.status } },
     });
 
-    revalidatePath("/news");
-    revalidatePath("/");
+    refreshArticles(article.slug);
     return NextResponse.json({ ok: true, article });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
 export async function DELETE(req: NextRequest) {
   try {
-    const session = await requireRole(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
+    const session = await requirePermission("content.manage");
     const id = req.nextUrl.searchParams.get("id");
     if (!id) return NextResponse.json({ error: "Article id required" }, { status: 400 });
 
-    await prisma.article.delete({ where: { id } });
+    const deleted = await prisma.article.delete({ where: { id } });
     await prisma.auditLog.create({
       data: { userId: session.userId, action: "DELETE", entity: "Article", entityId: id },
     });
 
-    revalidatePath("/news");
-    revalidatePath("/");
+    refreshArticles(deleted.slug);
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
-

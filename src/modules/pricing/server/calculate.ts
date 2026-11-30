@@ -28,6 +28,8 @@ export const CalculateSchema = z.object({
   is_financed: z.boolean().default(false),
   /** Store a price-history snapshot (default true). */
   snapshot: z.boolean().default(true),
+  /** Signed-in customers: also save this quote to their account (Account → Price calculations). */
+  save_to_account: z.boolean().default(false),
 });
 export type CalculateRequest = z.infer<typeof CalculateSchema>;
 
@@ -65,6 +67,7 @@ export type CalculateResponse = {
   calculated_at: string;
   snapshot_id: string | null;
   rules_version: string;
+  saved_to_account?: boolean;
 };
 
 const toResponseLines = (r: CalculationResult): CalculateResponse["lines"] =>
@@ -92,17 +95,48 @@ export class CalculateError extends Error {
 /** Insurance provider seam: plug a licensed broker/aggregator in here. */
 export const insuranceProvider: InsuranceQuoteProvider = noInsuranceProvider;
 
-export async function calculateForRequest(req: CalculateRequest, actor: string | null = null): Promise<CalculateResponse> {
+/**
+ * @param actor     signed-in user id (null for visitors)
+ * @param allowDraft staff may price models that are not published yet
+ */
+export async function calculateForRequest(
+  req: CalculateRequest,
+  actor: string | null = null,
+  opts: { allowDraft?: boolean } = {},
+): Promise<CalculateResponse> {
+  const response = await computeForRequest(req, actor, opts.allowDraft ?? false);
+  if (!req.save_to_account || !actor) return response;
+
+  // Saved quotes belong to the customer, so they get their own snapshot row (never the shared cached one).
+  const snap = await prisma.onroadPriceSnapshot.create({
+    data: {
+      variantId: response.vehicle.variant_id,
+      stateCode: response.location.state_code,
+      rtoCode: response.location.rto_code,
+      inputs: req,
+      lines: response.lines,
+      totalPaise: response.total_paise === null ? null : BigInt(response.total_paise),
+      ruleIds: response.lines.map((l) => l.rule_id).filter((id): id is string => Boolean(id)),
+      status: "ESTIMATE",
+      createdBy: actor,
+      userId: actor,
+    },
+  });
+  return { ...response, snapshot_id: snap.id, saved_to_account: true };
+}
+
+async function computeForRequest(req: CalculateRequest, actor: string | null, allowDraft: boolean): Promise<CalculateResponse> {
   const ds = await getPricingDataset();
-  const cacheKey = `onroad:${hashKey(req, ds.version)}`;
+  const cacheKey = `onroad:${hashKey({ ...req, save_to_account: false }, ds.version)}`;
   const cached = await kv().get(cacheKey).catch(() => null);
-  if (cached) return JSON.parse(cached) as CalculateResponse;
 
   const variant = await prisma.variant.findUnique({
     where: { id: req.vehicle_variant_id },
-    include: { model: { select: { id: true, name: true, type: true, bodyType: true, deletedAt: true, brand: { select: { name: true } }, media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 } } } },
+    include: { model: { select: { id: true, name: true, type: true, bodyType: true, status: true, deletedAt: true, brand: { select: { name: true } }, media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 } } } },
   });
-  if (!variant || variant.model.deletedAt) throw new CalculateError("Variant not found", 404);
+  // Unpublished (DRAFT) models are not priced for the public, even by direct API call.
+  if (!variant || variant.model.deletedAt || (variant.model.status === "DRAFT" && !allowDraft)) throw new CalculateError("Variant not found", 404);
+  if (cached) return JSON.parse(cached) as CalculateResponse;
 
   const loc = req.registration_location;
   const state = await prisma.state.findUnique({ where: { code: loc.state_code } });

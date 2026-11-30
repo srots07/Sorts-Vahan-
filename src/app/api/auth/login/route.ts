@@ -1,10 +1,13 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import * as OTPAuth from "otpauth";
 import { prisma } from "@/lib/prisma";
-import { verifyPassword, signSession, isAdminRole, SESSION_COOKIE } from "@/lib/auth";
-import { decryptSecret, hashRecoveryCode } from "@/lib/crypto";
+import { verifyPassword, signSession, isAdminRole, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { checkSecondFactor } from "@/lib/totp";
 import { extractRequestMeta } from "@/lib/audit";
+import { rateLimit } from "@/modules/pricing/server/http";
+
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCK_MS = 15 * 60 * 1000;
 
 function parseDeviceLabel(ua: string | null): string {
   if (!ua) return "Unknown Device";
@@ -16,6 +19,10 @@ function parseDeviceLabel(ua: string | null): string {
 }
 
 export async function POST(req: NextRequest) {
+  // Per-IP limit (account lockouts and OTP limits only protect one account/email at a time).
+  const limited = await rateLimit(req, "login", 20, 60);
+  if (limited) return limited;
+
   const body = await req.json().catch(() => ({}));
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
@@ -39,7 +46,7 @@ export async function POST(req: NextRequest) {
     await prisma.loginHistory.create({
       data: { userId: user.id, email, success: false, reason: "Account suspended", ipAddress, userAgent },
     });
-    return NextResponse.json({ error: "Account is suspended. Contact Super Admin." }, { status: 403 });
+    return NextResponse.json({ error: "Account is suspended. Contact support." }, { status: 403 });
   }
 
   if (user.lockedUntil && user.lockedUntil > new Date()) {
@@ -49,53 +56,41 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Account temporarily locked due to failed attempts. Try again later." }, { status: 423 });
   }
 
-  const valid = await verifyPassword(password, user.passwordHash);
-  if (!valid) {
+  /**
+   * Wrong password AND wrong 2FA code both count toward the lockout, so a known password can't be used to guess
+   * 6-digit codes forever. The lock only blocks new sign-ins: it does not end sessions that are already signed in
+   * (otherwise anyone could log a user out by typing wrong passwords), and the counter restarts after each lock.
+   */
+  const recordFailure = async (reason: string, extra: Record<string, unknown> = {}) => {
     const nextAttempts = user.failedLoginAttempts + 1;
-    const lockNow = nextAttempts >= 5;
+    const lockNow = nextAttempts >= MAX_FAILED_ATTEMPTS;
     await prisma.user.update({
       where: { id: user.id },
-      data: {
-        failedLoginAttempts: nextAttempts,
-        ...(lockNow ? { status: "LOCKED", lockedUntil: new Date(Date.now() + 15 * 60 * 1000) } : {}),
-      },
+      data: lockNow
+        ? { failedLoginAttempts: 0, lockedUntil: new Date(Date.now() + LOCK_MS) }
+        : { failedLoginAttempts: nextAttempts },
     });
     await prisma.loginHistory.create({
-      data: { userId: user.id, email, success: false, reason: lockNow ? "Locked after 5 failed attempts" : "Invalid password", ipAddress, userAgent },
+      data: { userId: user.id, email, success: false, reason: lockNow ? `${reason} — locked for 15 minutes` : reason, ipAddress, userAgent },
     });
     return NextResponse.json(
-      { error: lockNow ? "Account locked for 15 minutes after 5 failed attempts." : "Invalid credentials" },
-      { status: lockNow ? 423 : 401 }
+      { error: lockNow ? "Account locked for 15 minutes after 5 failed attempts." : "Invalid credentials", ...extra },
+      { status: lockNow ? 423 : 401 },
     );
-  }
+  };
+
+  const valid = await verifyPassword(password, user.passwordHash);
+  if (!valid) return recordFailure("Invalid password");
 
   // TOTP 2FA or one-time recovery code verification when enabled
   if (user.twoFaEnabled && user.totpSecretEncrypted) {
     if (!totpCode) {
       return NextResponse.json({ requires2fa: true });
     }
-    const secretBase32 = decryptSecret(user.totpSecretEncrypted);
-    const totp = new OTPAuth.TOTP({
-      issuer: "Sorts Vahan",
-      label: user.email,
-      algorithm: "SHA1",
-      digits: 6,
-      period: 30,
-      secret: OTPAuth.Secret.fromBase32(secretBase32),
-    });
-    const delta = totp.validate({ token: totpCode, window: 1 });
-    if (delta === null) {
-      // Check one-time recovery codes
-      const rcHash = hashRecoveryCode(totpCode);
-      const rcIdx = user.recoveryCodesHash.indexOf(rcHash);
-      if (rcIdx === -1) {
-        await prisma.loginHistory.create({
-          data: { userId: user.id, email, success: false, reason: "Invalid 2FA / recovery code", ipAddress, userAgent },
-        });
-        return NextResponse.json({ error: "Invalid 2FA or recovery code", requires2fa: true }, { status: 401 });
-      }
-      // Consume one-time recovery code
-      const remaining = user.recoveryCodesHash.filter((_, idx) => idx !== rcIdx);
+    const check = checkSecondFactor(user, totpCode);
+    if (!check.ok) return recordFailure("Invalid 2FA / recovery code", { requires2fa: true });
+    if (check.recoveryIndex !== null) {
+      const remaining = user.recoveryCodesHash.filter((_, idx) => idx !== check.recoveryIndex);
       await prisma.user.update({ where: { id: user.id }, data: { recoveryCodesHash: remaining } });
     }
   }
@@ -108,23 +103,24 @@ export async function POST(req: NextRequest) {
     data: {
       failedLoginAttempts: 0,
       lockedUntil: null,
-      status: "ACTIVE",
+      // Older code marked locked users as LOCKED; clear that on a good sign-in.
+      ...(user.status === "LOCKED" ? { status: "ACTIVE" as const } : {}),
       lastLoginAt: new Date(),
     },
   });
 
-  if (isAdminRole(user.role) || user.role === "DEALER") {
-    await prisma.adminSession.create({
-      data: {
-        userId: user.id,
-        tokenId,
-        ipAddress,
-        userAgent,
-        deviceLabel: parseDeviceLabel(userAgent),
-        expiresAt,
-      },
-    });
-  }
+  // Every account (customers too) gets a server-side session row: getSession() rejects tokens without one,
+  // and it is what makes "log out all devices" and password resets work.
+  await prisma.adminSession.create({
+    data: {
+      userId: user.id,
+      tokenId,
+      ipAddress,
+      userAgent,
+      deviceLabel: parseDeviceLabel(userAgent),
+      expiresAt,
+    },
+  });
 
   await prisma.loginHistory.create({
     data: { userId: user.id, email, success: true, reason: "Authenticated", ipAddress, userAgent },
@@ -146,11 +142,6 @@ export async function POST(req: NextRequest) {
     requires2faSetup,
     user: { name: user.name, email: user.email, role: user.role },
   });
-  res.cookies.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    path: "/",
-    maxAge: 60 * 60 * 24 * 7,
-    sameSite: "lax",
-  });
+  res.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
   return res;
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getCatalogModels } from "@/lib/catalog";
 import { getCitiesAndCurrent, getOnRoadRules, quoteBreakup } from "@/lib/queries";
 import { CompareTableClient } from "@/components/CompareTableClient";
+import { SaveComparisonButton } from "@/components/SaveComparisonButton";
 
 export default async function CompareSlugsPage({
   params,
@@ -59,9 +60,12 @@ export default async function CompareSlugsPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
-      <h1 className="font-display font-extrabold text-2xl sm:text-4xl">
-        {vehicles.map((v) => `${v.brandName} ${v.name}`).join(" vs ")}
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display font-extrabold text-2xl sm:text-4xl">
+          {vehicles.map((v) => `${v.brandName} ${v.name}`).join(" vs ")}
+        </h1>
+        <SaveComparisonButton slugs={vehicles.map((v) => `${v.brandSlug}-${v.slug}`)} />
+      </div>
       <CompareTableClient vehicles={vehicles} cityName={currentCity.name} />
     </div>
   );

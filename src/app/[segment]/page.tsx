@@ -46,11 +46,17 @@ export default async function SegmentPage({
   const isBike = segment.endsWith("-bikes");
   if (!isCar && !isBike) notFound();
 
-  const brandSlug = segment.replace(/-(cars|bikes)$/, "");
+  const strippedSlug = segment.replace(/-(cars|bikes)$/, "");
   const type = isCar ? "CAR" : "BIKE";
+  const fits = (b: { type: string } | null) => Boolean(b && (b.type === type || b.type === "BOTH"));
 
-  const brand = await getBrandBySlug(brandSlug);
+  // Some brands' own slug already ends in -bikes (e.g. "honda-bikes" = Honda Two-Wheelers, separate from the
+  // "honda" car brand). /honda-bikes must show that brand, not Honda cars with zero bikes.
+  const stripped = await getBrandBySlug(strippedSlug);
+  const whole = fits(stripped) ? null : await getBrandBySlug(segment);
+  const brand = fits(whole) ? whole : stripped;
   if (!brand) notFound();
+  const brandSlug = brand.slug;
 
   const { items, brands, inlineAd, currentCity } = await getListingPageData({
     type,

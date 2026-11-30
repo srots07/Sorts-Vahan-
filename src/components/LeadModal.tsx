@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { X, CheckCircle2, ShieldCheck } from "lucide-react";
 
 type Kind = "OFFER" | "TEST_DRIVE" | "ONROAD" | "LOAN";
@@ -237,6 +238,13 @@ export function LeadModal({
             >
               {loading ? "Please wait…" : step === "details" ? "Send OTP" : "Verify & submit"}
             </button>
+            <p className="text-[11px] text-muted text-center leading-relaxed">
+              By submitting, you agree to share these details with the selected dealer/manufacturer so they can contact you. See our{" "}
+              <Link href="/privacy" className="text-cobalt font-semibold hover:underline" onClick={onClose}>
+                Privacy policy
+              </Link>
+              .
+            </p>
           </form>
         )}
       </div>

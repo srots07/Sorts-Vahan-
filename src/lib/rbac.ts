@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getSession, isAdminRole, type SessionPayload } from "@/lib/auth";
+import { HttpError } from "@/lib/http-error";
 
 export interface PermissionDef {
   key: string;
@@ -206,18 +207,38 @@ export async function hasPermission(session: SessionPayload | null, permissionKe
   return perms.includes(permissionKey);
 }
 
-export async function requirePermission(permissionKey: string): Promise<SessionPayload> {
+/** A signed-in staff session that has finished 2FA, plus its effective permission keys. */
+export async function requireStaffSession(): Promise<{ session: SessionPayload; permissions: Set<string> }> {
   const session = await getSession();
   if (!session) {
-    throw new Error("Unauthorized: login required");
+    throw new HttpError(401, "Unauthorized: login required");
   }
-  if (isAdminRole(session.role) && !session.twoFaVerified) {
-    throw new Error("Forbidden: 2FA verification required");
+  if (!isAdminRole(session.role)) {
+    throw new HttpError(403, "Forbidden: staff account required");
   }
-  const ok = await hasPermission(session, permissionKey);
-  if (!ok) {
-    throw new Error(`Forbidden: missing permission '${permissionKey}'`);
+  if (!session.twoFaVerified) {
+    throw new HttpError(403, "Forbidden: 2FA verification required");
+  }
+  return { session, permissions: new Set(await getUserPermissions(session.userId)) };
+}
+
+const label = (key: string) => MASTER_PERMISSIONS.find((p) => p.key === key)?.label ?? key;
+
+/** Throws 401/403 unless the signed-in staff member holds `permissionKey`. */
+export async function requirePermission(permissionKey: string): Promise<SessionPayload> {
+  const { session, permissions } = await requireStaffSession();
+  if (!permissions.has(permissionKey)) {
+    throw new HttpError(403, `Forbidden: you need the "${label(permissionKey)}" permission (${permissionKey}).`);
   }
   return session;
+}
+
+/** Throws 401/403 unless the signed-in staff member holds at least one of `keys`. */
+export async function requireAnyPermission(keys: string[]): Promise<{ session: SessionPayload; permissions: Set<string> }> {
+  const ctx = await requireStaffSession();
+  if (!keys.some((k) => ctx.permissions.has(k))) {
+    throw new HttpError(403, `Forbidden: you need one of these permissions: ${keys.map(label).join(", ")}.`);
+  }
+  return ctx;
 }
 

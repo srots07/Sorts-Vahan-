@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldAlert, CheckCircle2, Copy } from "lucide-react";
 
@@ -13,7 +13,11 @@ export default function Mandatory2faSetupPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const initRef = useRef(false);
+
   useEffect(() => {
+    if (initRef.current) return;
+    initRef.current = true;
     fetch("/api/admin/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },

@@ -3,8 +3,9 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { RuleInputSchema } from "@/modules/pricing/rules/schema";
 import { getPricingDataset, resolveExShowroom } from "@/modules/pricing/server/data";
-import { audit, bustPricing, pricingSession } from "@/modules/pricing/server/admin";
+import { audit, bustPricing, pricingGuard } from "@/modules/pricing/server/admin";
 import { json, zodError } from "@/modules/pricing/server/http";
+import { httpUrl } from "@/lib/validation";
 
 /**
  * POST { kind: "ex_showroom" | "rules", rows: [...], apply: boolean }
@@ -20,14 +21,15 @@ const ExRow = z.object({
   price_rupees: z.coerce.number().int().positive(),
   effective_from: z.coerce.date(),
   source: z.string().min(3),
-  source_url: z.string().url().nullable().optional(),
+  source_url: httpUrl.nullable().optional(),
 });
 
 const parseJson = (v: unknown) => (typeof v === "string" && v.trim() ? JSON.parse(v) : v ?? undefined);
 
 export async function POST(req: NextRequest) {
-  const s = await pricingSession();
-  if (!s) return json({ error: "Not allowed" }, 403);
+  const g = await pricingGuard("pricing.rule.edit");
+  if (!g.ok) return g.res;
+  const s = g.session;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return zodError(parsed.error);
   const { kind, rows, apply } = parsed.data;
@@ -60,6 +62,10 @@ export async function POST(req: NextRequest) {
         prisma.exShowroomPrice.create({
           data: { variantId: r.variant_id, stateCode, pricePaise: BigInt(r.price_rupees) * BigInt(100), effectiveFrom: r.effective_from, source: r.source, sourceUrl: r.source_url ?? null, updatedBy: s.userId },
         }),
+        // An all-India price already in force is also the catalogue price (search, admin tables, fallbacks).
+        ...(stateCode === null && r.effective_from <= new Date()
+          ? [prisma.variant.update({ where: { id: r.variant_id }, data: { exShowroomPrice: r.price_rupees } })]
+          : []),
       ]);
     }
     await audit(s.userId, "EX_SHOWROOM_IMPORT", "ExShowroomPrice", `${valid.length} rows`, preview);

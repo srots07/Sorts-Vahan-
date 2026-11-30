@@ -1,4 +1,5 @@
 import { BRAND_ASSET_CREDITS, LIBRARY_CREDITS, type AssetCredit } from "@/lib/site-credits";
+import { safeHref } from "@/lib/validation";
 
 export const metadata = { title: "Credits & Attribution" };
 
@@ -25,9 +26,9 @@ function CreditTable({ title, rows }: { title: string; rows: AssetCredit[] }) {
                 </td>
                 <td className="px-4 py-3">{r.author}</td>
                 <td className="px-4 py-3">
-                  {r.sourceUrl ? (
-                    <a href={r.sourceUrl} className="text-cobalt underline break-all" target="_blank" rel="noopener noreferrer">
-                      {r.sourceUrl.replace(/^https?:\/\//, "")}
+                  {safeHref(r.sourceUrl) ? (
+                    <a href={safeHref(r.sourceUrl)} className="text-cobalt underline break-all" target="_blank" rel="noopener noreferrer">
+                      {(r.sourceUrl ?? "").replace(/^https?:\/\//, "")}
                     </a>
                   ) : (
                     <span className="text-muted">—</span>

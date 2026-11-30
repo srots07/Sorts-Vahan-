@@ -42,9 +42,9 @@ export function ModelThumb({
     );
   }
   return (
-    <span className="absolute inset-0 flex flex-col items-center justify-center bg-white gap-1.5" data-thumb="logo">
+    <span className="absolute inset-0 flex flex-col items-center justify-center bg-white gap-1.5 p-6" data-thumb="logo">
       {brandLogo ? (
-        <span className="relative h-1/2 w-1/2">
+        <span className="relative h-[55%] w-[55%] max-h-28 max-w-40">
           <SmartImage src={brandLogo} alt={`${brandName} logo`} fill logo sizes="160px" className="object-contain" />
         </span>
       ) : (

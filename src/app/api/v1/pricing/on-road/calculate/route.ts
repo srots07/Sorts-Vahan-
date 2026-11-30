@@ -1,13 +1,14 @@
 import { NextRequest } from "next/server";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdminRole } from "@/lib/auth";
 import { CalculateError, CalculateSchema, calculateForRequest } from "@/modules/pricing/server/calculate";
 import { json, rateLimit, zodError } from "@/modules/pricing/server/http";
 
 /**
  * POST /api/v1/pricing/on-road/calculate
  * Body: { vehicle_variant_id, registration_location:{state_code, city_id?, pin?, rto_code?}, usage,
- *         insurance:{type, addons[]}, accessories[], apply_offers, is_financed, buyer_type?, offer_flags? }
+ *         insurance:{type, addons[]}, accessories[], apply_offers, is_financed, buyer_type?, offer_flags?, save_to_account? }
  * Returns every line with its rule and source, TCS separately, and status ESTIMATE | DEALER_CONFIRMED | INCOMPLETE.
+ * `save_to_account: true` (signed-in only) also stores the quote under Account → Price calculations.
  */
 export async function POST(req: NextRequest) {
   const limited = await rateLimit(req, "calc", 60);
@@ -16,7 +17,14 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return zodError(parsed.error);
   try {
     const session = await getSession();
-    return json(await calculateForRequest(parsed.data, session?.userId ?? null));
+    if (parsed.data.save_to_account && !session) {
+      return json({ error: "Log in to save this price to your account.", loginRequired: true }, 401);
+    }
+    return json(
+      await calculateForRequest(parsed.data, session?.userId ?? null, {
+        allowDraft: Boolean(session && isAdminRole(session.role) && session.twoFaVerified),
+      }),
+    );
   } catch (e) {
     if (e instanceof CalculateError) return json({ error: e.message }, e.status);
     console.error("[pricing] calculate failed", e);

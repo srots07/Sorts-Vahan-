@@ -1,24 +1,43 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { hashPassword } from "@/lib/auth";
-import { ensureRbacSeeded, requirePermission, MASTER_PERMISSIONS } from "@/lib/rbac";
-import { decryptSecret } from "@/lib/crypto";
-import { recordAudit } from "@/lib/audit";
-import * as OTPAuth from "otpauth";
 import type { AccountStatus, UserRole } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { hashPassword, ADMIN_ROLES, type SessionPayload } from "@/lib/auth";
+import { ensureRbacSeeded, requirePermission, MASTER_PERMISSIONS } from "@/lib/rbac";
+import { recordAudit } from "@/lib/audit";
+import { checkSecondFactor } from "@/lib/totp";
+import { HttpError, errorResponse } from "@/lib/http-error";
+
+/** Staff role keys: the admin roles (never the customer USER role or DEALER). */
+const STAFF_ROLE_KEYS: UserRole[] = ADMIN_ROLES;
 
 const CreateAdminSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
+  name: z.string().trim().min(2),
+  email: z.string().trim().email(),
   phone: z.string().optional(),
   password: z.string().min(8),
-  role: z.string().min(2),
+  role: z.enum(STAFF_ROLE_KEYS as [UserRole, ...UserRole[]]),
   designation: z.string().optional(),
   department: z.string().optional(),
   employeeId: z.string().optional(),
   restrictedModules: z.array(z.string()).default([]),
 });
+
+const STATUSES: AccountStatus[] = ["ACTIVE", "SUSPENDED", "PENDING"];
+
+/** Puts the user on exactly one RBAC role (the matching RoleRecord) and mirrors it on User.role for display. */
+async function assignRole(userId: string, roleKey: UserRole, actor: SessionPayload) {
+  if (roleKey === "SUPER_ADMIN" && actor.role !== "SUPER_ADMIN") {
+    throw new HttpError(403, "Only a Super Admin can grant the Super Admin role.");
+  }
+  const roleRecord = await prisma.roleRecord.findUnique({ where: { key: roleKey } });
+  if (!roleRecord) throw new HttpError(400, `Role ${roleKey} has no permission set yet. Run "npm run rbac:seed".`);
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: userId }, data: { role: roleKey } }),
+    prisma.userRoleAssignment.deleteMany({ where: { userId } }),
+    prisma.userRoleAssignment.create({ data: { userId, roleId: roleRecord.id, assignedBy: actor.userId } }),
+  ]);
+}
 
 export async function GET() {
   try {
@@ -27,7 +46,7 @@ export async function GET() {
 
     const [users, roles, permissions, accessRequests] = await Promise.all([
       prisma.user.findMany({
-        where: { role: { not: "USER" } },
+        where: { role: { notIn: ["USER", "DEALER"] } },
         select: {
           id: true,
           name: true,
@@ -71,7 +90,7 @@ export async function GET() {
       accessRequests,
     });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Forbidden" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
@@ -79,26 +98,27 @@ export async function POST(req: NextRequest) {
   try {
     const session = await requirePermission("users.manage");
     await ensureRbacSeeded();
-    const body = await req.json();
-    const parsed = CreateAdminSchema.safeParse(body);
+    const parsed = CreateAdminSchema.safeParse(await req.json());
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || "Invalid input" }, { status: 400 });
     }
     const d = parsed.data;
-    const email = d.email.trim().toLowerCase();
+    const email = d.email.toLowerCase();
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
       return NextResponse.json({ error: "User with this email already exists" }, { status: 409 });
     }
+    if (d.role === "SUPER_ADMIN" && session.role !== "SUPER_ADMIN") {
+      return NextResponse.json({ error: "Only a Super Admin can create another Super Admin." }, { status: 403 });
+    }
 
-    const passwordHash = await hashPassword(d.password);
     const created = await prisma.user.create({
       data: {
-        name: d.name.trim(),
+        name: d.name,
         email,
         phone: d.phone?.trim() || null,
-        passwordHash,
-        role: d.role as UserRole,
+        passwordHash: await hashPassword(d.password),
+        role: d.role,
         designation: d.designation?.trim() || null,
         department: d.department?.trim() || null,
         employeeId: d.employeeId?.trim() || null,
@@ -108,13 +128,7 @@ export async function POST(req: NextRequest) {
       },
       select: { id: true, name: true, email: true, role: true, status: true },
     });
-
-    const roleRecord = await prisma.roleRecord.findUnique({ where: { key: d.role } });
-    if (roleRecord) {
-      await prisma.userRoleAssignment.create({
-        data: { userId: created.id, roleId: roleRecord.id, assignedBy: session.userId },
-      });
-    }
+    await assignRole(created.id, d.role, session);
 
     await recordAudit({
       userId: session.userId,
@@ -127,7 +141,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true, user: created });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 403 });
+    return errorResponse(err);
   }
 }
 
@@ -139,14 +153,25 @@ export async function PATCH(req: NextRequest) {
     if (body.action === "updateUser") {
       const { userId, role, status, designation, department, restrictedModules } = body;
       if (!userId) return NextResponse.json({ error: "userId required" }, { status: 400 });
+      if (userId === session.userId && (role || status)) {
+        return NextResponse.json({ error: "You can't change your own role or status. Ask another admin." }, { status: 400 });
+      }
+      if (role && !STAFF_ROLE_KEYS.includes(role)) return NextResponse.json({ error: "Unknown role" }, { status: 400 });
+      if (status && !STATUSES.includes(status)) return NextResponse.json({ error: "Unknown status" }, { status: 400 });
+
       const prev = await prisma.user.findUnique({
         where: { id: userId },
         select: { role: true, status: true, designation: true, department: true, restrictedModules: true },
       });
+      if (!prev) return NextResponse.json({ error: "User not found" }, { status: 404 });
+      if (prev.role === "SUPER_ADMIN" && session.role !== "SUPER_ADMIN") {
+        return NextResponse.json({ error: "Only a Super Admin can change another Super Admin." }, { status: 403 });
+      }
+
+      if (role && role !== prev.role) await assignRole(userId, role, session);
       const updated = await prisma.user.update({
         where: { id: userId },
         data: {
-          ...(role ? { role: role as UserRole } : {}),
           ...(status ? { status: status as AccountStatus } : {}),
           ...(typeof designation === "string" ? { designation } : {}),
           ...(typeof department === "string" ? { department } : {}),
@@ -154,14 +179,9 @@ export async function PATCH(req: NextRequest) {
         },
         select: { id: true, role: true, status: true, designation: true, department: true, restrictedModules: true },
       });
-      if (role) {
-        const roleRecord = await prisma.roleRecord.findUnique({ where: { key: role } });
-        if (roleRecord) {
-          await prisma.userRoleAssignment.deleteMany({ where: { userId } });
-          await prisma.userRoleAssignment.create({
-            data: { userId, roleId: roleRecord.id, assignedBy: session.userId },
-          });
-        }
+      // A suspended account must lose its open sessions right away, not when the cookie expires.
+      if (status === "SUSPENDED") {
+        await prisma.adminSession.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } });
       }
       await recordAudit({
         userId: session.userId,
@@ -177,19 +197,21 @@ export async function PATCH(req: NextRequest) {
 
     if (body.action === "setRolePermissions") {
       const { roleId, permissionKeys } = body as { roleId: string; permissionKeys: string[] };
+      if (!roleId || !Array.isArray(permissionKeys)) return NextResponse.json({ error: "roleId and permissionKeys required" }, { status: 400 });
+      const role = await prisma.roleRecord.findUnique({ where: { id: roleId } });
+      if (!role) return NextResponse.json({ error: "Role not found" }, { status: 404 });
+      if (role.key === "SUPER_ADMIN") return NextResponse.json({ error: "Super Admin always has every permission." }, { status: 400 });
       const perms = await prisma.permission.findMany({ where: { key: { in: permissionKeys } } });
-      await prisma.rolePermission.deleteMany({ where: { roleId } });
-      if (perms.length > 0) {
-        await prisma.rolePermission.createMany({
-          data: perms.map((p) => ({ roleId, permissionId: p.id })),
-        });
-      }
+      await prisma.$transaction([
+        prisma.rolePermission.deleteMany({ where: { roleId } }),
+        prisma.rolePermission.createMany({ data: perms.map((p) => ({ roleId, permissionId: p.id })) }),
+      ]);
       await recordAudit({
         userId: session.userId,
         action: "UPDATE_ROLE_PERMISSIONS",
         entity: "RoleRecord",
         entityId: roleId,
-        newValue: { permissionKeys },
+        newValue: { permissionKeys: perms.map((p) => p.key) },
         req,
       });
       return NextResponse.json({ ok: true });
@@ -197,16 +219,21 @@ export async function PATCH(req: NextRequest) {
 
     if (body.action === "reviewAccessRequest") {
       const { requestId, decision } = body as { requestId: string; decision: "APPROVED" | "REJECTED" };
-      const reqRow = await prisma.accessRequest.update({
+      if (decision !== "APPROVED" && decision !== "REJECTED") return NextResponse.json({ error: "Unknown decision" }, { status: 400 });
+      const reqRow = await prisma.accessRequest.findUnique({ where: { id: requestId } });
+      if (!reqRow) return NextResponse.json({ error: "Request not found" }, { status: 404 });
+      if (reqRow.status !== "PENDING") return NextResponse.json({ error: `Request already ${reqRow.status.toLowerCase()}` }, { status: 409 });
+      if (reqRow.userId === session.userId) return NextResponse.json({ error: "You can't approve your own request." }, { status: 400 });
+      if (decision === "APPROVED") {
+        const roleKey = reqRow.requestedRoleKey as UserRole;
+        if (!STAFF_ROLE_KEYS.includes(roleKey)) return NextResponse.json({ error: "Requested role no longer exists" }, { status: 400 });
+        // Grants the real RBAC role (permissions), not only the display role name.
+        await assignRole(reqRow.userId, roleKey, session);
+      }
+      await prisma.accessRequest.update({
         where: { id: requestId },
         data: { status: decision, reviewedBy: session.userId, reviewedAt: new Date() },
       });
-      if (decision === "APPROVED") {
-        await prisma.user.update({
-          where: { id: reqRow.userId },
-          data: { role: reqRow.requestedRoleKey as UserRole },
-        });
-      }
       await recordAudit({
         userId: session.userId,
         action: `ACCESS_REQUEST_${decision}`,
@@ -226,19 +253,15 @@ export async function PATCH(req: NextRequest) {
       if (!targetUserId || !adminTotpCode) {
         return NextResponse.json({ error: "targetUserId and your own 6-digit TOTP code are required" }, { status: 400 });
       }
+      if (targetUserId === session.userId) {
+        return NextResponse.json({ error: "Reset your own 2FA from Security → Authenticator." }, { status: 400 });
+      }
       const actor = await prisma.user.findUnique({ where: { id: session.userId } });
       if (!actor?.twoFaEnabled || !actor.totpSecretEncrypted) {
         return NextResponse.json({ error: "Super Admin must have 2FA enabled to reset another admin's 2FA" }, { status: 403 });
       }
-      const totp = new OTPAuth.TOTP({
-        issuer: "Sorts Vahan",
-        label: actor.email,
-        algorithm: "SHA1",
-        digits: 6,
-        period: 30,
-        secret: OTPAuth.Secret.fromBase32(decryptSecret(actor.totpSecretEncrypted)),
-      });
-      if (totp.validate({ token: adminTotpCode.trim(), window: 1 }) === null) {
+      const check = checkSecondFactor({ ...actor, recoveryCodesHash: [] }, adminTotpCode);
+      if (!check.ok) {
         return NextResponse.json({ error: "Invalid Super Admin TOTP code" }, { status: 401 });
       }
       await prisma.user.update({
@@ -262,7 +285,6 @@ export async function PATCH(req: NextRequest) {
 
     return NextResponse.json({ error: "Unknown action" }, { status: 400 });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Forbidden" }, { status: 403 });
+    return errorResponse(err);
   }
 }
-

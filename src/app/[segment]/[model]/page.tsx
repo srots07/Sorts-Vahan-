@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { loadModelPage } from "@/lib/model-page-data";
 import { ModelDetailClient } from "@/components/ModelDetailClient";
-import { formatINR } from "@/lib/utils";
+import { formatINR, jsonLdString } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -77,8 +77,8 @@ export default async function ModelPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
       <ModelDetailClient
         model={{
           id: model.id,

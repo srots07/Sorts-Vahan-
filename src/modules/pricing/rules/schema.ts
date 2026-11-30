@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { RULE_COMPONENTS } from "../types";
+import { httpUrl } from "@/lib/validation";
 
 const base = z.enum(["EX_SHOWROOM", "EX_SHOWROOM_EXCL_GST", "INVOICE"]);
 const rate = z.number().min(0).max(1);
@@ -58,7 +59,7 @@ export const RuleInputSchema = z
     effectiveTo: z.coerce.date().nullable().default(null),
     priority: z.number().int().min(0).max(1000).default(0),
     sourceTitle: z.string().min(3, "Source title is required").max(300),
-    sourceUrl: z.string().url().nullable().default(null),
+    sourceUrl: httpUrl.nullable().default(null),
     notificationNo: z.string().max(120).nullable().default(null),
   })
   .refine((r) => !r.effectiveTo || r.effectiveTo > r.effectiveFrom, { message: "effectiveTo must be after effectiveFrom", path: ["effectiveTo"] });

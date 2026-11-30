@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import type { UserRole } from "@prisma/client";
 import { env } from "@/lib/env";
 import { prisma } from "@/lib/prisma";
+import { HttpError } from "@/lib/http-error";
 
 const SECRET = new TextEncoder().encode(env.AUTH_SECRET);
 
@@ -43,21 +44,31 @@ export async function verifySession(token: string): Promise<SessionPayload | nul
   }
 }
 
+/** Cookie settings shared by every place that sets the session cookie. */
+export function sessionCookieOptions() {
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7,
+    secure: process.env.NODE_ENV === "production",
+  };
+}
+
 export async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const payload = await verifySession(token);
-  if (!payload) return null;
+  // Every session must have a server-side row so it can be revoked (logout, password reset, suspension).
+  if (!payload?.tokenId) return null;
 
-  if (payload.tokenId) {
-    const dbSession = await prisma.adminSession.findUnique({
-      where: { tokenId: payload.tokenId },
-      select: { revokedAt: true, expiresAt: true, user: { select: { status: true } } },
-    });
-    if (!dbSession || dbSession.revokedAt || dbSession.expiresAt < new Date() || dbSession.user.status === "SUSPENDED" || dbSession.user.status === "LOCKED") {
-      return null;
-    }
+  const dbSession = await prisma.adminSession.findUnique({
+    where: { tokenId: payload.tokenId },
+    select: { revokedAt: true, expiresAt: true, user: { select: { status: true } } },
+  });
+  if (!dbSession || dbSession.revokedAt || dbSession.expiresAt < new Date() || dbSession.user.status === "SUSPENDED" || dbSession.user.status === "LOCKED") {
+    return null;
   }
 
   return payload;
@@ -84,13 +95,15 @@ export function isAdminRole(role?: UserRole | null): boolean {
   return !!role && ADMIN_ROLES.includes(role);
 }
 
+/** @deprecated Role names grant nothing on their own; use `requirePermission` from `@/lib/rbac`. */
 export async function requireRole(allowed: UserRole[]): Promise<SessionPayload> {
   const session = await getSession();
-  if (!session || !allowed.includes(session.role)) {
-    throw new Error("Unauthorized: insufficient permissions");
+  if (!session) throw new HttpError(401, "Unauthorized: login required");
+  if (!allowed.includes(session.role)) {
+    throw new HttpError(403, "Forbidden: insufficient permissions");
   }
   if (isAdminRole(session.role) && !session.twoFaVerified) {
-    throw new Error("Forbidden: 2FA verification required");
+    throw new HttpError(403, "Forbidden: 2FA verification required");
   }
   return session;
 }

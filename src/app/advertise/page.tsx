@@ -1,12 +1,17 @@
 import { InfoPage } from "@/components/info/InfoPage";
+import { ContactForm } from "@/components/info/ContactForm";
 
 export const metadata = { title: "Advertise with us" };
 
 export default function AdvertisePage() {
   return (
     <InfoPage title="Advertise with us">
-      <p>Reach in-market car and bike buyers with clearly labelled sponsored placements on the home page, listings, model pages and search.</p>
-      <p>Every ad is marked <strong>Ad</strong> and can be targeted by city, vehicle type and brand. Our advertising team will publish contact details here soon.</p>
+      <p>Reach in-market car and bike buyers with clearly labelled sponsored placements on the home page, listings, model pages, news and search.</p>
+      <p>
+        Every ad is marked <strong>Ad</strong> and can be targeted by city and vehicle type, with impressions and clicks reported per campaign. Tell us about your
+        campaign and our advertising team will get back to you.
+      </p>
+      <ContactForm defaultTopic="ADVERTISING" showCompany />
     </InfoPage>
   );
 }

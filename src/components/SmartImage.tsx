@@ -7,7 +7,9 @@ import Image, { type ImageProps } from "next/image";
 const OPTIMIZED_HOSTS = new Set(["images.unsplash.com"]);
 
 function canOptimize(src: string) {
-  if (src.startsWith("/")) return true; // local files in public/
+  // Next.js image optimizer rejects SVG (and some tiny PNGs behave better unoptimized as logos).
+  if (/\.svg(?:$|\?)/i.test(src)) return false;
+  if (src.startsWith("/")) return true; // local raster files in public/
   try {
     return OPTIMIZED_HOSTS.has(new URL(src).hostname);
   } catch {

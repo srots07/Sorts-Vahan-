@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { getSession, SESSION_COOKIE } from "@/lib/auth";
+import { getSession, hashPassword, verifyPassword, SESSION_COOKIE } from "@/lib/auth";
 import { extractRequestMeta } from "@/lib/audit";
 import { normalizeNotificationPrefs } from "@/lib/customer-account";
 
@@ -15,8 +15,13 @@ const updateProfileSchema = z.object({
       "save_comparison",
       "remove_comparison",
       "clear_searches",
+      "change_password",
+      "revoke_session",
     ])
     .optional(),
+  currentPassword: z.string().max(128).optional(),
+  newPassword: z.string().min(8, "New password must be at least 8 characters").max(128).optional(),
+  sessionId: z.string().min(1).optional(),
   name: z.string().trim().min(2).max(80).optional(),
   phone: z
     .string()
@@ -121,6 +126,34 @@ export async function PATCH(req: NextRequest) {
     return res;
   }
 
+  if (data.action === "change_password") {
+    if (!data.newPassword) return NextResponse.json({ error: "Enter a new password (at least 8 characters)." }, { status: 400 });
+    const user = await prisma.user.findUnique({ where: { id: session.userId }, select: { passwordHash: true } });
+    if (!user) return NextResponse.json({ error: "Account not found" }, { status: 404 });
+    // Accounts made with an email code or Google have no password yet: they may set one. Otherwise the current
+    // password is required.
+    if (user.passwordHash && !(await verifyPassword(data.currentPassword ?? "", user.passwordHash))) {
+      return NextResponse.json({ error: "Current password is incorrect." }, { status: 400 });
+    }
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: session.userId }, data: { passwordHash: await hashPassword(data.newPassword), failedLoginAttempts: 0, lockedUntil: null } }),
+      // Sign out every other device; this one stays signed in.
+      prisma.adminSession.updateMany({
+        where: { userId: session.userId, revokedAt: null, ...(session.tokenId ? { NOT: { tokenId: session.tokenId } } : {}) },
+        data: { revokedAt: new Date() },
+      }),
+    ]);
+    return NextResponse.json({ ok: true, hadPassword: Boolean(user.passwordHash) });
+  }
+
+  if (data.action === "revoke_session" && data.sessionId) {
+    const { count } = await prisma.adminSession.updateMany({
+      where: { id: data.sessionId, userId: session.userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+    return count ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Session not found" }, { status: 404 });
+  }
+
   if (data.action === "clear_searches") {
     await prisma.user.update({
       where: { id: session.userId },
@@ -135,7 +168,13 @@ export async function PATCH(req: NextRequest) {
       select: { savedComparisons: true },
     });
     const list = Array.isArray(existing?.savedComparisons) ? (existing.savedComparisons as Prisma.JsonArray) : [];
-    const updated = [{ slugs: data.comparisonSlugs, savedAt: new Date().toISOString() }, ...list].slice(0, 15);
+    const key = data.comparisonSlugs.join("|");
+    // Saving the same comparison again moves it to the top instead of adding a duplicate.
+    const others = list.filter((c) => {
+      const slugs = (c as { slugs?: unknown } | null)?.slugs;
+      return !(Array.isArray(slugs) && slugs.join("|") === key);
+    });
+    const updated = [{ slugs: data.comparisonSlugs, savedAt: new Date().toISOString() }, ...others].slice(0, 15);
     await prisma.user.update({
       where: { id: session.userId },
       data: { savedComparisons: updated as Prisma.InputJsonValue },

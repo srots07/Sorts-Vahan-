@@ -56,6 +56,8 @@ const EnvSchema = z
         .optional()
     ),
     RESEND_API_KEY: optional,
+    // Team inbox that gets a copy of every Contact / Advertise form message (optional).
+    SUPPORT_EMAIL: optional.pipe(z.string().email("SUPPORT_EMAIL must be an email address").optional()),
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
 

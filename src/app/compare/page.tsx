@@ -8,28 +8,26 @@ export default async function CompareLandingPage() {
   const cars = launched.filter((m) => m.type === "CAR").slice(0, 12);
   const bikes = launched.filter((m) => m.type === "BIKE").slice(0, 12);
 
-  const presets = [
-    {
-      title: "Tata Nexon vs Hyundai Creta vs Kia Seltos",
-      href: "/compare/tata-nexon-vs-hyundai-creta-vs-kia-seltos",
-      tag: "Top Indian SUVs",
-    },
-    {
-      title: "Mahindra XUV700 vs Tata Harrier",
-      href: "/compare/mahindra-xuv700-vs-tata-harrier",
-      tag: "Mid-Size SUVs",
-    },
-    {
-      title: "Royal Enfield Classic 350 vs Honda CB350 RS",
-      href: "/compare/royal-enfield-classic-350-vs-honda-bikes-cb350-rs",
-      tag: "350cc Classics",
-    },
-    {
-      title: "KTM Duke 390 vs Triumph Speed 400 vs Bajaj Pulsar NS400Z",
-      href: "/compare/ktm-duke-390-vs-triumph-speed-400-vs-bajaj-pulsar-ns400z",
-      tag: "400cc Streetfighters",
-    },
+  // Popular duels. Each model lists the URL keys it may be published under; only models that are live are used,
+  // and a duel is shown only when at least two of its models exist (so these links never 404).
+  const byKey = new Map(catalog.map((m) => [`${m.brand.slug}-${m.slug}`, m]));
+  const PRESETS: Array<{ tag: string; models: string[][] }> = [
+    { tag: "Top Indian SUVs", models: [["tata-nexon"], ["hyundai-creta"], ["kia-seltos"]] },
+    { tag: "Mid-Size SUVs", models: [["mahindra-xuv700", "mahindra-xuv-7xo", "mahindra-xuv-700"], ["tata-harrier"], ["mahindra-scorpio-n"]] },
+    { tag: "350cc Classics", models: [["royal-enfield-classic-350"], ["honda-bikes-cb350rs", "honda-bikes-h-ness-cb350", "honda-cb350rs"]] },
+    { tag: "400cc Streetfighters", models: [["ktm-390-duke", "ktm-duke-390"], ["triumph-speed-400"], ["bajaj-pulsar-ns400z"]] },
   ];
+  const presets = PRESETS.map((p) => {
+    const found = p.models
+      .map((keys) => keys.map((k) => byKey.get(k)).find(Boolean))
+      .filter((m): m is NonNullable<typeof m> => Boolean(m));
+    return {
+      tag: p.tag,
+      title: found.map((m) => `${m.brand.name} ${m.name}`).join(" vs "),
+      href: `/compare/${found.map((m) => `${m.brand.slug}-${m.slug}`).join("-vs-")}`,
+      ok: found.length >= 2,
+    };
+  }).filter((p) => p.ok);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 space-y-10">
@@ -63,8 +61,8 @@ export default async function CompareLandingPage() {
         <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
           <h3 className="font-display font-bold text-lg">Quick Car Pairs</h3>
           <div className="flex flex-wrap gap-2">
-            {cars.slice(0, 6).map((c, idx) => {
-              const rival = cars[(idx + 1) % 6];
+            {cars.length > 1 && cars.slice(0, 6).map((c, idx, list) => {
+              const rival = list[(idx + 1) % list.length];
               return (
                 <Link
                   key={c.id}
@@ -81,8 +79,8 @@ export default async function CompareLandingPage() {
         <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
           <h3 className="font-display font-bold text-lg">Quick Bike Pairs</h3>
           <div className="flex flex-wrap gap-2">
-            {bikes.slice(0, 6).map((b, idx) => {
-              const rival = bikes[(idx + 1) % 6];
+            {bikes.length > 1 && bikes.slice(0, 6).map((b, idx, list) => {
+              const rival = list[(idx + 1) % list.length];
               return (
                 <Link
                   key={b.id}
