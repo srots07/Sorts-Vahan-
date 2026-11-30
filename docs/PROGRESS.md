@@ -91,5 +91,28 @@
 - **Fixes:** draft and not-yet-due stories were readable by direct link; "Scheduled" stories never went live; sitemap listed future stories and empty brands; spec reports / ad events / leads with bad ids returned 500.
 - **Tests:** unit 115, e2e 107/107 on a production build, 39 smoke checks.
 
+## 2026-11-30 (late) — Migration history check, seed safety, drift guard
+
+- **History is sound, no squash needed.** A brief reported that replaying migrations failed at `20261128161545` because nothing created `roles`. Its list missed `20261128150721_phase2_rbac_security_audit`, which creates `roles` and the other RBAC, session and analytics tables. Checked:
+  - production `migrate status`: all 9 applied, up to date;
+  - production vs `schema.prisma`: empty diff;
+  - all 9 replayed into an empty Postgres: no errors, identical to `schema.prisma`;
+  - full rebuild (migrate deploy → seed → PIN import → pricing seed): passes, diff exit 0.
+  Production was not written to.
+- **Backups:** Neon branch `pre-baseline-2026-11-30` and `backups/prisma_migrations-2026-11-30.csv`. No `pg_dump` file: the server is Postgres 18 and the only local `pg_dump` is 16.
+- **Seed (`prisma/seed.ts`):**
+  - refuses `NODE_ENV=production`, protected endpoints and any remote database not in `SEED_ALLOW_REMOTE` (`scripts/db/targets.mjs`);
+  - clears user-linked tables before users;
+  - seeds RBAC reference data plus a `USER` customer role (no permissions; hidden from the admin role editor, can't be given permissions);
+  - gives each seeded user its role and sets status and 2FA explicitly.
+  The role lists moved to `src/lib/rbac-catalog.ts`, which has no imports; `rbac.ts` re-exports them.
+- **Drift guard:** `npm run db:check` (`scripts/db/check-drift.mjs`, needs `SHADOW_DATABASE_URL`), the `.github/workflows/db-check.yml` CI job (throwaway `postgres:18`), and an optional step in `npm run ci`. Docs: `docs/DATABASE.md` and a README note.
+
+## 2026-12-01 — USER role on production, dev branch, ci guard
+
+- Decisions: keep the 9-migration history (no squash). Production got one approved row: `roles` `role_user` / `USER` / Customer, with 0 permissions (`ON CONFLICT DO NOTHING`). After the insert: 15 roles, 26 permissions, 105 role-permission links, 5 user-role rows (only the new role was added). New customers now get this role at sign-up.
+- Neon branch `dev` created from production: 9 migrations applied, no schema diff, has the `USER` role. Its URLs are in the git-ignored `.env.dev`. Local `.env` must point at `dev`, never at production (`.env.example`, `docs/DATABASE.md`, README).
+- `PROTECTED_DATABASE_ENDPOINTS` (the production endpoint) is set in local `.env`. `npm run ci` now refuses `migrate deploy` (and so build + e2e) against a protected endpoint.
+
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.

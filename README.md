@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database
+
+Neon Postgres via Prisma. Full guide, including backups, restore and rebuild: [docs/DATABASE.md](docs/DATABASE.md).
+
+- **Local `.env` points at the Neon `dev` branch, never at `production`.** Keep `PROTECTED_DATABASE_ENDPOINTS` set to the production endpoint id. The seed, the drift check and `npm run ci` then refuse production.
+- **Never run `prisma db push` against production.** Every schema change goes through a migration: `npx prisma migrate dev --name <change>` against a dev database, then `npm run db:deploy`.
+- `npm run db:check` fails if `prisma/migrations` no longer produce `prisma/schema.prisma`. It needs `SHADOW_DATABASE_URL`, an empty, disposable database. CI runs it on every pull request.
+- `npm run db:seed` loads sample data and deletes existing rows. It refuses production and only runs against local databases or ones named in `SEED_ALLOW_REMOTE`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

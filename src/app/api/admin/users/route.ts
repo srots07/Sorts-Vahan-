@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { AccountStatus, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, ADMIN_ROLES, type SessionPayload } from "@/lib/auth";
-import { ensureRbacSeeded, requirePermission, MASTER_PERMISSIONS } from "@/lib/rbac";
+import { ensureRbacSeeded, requirePermission, CUSTOMER_ROLE, MASTER_PERMISSIONS } from "@/lib/rbac";
 import { recordAudit } from "@/lib/audit";
 import { checkSecondFactor } from "@/lib/totp";
 import { HttpError, errorResponse } from "@/lib/http-error";
@@ -65,6 +65,8 @@ export async function GET() {
         orderBy: { createdAt: "desc" },
       }),
       prisma.roleRecord.findMany({
+        // The customer role is not a staff role: it is never assigned here and must never hold permissions.
+        where: { key: { not: CUSTOMER_ROLE.key } },
         include: { permissions: { include: { permission: true } } },
         orderBy: { key: "asc" },
       }),
@@ -201,6 +203,7 @@ export async function PATCH(req: NextRequest) {
       const role = await prisma.roleRecord.findUnique({ where: { id: roleId } });
       if (!role) return NextResponse.json({ error: "Role not found" }, { status: 404 });
       if (role.key === "SUPER_ADMIN") return NextResponse.json({ error: "Super Admin always has every permission." }, { status: 400 });
+      if (role.key === CUSTOMER_ROLE.key) return NextResponse.json({ error: "The customer role can't hold admin permissions." }, { status: 400 });
       const perms = await prisma.permission.findMany({ where: { key: { in: permissionKeys } } });
       await prisma.$transaction([
         prisma.rolePermission.deleteMany({ where: { roleId } }),

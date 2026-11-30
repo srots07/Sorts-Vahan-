@@ -1,5 +1,22 @@
-import { PrismaClient, VehicleType, BrandType, ModelStatus, MediaKind, ArticleKind, PublishStatus, AdPlacement, AdStatus, ReviewStatus, UserRole } from "@prisma/client";
+/**
+ * Sample data for LOCAL / DEV databases only. It deletes the rows it manages (catalogue, articles, ads, leads, users
+ * and everything linked to users), then creates sample data and four users with well-known passwords (Admin@123 ...).
+ * Refuses NODE_ENV=production and any remote database not named in SEED_ALLOW_REMOTE (scripts/db/targets.mjs).
+ *
+ *   npm run db:seed
+ */
+import { PrismaClient, VehicleType, BrandType, ModelStatus, MediaKind, ArticleKind, PublishStatus, AdPlacement, AdStatus, ReviewStatus, UserRole, AccountStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { CUSTOMER_ROLE, MASTER_PERMISSIONS, ROLE_PERMISSION_DEFAULTS } from "../src/lib/rbac-catalog";
+import { assertSeedTarget } from "../scripts/db/targets.mjs";
+
+let target: ReturnType<typeof assertSeedTarget>;
+try {
+  target = assertSeedTarget("prisma/seed.ts");
+} catch (e) {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+}
 
 const prisma = new PrismaClient();
 
@@ -135,8 +152,38 @@ const BIKE_MODELS_SEED = [
   { brand: "vespa", name: "VXL 125", bodyType: "Scooter", segment: "Lifestyle Scooter", status: "LAUNCHED", base: 132000, top: 138000, fuel: "Petrol", cc: 124, hero: false, score: 8.1 },
 ];
 
+/**
+ * RBAC reference data, same rules as ensureRbacSeeded(): add what is missing, never strip permissions an admin changed,
+ * SUPER_ADMIN always holds every permission. Also creates the customer role (no permissions).
+ */
+async function seedRbac() {
+  for (const p of MASTER_PERMISSIONS) {
+    await prisma.permission.upsert({ where: { key: p.key }, update: {}, create: p });
+  }
+  const permIdByKey = new Map((await prisma.permission.findMany({ select: { id: true, key: true } })).map((p) => [p.key, p.id]));
+
+  const roles: Array<[string, { name: string; description: string; perms: string[] }]> = [
+    ...Object.entries(ROLE_PERMISSION_DEFAULTS),
+    [CUSTOMER_ROLE.key, { name: CUSTOMER_ROLE.name, description: CUSTOMER_ROLE.description, perms: [] }],
+  ];
+  for (const [key, def] of roles) {
+    const role = await prisma.roleRecord.upsert({
+      where: { key },
+      update: {},
+      create: { key, name: def.name, description: def.description, isSystem: true },
+    });
+    const isSuperAdmin = key === "SUPER_ADMIN";
+    if (!isSuperAdmin && (await prisma.rolePermission.count({ where: { roleId: role.id } })) > 0) continue;
+    const data = (isSuperAdmin ? [...permIdByKey.keys()] : def.perms).flatMap((k) => {
+      const permissionId = permIdByKey.get(k);
+      return permissionId ? [{ roleId: role.id, permissionId }] : [];
+    });
+    if (data.length > 0) await prisma.rolePermission.createMany({ data, skipDuplicates: true });
+  }
+}
+
 async function main() {
-  console.log("Seeding GaadiHub database...");
+  console.log(`Seeding ${target.local ? "local" : "remote"} database ${target.endpoint}/${target.database} ...`);
 
   // Clear existing data in dependency order
   await prisma.auditLog.deleteMany();
@@ -157,24 +204,45 @@ async function main() {
   await prisma.brand.deleteMany();
   await prisma.onRoadRule.deleteMany();
   await prisma.city.deleteMany();
+  // Everything linked to a user goes before the users (most of these cascade; deleting them explicitly keeps the order safe).
+  await prisma.adminSession.deleteMany();
+  await prisma.loginHistory.deleteMany();
+  await prisma.userRoleAssignment.deleteMany();
+  await prisma.accessRequest.deleteMany();
+  await prisma.consentLog.deleteMany();
+  await prisma.privacyRequest.deleteMany();
+  await prisma.contactMessage.deleteMany();
   await prisma.user.deleteMany();
 
-  // 1. Users
+  // 1. RBAC reference data, then users. Staff start without 2FA and are sent to /admin/setup-2fa on first login.
+  await seedRbac();
+
   const adminHash = await bcrypt.hash("Admin@123", 10);
   const editorHash = await bcrypt.hash("Editor@123", 10);
   const userHash = await bcrypt.hash("User@123", 10);
+  const account = { status: AccountStatus.ACTIVE, twoFaEnabled: false, emailVerifiedAt: new Date() };
 
   const adminUser = await prisma.user.create({
-    data: { name: "Arjun Mehta", email: "admin@gaadihub.in", phone: "9876543210", passwordHash: adminHash, role: UserRole.SUPER_ADMIN, twoFaEnabled: false },
+    data: { name: "Arjun Mehta", email: "admin@gaadihub.in", phone: "9876543210", passwordHash: adminHash, role: UserRole.SUPER_ADMIN, ...account },
   });
-  await prisma.user.create({
-    data: { name: "Priya Nair", email: "editor@gaadihub.in", phone: "9876543211", passwordHash: editorHash, role: UserRole.EDITOR },
+  const editorUser = await prisma.user.create({
+    data: { name: "Priya Nair", email: "editor@gaadihub.in", phone: "9876543211", passwordHash: editorHash, role: UserRole.EDITOR, ...account },
   });
-  await prisma.user.create({
-    data: { name: "Vikram Rao", email: "ads@gaadihub.in", phone: "9876543212", passwordHash: editorHash, role: UserRole.AD_MANAGER },
+  const adsUser = await prisma.user.create({
+    data: { name: "Vikram Rao", email: "ads@gaadihub.in", phone: "9876543212", passwordHash: editorHash, role: UserRole.AD_MANAGER, ...account },
   });
   const normalUser = await prisma.user.create({
-    data: { name: "Rahul Sharma", email: "rahul@example.com", phone: "9811122233", passwordHash: userHash, role: UserRole.USER },
+    data: { name: "Rahul Sharma", email: "rahul@example.com", phone: "9811122233", passwordHash: userHash, role: UserRole.USER, ...account },
+  });
+
+  // Permissions come only from user_roles: give each seeded user the role matching User.role.
+  const roleIdByKey = new Map((await prisma.roleRecord.findMany({ select: { id: true, key: true } })).map((r) => [r.key, r.id]));
+  await prisma.userRoleAssignment.createMany({
+    data: [adminUser, editorUser, adsUser, normalUser].map((u) => {
+      const roleId = roleIdByKey.get(u.role);
+      if (!roleId) throw new Error(`Role ${u.role} is missing after seeding RBAC`);
+      return { userId: u.id, roleId, assignedBy: "seed" };
+    }),
   });
 
   // 2. Cities & OnRoad Rules

@@ -1,0 +1,44 @@
+name: Database migrations
+
+# Fails when prisma/schema.prisma has changes that prisma/migrations do not create (schema drift).
+# Uses a throwaway Postgres container inside the job: no Neon credentials, never touches a real database.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  drift:
+    name: Migrations match schema.prisma
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18 # same major version as Neon production
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: shadow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d shadow"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Empty, disposable database in this job's container. Prisma wipes it on every run.
+      SHADOW_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shadow
+      # schema.prisma's datasource reads these; db:check never connects to them.
+      DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
+      DIRECT_URL: postgresql://unused:unused@localhost:5432/unused
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Fail on schema drift
+        run: npm run db:check
