@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { hasUnfilledLegalPlaceholders } from "@/config/legal";
+import { assertLegalConfigForProduction, hasUnfilledLegalPlaceholders } from "@/config/legal";
 import { TERMS_DOC } from "@/content/legal/terms";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { env } from "@/lib/env";
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TermsPage() {
+  assertLegalConfigForProduction();
   const locale = await getSelectedLocale();
   const showPlaceholderBanner = process.env.NODE_ENV !== "production" && hasUnfilledLegalPlaceholders();
 

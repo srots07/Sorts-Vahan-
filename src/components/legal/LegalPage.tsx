@@ -1,13 +1,34 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Printer } from "lucide-react";
 import type { LegalBlock, LegalDoc } from "@/content/legal/types";
 import { t, type Locale } from "@/lib/i18n";
 
+const DATE_FMT = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+function formatLegalDate(value: string): React.ReactNode {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.includes("{{")) {
+    return (
+      <span className="inline-flex items-center rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-[11px] font-mono font-semibold text-amber-800 dark:text-amber-200">
+        [not set]
+      </span>
+    );
+  }
+  const d = new Date(trimmed);
+  if (Number.isNaN(d.getTime())) return trimmed;
+  return DATE_FMT.format(d);
+}
+
 function renderInlineRichText(text: string, docKind: "terms" | "privacy"): React.ReactNode[] {
-  const tokenRe = /(\*\*[^*]+\*\*|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\{\{[A-Z0-9_]+\}\}|Privacy policy|Terms of use|Credits & licences)/g;
+  const tokenRe =
+    /(\*\*[^*]+\*\*|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\{\{[A-Z0-9_]+\}\}|Privacy policy|Terms of use|Credits & licences)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -18,13 +39,23 @@ function renderInlineRichText(text: string, docKind: "terms" | "privacy"): React
       parts.push(text.slice(lastIndex, match.index));
     }
     const token = match[0];
-    if (token.startsWith("**") && token.endsWith("**")) {
+    if (token.startsWith("{{") && token.endsWith("}}")) {
+      parts.push(
+        <span
+          key={key++}
+          className="inline-flex items-center rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-[12px] font-mono font-semibold text-amber-800 dark:text-amber-200"
+          title={`Unfilled placeholder: ${token}`}
+        >
+          [not set]
+        </span>,
+      );
+    } else if (token.startsWith("**") && token.endsWith("**")) {
       parts.push(
         <strong key={key++} className="font-semibold text-foreground">
           {token.slice(2, -2)}
         </strong>,
       );
-    } else if (token.includes("@") && !token.startsWith("{{")) {
+    } else if (token.includes("@")) {
       parts.push(
         <a key={key++} href={`mailto:${token}`} className="text-cobalt font-medium hover:underline break-all">
           {token}
@@ -97,6 +128,7 @@ export function LegalPage({
   showPlaceholderBanner: boolean;
 }) {
   const [activeId, setActiveId] = useState<string>(doc.sections[0]?.id ?? "");
+  const tocRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     const els = doc.sections
@@ -117,6 +149,11 @@ export function LegalPage({
     for (const el of els) obs.observe(el);
     return () => obs.disconnect();
   }, [doc.sections]);
+
+  useEffect(() => {
+    if (!activeId) return;
+    tocRefs.current[activeId]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [activeId]);
 
   return (
     <div id="top" className="container-sv py-10">
@@ -141,8 +178,12 @@ export function LegalPage({
               {doc.title}
             </h1>
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-              <span>
-                {t(locale, "lastUpdated")}: {doc.lastUpdated} · {t(locale, "effective")}: {doc.effectiveDate}
+              <span className="flex flex-wrap items-center gap-1.5">
+                <span>{t(locale, "lastUpdated")}:</span>
+                <span className="font-medium text-foreground/85">{formatLegalDate(doc.lastUpdated)}</span>
+                <span aria-hidden="true">·</span>
+                <span>{t(locale, "effective")}:</span>
+                <span className="font-medium text-foreground/85">{formatLegalDate(doc.effectiveDate)}</span>
               </span>
               <button
                 type="button"
@@ -176,7 +217,7 @@ export function LegalPage({
           </details>
 
           {/* Numbered Sections */}
-          <div className="space-y-8 pt-2">
+          <div className="space-y-8 pt-2 max-w-[72ch]">
             {doc.sections.map((section, idx) => (
               <section key={section.id} className="space-y-3">
                 <h2
@@ -207,7 +248,10 @@ export function LegalPage({
         </article>
 
         {/* Desktop Sticky TOC */}
-        <aside className="no-print hidden lg:block lg:col-span-4 sticky top-24 rounded-[24px] border border-border bg-surface p-6 space-y-3">
+        <aside
+          style={{ maxHeight: "calc(100vh - 6rem - 2rem)" }}
+          className="no-print hidden lg:block lg:col-span-4 sticky top-24 overflow-y-auto rounded-[24px] border border-border bg-surface p-6 space-y-3"
+        >
           <h2 className="font-display font-bold text-sm uppercase tracking-wider text-muted">
             {t(locale, "onThisPage")}
           </h2>
@@ -217,6 +261,9 @@ export function LegalPage({
               return (
                 <li key={s.id}>
                   <a
+                    ref={(el) => {
+                      tocRefs.current[s.id] = el;
+                    }}
                     href={`#${s.id}`}
                     className={`block py-1 pl-3 border-l-2 transition-colors ${
                       active
@@ -235,4 +282,3 @@ export function LegalPage({
     </div>
   );
 }
-
