@@ -1,7 +1,8 @@
 /**
- * Safety checks for tools that wipe a database:
- *   - prisma/seed.ts deletes every row before seeding sample data;
- *   - scripts/db/check-drift.mjs lets Prisma reset the shadow database on every run.
+ * Safety checks for database tools:
+ *   - prisma/seed.ts (RBAC reference data) only runs against local or explicitly allowed dev databases;
+ *   - scripts/db/check-drift.mjs lets Prisma reset the shadow database on every run;
+ *   - scripts/db/anonymize-dev.mjs and `npm run ci` must never touch production.
  *
  * Rules (fail closed: an unknown remote database is refused):
  *   - NODE_ENV=production                              → refused
@@ -116,7 +117,7 @@ export function assertExactTarget(script, expectedEndpoint, env = process.env) {
 }
 
 /**
- * Throws unless every URL Prisma could use is a safe place to wipe and seed.
+ * Throws unless every URL Prisma could use is a local or explicitly allowed dev database (prisma/seed.ts).
  * Loads .env first (without overriding variables already set) so it checks exactly what Prisma will use.
  * @param {string} script
  * @param {Env} [env]
@@ -130,7 +131,7 @@ export function assertSeedTarget(script, env = process.env) {
     }
   }
   const fail = (why) => {
-    throw new Error(`${script} refused: ${why}. It deletes all data, so it only runs against local or explicitly allowed dev databases (see docs/DATABASE.md).`);
+    throw new Error(`${script} refused: ${why}. It only runs against local or explicitly allowed dev databases (see docs/DATABASE.md).`);
   };
 
   if (env.NODE_ENV === "production") fail("NODE_ENV is production");

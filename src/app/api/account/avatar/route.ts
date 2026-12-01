@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { env } from "@/lib/env";
 import { validateAvatarFile } from "@/lib/customer-account";
+import { publicObjectUrl, putObject, storageConfig } from "@/lib/storage";
 import { detectMediaType } from "@/lib/media-sniff";
 
 export async function POST(req: NextRequest) {
@@ -22,9 +22,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: check.error }, { status: 400 });
   }
 
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+  const cfg = storageConfig();
+  if (!cfg) {
     return NextResponse.json(
-      { error: "Avatar storage is not configured on this environment (set SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY)." },
+      { error: "Avatar storage is not configured on this environment (set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SUPABASE_STORAGE_BUCKET)." },
       { status: 503 },
     );
   }
@@ -36,18 +37,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please upload a JPG, PNG, WebP or AVIF photo." }, { status: 400 });
   }
   const objectPath = `avatars/${session.userId}-${Date.now()}${detected.ext}`;
-  const bucket = env.SUPABASE_STORAGE_BUCKET || "avatars";
-  const uploadUrl = `${env.SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/${bucket}/${objectPath}`;
-
-  const uploadRes = await fetch(uploadUrl, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-      "Content-Type": detected.mime,
-      "x-upsert": "true",
-    },
-    body: buffer,
-  });
+  const uploadRes = await putObject(cfg, objectPath, buffer, detected.mime);
 
   if (!uploadRes.ok) {
     const txt = await uploadRes.text().catch(() => "");
@@ -55,7 +45,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to upload avatar to storage." }, { status: 502 });
   }
 
-  const publicUrl = `${env.SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/${bucket}/${objectPath}`;
+  const publicUrl = publicObjectUrl(cfg, objectPath);
   await prisma.user.update({
     where: { id: session.userId },
     data: { avatarUrl: publicUrl },

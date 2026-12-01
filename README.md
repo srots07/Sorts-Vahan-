@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Deploying
+
+Vercel (website + backend, Singapore) with Neon, Supabase Storage, Upstash Redis and Resend. What to connect, which
+settings go into Vercel, and how to check them: [docs/DEPLOY.md](docs/DEPLOY.md). `npm run check:services` tests every
+connection before you deploy.
+
 ## Database
 
 Neon Postgres via Prisma. Full guide, including backups, restore and rebuild: [docs/DATABASE.md](docs/DATABASE.md).
@@ -28,7 +34,7 @@ Neon Postgres via Prisma. Full guide, including backups, restore and rebuild: [d
 - `npm run db:anonymize-dev` replaces personal data on the `dev` branch (and only there) with fake values. Run it after every refresh of `dev` from production.
 - **Never run `prisma db push` against production.** Every schema change goes through a migration: `npx prisma migrate dev --name <change>` against a dev database, then `npm run db:deploy`.
 - `npm run db:check` fails if `prisma/migrations` no longer produce `prisma/schema.prisma`. It needs `SHADOW_DATABASE_URL`, an empty, disposable database. CI runs it on every pull request.
-- `npm run db:seed` loads sample data and deletes existing rows. It refuses production and only runs against local databases or ones named in `SEED_ALLOW_REMOTE`.
+- `npm run db:seed` only creates the role and permission records. All other data lives in the database (Admin, import scripts). It refuses production and only runs against local databases or ones named in `SEED_ALLOW_REMOTE`.
 
 ## Learn More
 

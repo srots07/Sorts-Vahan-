@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { revalidateTag } from "next/cache";
-import { timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/prisma";
+import { checkJobAuth } from "@/lib/job-auth";
 import { CACHE_TAGS } from "@/lib/catalog";
 import { importPincodes, normaliseRows, parseCsv } from "@/modules/pricing/server/pincode-import";
 import { fetchDataGovPincodes } from "@/modules/pricing/server/datagov";
@@ -12,16 +12,12 @@ import { env } from "@/lib/env";
 export const maxDuration = 300;
 
 /**
- * POST /api/v1/jobs/pincode-refresh — monthly PIN-directory refresh.
- * Call from any scheduler (Inngest, Vercel Cron, GitHub Actions) with
- * `Authorization: Bearer $JOB_SECRET`. Disabled when JOB_SECRET is not set.
+ * /api/v1/jobs/pincode-refresh — monthly PIN-directory refresh (vercel.json cron, or any scheduler).
+ * Needs `Authorization: Bearer $CRON_SECRET` (or $JOB_SECRET).
  */
 export async function POST(req: NextRequest) {
-  const secret = env.JOB_SECRET;
-  if (!secret) return json({ error: "Jobs are disabled (JOB_SECRET not set)" }, 503);
-  const given = Buffer.from(req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "");
-  const want = Buffer.from(secret);
-  if (given.length !== want.length || !timingSafeEqual(given, want)) return json({ error: "Unauthorized" }, 401);
+  const denied = checkJobAuth(req);
+  if (denied) return json({ error: denied.error }, denied.status);
 
   // Official data.gov.in API when a personal key is configured; otherwise the CSV (PINCODE_CSV_URL or mirror).
   let table: string[][];
@@ -49,3 +45,6 @@ export async function POST(req: NextRequest) {
   revalidateTag(CACHE_TAGS.cities, { expire: 0 });
   return json({ ok: true, source, rows: rows.length, skipped, unknown_states: unknownStates, log });
 }
+
+// Vercel Cron calls jobs with GET.
+export const GET = POST;

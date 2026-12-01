@@ -113,31 +113,19 @@ npx prisma migrate diff --from-url "$DIRECT_URL" --to-schema-datamodel prisma/sc
 
 `-- This is an empty migration.` means they match.
 
-## Seeding (local and dev only)
+## Seeding
 
-`npm run db:seed` (`prisma/seed.ts`) **deletes** the catalogue, articles, ads, leads, users and everything linked to users, then loads sample data. It also creates:
+The code holds no sample data. Catalogue, prices, locations, content and users live only in the database. They are managed in Admin or loaded by the import scripts (see Rebuild from empty).
 
-- the RBAC reference data: 26 permissions, 14 staff roles and the `USER` (customer) role. It only adds what is missing and never removes permissions an admin changed;
-- four users, each with the matching role in `user_roles`:
+`npm run db:seed` (`prisma/seed.ts`) creates only the RBAC reference data the access checks rely on: 26 permissions, 14 staff roles with their default permissions, and the `USER` (customer) role. It never deletes anything, only adds what is missing, and never removes permissions an admin changed. It is safe to re-run.
 
-| Email | Password | Role |
-|---|---|---|
-| admin@gaadihub.in | Admin@123 | SUPER_ADMIN |
-| editor@gaadihub.in | Editor@123 | EDITOR |
-| ads@gaadihub.in | Editor@123 | AD_MANAGER |
-| rahul@example.com | User@123 | USER |
-
-Staff accounts start without 2FA and are sent to `/admin/setup-2fa` at first login. These passwords are public, so they must never exist on production.
-
-The seed checks its target first (`scripts/db/targets.mjs`) and refuses:
+It checks its target first (`scripts/db/targets.mjs`) and refuses:
 
 - `NODE_ENV=production`;
 - any endpoint in `PROTECTED_DATABASE_ENDPOINTS` (the production endpoint id, set in every local `.env`);
 - any remote database not named in `SEED_ALLOW_REMOTE`.
 
-Local databases (`localhost`, `127.0.0.1`) are always allowed. The endpoint id is the first part of the host without `-pooler`, e.g. `ep-cool-name-a1b2c3`. Seeding the shared `dev` branch replaces its copy of production data with sample data. If you want that, set `SEED_ALLOW_REMOTE=<dev-endpoint-id>` for that one run, or use a branch of your own.
-
-On a database that should not get sample data, create only the RBAC reference data with `npm run rbac:seed`.
+Local databases (`localhost`, `127.0.0.1`) are always allowed. The endpoint id is the first part of the host without `-pooler`, e.g. `ep-cool-name-a1b2c3`. To seed a remote dev branch, set `SEED_ALLOW_REMOTE=<its endpoint id>` for that run. On production, `npm run rbac:seed` adds missing permissions and staff roles.
 
 ## Backups
 
@@ -184,14 +172,26 @@ For a new environment (dev, test, staging) built from the repository alone. To b
 ```
 # DATABASE_URL and DIRECT_URL point at the new, empty database
 npx prisma migrate deploy                                  # all migrations, in order
-npm run db:seed                                            # sample data + RBAC (local / SEED_ALLOW_REMOTE only)
-#   or, without sample data: npm run rbac:seed
+npm run db:seed                                            # roles + permissions (local / SEED_ALLOW_REMOTE only)
 npx tsx --env-file=.env scripts/import-pincodes.ts         # India Post PIN directory (add --source url to use the CSV mirror)
-npx tsx --env-file=.env prisma/seed-pricing.ts             # states, RTOs, pricing rules, ex-showroom prices
+npx tsx --env-file=.env prisma/seed-pricing.ts             # states, demo RTO codes, TCS rule
+npm run import:data-pack -- --pack "<path to the vehicle data pack>" --apply   # brands + models (as DRAFT)
 npx prisma migrate diff --from-url "<new database URL>" --to-schema-datamodel prisma/schema.prisma --exit-code   # must exit 0
 ```
 
 Variables already set in your shell take precedence over `.env` (for Prisma and for `--env-file`), so you can point these commands at the new database without editing `.env`.
+
+A rebuilt database has no users. To create the first Super Admin, sign up at `/register`, then promote that account (replace the email):
+
+```sql
+UPDATE "User" SET role = 'SUPER_ADMIN' WHERE email = 'you@example.com';
+DELETE FROM user_roles WHERE user_id = (SELECT id FROM "User" WHERE email = 'you@example.com');
+INSERT INTO user_roles (id, user_id, role_id, assigned_by)
+SELECT 'ur_' || u.id, u.id, r.id, 'bootstrap' FROM "User" u, roles r
+WHERE u.email = 'you@example.com' AND r.key = 'SUPER_ADMIN';
+```
+
+Then sign in: staff accounts are sent to `/admin/setup-2fa` first. If `ADMIN_EMAILS` is set, it must include that email. Everything else (prices, articles, ads, dealers, publishing) is entered in Admin.
 
 ## Migration history
 

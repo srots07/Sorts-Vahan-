@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit -p .",
@@ -15,6 +16,7 @@
     "db:status": "prisma migrate status",
     "db:check": "node --env-file-if-exists=.env scripts/db/check-drift.mjs",
     "db:anonymize-dev": "node --env-file-if-exists=.env scripts/db/anonymize-dev.mjs",
+    "check:services": "node --env-file-if-exists=.env scripts/check-services.mjs",
     "db:seed": "tsx prisma/seed.ts",
     "import:pincodes": "tsx --env-file=.env scripts/import-pincodes.ts",
     "import:data-pack": "tsx --env-file=.env scripts/import-data-pack.ts",

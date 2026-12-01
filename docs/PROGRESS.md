@@ -122,5 +122,19 @@
 - Dev-only role `sv_dev`, created with SQL on `dev` (`scripts/db/dev-role.sql`). It owns all 60 tables and 24 enums there, and is used in `.env`. Its login is refused by production. `GRANT neondb_owner TO sv_dev` isn't possible on Postgres 16+ / Neon, hence the ownership transfer.
 - The repository is public: the Neon project, endpoint and branch ids were replaced with placeholders in the docs. That change was folded into the unpushed commit, so the ids never reached GitHub.
 
+## 2026-12-01 (later) — No sample data in code
+
+- `prisma/seed.ts` no longer holds or loads sample data. Removed: 60 sample models, 35 brands, 32 articles, 6 ads, 20 dealers, 10 cities, sample pricing rules, reviews, a lead and four demo logins with public passwords. Its delete-everything step is gone too.
+- It now only creates the RBAC reference data (26 permissions, 14 staff roles, `USER` role). It is additive and safe to re-run, and keeps the production/remote guard.
+- The rebuild procedure (`docs/DATABASE.md`) now loads real data with the import scripts. The first Super Admin is created by promoting a registered account.
+
+## 2026-12-01 (later) — Ready for Vercel
+
+- `vercel.json`: functions in Singapore (`sin1`, next to Neon) plus 3 cron jobs: launch alerts hourly, privacy deletions daily at 02:00 IST, PIN refresh monthly. The jobs accept Vercel Cron (GET with `CRON_SECRET`) as well as `JOB_SECRET` (`src/lib/job-auth.ts`).
+- Admin uploads go straight from the browser to Supabase through a one-time signed URL, then the server checks the stored bytes and deletes bad files. This is needed because Vercel caps a request at 4.5 MB, and uploads allow 10 MB images and 100 MB videos. Without Supabase (local dev) uploads still go through the server. Shared helpers: `src/lib/storage.ts` (server) and `src/lib/media-upload.ts` (browser).
+- `postinstall: prisma generate` (Vercel caches `node_modules`). Supabase images are resized by Next.
+- `npm run check:services` (`scripts/check-services.mjs`) tests settings, Neon (including whether `ENCRYPTION_KEY` decrypts the admin 2FA secrets), Upstash, Supabase (including a real signed-upload round trip), Resend and the domain. Guide: `docs/DEPLOY.md`.
+- Finding: recovery codes are HMAC-hashed with `AUTH_SECRET`, so production must keep the current `AUTH_SECRET` and `ENCRYPTION_KEY`.
+
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.

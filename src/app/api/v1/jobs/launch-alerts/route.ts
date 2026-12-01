@@ -1,21 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { timingSafeEqual } from "node:crypto";
-import { env } from "@/lib/env";
+import { checkJobAuth } from "@/lib/job-auth";
 import { sendDueLaunchAlerts } from "@/lib/launch-alerts";
 
 export const maxDuration = 300;
 
 /**
- * POST /api/v1/jobs/launch-alerts — run hourly. Emails "notify me" subscribers once their model is LAUNCHED.
- * Needs `Authorization: Bearer $JOB_SECRET` and RESEND_API_KEY to actually send. Disabled when JOB_SECRET is not set.
+ * /api/v1/jobs/launch-alerts — run hourly (vercel.json cron). Emails "notify me" subscribers once their model is
+ * LAUNCHED. Needs `Authorization: Bearer $CRON_SECRET` (or $JOB_SECRET), and RESEND_API_KEY to actually send.
  */
 export async function POST(req: NextRequest) {
-  const secret = env.JOB_SECRET;
-  if (!secret) return NextResponse.json({ error: "Jobs are disabled (JOB_SECRET not set)" }, { status: 503 });
-  const given = Buffer.from(req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "");
-  const want = Buffer.from(secret);
-  if (given.length !== want.length || !timingSafeEqual(given, want)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = checkJobAuth(req);
+  if (denied) return NextResponse.json({ error: denied.error }, { status: denied.status });
   return NextResponse.json({ ok: true, ...(await sendDueLaunchAlerts()) });
 }
+
+// Vercel Cron calls jobs with GET.
+export const GET = POST;

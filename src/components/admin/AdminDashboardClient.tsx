@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import * as XLSX from "xlsx";
+import { uploadMedia } from "@/lib/media-upload";
 import {
   Car,
   Bike,
@@ -538,9 +539,11 @@ export function AdminDashboardClient(props: AdminProps) {
 
     const uploadContentMedia = async (file: File, target: "image" | "video" | "ad" | "carBrand" | "bikeBrand") => {
       setUploadingMedia(target);
-      const fd = new FormData();
-      fd.append("file", file);
-      const data = await safeFetch("/api/admin/upload", { method: "POST", body: fd });
+      // Large files go straight to cloud storage (Vercel caps requests through our server at 4.5 MB).
+      const data = await uploadMedia(file).catch((e: unknown) => {
+        setErr(e instanceof Error ? e.message : "Upload failed — please try again.");
+        return null;
+      });
       setUploadingMedia(null);
       if (data?.url) {
         if (target === "image") setCCover(data.url);

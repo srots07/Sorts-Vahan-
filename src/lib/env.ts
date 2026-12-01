@@ -67,8 +67,10 @@ const EnvSchema = z
     // Admin allowlist (comma-separated emails). When set, only these emails can access /admin & /api/admin/*.
     ADMIN_EMAILS: optional,
 
-    // Scheduled jobs (Authorization: Bearer $JOB_SECRET)
+    // Scheduled jobs (Authorization: Bearer <secret>). CRON_SECRET: Vercel Cron sends it automatically.
+    // JOB_SECRET: any other scheduler or a manual run. Jobs are disabled when neither is set.
     JOB_SECRET: optional.pipe(z.string().min(16, "JOB_SECRET must be at least 16 characters").optional()),
+    CRON_SECRET: optional.pipe(z.string().min(16, "CRON_SECRET must be at least 16 characters").optional()),
 
     // data.gov.in (India Post PIN directory import)
     DATA_GOV_IN_API_KEY: optional,
