@@ -218,13 +218,13 @@ function LocationDialog({
         </div>
         <p className="text-xs text-muted mt-1">On-road prices use the road tax, registration and insurance rules of the place you register in.</p>
 
-        <div className="mt-4 overflow-y-auto space-y-5 pr-1">
+        <div className="mt-4 overflow-y-auto space-y-5 -mx-2 px-2 py-1">
           {/* PIN lookup */}
           <div className="space-y-2">
             <label htmlFor={`${titleId}-pin`} className="text-xs font-bold uppercase tracking-wider text-muted">
               PIN code
             </label>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <input
                 id={`${titleId}-pin`}
                 ref={pinRef}
@@ -290,7 +290,7 @@ function LocationDialog({
           <div className="space-y-2">
             <span className="block text-xs font-bold uppercase tracking-wider text-muted">City</span>
             <input value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} placeholder="Filter cities" aria-label="Filter cities" className={field} />
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto -m-1.5 p-1.5">
               {(filteredCities.length ? filteredCities : popular.map((p) => ({ id: p.id, name: p.name, slug: p.slug, is_popular: true }))).map((c) => (
                 <button
                   key={c.id}
