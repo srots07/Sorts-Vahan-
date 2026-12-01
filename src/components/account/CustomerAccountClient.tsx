@@ -384,7 +384,7 @@ export function CustomerAccountClient({
 
               <div>
                 <label className="block text-xs font-semibold mb-2">Preferred Brands</label>
-                <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
+                <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto -m-1.5 p-1.5">
                   {brands.map((b) => (
                     <button
                       key={b.id}
