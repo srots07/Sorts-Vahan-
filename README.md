@@ -138,7 +138,7 @@ chat.** If a key is ever shared by mistake, create a new one in that service and
   | `ENCRYPTION_KEY` | **copy from your laptop `.env`**: it unlocks the admins' 2FA. Back it up; losing it locks admins out. |
   | `NEXT_PUBLIC_SITE_URL` | `https://<your domain>` |
   | `ADMIN_EMAILS` | staff emails allowed into `/admin`, comma-separated |
-  | `CRON_SECRET` | new random secret, at least 16 characters (Vercel sends it to the jobs) |
+  | `CRON_SECRET` | **copy from your laptop `.env`** (Vercel sends it to the jobs) |
   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | from Upstash |
   | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | from Supabase |
   | `SUPABASE_STORAGE_BUCKET` | `media` |
@@ -180,16 +180,93 @@ chat.** If a key is ever shared by mistake, create a new one in that service and
 
 All settings are checked when the app starts (`src/lib/env.ts`); a wrong value stops it with a clear message.
 
-## What is left before going live
+## What still needs to be added
 
-- [ ] Replace the Supabase secret key and the Upstash token that were shared in chat (new key in `.env`, delete the old one).
-- [ ] Push the code to GitHub (needs an account with write access to the repository).
-- [ ] Decide and buy/confirm the domain.
-- [ ] Resend: verify the domain, add `RESEND_API_KEY`.
-- [ ] Phone login: add a real SMS provider (none is built in yet), or hide phone login until then.
-- [ ] Vercel: create the project, add the variables, deploy, add the domain.
-- [ ] Upgrade plans: Vercel Pro, Neon Launch, Supabase Pro (100 MB files), Upstash Pay-as-you-go.
-- [ ] After the first deploy, run the tests in [docs/DEPLOY.md](docs/DEPLOY.md) step 5.
+Work through these in order. Each item says who does it, the steps, and the settings it adds. Tick the box when done.
+`npm run check:services` shows the progress: every item removes a WARN line.
+
+### A. Security clean-up (you, 5 min)
+
+- [ ] **New Supabase secret key.** Supabase → Project Settings → API Keys → create a new **secret** key → put it in
+  `.env` as `SUPABASE_SERVICE_ROLE_KEY` → delete the old key.
+- [ ] **New Upstash token.** Upstash → database `sorts-vahan` → Settings → **Reset Password** → copy the new
+  `UPSTASH_REDIS_REST_TOKEN` into `.env`.
+- [ ] **Back up `AUTH_SECRET` and `ENCRYPTION_KEY`** from `.env` into a password manager. Losing `ENCRYPTION_KEY` locks
+  every admin out of 2FA.
+- [ ] **MongoDB Atlas** (created by mistake, not used): terminate the cluster and delete its database user.
+
+### B. Code on GitHub (you, 2 min)
+
+- [ ] Give a laptop GitHub account write access (repo → Settings → Collaborators → add it), or push as the repository
+  owner: `git push origin integration/all`. Vercel can only deploy what is on GitHub.
+
+### C. Domain (you)
+
+- [ ] Buy the domain (or confirm the one you own), e.g. `sortsvahan.in`, at any registrar (GoDaddy, Hostinger, …).
+- [ ] If it is **not** `sortsvahan.in`, change the sender address in `src/lib/mailer.ts` and `src/lib/email-otp.ts`.
+- Adds: `NEXT_PUBLIC_SITE_URL="https://<your domain>"` (in Vercel; keep `http://localhost:3000` on the laptop).
+
+### D. Resend, emails (you, 15 min + DNS wait)
+
+- [ ] resend.com → sign up → Domains → **Add domain** → copy the DNS records (SPF, DKIM, optional DMARC) into your
+  registrar's DNS settings → wait for **Verified**.
+- [ ] API Keys → **Create** → *Sending access* for that domain.
+- [ ] Put it in `.env` as `RESEND_API_KEY`, then test: `npm run check:services -- --email you@example.com`.
+- Adds: `RESEND_API_KEY`, optional `SUPPORT_EMAIL` (team inbox for contact-form copies).
+
+### E. Admin access list (you, 1 min)
+
+- [ ] Write the staff emails allowed into `/admin`, comma-separated:
+  `ADMIN_EMAILS="owner@example.com,editor@example.com"`. Empty means any account with an admin role can enter.
+
+### F. Scheduled jobs secret ✅ done on the laptop
+
+- [x] `CRON_SECRET` is in `.env`. Copy the same value into Vercel (step H); Vercel Cron sends it to the 3 jobs.
+- Optional: `JOB_SECRET` only if another scheduler or a person runs the jobs by hand.
+
+### G. Phone login, SMS (needs code, not built yet)
+
+- Phone login codes are only written to the server log today (`OTP_PROVIDER="console"`); no SMS is sent.
+- [ ] Choose one:
+  - **Add an SMS service**: sign up with an Indian SMS provider (e.g. MSG91), complete DLT registration (required in
+    India for SMS templates), then a provider is added in `src/lib/otp.ts` with its keys as new settings; or
+  - **Hide phone login** until then, so users sign in with email codes or Google only.
+
+### H. Vercel, go live (you, 20 min)
+
+- [ ] vercel.com → **Sign up with GitHub** (the account that owns the repository) → **Pro** plan.
+- [ ] Add New → Project → import the repository. **Before Deploy**, open Environment Variables and add every row of the
+  Vercel table in section 6 (production database URLs, the same `AUTH_SECRET` / `ENCRYPTION_KEY` / `CRON_SECRET` as
+  `.env`, `SUPABASE_STORAGE_BUCKET=media`, …).
+- [ ] Check the values first: put them in a temporary `.env.vercel`, run
+  `npm run check:services -- --production --env .env.vercel`, fix any FAIL, delete the file.
+- [ ] Deploy. Then Settings → Git → Production Branch = `integration/all`; Settings → Build → Node.js 24.
+- [ ] Settings → Domains → add the domain → add the DNS records Vercel shows. HTTPS is automatic.
+- [ ] Settings → Cron Jobs: 3 jobs listed. Settings → Billing: set a spend alert.
+
+### I. Google sign-in (optional, you, 10 min)
+
+- [ ] Google Cloud Console → APIs & Services → OAuth consent screen (app name, support email) → Credentials →
+  **OAuth client ID** (Web application).
+- [ ] Redirect URIs: `https://<your domain>/api/auth/google/callback` and `http://localhost:3000/api/auth/google/callback`.
+- Adds: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (in `.env` and Vercel). Without them, hide or ignore the Google button.
+
+### J. Upgrade plans before real traffic (you)
+
+| Service | Plan | Why |
+|---|---|---|
+| Vercel | Pro | commercial use is not allowed on Hobby; longer job time limits |
+| Neon | Launch, production scale-to-zero **off** | no cold starts, backups / restore window |
+| Supabase | Pro, upload limit 100 MB | Free caps files at 50 MB and pauses idle projects |
+| Upstash | Pay-as-you-go | Free stops at 500k commands a month |
+
+### K. After the first deploy (you + Claude)
+
+- [ ] `npm run check:services -- --production --env .env.vercel`: the Domain section passes.
+- [ ] Sign in as an admin with 2FA → open `/admin` → upload an image and a video over 5 MB.
+- [ ] Contact form → email arrives; email login → code arrives.
+- [ ] Vercel → Cron Jobs → run `launch-alerts` by hand → `ok: true`.
+- [ ] Open a model page on a phone on mobile data: it loads fast.
 
 ## Run it on your laptop
 
