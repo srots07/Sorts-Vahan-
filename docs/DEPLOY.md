@@ -7,7 +7,7 @@ admin, jobs) are one Next.js project and deploy together to Vercel.
 |---|---|---|
 | Website + backend (65 API routes, admin, jobs) | Vercel Pro | functions in Singapore (`sin1`, set in `vercel.json`) |
 | Database | Neon (branch `production`) | Singapore |
-| Uploaded images / videos | Supabase Storage | Singapore |
+| Uploaded images / videos | Supabase Storage | Tokyo (ap-northeast-1) |
 | Rate limits + shared cache | Upstash Redis | AWS ap-southeast-1 (Singapore) |
 | Email (login codes, leads, alerts) | Resend | — |
 | Google sign-in (optional) | Google Cloud OAuth | — |
@@ -21,7 +21,7 @@ Generate a random secret with: `node -e "console.log(require('crypto').randomByt
 - Production `DATABASE_URL` (pooled, host has `-pooler`) and `DIRECT_URL` (direct) are in your local `.env.production.local`, commented out.
 
 **Supabase Storage**
-- New project, region Singapore (Pro plan). Storage → Settings: set the upload file size limit to at least 100 MB.
+- New project, region Singapore or Tokyo (Pro plan). Storage → Settings: set the upload file size limit to at least 100 MB.
 - Settings → API Keys: copy the **service_role / secret** key (never the anon/publishable key).
 - Use two buckets: `media` (production) and `media-dev` (your laptop). Create each with the right settings:
   `npm run check:services -- --setup-bucket` (with `SUPABASE_STORAGE_BUCKET` set to that bucket's name).
