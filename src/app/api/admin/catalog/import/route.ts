@@ -8,7 +8,7 @@ import { errorResponse } from "@/lib/http-error";
 import { isImageRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 import { bustPricing } from "@/modules/pricing/server/admin";
-import { setAllIndiaExShowroom } from "@/modules/pricing/server/ex-showroom";
+import { setAllIndiaExShowroom, setExShowroomPrice } from "@/modules/pricing/server/ex-showroom";
 
 /** GET: Download multi-sheet Excel template for bulk vehicle import */
 export async function GET() {
@@ -67,10 +67,17 @@ export async function GET() {
         modelSlug: "curvv",
         variantName: "Smart",
         engineCc: 1199,
+        motorKw: 0,
         powerBhp: 118,
         torqueNm: 170,
         mileageArai: 17.5,
+        batteryKwh: 0,
+        rangeKm: 0,
+        seating: 5,
+        kerbWeightKg: 1210,
+        lengthMm: 4308,
         groundClearanceMm: 208,
+        gstRatePct: 28,
       },
     ]),
     "Specifications"
@@ -114,7 +121,7 @@ export async function GET() {
   XLSX.utils.book_append_sheet(
     wb,
     XLSX.utils.json_to_sheet([
-      { modelSlug: "curvv", variantName: "Smart", stateCode: "MH", exShowroomPrice: 999000 },
+      { modelSlug: "curvv", variantName: "Smart", stateCode: "MH", citySlug: "", exShowroomPrice: 999000 },
     ]),
     "CityPricing"
   );
@@ -156,10 +163,12 @@ export async function POST(req: NextRequest) {
     const specsSheet = wb.Sheets["Specifications"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["Specifications"]) : [];
     const coloursSheet = wb.Sheets["Colours"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["Colours"]) : [];
     const imagesSheet = wb.Sheets["Images"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["Images"]) : [];
+    const cityPricingSheet = wb.Sheets["CityPricing"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["CityPricing"]) : [];
 
     const errors: Array<{ sheet: string; row: number; message: string }> = [];
-    const brands = await prisma.brand.findMany();
+    const [brands, states] = await Promise.all([prisma.brand.findMany(), prisma.state.findMany({ select: { code: true } })]);
     const brandBySlug = new Map(brands.map((b) => [b.slug, b]));
+    const validStates = new Set(states.map((s) => s.code));
 
     // Model slugs are unique across all brands: an existing slug under another brand is a clash, not an update.
     const sheetSlugs = vehiclesSheet.map((r) => slugify(String(r.name || "").trim())).filter(Boolean);
@@ -215,6 +224,56 @@ export async function POST(req: NextRequest) {
       seenVariants.add(vKey);
     }
 
+    const cityPricingSlugs = [...new Set(cityPricingSheet.map((r) => String(r.modelSlug || "").trim()).filter(Boolean))];
+    const requestedCitySlugs = [...new Set(cityPricingSheet.map((r) => String(r.citySlug || "").trim().toLowerCase()).filter(Boolean))];
+    const [existingVariantsForCityPricing, citiesForCityPricing] = await Promise.all([
+      cityPricingSlugs.length
+        ? prisma.variant.findMany({
+            where: { model: { slug: { in: cityPricingSlugs }, deletedAt: null } },
+            select: { id: true, name: true, model: { select: { slug: true } } },
+          })
+        : Promise.resolve([]),
+      requestedCitySlugs.length
+        ? prisma.city.findMany({ where: { slug: { in: requestedCitySlugs } }, select: { id: true, slug: true, stateCode: true } })
+        : Promise.resolve([]),
+    ]);
+    const existingVariantMap = new Map(existingVariantsForCityPricing.map((v) => [`${v.model.slug}:${v.name.toLowerCase()}`, v.id]));
+    const cityMap = new Map(citiesForCityPricing.map((c) => [c.slug, c]));
+    const seenCityPricing = new Set<string>();
+    for (let i = 0; i < cityPricingSheet.length; i++) {
+      const r = cityPricingSheet[i];
+      const modelSlug = String(r.modelSlug || "").trim();
+      const variantName = String(r.variantName || "").trim();
+      const rawCitySlug = String(r.citySlug || "").trim().toLowerCase();
+      const city = rawCitySlug ? cityMap.get(rawCitySlug) : undefined;
+      if (rawCitySlug && !city) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: `Unknown citySlug "${rawCitySlug}"` });
+      }
+      const stateCode = String(r.stateCode || city?.stateCode || "").trim().toUpperCase();
+      const price = Number(r.exShowroomPrice);
+      if (!modelSlug || !variantName) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: "Missing modelSlug or variantName" });
+      }
+      if (!/^[A-Z]{2}$/.test(stateCode) || !validStates.has(stateCode)) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: `Unknown stateCode "${stateCode}"` });
+      }
+      if (city?.stateCode && city.stateCode !== stateCode) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: `citySlug "${rawCitySlug}" belongs to state ${city.stateCode}, not ${stateCode}` });
+      }
+      if (!Number.isFinite(price) || price <= 0) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: `Invalid exShowroomPrice for ${variantName}` });
+      }
+      const vKey = `${modelSlug}:${variantName.toLowerCase()}`;
+      if (modelSlug && variantName && !seenVariants.has(vKey) && !existingVariantMap.has(vKey)) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: `Unknown variant "${variantName}" for model "${modelSlug}"` });
+      }
+      const cpKey = `${vKey}:${stateCode}:${city?.id ?? "*"}`;
+      if (seenCityPricing.has(cpKey)) {
+        errors.push({ sheet: "CityPricing", row: i + 2, message: `Duplicate CityPricing row for ${modelSlug} / ${variantName} / ${stateCode}${rawCitySlug ? ` / ${rawCitySlug}` : ""}` });
+      }
+      seenCityPricing.add(cpKey);
+    }
+
     if (!commit) {
       return NextResponse.json({
         preview: {
@@ -223,6 +282,7 @@ export async function POST(req: NextRequest) {
           specsCount: specsSheet.length,
           coloursCount: coloursSheet.length,
           imagesCount: imagesSheet.length,
+          cityPricingCount: cityPricingSheet.length,
           errors,
         },
       });
@@ -235,8 +295,10 @@ export async function POST(req: NextRequest) {
     let createdCount = 0;
     let updatedCount = 0;
     let liveUpdatedCount = 0;
+    let cityPricingUpdatedCount = 0;
 
     await prisma.$transaction(async (tx) => {
+      const importedVariantMap = new Map<string, string>(existingVariantMap);
       for (const r of vehiclesSheet) {
         const brand = brandBySlug.get(String(r.brandSlug).trim())!;
         const name = String(r.name).trim();
@@ -282,10 +344,17 @@ export async function POST(req: NextRequest) {
           const specsObj = specRow
             ? {
                 engineCc: Number(specRow.engineCc || 0),
+                motorKw: Number(specRow.motorKw || 0),
                 powerBhp: Number(specRow.powerBhp || 0),
                 torqueNm: Number(specRow.torqueNm || 0),
                 mileageArai: Number(specRow.mileageArai || 0),
+                batteryKwh: Number(specRow.batteryKwh || 0),
+                rangeKm: Number(specRow.rangeKm || 0),
+                seating: Number(specRow.seating || 0),
+                kerbWeightKg: Number(specRow.kerbWeightKg || 0),
+                lengthMm: Number(specRow.lengthMm || 0),
                 groundClearanceMm: Number(specRow.groundClearanceMm || 0),
+                ...(Number(specRow.gstRatePct) > 0 ? { gstRatePct: Number(specRow.gstRatePct) } : {}),
               }
             : {};
 
@@ -298,7 +367,7 @@ export async function POST(req: NextRequest) {
                 exShowroomPrice: price,
                 fuel: String(v.fuel || existingVar.fuel),
                 transmission: String(v.transmission || existingVar.transmission),
-                specs: specsObj,
+                ...(specRow ? { specs: specsObj } : {}),
               },
             });
             if (existingVar.exShowroomPrice !== price) {
@@ -323,6 +392,7 @@ export async function POST(req: NextRequest) {
             });
             variantId = created.id;
           }
+          importedVariantMap.set(`${slug}:${vName.toLowerCase()}`, variantId);
           // The on-road engine reads this table first; keep it in step with the imported price.
           await setAllIndiaExShowroom(tx, { variantId, rupees: price, source: `Excel import: ${file.name}`, updatedBy: session.email });
         }
@@ -362,13 +432,33 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      for (const r of cityPricingSheet) {
+        const modelSlug = String(r.modelSlug || "").trim();
+        const variantName = String(r.variantName || "").trim();
+        const rawCitySlug = String(r.citySlug || "").trim().toLowerCase();
+        const city = rawCitySlug ? cityMap.get(rawCitySlug) : undefined;
+        const stateCode = String(r.stateCode || city?.stateCode || "").trim().toUpperCase();
+        const price = Number(r.exShowroomPrice);
+        const variantId = importedVariantMap.get(`${modelSlug}:${variantName.toLowerCase()}`);
+        if (!variantId) continue;
+        const changed = await setExShowroomPrice(tx, {
+          variantId,
+          stateCode,
+          cityId: city?.id ?? null,
+          rupees: price,
+          source: `Excel import (CityPricing): ${file.name}`,
+          updatedBy: session.email,
+        });
+        if (changed) cityPricingUpdatedCount++;
+      }
+
       await tx.vehicleImportJob.create({
         data: {
           userId: session.userId,
           fileName: file.name,
-          totalRows: vehiclesSheet.length + variantsSheet.length,
+          totalRows: vehiclesSheet.length + variantsSheet.length + cityPricingSheet.length,
           createdCount,
-          updatedCount,
+          updatedCount: updatedCount + cityPricingUpdatedCount,
           errorCount: 0,
           status: "COMPLETED",
         },
@@ -380,7 +470,7 @@ export async function POST(req: NextRequest) {
           action: "MULTI_SHEET_IMPORT",
           entity: "Model",
           entityId: file.name,
-          diff: { createdCount, updatedCount, liveUpdatedCount },
+          diff: { createdCount, updatedCount, liveUpdatedCount, cityPricingUpdatedCount },
         },
       });
     }, { maxWait: 10_000, timeout: 120_000 });
@@ -399,6 +489,7 @@ export async function POST(req: NextRequest) {
         createdCount,
         updatedCount,
         liveUpdatedCount,
+        cityPricingUpdatedCount,
         note: "New models are saved as DRAFT for review before publishing. Models that were already live stay live with the new data.",
       },
     });

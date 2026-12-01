@@ -104,8 +104,8 @@ export function ModelDetailClient({
 }) {
   const { addItem, hasItem } = useCompare();
   const router = useRouter();
-  // Variant switching now lives inside the price breakdown; this is the initial (base) variant.
-  const [selectedVariantId] = useState(variants[0]?.id || "");
+  // Syncs across the price breakup, variants table, specs section, and EMI calculator.
+  const [selectedVariantId, setSelectedVariantId] = useState(variants[0]?.id || "");
   const [fuelFilter, setFuelFilter] = useState("ALL");
   const [transFilter, setTransFilter] = useState("ALL");
   const [mediaKind, setMediaKind] = useState("ALL");
@@ -387,7 +387,7 @@ export function ModelDetailClient({
                 </h2>
                 <p className="text-xs text-muted">Road tax, registration and insurance for where you register — every line shows its source.</p>
               </div>
-              <PriceBreakdown key={selectedVariant.id} variantId={selectedVariant.id} compact />
+              <PriceBreakdown variantId={selectedVariant.id} onVariantChange={setSelectedVariantId} compact />
             </section>
           )}
 
@@ -418,8 +418,9 @@ export function ModelDetailClient({
                   className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border text-xs"
                 >
                   <option value="ALL">All Transmissions</option>
-                  <option value="Manual">Manual</option>
-                  <option value="Automatic">Automatic</option>
+                  {Array.from(new Set(variants.map((v) => v.transmission))).map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -431,18 +432,38 @@ export function ModelDetailClient({
                     <th className="py-2.5 pr-3">Variant</th>
                     <th className="py-2.5 pr-3">Fuel / Trans</th>
                     <th className="py-2.5 pr-3">Ex-Showroom</th>
-                    <th className="py-2.5">On-Road ({currentCity.name})</th>
+                    <th className="py-2.5 pr-3">RTO</th>
+                    <th className="py-2.5 pr-3">Insurance</th>
+                    <th className="py-2.5 pr-3">On-Road ({currentCity.name})</th>
+                    <th className="py-2.5 text-right">Breakup</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {filteredVariants.map((v) => (
-                    <tr key={v.id} className="hover:bg-surface-2/60">
-                      <td className="py-3 pr-3 font-bold">{v.name}</td>
-                      <td className="py-3 pr-3 text-muted">{v.fuel} · {v.transmission}</td>
-                      <td className="py-3 pr-3">{formatINR(v.exShowroomPrice)}</td>
-                      <td className="py-3 font-bold text-cobalt">{v.onRoad.onRoadTotal !== null ? formatINR(v.onRoad.onRoadTotal) : "—"}</td>
-                    </tr>
-                  ))}
+                  {filteredVariants.map((v) => {
+                    const active = v.id === selectedVariant?.id;
+                    return (
+                      <tr key={v.id} className={active ? "bg-accent-soft/40" : "hover:bg-surface-2/60"}>
+                        <td className="py-3 pr-3 font-bold">{v.name}</td>
+                        <td className="py-3 pr-3 text-muted">{v.fuel} · {v.transmission}</td>
+                        <td className="py-3 pr-3 tabular-nums">{formatINR(v.onRoad.exShowroom)}</td>
+                        <td className="py-3 pr-3 tabular-nums text-muted">{v.onRoad.rto > 0 ? formatINR(v.onRoad.rto) : "—"}</td>
+                        <td className="py-3 pr-3 tabular-nums text-muted">{v.onRoad.insurance > 0 ? formatINR(v.onRoad.insurance) : "—"}</td>
+                        <td className="py-3 pr-3 font-bold text-cobalt tabular-nums">{v.onRoad.onRoadTotal !== null ? formatINR(v.onRoad.onRoadTotal) : "—"}</td>
+                        <td className="py-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedVariantId(v.id);
+                              document.getElementById("price")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }}
+                            className="font-semibold text-accent hover:underline"
+                          >
+                            {active ? "Selected" : "View breakup"}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -683,7 +704,13 @@ export function ModelDetailClient({
           </section>
 
           {/* EMI Calculator */}
-          {minOnRoad > 0 && <EmiCalculatorWidget vehiclePrice={minOnRoad} modelName={`${model.brandName} ${model.name}`} />}
+          {(selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad) > 0 && (
+            <EmiCalculatorWidget
+              key={selectedVariant?.id ?? "default"}
+              vehiclePrice={selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad}
+              modelName={`${model.brandName} ${model.name}${selectedVariant ? ` · ${selectedVariant.name}` : ""}`}
+            />
+          )}
 
           {/* FAQs */}
           <section id="faqs" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-3">

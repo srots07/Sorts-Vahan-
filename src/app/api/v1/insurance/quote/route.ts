@@ -25,7 +25,13 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return zodError(parsed.error);
   const b = parsed.data;
 
-  const variant = await prisma.variant.findUnique({ where: { id: b.vehicle_variant_id }, include: { model: { select: { type: true, bodyType: true } } } });
+  const variant = await prisma.variant.findUnique({
+    where: { id: b.vehicle_variant_id },
+    include: {
+      transmissionRef: { select: { powertrain: { select: { engineCc: true, motorKw: true } } } },
+      model: { select: { type: true, bodyType: true } },
+    },
+  });
   if (!variant) return json({ error: "Variant not found" }, 404);
   const ds = await getPricingDataset();
   const ex = resolveExShowroom(ds, variant.id, b.state_code, new Date(), variant.exShowroomPrice);
@@ -36,8 +42,15 @@ export async function POST(req: NextRequest) {
     .getQuote({ variantId: variant.id, stateCode: b.state_code, rtoCode: b.rto_code ?? null, exShowroomPaise: ex.pricePaise, choice })
     .catch(() => null);
   const specs = (variant.specs ?? {}) as Record<string, unknown>;
+  const pt = variant.transmissionRef?.powertrain;
   const out = computeInsurance({
-    vehicle: { variantId: variant.id, type: variant.model.type, fuel: variant.fuel, cc: Number(specs.engineCc) || null, kw: Number(specs.motorKw) || null },
+    vehicle: {
+      variantId: variant.id,
+      type: variant.model.type,
+      fuel: variant.fuel,
+      cc: (Number(specs.engineCc) || null) ?? pt?.engineCc ?? null,
+      kw: (Number(specs.motorKw) || null) ?? pt?.motorKw ?? null,
+    },
     stateCode: b.state_code,
     exShowroomPaise: ex.pricePaise,
     choice,

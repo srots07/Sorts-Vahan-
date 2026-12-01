@@ -192,6 +192,7 @@ export async function POST(req: NextRequest) {
 
           const mergedSpecs = {
             engineCc: pt?.engineCc ?? 0,
+            motorKw: pt?.motorKw ?? 0,
             powerBhp: pt?.powerBhp ?? 0,
             torqueNm: pt?.torqueNm ?? 0,
             mileageArai: tr?.araiMileage ?? 0,

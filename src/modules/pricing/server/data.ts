@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { CITY_COOKIE } from "@/lib/city";
 import { getCities } from "@/lib/catalog";
 import { calculateOnRoad } from "../engine";
-import type { CalcSpec, CalculationInput, CalculationResult, InsuranceData, OfferRecord, PricingRuleRecord, RuleConditions, VehicleFacts } from "../types";
+import { insuranceZoneFor } from "../location-data";
+import type { CalcSpec, CalculationInput, CalculationResult, InsuranceData, OfferRecord, PricingRuleRecord, RegistrationType, RuleConditions, VehicleFacts } from "../types";
 
 /** Cache tag busted by every admin change to rules, prices, offers, insurance or RTOs. */
 export const PRICING_TAG = "pricing";
@@ -58,6 +59,7 @@ const loadDataset = unstable_cache(
       exShowroom: ex.map((e) => ({
         variantId: e.variantId,
         stateCode: e.stateCode,
+        cityId: e.cityId,
         pricePaise: Number(e.pricePaise),
         effectiveFrom: e.effectiveFrom.toISOString(),
         effectiveTo: iso(e.effectiveTo),
@@ -106,16 +108,30 @@ export const getPricingDataset = cache(async () => {
 });
 export type RevivedDataset = Awaited<ReturnType<typeof getPricingDataset>>;
 
-/** State-specific price first, then all-India; the newest row in force on `date`. */
-export function resolveExShowroom(ds: RevivedDataset, variantId: string, stateCode: string, date: Date, fallbackRupees: number | null) {
+/** City-specific price first, then state-specific, then all-India; the newest row in force on `date`. */
+export function resolveExShowroom(
+  ds: RevivedDataset,
+  variantId: string,
+  stateCode: string,
+  date: Date,
+  fallbackRupees: number | null,
+  cityId: string | null = null,
+) {
   const live = ds.exShowroom.filter(
-    (e) => e.variantId === variantId && e.effectiveFrom <= date && (e.effectiveTo === null || date < e.effectiveTo) && (e.stateCode === stateCode || e.stateCode === null)
+    (e) =>
+      e.variantId === variantId &&
+      e.effectiveFrom <= date &&
+      (e.effectiveTo === null || date < e.effectiveTo) &&
+      ((cityId !== null && e.cityId === cityId) || (e.cityId === null && (e.stateCode === stateCode || e.stateCode === null))),
   );
-  const best = live.find((e) => e.stateCode === stateCode) ?? live.find((e) => e.stateCode === null);
+  const best =
+    (cityId !== null ? live.find((e) => e.cityId === cityId) : undefined) ??
+    live.find((e) => e.cityId === null && e.stateCode === stateCode) ??
+    live.find((e) => e.cityId === null && e.stateCode === null);
   if (best)
     return {
       pricePaise: best.pricePaise,
-      source: { title: best.source, url: best.sourceUrl, effectiveFrom: best.effectiveFrom, stateSpecific: best.stateCode !== null },
+      source: { title: best.source, url: best.sourceUrl, effectiveFrom: best.effectiveFrom, stateSpecific: best.stateCode !== null || best.cityId !== null },
     };
   if (fallbackRupees === null) return null;
   return { pricePaise: fallbackRupees * 100, source: { title: "Catalogue price", url: null, effectiveFrom: null, stateSpecific: false } };
@@ -181,11 +197,16 @@ export type QuoteRequest = {
   vehicle: VehicleFacts;
   modelId: string;
   exShowroomFallbackRupees: number | null;
+  exShowroomDeltaPaise?: number;
+  exShowroomDeltaLabel?: string | null;
   stateCode: string;
   rtoCode: string | null;
   cityId: string | null;
+  citySlug?: string | null;
+  insuranceZone?: "A" | "B";
   usage?: "PRIVATE" | "COMMERCIAL";
   buyerType?: "INDIVIDUAL" | "COMPANY";
+  registrationType?: RegistrationType;
   isFinanced?: boolean;
   insurance?: CalculationInput["insurance"];
   accessories?: CalculationInput["accessories"];
@@ -197,15 +218,23 @@ export type QuoteRequest = {
 
 export function quoteWithDataset(ds: RevivedDataset, req: QuoteRequest): (CalculationResult & { exShowroomSource: string }) | null {
   const date = req.date ?? new Date();
-  const ex = resolveExShowroom(ds, req.vehicle.variantId, req.stateCode, date, req.exShowroomFallbackRupees);
+  const ex = resolveExShowroom(ds, req.vehicle.variantId, req.stateCode, date, req.exShowroomFallbackRupees, req.cityId);
   if (!ex) return null;
   const result = calculateOnRoad({
     vehicle: req.vehicle,
     exShowroomPaise: ex.pricePaise,
+    exShowroomDeltaPaise: req.exShowroomDeltaPaise,
+    exShowroomDeltaLabel: req.exShowroomDeltaLabel,
     exShowroomSource: ex.source,
-    location: { stateCode: req.stateCode, rtoCode: req.rtoCode },
+    location: {
+      stateCode: req.stateCode,
+      rtoCode: req.rtoCode,
+      cityId: req.cityId,
+      insuranceZone: req.insuranceZone ?? insuranceZoneFor({ stateCode: req.stateCode, citySlug: req.citySlug, rtoCode: req.rtoCode }),
+    },
     usage: req.usage ?? "PRIVATE",
     buyerType: req.buyerType ?? "INDIVIDUAL",
+    registrationType: req.registrationType ?? "STATE",
     isFinanced: req.isFinanced ?? false,
     date,
     insurance: req.insurance ?? { type: "COMPREHENSIVE", addons: [] },

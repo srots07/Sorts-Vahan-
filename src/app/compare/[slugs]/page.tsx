@@ -35,8 +35,11 @@ export default async function CompareSlugsPage({
       ? quoteBreakup(rules, base, m.type, currentCity.stateCode ?? rules.loc.stateCode, {
           modelId: m.id,
           cc: Number(m.baseSpecs.engineCc) || null,
+          kw: Number(m.baseSpecs.motorKw) || null,
           seating: Number(m.baseSpecs.seating) || null,
           bodyType: m.bodyType,
+          gstRatePct: Number(m.baseSpecs.gstRatePct) || null,
+          cityId: currentCity.id,
         })
       : null;
     return {

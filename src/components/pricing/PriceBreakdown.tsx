@@ -80,9 +80,25 @@ function LineTip({ line }: { line: CalculateResponse["lines"][number] }) {
   );
 }
 
-export function PriceBreakdown({ variantId: initialVariantId, compact = false }: { variantId: string; compact?: boolean }) {
+export function PriceBreakdown({
+  variantId: initialVariantId,
+  compact = false,
+  onVariantChange,
+}: {
+  variantId: string;
+  compact?: boolean;
+  onVariantChange?: (variantId: string) => void;
+}) {
   const { city, registration, openPicker } = useCityPicker();
-  const [variantId, setVariantId] = useState(initialVariantId);
+  const [internalVariantId, setInternalVariantId] = useState(initialVariantId);
+  const variantId = onVariantChange ? initialVariantId : internalVariantId;
+  const selectVariant = (next: string) => {
+    if (onVariantChange) onVariantChange(next);
+    else setInternalVariantId(next);
+  };
+  const [colourId, setColourId] = useState<string>("");
+  const [buyerType, setBuyerType] = useState<"INDIVIDUAL" | "COMPANY">("INDIVIDUAL");
+  const [regType, setRegType] = useState<"STATE" | "BH">("STATE");
   const [insType, setInsType] = useState<"COMPREHENSIVE" | "THIRD_PARTY">("COMPREHENSIVE");
   const [addons, setAddons] = useState<Array<(typeof ADDONS)[number]["id"]>>([]);
   const [accessories, setAccessories] = useState<string[]>([]);
@@ -107,12 +123,15 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           vehicle_variant_id: variantId,
+          ...(colourId ? { colour_id: colourId } : {}),
           registration_location: {
             state_code: registration.stateCode,
             ...(city.id ? { city_id: city.id } : {}),
             ...(registration.pin ? { pin: registration.pin } : {}),
             ...(registration.rto ? { rto_code: registration.rto.code } : {}),
           },
+          buyer_type: buyerType,
+          registration_type: regType,
           insurance: { type: insType, addons },
           accessories,
           apply_offers: true,
@@ -145,13 +164,16 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             vehicle_variant_id: variantId,
+            ...(colourId ? { colour_id: colourId } : {}),
             registration_location: {
               state_code: registration.stateCode,
               ...(city.id ? { city_id: city.id } : {}),
               ...(registration.pin ? { pin: registration.pin } : {}),
               ...(registration.rto ? { rto_code: registration.rto.code } : {}),
             },
-            insurance: { type: insType, addons },
+            buyer_type: buyerType,
+          registration_type: regType,
+          insurance: { type: insType, addons },
             accessories,
             apply_offers: true,
             offer_flags: flags,
@@ -171,7 +193,7 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [variantId, insType, addons, accessories, flags, financed, registration.stateCode, registration.pin, registration.rto, city.id]);
+  }, [variantId, colourId, buyerType, regType, insType, addons, accessories, flags, financed, registration.stateCode, registration.pin, registration.rto, city.id]);
 
   const total = useCountUp(data?.total_paise ?? null);
   const incomplete = data?.status === "INCOMPLETE";
@@ -210,7 +232,11 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
           <div className="font-display font-bold leading-tight">{data.vehicle.name}</div>
           <label className="block">
             <span className="sr-only">Variant</span>
-            <select value={variantId} onChange={(e) => setVariantId(e.target.value)} className="w-full h-10 px-3 rounded-[12px] bg-surface-2 border border-border text-sm">
+            <select
+              value={variantId}
+              onChange={(e) => selectVariant(e.target.value)}
+              className="w-full h-10 px-3 rounded-[12px] bg-surface-2 border border-border text-sm"
+            >
               {data.model_variants.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.name} · {v.fuel} · {v.transmission}
@@ -218,6 +244,28 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
               ))}
             </select>
           </label>
+          {data.model_colours?.some((c) => c.price_delta_paise !== 0) && (
+            <label className="block">
+              <span className="sr-only">Colour</span>
+              <select
+                value={colourId}
+                onChange={(e) => setColourId(e.target.value)}
+                className="w-full h-9 px-3 rounded-[12px] bg-surface-2 border border-border text-xs"
+              >
+                <option value="">Standard colour (base price)</option>
+                {data.model_colours.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                    {c.price_delta_paise > 0
+                      ? ` (+${rupees(c.price_delta_paise)})`
+                      : c.price_delta_paise < 0
+                        ? ` (-${rupees(-c.price_delta_paise)})`
+                        : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <button type="button" onClick={openPicker} className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold hover:border-accent">
             <MapPin className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
             {city.name}
@@ -293,6 +341,11 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
             {incomplete || total === null ? <span className="text-lg text-muted">Not available</span> : rupees(total)}
           </div>
           {tcs && !incomplete && <div className="text-[11px] text-muted">Includes {rupees(tcs.amount_paise)} TCS (refundable)</div>}
+          {data.dealer_confirmed && data.status !== "DEALER_CONFIRMED" && (
+            <div className="text-[11px] text-muted">
+              Baseline dealer-confirmed quote: {rupees(data.dealer_confirmed.total_paise)} (recalculated for your selected options)
+            </div>
+          )}
         </div>
         {loading && <Loader2 className="w-5 h-5 animate-spin text-muted" aria-label="Recalculating" />}
       </div>
@@ -367,6 +420,22 @@ export function PriceBreakdown({ variantId: initialVariantId, compact = false }:
         <label className="flex items-center gap-2 text-xs">
           <input type="checkbox" checked={financed} onChange={(e) => setFinanced(e.target.checked)} /> Buying on loan (adds hypothecation where applicable)
         </label>
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <label className="block text-[11px] text-muted">
+            <span className="block mb-1 font-semibold">Registration</span>
+            <select value={regType} onChange={(e) => setRegType(e.target.value as "STATE" | "BH")} className="w-full h-9 px-2.5 rounded-[10px] bg-surface-2 border border-border text-xs text-foreground">
+              <option value="STATE">State RTO</option>
+              <option value="BH">BH Series (2-yr tax)</option>
+            </select>
+          </label>
+          <label className="block text-[11px] text-muted">
+            <span className="block mb-1 font-semibold">Buyer</span>
+            <select value={buyerType} onChange={(e) => setBuyerType(e.target.value as "INDIVIDUAL" | "COMPANY")} className="w-full h-9 px-2.5 rounded-[10px] bg-surface-2 border border-border text-xs text-foreground">
+              <option value="INDIVIDUAL">Individual</option>
+              <option value="COMPANY">Company</option>
+            </select>
+          </label>
+        </div>
         {data.ineligible_offers.map((o) => (
           <p key={o.id} className="text-[11px] text-muted">
             <strong className="text-foreground">{o.title}</strong> — {o.reason}

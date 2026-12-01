@@ -1,0 +1,70 @@
+{
+  "_source": "IRDAI Official Motor Third-Party Tariff & India Motor Tariff (IMT) OD Basic Tariff + GR-36 CPA",
+  "effectiveFrom": "2024-04-01T00:00:00.000Z",
+  "tpRates": [
+    { "vehicleType": "CAR", "unit": "CC", "rangeFrom": 0, "rangeTo": 1000, "termYears": 3, "premiumRupees": 6521, "source": "IRDAI Motor Third-Party Tariff: Private Car <=1000cc (3-year single premium)" },
+    { "vehicleType": "CAR", "unit": "CC", "rangeFrom": 1001, "rangeTo": 1500, "termYears": 3, "premiumRupees": 10640, "source": "IRDAI Motor Third-Party Tariff: Private Car 1001-1500cc (3-year single premium)" },
+    { "vehicleType": "CAR", "unit": "CC", "rangeFrom": 1501, "rangeTo": null, "termYears": 3, "premiumRupees": 24596, "source": "IRDAI Motor Third-Party Tariff: Private Car >1500cc (3-year single premium)" },
+
+    { "vehicleType": "CAR", "unit": "KW", "rangeFrom": 0, "rangeTo": 30, "termYears": 3, "premiumRupees": 5543, "source": "IRDAI Motor Third-Party Tariff: Electric Private Car <=30kW (3-year single premium)" },
+    { "vehicleType": "CAR", "unit": "KW", "rangeFrom": 31, "rangeTo": 65, "termYears": 3, "premiumRupees": 9044, "source": "IRDAI Motor Third-Party Tariff: Electric Private Car >30-65kW (3-year single premium)" },
+    { "vehicleType": "CAR", "unit": "KW", "rangeFrom": 66, "rangeTo": null, "termYears": 3, "premiumRupees": 20907, "source": "IRDAI Motor Third-Party Tariff: Electric Private Car >65kW (3-year single premium)" },
+
+    { "vehicleType": "BIKE", "unit": "CC", "rangeFrom": 0, "rangeTo": 75, "termYears": 5, "premiumRupees": 2901, "source": "IRDAI Motor Third-Party Tariff: Two-Wheeler <=75cc (5-year single premium)" },
+    { "vehicleType": "BIKE", "unit": "CC", "rangeFrom": 76, "rangeTo": 150, "termYears": 5, "premiumRupees": 3851, "source": "IRDAI Motor Third-Party Tariff: Two-Wheeler 76-150cc (5-year single premium)" },
+    { "vehicleType": "BIKE", "unit": "CC", "rangeFrom": 151, "rangeTo": 350, "termYears": 5, "premiumRupees": 7365, "source": "IRDAI Motor Third-Party Tariff: Two-Wheeler 151-350cc (5-year single premium)" },
+    { "vehicleType": "BIKE", "unit": "CC", "rangeFrom": 351, "rangeTo": null, "termYears": 5, "premiumRupees": 15117, "source": "IRDAI Motor Third-Party Tariff: Two-Wheeler >350cc (5-year single premium)" },
+
+    { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 0, "rangeTo": 3, "termYears": 5, "premiumRupees": 2466, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler <=3kW (5-year single premium)" },
+    { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 4, "rangeTo": 7, "termYears": 5, "premiumRupees": 3273, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >3-7kW (5-year single premium)" },
+    { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 8, "rangeTo": 16, "termYears": 5, "premiumRupees": 6260, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >7-16kW (5-year single premium)" },
+    { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 17, "rangeTo": null, "termYears": 5, "premiumRupees": 12849, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >16kW (5-year single premium)" }
+  ],
+  "odRules": [
+    { "vehicleType": "CAR", "zone": "A", "ccFrom": 0, "ccTo": 1000, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.127, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Private Car (0-5 yrs, <=1000cc)" },
+    { "vehicleType": "CAR", "zone": "A", "ccFrom": 1001, "ccTo": 1500, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.283, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Private Car (0-5 yrs, 1001-1500cc)" },
+    { "vehicleType": "CAR", "zone": "A", "ccFrom": 1501, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.440, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Private Car (0-5 yrs, >1500cc)" },
+
+    { "vehicleType": "CAR", "zone": "B", "ccFrom": 0, "ccTo": 1000, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.039, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Private Car (0-5 yrs, <=1000cc)" },
+    { "vehicleType": "CAR", "zone": "B", "ccFrom": 1001, "ccTo": 1500, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.191, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Private Car (0-5 yrs, 1001-1500cc)" },
+    { "vehicleType": "CAR", "zone": "B", "ccFrom": 1501, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.343, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Private Car (0-5 yrs, >1500cc)" },
+
+    { "vehicleType": "CAR", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 1, "kwTo": 30, "fuels": ["Electric"], "ratePct": 3.127, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Car <=30kW (0-5 yrs)" },
+    { "vehicleType": "CAR", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 31, "kwTo": 65, "fuels": ["Electric"], "ratePct": 3.283, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Car 31-65kW (0-5 yrs)" },
+    { "vehicleType": "CAR", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 66, "kwTo": null, "fuels": ["Electric"], "ratePct": 3.440, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Car >65kW (0-5 yrs)" },
+
+    { "vehicleType": "CAR", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 1, "kwTo": 30, "fuels": ["Electric"], "ratePct": 3.039, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Car <=30kW (0-5 yrs)" },
+    { "vehicleType": "CAR", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 31, "kwTo": 65, "fuels": ["Electric"], "ratePct": 3.191, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Car 31-65kW (0-5 yrs)" },
+    { "vehicleType": "CAR", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 66, "kwTo": null, "fuels": ["Electric"], "ratePct": 3.343, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Car >65kW (0-5 yrs)" },
+
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 0, "ccTo": 75, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.708, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Two-Wheeler <=75cc (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 76, "ccTo": 150, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.708, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Two-Wheeler 76-150cc (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 151, "ccTo": 350, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.793, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Two-Wheeler 151-350cc (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 351, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.879, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Two-Wheeler >350cc (0-5 yrs)" },
+
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": 75, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.676, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Two-Wheeler <=75cc (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 76, "ccTo": 150, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.676, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Two-Wheeler 76-150cc (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 151, "ccTo": 350, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.760, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Two-Wheeler 151-350cc (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 351, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "CNG", "Hybrid"], "ratePct": 1.844, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Two-Wheeler >350cc (0-5 yrs)" },
+
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 1, "kwTo": 3, "fuels": ["Electric"], "ratePct": 1.708, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Two-Wheeler <=3kW (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 4, "kwTo": 7, "fuels": ["Electric"], "ratePct": 1.708, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Two-Wheeler 4-7kW (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 8, "kwTo": 16, "fuels": ["Electric"], "ratePct": 1.793, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Two-Wheeler 8-16kW (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 17, "kwTo": null, "fuels": ["Electric"], "ratePct": 1.879, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Electric Two-Wheeler >16kW (0-5 yrs)" },
+
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 1, "kwTo": 3, "fuels": ["Electric"], "ratePct": 1.676, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler <=3kW (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 4, "kwTo": 7, "fuels": ["Electric"], "ratePct": 1.676, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler 4-7kW (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 8, "kwTo": 16, "fuels": ["Electric"], "ratePct": 1.760, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler 8-16kW (0-5 yrs)" },
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 17, "kwTo": null, "fuels": ["Electric"], "ratePct": 1.844, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler >16kW (0-5 yrs)" }
+  ],
+  "addonRates": [
+    { "vehicleType": "CAR", "addon": "PA_COVER", "calc": { "type": "fixed", "amount": 275 }, "source": "IRDAI GR-36 Mandatory Compulsory Personal Accident (CPA) ₹15L cover (1-yr)" },
+    { "vehicleType": "BIKE", "addon": "PA_COVER", "calc": { "type": "fixed", "amount": 275 }, "source": "IRDAI GR-36 Mandatory Compulsory Personal Accident (CPA) ₹15L cover (1-yr)" },
+    { "vehicleType": "CAR", "addon": "ZERO_DEP", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.0035 }, "source": "Standard Indian Private Car Zero Depreciation add-on benchmark (~0.35% of IDV)" },
+    { "vehicleType": "BIKE", "addon": "ZERO_DEP", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.0025 }, "source": "Standard Indian Two-Wheeler Zero Depreciation add-on benchmark (~0.25% of IDV)" },
+    { "vehicleType": "CAR", "addon": "ENGINE_PROTECT", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.0015 }, "source": "Standard Indian Private Car Engine Protect add-on benchmark (~0.15% of IDV)" },
+    { "vehicleType": "BIKE", "addon": "ENGINE_PROTECT", "calc": { "type": "fixed", "amount": 200 }, "source": "Standard Indian Two-Wheeler Engine Protect add-on benchmark" },
+    { "vehicleType": "CAR", "addon": "RSA", "calc": { "type": "fixed", "amount": 350 }, "source": "Standard Indian Private Car 24x7 Roadside Assistance (RSA) add-on" },
+    { "vehicleType": "BIKE", "addon": "RSA", "calc": { "type": "fixed", "amount": 150 }, "source": "Standard Indian Two-Wheeler 24x7 Roadside Assistance (RSA) add-on" }
+  ]
+}

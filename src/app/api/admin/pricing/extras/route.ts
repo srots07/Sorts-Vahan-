@@ -51,8 +51,11 @@ const TpCreate = z.object({
 const OdCreate = z.object({
   vehicleType: z.enum(["CAR", "BIKE"]),
   stateCode: stateCode.nullable().default(null),
+  zone: z.enum(["ALL", "A", "B"]).default("ALL"),
   ccFrom: z.number().int().min(0).default(0),
   ccTo: z.number().int().positive().nullable().default(null),
+  kwFrom: z.number().min(0).default(0),
+  kwTo: z.number().positive().nullable().default(null),
   fuels: z.array(z.string().trim().min(2)).default([]),
   ratePct: z.number().positive().max(20),
   depreciationPct: z.number().min(0).max(90).default(5),
@@ -146,7 +149,7 @@ export async function POST(req: NextRequest) {
             createdId = (await prisma.insuranceTpRate.create({ data: { ...rest, premiumPaise: paise(premiumRupees) } })).id;
           } else {
             const od = b.data as z.infer<typeof OdCreate>;
-            createdId = (await prisma.insuranceOdEstimateRule.create({ data: { ...od, zone: "ALL", ageBand: "NEW" } })).id;
+            createdId = (await prisma.insuranceOdEstimateRule.create({ data: { ...od, ageBand: "NEW" } })).id;
           }
           await audit(uid, "INSURANCE_RATE_CREATE", label, createdId, b.data);
         } else {

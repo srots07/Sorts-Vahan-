@@ -39,12 +39,13 @@ const ADDON_LABEL: Record<string, string> = {
 export function computeInsurance(args: {
   vehicle: VehicleFacts;
   stateCode: string;
+  zone?: "A" | "B";
   exShowroomPaise: number;
   choice: InsuranceChoice;
   data: InsuranceData;
   date: Date;
 }): InsuranceOutcome {
-  const { vehicle, stateCode, exShowroomPaise, choice, data, date } = args;
+  const { vehicle, stateCode, zone, exShowroomPaise, choice, data, date } = args;
 
   // 1. Real quote
   const q = data.quote;
@@ -85,18 +86,29 @@ export function computeInsurance(args: {
   // 2. Estimate
   const fuel = vehicle.fuel.toUpperCase();
   const cc = vehicle.cc ?? 0;
+  const kw = Math.ceil(vehicle.kw ?? 0);
+  const isEv = fuel === "ELECTRIC";
+  const hasKwBand = (r: { kwFrom?: number; kwTo?: number | null }) => (r.kwFrom ?? 0) > 0 || r.kwTo != null;
   const od = data.odRules
     .filter(
       (r) =>
         r.vehicleType === vehicle.type &&
         isEffective(r.effectiveFrom, r.effectiveTo, date) &&
         (r.stateCode === null || r.stateCode === stateCode) &&
+        (!r.zone || r.zone === "ALL" || !zone || r.zone === zone) &&
         (r.fuels.length === 0 || r.fuels.some((f) => f.toUpperCase() === fuel)) &&
         cc >= r.ccFrom &&
-        (r.ccTo === null || cc <= r.ccTo)
+        (r.ccTo === null || cc <= r.ccTo) &&
+        (!hasKwBand(r) || (isEv && vehicle.kw != null && kw >= (r.kwFrom ?? 0) && (r.kwTo == null || kw <= r.kwTo)))
     )
-    // most specific first: state rule, then fuel-specific
-    .sort((a, b) => Number(b.stateCode !== null) - Number(a.stateCode !== null) || b.fuels.length - a.fuels.length)[0];
+    // most specific first: state rule, then Zone A/B, then kW-specific EV rule, then fuel-specific
+    .sort(
+      (a, b) =>
+        Number(b.stateCode !== null) - Number(a.stateCode !== null) ||
+        Number((b.zone ?? "ALL") !== "ALL") - Number((a.zone ?? "ALL") !== "ALL") ||
+        Number(hasKwBand(b)) - Number(hasKwBand(a)) ||
+        b.fuels.length - a.fuels.length
+    )[0];
 
   if (!od) return { ok: false, reason: "No insurance estimate rule for this vehicle and state", unavailableAddons: [] };
 
@@ -117,7 +129,7 @@ export function computeInsurance(args: {
 
   if (!od.includesTp) {
     const unit = vehicle.kw && fuel === "ELECTRIC" ? "KW" : "CC";
-    const size = unit === "KW" ? vehicle.kw ?? 0 : cc;
+    const size = unit === "KW" ? kw : cc;
     const tp = data.tpRates.find(
       (t) =>
         t.vehicleType === vehicle.type &&

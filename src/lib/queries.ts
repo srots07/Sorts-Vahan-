@@ -2,7 +2,7 @@ import { cache } from "react";
 import { getSelectedCitySlug } from "./city";
 import type { OnRoadBreakup } from "./onroad";
 import { getActiveAds, getCities, type CachedAd, type CatalogModel } from "./catalog";
-import { getPricingDataset, getRegistrationLocation, quoteWithDataset } from "@/modules/pricing/server/data";
+import { getPricingDataset, getRegistrationLocation, quoteWithDataset, resolveExShowroom } from "@/modules/pricing/server/data";
 import { STATES } from "@/modules/pricing/location-data";
 import type { AdPlacement, VehicleType } from "@prisma/client";
 import type { VehicleCardProps } from "@/components/VehicleCard";
@@ -24,20 +24,45 @@ export const getOnRoadRules = cache(async () => {
 });
 export type PricingCtx = Awaited<ReturnType<typeof getOnRoadRules>>;
 
-export type VariantForPricing = { id: string; exShowroomPrice: number; fuel: string };
-export type VehicleExtras = { modelId: string; cc?: number | null; seating?: number | null; bodyType?: string | null };
+export type VariantForPricing = {
+  id: string;
+  exShowroomPrice: number;
+  fuel: string;
+  specs?: Record<string, unknown> | null;
+};
+export type VehicleExtras = {
+  modelId: string;
+  cc?: number | null;
+  kw?: number | null;
+  seating?: number | null;
+  weightKg?: number | null;
+  lengthMm?: number | null;
+  bodyType?: string | null;
+  gstRatePct?: number | null;
+  cityId?: string | null;
+  citySlug?: string | null;
+};
 
 const stateName = (code: string) => STATES.find((s) => s.code === code)?.name ?? code;
 
 /** One variant through the rule engine → the breakup shape used across the UI (rupees). */
 export function quoteBreakup(ctx: PricingCtx, v: VariantForPricing, type: VehicleType, stateCode: string, extras: VehicleExtras): OnRoadBreakup {
+  const vSpecs = (v.specs ?? {}) as Record<string, unknown>;
+  const cc = (Number(vSpecs.engineCc) || null) ?? extras.cc ?? null;
+  const kw = (Number(vSpecs.motorKw) || null) ?? extras.kw ?? null;
+  const seating = (Number(vSpecs.seating) || null) ?? extras.seating ?? null;
+  const weightKg = (Number(vSpecs.kerbWeightKg) || null) ?? extras.weightKg ?? null;
+  const lengthMm = (Number(vSpecs.lengthMm) || null) ?? extras.lengthMm ?? null;
+  const gstRatePct = (Number(vSpecs.gstRatePct) || null) ?? extras.gstRatePct ?? null;
+
   const r = quoteWithDataset(ctx.ds, {
-    vehicle: { variantId: v.id, type, fuel: v.fuel, cc: extras.cc ?? null, seating: extras.seating ?? null, bodyType: extras.bodyType ?? null },
+    vehicle: { variantId: v.id, type, fuel: v.fuel, cc, kw, seating, weightKg, lengthMm, bodyType: extras.bodyType ?? null, gstRatePct },
     modelId: extras.modelId,
     exShowroomFallbackRupees: v.exShowroomPrice,
     stateCode,
     rtoCode: stateCode === ctx.loc.stateCode ? ctx.loc.rto?.code ?? null : null,
-    cityId: stateCode === ctx.loc.stateCode ? ctx.loc.city?.id ?? null : null,
+    cityId: extras.cityId ?? (stateCode === ctx.loc.stateCode ? ctx.loc.city?.id ?? null : null),
+    citySlug: extras.citySlug ?? (stateCode === ctx.loc.stateCode ? ctx.loc.city?.slug ?? null : null),
   })!;
   const sum = (...cs: string[]) => r.lines.filter((l) => cs.includes(l.component)).reduce((a, l) => a + l.amountPaise, 0) / 100;
   const exShowroom = sum("EX_SHOWROOM");
@@ -79,11 +104,26 @@ export function computeModelPriceRange(
   extras: VehicleExtras
 ): PriceRange | null {
   if (variants.length === 0) return null;
+  const now = new Date();
+  const priceOf = (v: VariantForPricing) =>
+    ctx.ds?.exShowroom
+      ? resolveExShowroom(ctx.ds, v.id, stateCode, now, v.exShowroomPrice, extras.cityId ?? null)?.pricePaise ?? v.exShowroomPrice * 100
+      : v.exShowroomPrice * 100;
   let minV = variants[0];
   let maxV = variants[0];
-  for (const v of variants) {
-    if (v.exShowroomPrice < minV.exShowroomPrice) minV = v;
-    if (v.exShowroomPrice > maxV.exShowroomPrice) maxV = v;
+  let minEx = priceOf(minV);
+  let maxEx = minEx;
+  for (let i = 1; i < variants.length; i++) {
+    const v = variants[i];
+    const ex = priceOf(v);
+    if (ex < minEx) {
+      minV = v;
+      minEx = ex;
+    }
+    if (ex > maxEx) {
+      maxV = v;
+      maxEx = ex;
+    }
   }
   const lo = quoteBreakup(ctx, minV, type, stateCode, extras);
   const hi = minV === maxV ? lo : quoteBreakup(ctx, maxV, type, stateCode, extras);
@@ -125,15 +165,21 @@ export async function getTargetedAd(
 /** Shared card mapping used by home, listings, and "similar models". */
 export function toVehicleCard(
   m: CatalogModel,
-  city: { name: string; stateCode: string | null },
+  city: { id?: string; slug?: string; name: string; stateCode: string | null },
   ctx: PricingCtx
 ): VehicleCardProps {
   const specs = m.baseSpecs as Record<string, number>;
   const prices = computeModelPriceRange(m.variants, m.type, city.stateCode ?? ctx.loc.stateCode, ctx, {
     modelId: m.id,
     cc: Number(specs.engineCc) || null,
+    kw: Number(specs.motorKw) || null,
     seating: Number(specs.seating) || null,
+    weightKg: Number(specs.kerbWeightKg) || null,
+    lengthMm: Number(specs.lengthMm) || null,
     bodyType: m.bodyType,
+    gstRatePct: Number(specs.gstRatePct) || null,
+    cityId: city.id ?? null,
+    citySlug: city.slug ?? null,
   });
   // NONE: published without variants or an expected price yet → the card says "Price coming soon".
   const basis: VehicleCardProps["priceBasis"] = prices ? (prices.complete ? "ON_ROAD" : "EX_SHOWROOM") : m.expectedPriceMin ? "EXPECTED" : "NONE";

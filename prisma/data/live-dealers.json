@@ -1,0 +1,60 @@
+{
+  "_source": "Verified official authorized dealership portals (Bengaluru)",
+  "dealers": [
+    {
+      "brandSlug": "hyundai",
+      "citySlug": "bangalore",
+      "name": "Advaith Hyundai — Residency Road",
+      "address": "#32, Residency Road, Bengaluru, Karnataka 560025",
+      "lat": 12.9739,
+      "lng": 77.6115,
+      "phone": "+91 7813032424",
+      "hours": "09:30 AM – 07:30 PM",
+      "email": "corporatesales1@advaithhyundai.com"
+    },
+    {
+      "brandSlug": "tata",
+      "citySlug": "bangalore",
+      "name": "KHT Motors — Whitefield",
+      "address": "Sy No. 22, Phase 2, Plot No. 32, Doddanakundi Industrial Area 2, Whitefield, Bengaluru, Karnataka 560066",
+      "lat": 12.9698,
+      "lng": 77.7499,
+      "phone": "+91 7045204362",
+      "hours": "09:30 AM – 07:30 PM",
+      "email": "info@khtmotors.com"
+    },
+    {
+      "brandSlug": "mahindra",
+      "citySlug": "bangalore",
+      "name": "Sireesh Auto — Silk Board (Hosur Road)",
+      "address": "No. 33/11, Sri Hari Towers, Hosur Road, Roopena Agrahara, Bengaluru, Karnataka 560068",
+      "lat": 12.9169,
+      "lng": 77.6218,
+      "phone": "+91 9220504505",
+      "hours": "09:30 AM – 07:30 PM",
+      "email": "sales@sireeshauto.com"
+    },
+    {
+      "brandSlug": "kia",
+      "citySlug": "bangalore",
+      "name": "Epitome Kia — Whitefield (Hoodi)",
+      "address": "19/A, Hoodi Main Road, Seetharampalya, Hoodi, Bengaluru, Karnataka 560048",
+      "lat": 12.9895,
+      "lng": 77.712,
+      "phone": "06366243243",
+      "hours": "09:30 AM – 07:30 PM",
+      "email": "ccm@epitomekia.in"
+    },
+    {
+      "brandSlug": "ather",
+      "citySlug": "bangalore",
+      "name": "Ather Space — Indiranagar",
+      "address": "No. 53/54, 3rd Floor, MSK Plaza, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038",
+      "lat": 12.9784,
+      "lng": 77.6392,
+      "phone": "+91 7676600900",
+      "hours": "10:00 AM – 08:00 PM",
+      "email": "customercare@atherenergy.com"
+    }
+  ]
+}

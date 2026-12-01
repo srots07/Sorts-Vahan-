@@ -36,11 +36,13 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
   const ruleIds: string[] = [];
   let usesSampleData = false;
 
+  const colourDeltaPaise = input.exShowroomDeltaPaise ?? 0;
+  const effectiveExShowroomPaise = Math.max(0, input.exShowroomPaise + colourDeltaPaise);
   const accessoriesPaise = input.accessories.reduce((s, a) => s + a.pricePaise, 0);
   const bases: Bases = {
-    exShowroomPaise: input.exShowroomPaise,
-    exShowroomExclGstPaise: vehicle.gstRatePct ? Math.round(input.exShowroomPaise / (1 + vehicle.gstRatePct / 100)) : null,
-    invoicePaise: input.exShowroomPaise + accessoriesPaise,
+    exShowroomPaise: effectiveExShowroomPaise,
+    exShowroomExclGstPaise: vehicle.gstRatePct ? Math.round(effectiveExShowroomPaise / (1 + vehicle.gstRatePct / 100)) : null,
+    invoicePaise: effectiveExShowroomPaise + accessoriesPaise,
     cc: vehicle.cc ?? null,
     kw: vehicle.kw ?? null,
     components: {},
@@ -48,8 +50,8 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
 
   lines.push({
     component: "EX_SHOWROOM",
-    label: "Ex-showroom price",
-    amountPaise: input.exShowroomPaise,
+    label: colourDeltaPaise && input.exShowroomDeltaLabel ? `Ex-showroom price (${input.exShowroomDeltaLabel})` : "Ex-showroom price",
+    amountPaise: effectiveExShowroomPaise,
     basePaise: null,
     rate: null,
     ruleId: null,
@@ -57,14 +59,25 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
     sourceUrl: input.exShowroomSource.url,
     effectiveFrom: input.exShowroomSource.effectiveFrom?.toISOString() ?? null,
     isSample: false,
+    ...(colourDeltaPaise !== 0
+      ? {
+          details: [
+            { label: "Base ex-showroom", amountPaise: input.exShowroomPaise },
+            { label: input.exShowroomDeltaLabel ? `Colour · ${input.exShowroomDeltaLabel}` : "Colour price difference", amountPaise: colourDeltaPaise },
+          ],
+        }
+      : {}),
   });
 
   const { chosen, conflicts } = selectRules(input.rules, {
     stateCode: location.stateCode,
+    rtoCode: location.rtoCode,
+    cityId: location.cityId,
     vehicle,
-    exShowroomRupees: input.exShowroomPaise / 100,
+    exShowroomRupees: effectiveExShowroomPaise / 100,
     usage: input.usage,
     buyerType: input.buyerType,
+    registrationType: input.registrationType,
     isFinanced: input.isFinanced,
     date,
   });
@@ -118,7 +131,8 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
       const ins = computeInsurance({
         vehicle,
         stateCode: location.stateCode,
-        exShowroomPaise: input.exShowroomPaise,
+        zone: location.insuranceZone,
+        exShowroomPaise: effectiveExShowroomPaise,
         choice: input.insurance,
         data: input.insuranceData,
         date,
@@ -175,7 +189,7 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
         ineligibleOffers.push({ id: o.id, title: o.title, reason });
         continue;
       }
-      const amount = o.amountPaise ?? (o.pct ? Math.round(input.exShowroomPaise * o.pct) : 0);
+      const amount = o.amountPaise ?? (o.pct ? Math.round(effectiveExShowroomPaise * o.pct) : 0);
       if (amount > 0) eligible.push({ o, amount });
     }
     const stackable = eligible.filter((x) => x.o.stackable);

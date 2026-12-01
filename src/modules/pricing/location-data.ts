@@ -97,3 +97,24 @@ export const DEMO_RTOS: Array<{ code: string; name: string; stateCode: string; d
   { code: "WB01", name: "Kolkata", stateCode: "WB", district: "KOLKATA" },
   { code: "AP04", name: "Kadapa", stateCode: "AP", district: "Y.S.R." },
 ];
+
+/**
+ * Indian Motor Tariff Zone A cities (8 metros) vs Zone B (rest of India).
+ * Used for own-damage (OD) insurance estimates when Zone A / Zone B rules exist.
+ */
+const ZONE_A_CITY_SLUGS = new Set(["mumbai", "delhi", "new-delhi", "bangalore", "bengaluru", "hyderabad", "chennai", "kolkata", "ahmedabad", "pune"]);
+const ZONE_A_RTO_PREFIXES = new Set([
+  "MH01", "MH02", "MH03", "MH12", "MH14", "MH47",
+  "KA01", "KA02", "KA03", "KA04", "KA05", "KA41", "KA50", "KA51", "KA53", "KA59",
+  "TG09", "TG10", "TG11", "TG12", "TG13", "TG14", "TG15",
+  "TN01", "TN02", "TN03", "TN04", "TN05", "TN06", "TN07", "TN09", "TN10", "TN14", "TN18", "TN22",
+  "WB01", "WB02", "WB04", "WB05", "WB06", "WB07", "WB08", "WB09", "WB10",
+  "GJ01", "GJ27",
+]);
+
+export function insuranceZoneFor(loc: { stateCode?: string | null; citySlug?: string | null; rtoCode?: string | null }): "A" | "B" {
+  const rto = loc.rtoCode?.toUpperCase() ?? "";
+  if (loc.stateCode === "DL" || rto.startsWith("DL") || ZONE_A_RTO_PREFIXES.has(rto)) return "A";
+  if (loc.citySlug && ZONE_A_CITY_SLUGS.has(loc.citySlug.toLowerCase())) return "A";
+  return "B";
+}

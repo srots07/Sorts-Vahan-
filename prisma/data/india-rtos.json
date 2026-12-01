@@ -1,0 +1,87 @@
+{
+  "_source": "Ministry of Road Transport and Highways (Parivahan Vahan 4.0) official RTO directory",
+  "rtos": [
+    { "code": "AP04", "name": "Kadapa (Y.S.R.)", "stateCode": "AP", "districtId": "cmx0b1mfv000agaqonz7gbixe" },
+    { "code": "AP07", "name": "Guntur", "stateCode": "AP", "districtId": "cmx0b1mfv000lgaqokc8vpp2k" },
+    { "code": "AP16", "name": "Vijayawada (NTR)", "stateCode": "AP", "districtId": "cmx0ctyu9001hga9sy5ui7pg6" },
+    { "code": "AP31", "name": "Visakhapatnam", "stateCode": "AP", "districtId": "cmx0b1mfv0005gaqoqv6irrcr" },
+
+    { "code": "AS01", "name": "Guwahati (Kamrup Metro)", "stateCode": "AS", "districtId": "cmx0b1mfw004qgaqop15w4f8w" },
+    { "code": "BR01", "name": "Patna", "stateCode": "BR", "districtId": "cmx0b1mfv003pgaqo5pem5d83" },
+    { "code": "CG04", "name": "Raipur", "stateCode": "CG", "districtId": "cmx0b1mfw004wgaqoudi5bfg8" },
+    { "code": "CH01", "name": "Chandigarh", "stateCode": "CH", "districtId": "cmx0b1mfx00djgaqol4trhc82" },
+
+    { "code": "DL01", "name": "Delhi (North - Mall Road)", "stateCode": "DL", "districtId": "cmx0b1mfx009pgaqoc1xw0dha" },
+    { "code": "DL02", "name": "New Delhi (Tilak Marg)", "stateCode": "DL", "districtId": "cmx0b1mfx009xgaqoihoaq207" },
+    { "code": "DL03", "name": "Delhi (South - Sheikh Sarai)", "stateCode": "DL", "districtId": "cmx0b1mfw0068gaqo85ic9rd1" },
+    { "code": "DL04", "name": "Delhi (West - Janakpuri)", "stateCode": "DL", "districtId": "cmx0b1mfw006dgaqoq33npql4" },
+    { "code": "DL07", "name": "Delhi (East - Mayur Vihar)", "stateCode": "DL", "districtId": "cmx0b1mfx00a8gaqo4zexk84c" },
+    { "code": "DL08", "name": "Delhi (North West - Wazirpur)", "stateCode": "DL", "districtId": "cmx0b1mfx009qgaqouypqbbca" },
+
+    { "code": "GA07", "name": "Panaji (North Goa)", "stateCode": "GA", "districtId": "cmx0b1mfy00epgaqontmzp815" },
+
+    { "code": "GJ01", "name": "Ahmedabad (Subhash Bridge)", "stateCode": "GJ", "districtId": "cmx0b1mfv001rgaqo4yshze4p" },
+    { "code": "GJ03", "name": "Rajkot", "stateCode": "GJ", "districtId": "cmx0b1mfw005jgaqonv0j6020" },
+    { "code": "GJ05", "name": "Surat", "stateCode": "GJ", "districtId": "cmx0b1mfw0079gaqozyutlpgr" },
+    { "code": "GJ06", "name": "Vadodara", "stateCode": "GJ", "districtId": "cmx0b1mfw004xgaqoy3byucm6" },
+
+    { "code": "HP03", "name": "Shimla", "stateCode": "HP", "districtId": "cmx0b1mfx0099gaqovvbmcxtg" },
+    { "code": "HR26", "name": "Gurugram", "stateCode": "HR", "districtId": "cmx0b1mfx009agaqomkqpaqga" },
+    { "code": "HR51", "name": "Faridabad", "stateCode": "HR", "districtId": "cmx0b1mfx00a9gaqousyws310" },
+    { "code": "JH01", "name": "Ranchi", "stateCode": "JH", "districtId": "cmx0b1mfw006ngaqo2kxv41x1" },
+    { "code": "JK02", "name": "Jammu", "stateCode": "JK", "districtId": "cmx0b1mfx009jgaqorwbyhlv5" },
+
+    { "code": "KA01", "name": "Bengaluru (Central - Koramangala)", "stateCode": "KA", "districtId": "cmx0b1mfw0083gaqouxcvoe0h" },
+    { "code": "KA02", "name": "Bengaluru (West - Rajajinagar)", "stateCode": "KA", "districtId": "cmx0b1mfw0083gaqouxcvoe0h" },
+    { "code": "KA03", "name": "Bengaluru (East - Indiranagar)", "stateCode": "KA", "districtId": "cmx0b1mfw0083gaqouxcvoe0h" },
+    { "code": "KA04", "name": "Bengaluru (North - Yeshwanthpur)", "stateCode": "KA", "districtId": "cmx0b1mfw0083gaqouxcvoe0h" },
+    { "code": "KA05", "name": "Bengaluru (South - Jayanagar)", "stateCode": "KA", "districtId": "cmx0b1mfw0083gaqouxcvoe0h" },
+    { "code": "KA09", "name": "Mysuru", "stateCode": "KA", "districtId": "cmx0b1mfw007wgaqor5d3o6i8" },
+
+    { "code": "KL01", "name": "Thiruvananthapuram", "stateCode": "KL", "districtId": "cmx0b1mfx00cngaqofkjuyioy" },
+    { "code": "KL07", "name": "Ernakulam (Kochi)", "stateCode": "KL", "districtId": "cmx0b1mfw005rgaqod6i9p6q1" },
+    { "code": "KL11", "name": "Kozhikode", "stateCode": "KL", "districtId": "cmx0b1mfx0095gaqonfbnkqsw" },
+
+    { "code": "MH01", "name": "Mumbai (Central - Tardeo)", "stateCode": "MH", "districtId": "cmx0b1mfy00gdgaqo8r0ykn6d" },
+    { "code": "MH02", "name": "Mumbai (West - Andheri)", "stateCode": "MH", "districtId": "cmx0b1mfz00k1gaqor0exas12" },
+    { "code": "MH03", "name": "Mumbai (East - Wadala)", "stateCode": "MH", "districtId": "cmx0b1mfz00k1gaqor0exas12" },
+    { "code": "MH04", "name": "Thane", "stateCode": "MH", "districtId": "cmx0b1mfy00fpgaqo5ivv5ta6" },
+    { "code": "MH12", "name": "Pune", "stateCode": "MH", "districtId": "cmx0b1mfy00flgaqoc300zu67" },
+    { "code": "MH14", "name": "Pimpri-Chinchwad", "stateCode": "MH", "districtId": "cmx0b1mfy00flgaqoc300zu67" },
+    { "code": "MH15", "name": "Nashik", "stateCode": "MH", "districtId": "cmx0b1mfx00b2gaqoflw0lzq4" },
+    { "code": "MH31", "name": "Nagpur", "stateCode": "MH", "districtId": "cmx0b1mfx00a5gaqoxsxa31ex" },
+    { "code": "MH47", "name": "Mumbai (North - Borivali)", "stateCode": "MH", "districtId": "cmx0b1mfz00k1gaqor0exas12" },
+
+    { "code": "MP04", "name": "Bhopal", "stateCode": "MP", "districtId": "cmx0b1mfy00efgaqo8ssnggeh" },
+    { "code": "MP09", "name": "Indore", "stateCode": "MP", "districtId": "cmx0b1mfy00gjgaqo2vxxa7ka" },
+    { "code": "OD02", "name": "Bhubaneswar (Khordha)", "stateCode": "OD", "districtId": "cmx0b1mfw004agaqo2qv1ets5" },
+    { "code": "PB02", "name": "Amritsar", "stateCode": "PB", "districtId": "cmx0b1mfx00algaqomlb6gqjd" },
+    { "code": "PB10", "name": "Ludhiana", "stateCode": "PB", "districtId": "cmx0b1mfv0011gaqo7mbyipj4" },
+
+    { "code": "RJ14", "name": "Jaipur (Central)", "stateCode": "RJ", "districtId": "cmx0b1mfx00c2gaqo51i4yomc" },
+    { "code": "RJ19", "name": "Jodhpur", "stateCode": "RJ", "districtId": "cmx0b1mfv0009gaqom25u8m0r" },
+    { "code": "RJ27", "name": "Udaipur", "stateCode": "RJ", "districtId": "cmx0b1mfw006egaqo3uam02zb" },
+
+    { "code": "TG07", "name": "Ranga Reddy (Kondapur)", "stateCode": "TG", "districtId": "cmx0b1mfv000kgaqozow22g2w" },
+    { "code": "TG08", "name": "Medchal-Malkajgiri", "stateCode": "TG", "districtId": "cmx0b1mfv000igaqopkxbsg0b" },
+    { "code": "TG09", "name": "Hyderabad (Central - Khairtabad)", "stateCode": "TG", "districtId": "cmx0b1mfv002kgaqol3tyxh81" },
+
+    { "code": "TN01", "name": "Chennai (Central - Ayanavaram)", "stateCode": "TN", "districtId": "cmx0b1mfz00j2gaqo61gd4tqd" },
+    { "code": "TN02", "name": "Chennai (North West - Anna Nagar)", "stateCode": "TN", "districtId": "cmx0b1mfz00j2gaqo61gd4tqd" },
+    { "code": "TN07", "name": "Chennai (South - Thiruvanmiyur)", "stateCode": "TN", "districtId": "cmx0b1mfz00j2gaqo61gd4tqd" },
+    { "code": "TN37", "name": "Coimbatore (South)", "stateCode": "TN", "districtId": "cmx0b1mfx00dcgaqomtd65k1k" },
+    { "code": "TN58", "name": "Madurai (South)", "stateCode": "TN", "districtId": "cmx0b1mfz00ikgaqo59xu3er8" },
+
+    { "code": "UK07", "name": "Dehradun", "stateCode": "UK", "districtId": "cmx0b1mg000k9gaqonnxzxj35" },
+
+    { "code": "UP16", "name": "Noida (Gautam Buddha Nagar)", "stateCode": "UP", "districtId": "cmx0b1mfz00i0gaqo9tg71egg" },
+    { "code": "UP32", "name": "Lucknow", "stateCode": "UP", "districtId": "cmx0b1mfv003lgaqoqihcwqu9" },
+    { "code": "UP65", "name": "Varanasi", "stateCode": "UP", "districtId": "cmx0b1mfw005zgaqogl6w0ua1" },
+    { "code": "UP78", "name": "Kanpur Nagar", "stateCode": "UP", "districtId": "cmx0b1mfv000dgaqoyuqx19wj" },
+    { "code": "UP80", "name": "Agra", "stateCode": "UP", "districtId": "cmx0b1mfv001kgaqohm59ymkb" },
+
+    { "code": "WB01", "name": "Kolkata (Beltala)", "stateCode": "WB", "districtId": "cmx0b1mg000k4gaqobjl0obqy" },
+    { "code": "WB02", "name": "Kolkata (Central)", "stateCode": "WB", "districtId": "cmx0b1mg000k4gaqobjl0obqy" },
+    { "code": "WB11", "name": "Howrah", "stateCode": "WB", "districtId": "cmx0b1mfz00jsgaqo3uadste3" }
+  ]
+}

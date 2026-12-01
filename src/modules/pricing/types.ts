@@ -51,13 +51,21 @@ export type RuleConditions = {
   kw_max?: number;
   seating_min?: number;
   seating_max?: number;
+  weight_min?: number; // kerb/unladen weight ≥ (kg)
+  weight_max?: number; // kerb/unladen weight ≤ (kg)
+  length_min_mm?: number;
+  length_max_mm?: number;
   age_max_years?: number;
   buyer_type?: Array<"INDIVIDUAL" | "COMPANY">;
+  registration_type?: Array<"STATE" | "BH">;
   is_financed?: boolean;
   body_types?: string[];
+  rto_codes?: string[];
+  city_ids?: string[];
 };
 
 export type Usage = "PRIVATE" | "COMMERCIAL";
+export type RegistrationType = "STATE" | "BH";
 export type VehicleType = "CAR" | "BIKE";
 
 export type PricingRuleRecord = {
@@ -89,6 +97,8 @@ export type VehicleFacts = {
   cc?: number | null;
   kw?: number | null;
   seating?: number | null;
+  weightKg?: number | null;
+  lengthMm?: number | null;
   bodyType?: string | null;
   ageYears?: number;
   /** GST rate on the vehicle, needed only by rules using base EX_SHOWROOM_EXCL_GST. */
@@ -114,8 +124,11 @@ export type InsuranceData = {
     id: string;
     vehicleType: VehicleType;
     stateCode: string | null;
+    zone?: string;
     ccFrom: number;
     ccTo: number | null;
+    kwFrom?: number;
+    kwTo?: number | null;
     fuels: string[];
     ratePct: number;
     depreciationPct: number;
@@ -165,10 +178,14 @@ export type OfferRecord = {
 export type CalculationInput = {
   vehicle: VehicleFacts;
   exShowroomPaise: number;
+  /** Optional colour/trim surcharge or rebate in paise, added to ex-showroom before road tax, IDV, and TCS. */
+  exShowroomDeltaPaise?: number;
+  exShowroomDeltaLabel?: string | null;
   exShowroomSource: { title: string; url: string | null; effectiveFrom: Date | null; stateSpecific: boolean };
-  location: { stateCode: string; rtoCode: string | null };
+  location: { stateCode: string; rtoCode: string | null; cityId?: string | null; insuranceZone?: "A" | "B" };
   usage: Usage;
   buyerType: "INDIVIDUAL" | "COMPANY";
+  registrationType?: RegistrationType;
   isFinanced: boolean;
   date: Date;
   insurance: InsuranceChoice;

@@ -768,6 +768,7 @@ model ExShowroomPrice {
   id            String    @id @default(cuid())
   variantId     String    @map("variant_id")
   stateCode     String?   @map("state_code") /// null = all-India price
+  cityId        String?   @map("city_id") /// null = state-wide or all-India price
   pricePaise    BigInt    @map("price_paise")
   effectiveFrom DateTime  @map("effective_from")
   effectiveTo   DateTime? @map("effective_to")
@@ -777,6 +778,7 @@ model ExShowroomPrice {
   createdAt     DateTime  @default(now()) @map("created_at")
 
   @@index([variantId, stateCode, effectiveFrom])
+  @@index([variantId, stateCode, cityId, effectiveFrom])
   @@map("ex_showroom_prices")
 }
 
@@ -831,6 +833,8 @@ model InsuranceOdEstimateRule {
   zone            String      @default("ALL")
   ccFrom          Int         @default(0) @map("cc_from")
   ccTo            Int?        @map("cc_to")
+  kwFrom          Float       @default(0) @map("kw_from")
+  kwTo            Float?      @map("kw_to")
   ageBand         String      @default("NEW") @map("age_band")
   fuels           String[]
   ratePct         Float       @map("rate_pct")

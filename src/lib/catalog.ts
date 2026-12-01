@@ -108,7 +108,12 @@ export const getBrandBySlug = unstable_cache(
 
 // ---------- Model catalogue (lean) ----------
 
-export type CatalogVariant = { id: string; exShowroomPrice: number; fuel: string };
+export type CatalogVariant = {
+  id: string;
+  exShowroomPrice: number;
+  fuel: string;
+  specs?: Record<string, string | number | boolean>;
+};
 
 export type CatalogModel = {
   id: string;
@@ -205,7 +210,12 @@ export const getCatalogModels = unstable_cache(
         updatedAtMs: m.updatedAt.getTime(),
         brand: m.brand,
         image: m.media[0]?.url ?? "",
-        variants: m.variants.map((v) => ({ id: v.id, exShowroomPrice: v.exShowroomPrice, fuel: v.fuel })),
+        variants: m.variants.map((v) => ({
+          id: v.id,
+          exShowroomPrice: v.exShowroomPrice,
+          fuel: v.fuel,
+          specs: ((v.specs ?? {}) as Record<string, string | number | boolean>) || {},
+        })),
         fuels: m.variants.length ? [...new Set(m.variants.map((v) => v.fuel))] : packListedFuels(m.dataSource),
         transmissions: [...new Set(m.variants.map((v) => v.transmission))],
         baseFuel: base?.fuel ?? null,

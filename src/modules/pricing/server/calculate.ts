@@ -8,6 +8,7 @@ import type { CalculationResult } from "../types";
 /** Request body for POST /api/v1/pricing/on-road/calculate. */
 export const CalculateSchema = z.object({
   vehicle_variant_id: z.string().min(1).max(64),
+  colour_id: z.string().max(64).optional(),
   registration_location: z.object({
     state_code: z.string().regex(/^[A-Z]{2}$/),
     city_id: z.string().max(64).optional(),
@@ -16,6 +17,7 @@ export const CalculateSchema = z.object({
   }),
   usage: z.enum(["PRIVATE", "COMMERCIAL"]).default("PRIVATE"),
   buyer_type: z.enum(["INDIVIDUAL", "COMPANY"]).default("INDIVIDUAL"),
+  registration_type: z.enum(["STATE", "BH"]).default("STATE"),
   insurance: z
     .object({
       type: z.enum(["COMPREHENSIVE", "THIRD_PARTY"]).default("COMPREHENSIVE"),
@@ -62,6 +64,8 @@ export type CalculateResponse = {
   vehicle: { variant_id: string; model_id: string; name: string; variant: string; type: "CAR" | "BIKE"; fuel: string; transmission: string; image: string | null };
   location: { state_code: string; state_name: string; rto_code: string | null; rto_name: string | null; pin: string | null };
   model_variants: Array<{ id: string; name: string; fuel: string; transmission: string }>;
+  model_colours: Array<{ id: string; name: string; hex: string; hex2: string | null; price_delta_paise: number }>;
+  selected_colour_id: string | null;
   available_accessories: Array<{ id: string; name: string; price_paise: number; selected: boolean }>;
   dealer_confirmed: { total_paise: number; calculated_at: string } | null;
   calculated_at: string;
@@ -90,6 +94,22 @@ export class CalculateError extends Error {
   constructor(message: string, public status: number) {
     super(message);
   }
+}
+
+/** True only when the user hasn't customized options away from the baseline dealer quotation. */
+export function isBaselineQuoteRequest(req: CalculateRequest, colourDeltaPaise: number): boolean {
+  return (
+    req.usage === "PRIVATE" &&
+    req.buyer_type === "INDIVIDUAL" &&
+    (req.registration_type ?? "STATE") === "STATE" &&
+    !req.is_financed &&
+    req.insurance.type === "COMPREHENSIVE" &&
+    req.insurance.addons.length === 0 &&
+    req.accessories.length === 0 &&
+    !req.offer_flags.exchange &&
+    !req.offer_flags.scrappage &&
+    colourDeltaPaise === 0
+  );
 }
 
 /** Insurance provider seam: plug a licensed broker/aggregator in here. */
@@ -132,7 +152,10 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
 
   const variant = await prisma.variant.findUnique({
     where: { id: req.vehicle_variant_id },
-    include: { model: { select: { id: true, name: true, type: true, bodyType: true, status: true, deletedAt: true, brand: { select: { name: true } }, media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 } } } },
+    include: {
+      transmissionRef: { select: { powertrain: { select: { engineCc: true, motorKw: true } } } },
+      model: { select: { id: true, name: true, type: true, bodyType: true, seating: true, status: true, deletedAt: true, brand: { select: { name: true } }, media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 } } },
+    },
   });
   // Unpublished (DRAFT) models are not priced for the public, even by direct API call.
   if (!variant || variant.model.deletedAt || (variant.model.status === "DRAFT" && !allowDraft)) throw new CalculateError("Variant not found", 404);
@@ -143,16 +166,21 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
   if (!state) throw new CalculateError("Unknown state code", 400);
   const rtoRow = loc.rto_code ? await prisma.rtoOffice.findUnique({ where: { code: loc.rto_code } }) : null;
   if (loc.rto_code && (!rtoRow || rtoRow.stateCode !== loc.state_code)) throw new CalculateError("RTO does not belong to the selected state", 400);
-  const [modelVariants, allAccessories] = await Promise.all([
+  const [modelVariants, modelColours, allAccessories, cityRow] = await Promise.all([
     prisma.variant.findMany({ where: { modelId: variant.model.id }, orderBy: { exShowroomPrice: "asc" }, select: { id: true, name: true, fuel: true, transmission: true } }),
+    prisma.colour.findMany({ where: { modelId: variant.model.id }, orderBy: { name: "asc" }, select: { id: true, name: true, hex: true, hex2: true, priceDelta: true } }),
     prisma.accessory.findMany({ where: { variantId: variant.id }, orderBy: { name: "asc" } }),
+    loc.city_id ? prisma.city.findUnique({ where: { id: loc.city_id }, select: { slug: true } }) : Promise.resolve(null),
   ]);
 
   const specs = (variant.specs ?? {}) as Record<string, unknown>;
+  const selectedColour = req.colour_id ? modelColours.find((c) => c.id === req.colour_id) ?? null : null;
+  const colourDeltaPaise = selectedColour ? selectedColour.priceDelta * 100 : 0;
   const accessories = allAccessories.filter((a) => req.accessories.includes(a.id)).map((a) => ({ id: a.id, name: a.name, pricePaise: Number(a.pricePaise) }));
 
   const now = new Date();
-  const ex = resolveExShowroom(ds, variant.id, loc.state_code, now, variant.exShowroomPrice);
+  const ex = resolveExShowroom(ds, variant.id, loc.state_code, now, variant.exShowroomPrice, loc.city_id ?? null);
+  const effectiveExShowroomPaise = ex ? Math.max(0, ex.pricePaise + colourDeltaPaise) : 0;
   const stored = await prisma.insuranceQuote.findFirst({
     where: { variantId: variant.id, stateCode: loc.state_code, validUntil: { gt: now }, ...(loc.rto_code ? { OR: [{ rtoCode: loc.rto_code }, { rtoCode: null }] } : {}) },
     orderBy: { createdAt: "desc" },
@@ -160,7 +188,7 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
   const providerQuote =
     stored === null && ex
       ? await insuranceProvider
-          .getQuote({ variantId: variant.id, stateCode: loc.state_code, rtoCode: loc.rto_code ?? null, exShowroomPaise: ex.pricePaise, choice: req.insurance })
+          .getQuote({ variantId: variant.id, stateCode: loc.state_code, rtoCode: loc.rto_code ?? null, exShowroomPaise: effectiveExShowroomPaise, choice: req.insurance })
           .catch(() => null)
       : null;
   const quote = stored
@@ -177,24 +205,32 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
       }
     : providerQuote;
 
+  const pt = variant.transmissionRef?.powertrain;
   const result = quoteWithDataset(ds, {
     vehicle: {
       variantId: variant.id,
       type: variant.model.type,
       fuel: variant.fuel,
       transmission: variant.transmission,
-      cc: Number(specs.engineCc) || null,
-      kw: Number(specs.motorKw) || null,
-      seating: Number(specs.seating) || null,
+      cc: (Number(specs.engineCc) || null) ?? pt?.engineCc ?? null,
+      kw: (Number(specs.motorKw) || null) ?? pt?.motorKw ?? null,
+      seating: (Number(specs.seating) || null) ?? variant.model.seating ?? null,
+      weightKg: Number(specs.kerbWeightKg) || null,
+      lengthMm: Number(specs.lengthMm) || null,
       bodyType: variant.model.bodyType,
+      gstRatePct: Number(specs.gstRatePct) || null,
     },
     modelId: variant.model.id,
     exShowroomFallbackRupees: variant.exShowroomPrice,
+    exShowroomDeltaPaise: colourDeltaPaise,
+    exShowroomDeltaLabel: selectedColour?.name ?? null,
     stateCode: loc.state_code,
     rtoCode: loc.rto_code ?? null,
     cityId: loc.city_id ?? null,
+    citySlug: cityRow?.slug ?? null,
     usage: req.usage,
     buyerType: req.buyer_type,
+    registrationType: req.registration_type,
     isFinanced: req.is_financed,
     insurance: req.insurance,
     accessories,
@@ -232,16 +268,22 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
   }
 
   const confirmedLines = confirmed ? (confirmed.lines as CalculateResponse["lines"]) : null;
+  const applyConfirmed = Boolean(confirmed && confirmed.totalPaise != null && confirmedLines && isBaselineQuoteRequest(req, colourDeltaPaise));
+  const activeLines = applyConfirmed ? confirmedLines! : toResponseLines(result);
+  const confirmedDiscountsPaise = applyConfirmed ? activeLines.filter((l) => l.amount_paise < 0).reduce((s, l) => s + -l.amount_paise, 0) : result.discountsPaise;
+  const confirmedSubtotalPaise = applyConfirmed ? activeLines.filter((l) => l.amount_paise >= 0).reduce((s, l) => s + l.amount_paise, 0) : result.subtotalPaise;
+  const confirmedTcsPaise = applyConfirmed ? activeLines.find((l) => l.component === "TCS")?.amount_paise ?? 0 : result.tcsPaise;
+
   const response: CalculateResponse = {
-    status: confirmed && confirmed.totalPaise != null ? "DEALER_CONFIRMED" : result.status,
-    missing: confirmed && confirmed.totalPaise != null ? [] : result.missing,
+    status: applyConfirmed ? "DEALER_CONFIRMED" : result.status,
+    missing: applyConfirmed ? [] : result.missing,
     errors: result.errors,
-    lines: confirmedLines ?? toResponseLines(result),
-    subtotal_paise: result.subtotalPaise,
-    discounts_paise: result.discountsPaise,
-    total_paise: confirmed?.totalPaise != null ? Number(confirmed.totalPaise) : result.totalPaise,
-    tcs_paise: result.tcsPaise,
-    uses_sample_data: result.usesSampleData,
+    lines: activeLines,
+    subtotal_paise: confirmedSubtotalPaise,
+    discounts_paise: confirmedDiscountsPaise,
+    total_paise: applyConfirmed ? Number(confirmed!.totalPaise) : result.totalPaise,
+    tcs_paise: confirmedTcsPaise,
+    uses_sample_data: applyConfirmed ? false : result.usesSampleData,
     insurance_label: result.insuranceLabel,
     unavailable_addons: result.unavailableAddons,
     ineligible_offers: result.ineligibleOffers,
@@ -257,6 +299,8 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
     },
     location: { state_code: loc.state_code, state_name: state.name, rto_code: loc.rto_code ?? null, rto_name: rtoRow?.name ?? null, pin: loc.pin ?? null },
     model_variants: modelVariants,
+    model_colours: modelColours.map((c) => ({ id: c.id, name: c.name, hex: c.hex, hex2: c.hex2, price_delta_paise: c.priceDelta * 100 })),
+    selected_colour_id: selectedColour?.id ?? null,
     available_accessories: allAccessories.map((a) => ({ id: a.id, name: a.name, price_paise: Number(a.pricePaise), selected: req.accessories.includes(a.id) })),
     dealer_confirmed: confirmed?.totalPaise != null ? { total_paise: Number(confirmed.totalPaise), calculated_at: confirmed.calculatedAt.toISOString() } : null,
     calculated_at: now.toISOString(),

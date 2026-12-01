@@ -37,10 +37,17 @@ export const ConditionsSchema = z
     kw_max: z.number().min(0),
     seating_min: z.number().int().min(1),
     seating_max: z.number().int().min(1),
+    weight_min: z.number().min(0),
+    weight_max: z.number().min(0),
+    length_min_mm: z.number().int().min(0),
+    length_max_mm: z.number().int().min(0),
     age_max_years: z.number().min(0),
     buyer_type: z.array(z.enum(["INDIVIDUAL", "COMPANY"])),
+    registration_type: z.array(z.enum(["STATE", "BH"])),
     is_financed: z.boolean(),
     body_types: z.array(z.string()),
+    rto_codes: z.array(z.string().regex(/^[A-Z]{2}\d{1,3}[A-Z]?$/)),
+    city_ids: z.array(z.string().min(1)),
   })
   .partial()
   .strict();

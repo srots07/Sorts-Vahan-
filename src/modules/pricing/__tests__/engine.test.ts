@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calculateOnRoad } from "../engine";
+import { insuranceZoneFor } from "../location-data";
 import { evaluateCalc, marginalSlab, wholeSlab, rupees, type Bases } from "../rules/calc";
 import { selectRules } from "../rules/select";
 import type { CalculationInput, PricingRuleRecord } from "../types";
@@ -249,5 +250,108 @@ describe("engine", () => {
     const r = calculateOnRoad(input({ insurance: { type: "COMPREHENSIVE", addons: ["ZERO_DEP"] } }));
     expect(r.unavailableAddons).toEqual(["Zero depreciation"]);
     expect(r.totalPaise).toBe(rupees(905_000));
+  });
+
+  it("colour priceDelta adjusts ex-showroom before road tax, insurance IDV, and TCS boundary", () => {
+    const r = calculateOnRoad(
+      input({
+        exShowroomPaise: rupees(995_000),
+        exShowroomDeltaPaise: rupees(15_000),
+        exShowroomDeltaLabel: "Dual-tone Red",
+      })
+    );
+    // Effective ex-showroom = 10,10,000 (> 10L → triggers 1% TCS = 10,100)
+    // Road tax 10% = 1,01,000; Reg = 1,000; Insurance 3% = 30,300
+    const exLine = r.lines.find((l) => l.component === "EX_SHOWROOM")!;
+    expect(exLine.amountPaise).toBe(rupees(1_010_000));
+    expect(exLine.label).toContain("Dual-tone Red");
+    expect(exLine.details).toHaveLength(2);
+    expect(r.tcsPaise).toBe(rupees(10_100));
+    expect(r.totalPaise).toBe(rupees(1_010_000 + 101_000 + 1_000 + 30_300 + 10_100));
+  });
+
+  it("RTO-specific rule beats state-wide rule at equal priority", () => {
+    const rules = [
+      ...baseRules(),
+      rule({ id: "rto-extra", component: "OTHER", stateCode: "XX", conditions: { rto_codes: ["XX01"] }, calc: { type: "fixed", amount: 5_000 } }),
+      rule({ id: "state-extra", component: "OTHER", stateCode: "XX", calc: { type: "fixed", amount: 1_000 } }),
+    ];
+    expect(calculateOnRoad(input({ rules, location: { stateCode: "XX", rtoCode: "XX01" } })).lines.find((l) => l.component === "OTHER")?.amountPaise).toBe(rupees(5_000));
+    expect(calculateOnRoad(input({ rules, location: { stateCode: "XX", rtoCode: "XX02" } })).lines.find((l) => l.component === "OTHER")?.amountPaise).toBe(rupees(1_000));
+  });
+
+  it("weight and length conditions filter accurately", () => {
+    const rules = [
+      ...baseRules().filter((r) => r.component !== "ROAD_TAX"),
+      rule({ id: "sub4m", component: "ROAD_TAX", conditions: { length_max_mm: 3999, weight_max: 1500 }, calc: { type: "percent", base: "EX_SHOWROOM", rate: 0.08 } }),
+      rule({ id: "big", component: "ROAD_TAX", conditions: { length_min_mm: 4000 }, calc: { type: "percent", base: "EX_SHOWROOM", rate: 0.14 } }),
+    ];
+    const small = calculateOnRoad(input({ rules, vehicle: { variantId: "v1", type: "CAR", fuel: "Petrol", cc: 1197, lengthMm: 3995, weightKg: 1100 } }));
+    const big = calculateOnRoad(input({ rules, vehicle: { variantId: "v1", type: "CAR", fuel: "Petrol", cc: 1498, lengthMm: 4300, weightKg: 1350 } }));
+    expect(small.lines.find((l) => l.component === "ROAD_TAX")?.ruleId).toBe("sub4m");
+    expect(big.lines.find((l) => l.component === "ROAD_TAX")?.ruleId).toBe("big");
+  });
+
+  it("BH-series ignores state lifetime road tax and uses BH rules on ex-showroom excl GST", () => {
+    const rules = [
+      ...baseRules(),
+      rule({
+        id: "bh-tax",
+        component: "ROAD_TAX",
+        stateCode: null,
+        conditions: { registration_type: ["BH"], price_max: 1_000_000 },
+        calc: { type: "percent", base: "EX_SHOWROOM_EXCL_GST", rate: 0.08 },
+      }),
+    ];
+    const bh = calculateOnRoad(
+      input({
+        rules,
+        registrationType: "BH",
+        exShowroomPaise: rupees(640_000),
+        vehicle: { variantId: "v1", type: "CAR", fuel: "Petrol", cc: 1197, gstRatePct: 28 },
+      })
+    );
+    // 6,40,000 / 1.28 = 5,00,000 excl GST -> 8% = 40,000
+    expect(bh.status).toBe("ESTIMATE");
+    expect(bh.lines.find((l) => l.component === "ROAD_TAX")?.amountPaise).toBe(rupees(40_000));
+
+    // Without a BH rule, BH mode reports INCOMPLETE instead of falling back to state lifetime tax
+    const noBhRule = calculateOnRoad(input({ registrationType: "BH" }));
+    expect(noBhRule.status).toBe("INCOMPLETE");
+    expect(noBhRule.missing).toContain("ROAD_TAX");
+  });
+
+  it("insurance Zone A vs Zone B selection prefers zone-matched OD rule", () => {
+    expect(insuranceZoneFor({ stateCode: "MH", citySlug: "mumbai", rtoCode: "MH01" })).toBe("A");
+    expect(insuranceZoneFor({ stateCode: "AP", citySlug: "kadapa", rtoCode: "AP04" })).toBe("B");
+    const insData = {
+      quote: null,
+      odRules: [
+        { id: "zone-b", vehicleType: "CAR" as const, stateCode: null, zone: "B", ccFrom: 0, ccTo: null, fuels: [], ratePct: 3.0, depreciationPct: 0, includesTp: true, gstPct: 0, effectiveFrom: D("2020-01-01"), effectiveTo: null, source: "Zone B", isSample: false },
+        { id: "zone-a", vehicleType: "CAR" as const, stateCode: null, zone: "A", ccFrom: 0, ccTo: null, fuels: [], ratePct: 3.5, depreciationPct: 0, includesTp: true, gstPct: 0, effectiveFrom: D("2020-01-01"), effectiveTo: null, source: "Zone A", isSample: false },
+      ],
+      tpRates: [],
+      addonRates: [],
+    };
+    const rA = calculateOnRoad(input({ insuranceData: insData, location: { stateCode: "XX", rtoCode: "MH01", insuranceZone: "A" } }));
+    const rB = calculateOnRoad(input({ insuranceData: insData, location: { stateCode: "XX", rtoCode: "AP04", insuranceZone: "B" } }));
+    expect(rA.lines.find((l) => l.component === "INSURANCE")?.amountPaise).toBe(rupees(28_000));
+    expect(rB.lines.find((l) => l.component === "INSURANCE")?.amountPaise).toBe(rupees(24_000));
+  });
+
+  it("EV insurance OD rules match kW bands when configured", () => {
+    const insData = {
+      quote: null,
+      odRules: [
+        { id: "ev-low", vehicleType: "BIKE" as const, stateCode: null, zone: "ALL", ccFrom: 0, ccTo: null, kwFrom: 0, kwTo: 5, fuels: ["Electric"], ratePct: 2.0, depreciationPct: 0, includesTp: true, gstPct: 0, effectiveFrom: D("2020-01-01"), effectiveTo: null, source: "EV <=5kW", isSample: false },
+        { id: "ev-high", vehicleType: "BIKE" as const, stateCode: null, zone: "ALL", ccFrom: 0, ccTo: null, kwFrom: 5.01, kwTo: null, fuels: ["Electric"], ratePct: 3.5, depreciationPct: 0, includesTp: true, gstPct: 0, effectiveFrom: D("2020-01-01"), effectiveTo: null, source: "EV >5kW", isSample: false },
+      ],
+      tpRates: [],
+      addonRates: [],
+    };
+    const low = calculateOnRoad(input({ insuranceData: insData, exShowroomPaise: rupees(100_000), vehicle: { variantId: "ev1", type: "BIKE", fuel: "Electric", cc: 0, kw: 4 } }));
+    const high = calculateOnRoad(input({ insuranceData: insData, exShowroomPaise: rupees(100_000), vehicle: { variantId: "ev2", type: "BIKE", fuel: "Electric", cc: 0, kw: 8 } }));
+    expect(low.lines.find((l) => l.component === "INSURANCE")?.amountPaise).toBe(rupees(2_000));
+    expect(high.lines.find((l) => l.component === "INSURANCE")?.amountPaise).toBe(rupees(3_500));
   });
 });

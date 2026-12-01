@@ -1,0 +1,970 @@
+{
+  "_source": "Verified OEM Indian market prices & specifications (FY2025-26 post-GST 2.0 schedule)",
+  "brandLogoFixes": {
+    "ampere": "/brand-logos/bikes/ampere.svg",
+    "aprilia": "/brand-logos/bikes/aprilia.svg",
+    "ather": "/brand-logos/bikes/ather.svg",
+    "bajaj": "/brand-logos/bikes/bajaj.svg",
+    "benelli": "/brand-logos/bikes/benelli.svg",
+    "brixton": "/brand-logos/bikes/brixton.svg",
+    "bsa": "/brand-logos/bikes/bsa.svg",
+    "cfmoto": "/brand-logos/bikes/cfmoto.svg",
+    "harley-davidson": "/brand-logos/bikes/harley-davidson.svg",
+    "hero": "/brand-logos/bikes/hero-motocorp.svg",
+    "indian-motorcycle": "/brand-logos/bikes/indian-motorcycle.svg",
+    "italjet": "/brand-logos/bikes/italjet.svg",
+    "kawasaki": "/brand-logos/bikes/kawasaki.svg",
+    "keeway": "/brand-logos/bikes/keeway.svg",
+    "kinetic-green": "/brand-logos/bikes/kinetic-green.svg",
+    "matter": "/brand-logos/bikes/matter.svg",
+    "moto-morini": "/brand-logos/bikes/moto-morini.svg",
+    "norton": "/brand-logos/bikes/norton.svg",
+    "oben": "/brand-logos/bikes/oben.svg",
+    "ola-electric": "/brand-logos/bikes/ola-electric.svg",
+    "qj-motor": "/brand-logos/bikes/qj-motor.svg",
+    "revolt": "/brand-logos/bikes/revolt.svg",
+    "river": "/brand-logos/bikes/river.svg",
+    "royal-enfield": "/brand-logos/bikes/royal-enfield.svg",
+    "simple-energy": "/brand-logos/bikes/simple-energy.svg",
+    "triumph": "/brand-logos/bikes/triumph.svg",
+    "tvs": "/brand-logos/bikes/tvs.svg",
+    "ultraviolette": "/brand-logos/bikes/ultraviolette.svg",
+    "vida-hero": "/brand-logos/bikes/vida-hero.svg",
+    "yezdi": "/brand-logos/bikes/yezdi.svg"
+  },
+  "models": [
+    {
+      "brandSlug": "maruti-suzuki",
+      "slug": "swift",
+      "name": "Swift",
+      "type": "CAR",
+      "bodyType": "Hatchback",
+      "segment": "Hatchback",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 98,
+      "modelYear": 2026,
+      "showroomChannel": "ARENA",
+      "wikimediaQuery": "Maruti Suzuki Swift car",
+      "summary": "Fourth-generation hatchback powered by Maruti's 1.2L Z-Series Z12E three-cylinder petrol engine with factory S-CNG and AMT options.",
+      "pros": ["High fuel efficiency up to 25.75 km/l (petrol) and 32.85 km/kg (CNG)", "6 airbags standard across all variants", "Qualifies for 18% small-car GST slab"],
+      "cons": ["Three-cylinder idle refinement lags four-cylinder rivals", "Rear seat knee room is tight for tall passengers"],
+      "dimensions": { "lengthMm": 3860, "widthMm": 1735, "heightMm": 1520, "wheelbaseMm": 2450, "groundClearanceMm": 163, "bootLitres": 265, "kerbWeightKg": 920 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L Z12E 3-Cyl", "engineCc": 1197, "cylinders": 3, "powerBhp": 80.5, "torqueNm": 111.7, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AGS (AMT)", "code": "AMT", "gears": 5 }] },
+        { "fuel": "CNG", "engineName": "1.2L Z12E S-CNG", "engineCc": 1197, "cylinders": 3, "powerBhp": 68.8, "torqueNm": 101.8, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AGS (AMT)", "code": "AMT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "LXi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 578900, "isBase": true, "mileageArai": 24.8, "kerbWeightKg": 920 },
+        { "name": "VXi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 658900, "mileageArai": 24.8, "kerbWeightKg": 925 },
+        { "name": "VXi AGS Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AGS (AMT)", "exShowroom": 703900, "mileageArai": 25.75, "kerbWeightKg": 930 },
+        { "name": "VXi (O) Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 684900, "mileageArai": 24.8, "kerbWeightKg": 925 },
+        { "name": "VXi (O) AGS Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AGS (AMT)", "exShowroom": 729900, "mileageArai": 25.75, "kerbWeightKg": 930 },
+        { "name": "VXi S-CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 744900, "mileageArai": 32.85, "kerbWeightKg": 985 },
+        { "name": "ZXi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 752900, "mileageArai": 24.8, "kerbWeightKg": 930 },
+        { "name": "ZXi AGS Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AGS (AMT)", "exShowroom": 797900, "mileageArai": 25.75, "kerbWeightKg": 935 },
+        { "name": "ZXi S-CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 838900, "mileageArai": 32.85, "kerbWeightKg": 990 },
+        { "name": "ZXi Plus Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 819900, "mileageArai": 24.8, "kerbWeightKg": 935 },
+        { "name": "ZXi Plus AGS Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AGS (AMT)", "exShowroom": 864900, "isTop": true, "mileageArai": 25.75, "kerbWeightKg": 940 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3860, "groundClearanceMm": 163 },
+      "colours": [
+        { "name": "Sizzling Red", "hex": "#B91C1C", "priceDelta": 0 },
+        { "name": "Luster Blue", "hex": "#1D4ED8", "priceDelta": 0 },
+        { "name": "Pearl Arctic White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Sizzling Red with Bluish Black Roof", "hex": "#B91C1C", "hex2": "#0F172A", "priceDelta": 15000 }
+      ]
+    },
+    {
+      "brandSlug": "maruti-suzuki",
+      "slug": "dzire",
+      "name": "Dzire",
+      "type": "CAR",
+      "bodyType": "Sedan",
+      "segment": "Compact Sedan",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 94,
+      "modelYear": 2026,
+      "showroomChannel": "ARENA",
+      "wikimediaQuery": "Maruti Suzuki Dzire sedan",
+      "summary": "Best-selling sub-4m compact sedan with 6 airbags, electric sunroof on top trims, and Maruti's 1.2L Z-Series Petrol & S-CNG engines.",
+      "pros": ["Strong mileage across MT, AMT and CNG variants", "6 airbags and ESP standard", "Sub-4m footprint attracts lower 18% GST"],
+      "cons": ["Modest highway overtaking punch compared to turbo-petrol rivals", "Light rear boot height with CNG cylinder"],
+      "dimensions": { "lengthMm": 3995, "widthMm": 1735, "heightMm": 1525, "wheelbaseMm": 2450, "groundClearanceMm": 163, "bootLitres": 382, "kerbWeightKg": 920 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L Z12E 3-Cyl", "engineCc": 1197, "cylinders": 3, "powerBhp": 80.5, "torqueNm": 111.7, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AMT", "code": "AMT", "gears": 5 }] },
+        { "fuel": "CNG", "engineName": "1.2L Z12E S-CNG", "engineCc": 1197, "cylinders": 3, "powerBhp": 68.8, "torqueNm": 101.8, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AMT", "code": "AMT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "LXi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 634000, "isBase": true, "mileageArai": 25.15, "kerbWeightKg": 920 },
+        { "name": "VXi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 730000, "mileageArai": 25.15, "kerbWeightKg": 935 },
+        { "name": "VXi Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 775000, "mileageArai": 26.13, "kerbWeightKg": 940 },
+        { "name": "VXi CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 821000, "mileageArai": 36.47, "kerbWeightKg": 1025 },
+        { "name": "ZXi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 831000, "mileageArai": 25.15, "kerbWeightKg": 945 },
+        { "name": "ZXi Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 876000, "mileageArai": 26.13, "kerbWeightKg": 950 },
+        { "name": "ZXi CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 922000, "mileageArai": 36.47, "kerbWeightKg": 1035 },
+        { "name": "ZXi Plus Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 914000, "mileageArai": 25.15, "kerbWeightKg": 955 },
+        { "name": "ZXi Plus Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 964000, "isTop": true, "mileageArai": 26.13, "kerbWeightKg": 960 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3995, "groundClearanceMm": 163 },
+      "colours": [
+        { "name": "Gallant Red", "hex": "#991B1B", "priceDelta": 0 },
+        { "name": "Nutmeg Brown", "hex": "#78350F", "priceDelta": 0 },
+        { "name": "Pearl Arctic White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Alluring Blue", "hex": "#1E40AF", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "maruti-suzuki",
+      "slug": "baleno",
+      "name": "Baleno",
+      "type": "CAR",
+      "bodyType": "Hatchback",
+      "segment": "Premium Hatchback",
+      "seating": 5,
+      "heroFeatured": false,
+      "popularity": 92,
+      "modelYear": 2026,
+      "showroomChannel": "NEXA",
+      "wikimediaQuery": "Suzuki Baleno India",
+      "summary": "NEXA premium hatchback combining roomy rear cabin space, 360-degree camera, Head-Up Display, and efficient Petrol/CNG powertrains.",
+      "pros": ["Generous rear seat space and 318L boot", "Features HUD and 360-degree camera on top trims", "Refined low-speed city manners"],
+      "cons": ["AMT gearbox is slower than CVT/DCT alternatives", "Light steering feel at triple-digit highway speeds"],
+      "dimensions": { "lengthMm": 3990, "widthMm": 1745, "heightMm": 1500, "wheelbaseMm": 2520, "groundClearanceMm": 170, "bootLitres": 318, "kerbWeightKg": 920 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L DualJet / Z-Series", "engineCc": 1197, "cylinders": 4, "powerBhp": 81.5, "torqueNm": 112.4, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AMT", "code": "AMT", "gears": 5 }] },
+        { "fuel": "CNG", "engineName": "1.2L S-CNG", "engineCc": 1197, "cylinders": 4, "powerBhp": 76.4, "torqueNm": 98.5, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "Sigma Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 599000, "isBase": true, "mileageArai": 23.8, "kerbWeightKg": 920 },
+        { "name": "Delta Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 700000, "mileageArai": 23.8, "kerbWeightKg": 925 },
+        { "name": "Delta Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 750000, "mileageArai": 24.77, "kerbWeightKg": 930 },
+        { "name": "Delta CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 792000, "mileageArai": 34.47, "kerbWeightKg": 955 },
+        { "name": "Zeta Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 800000, "mileageArai": 23.8, "kerbWeightKg": 935 },
+        { "name": "Zeta Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 850000, "mileageArai": 24.77, "kerbWeightKg": 940 },
+        { "name": "Zeta CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 892000, "mileageArai": 34.47, "kerbWeightKg": 955 },
+        { "name": "Alpha Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 910000, "mileageArai": 23.8, "kerbWeightKg": 945 },
+        { "name": "Alpha (O) Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 999000, "isTop": true, "mileageArai": 24.77, "kerbWeightKg": 950 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3990, "groundClearanceMm": 170 },
+      "colours": [
+        { "name": "Nexa Blue", "hex": "#1E3A8A", "priceDelta": 0 },
+        { "name": "Grandeur Grey", "hex": "#475569", "priceDelta": 0 },
+        { "name": "Arctic White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Opulent Red", "hex": "#DC2626", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "maruti-suzuki",
+      "slug": "fronx",
+      "name": "Fronx",
+      "type": "CAR",
+      "bodyType": "Compact SUV",
+      "segment": "Compact SUV",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 91,
+      "modelYear": 2026,
+      "showroomChannel": "NEXA",
+      "wikimediaQuery": "Maruti Suzuki Fronx",
+      "summary": "Coupe-styled sub-4m NEXA crossover offering both the economical 1.2L Petrol/CNG and punchy 1.0L Boosterjet Turbo with 6-speed torque converter AT.",
+      "pros": ["1.0L Turbo + 6-speed torque converter is crisp and reliable", "190mm ground clearance and high seating", "Sub-4m length & <=1.2L engine qualify for 18% GST"],
+      "cons": ["Limited rear headroom due to sloping roofline", "Missing sunroof on any variant"],
+      "dimensions": { "lengthMm": 3995, "widthMm": 1765, "heightMm": 1550, "wheelbaseMm": 2520, "groundClearanceMm": 190, "bootLitres": 308, "kerbWeightKg": 960 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L K-Series DualJet", "engineCc": 1197, "cylinders": 4, "powerBhp": 88.5, "torqueNm": 113, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AGS (AMT)", "code": "AMT", "gears": 5 }] },
+        { "fuel": "CNG", "engineName": "1.2L S-CNG", "engineCc": 1197, "cylinders": 4, "powerBhp": 76.4, "torqueNm": 98.5, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }] },
+        { "fuel": "Petrol", "engineName": "1.0L Turbo Boosterjet", "engineCc": 998, "cylinders": 3, "powerBhp": 98.7, "torqueNm": 147.6, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] }
+      ],
+      "variants": [
+        { "name": "Sigma 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1197, "powerBhp": 88.5, "torqueNm": 113, "exShowroom": 685000, "isBase": true, "mileageArai": 21.79, "kerbWeightKg": 960 },
+        { "name": "Delta 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1197, "powerBhp": 88.5, "torqueNm": 113, "exShowroom": 765000, "mileageArai": 21.79, "kerbWeightKg": 965 },
+        { "name": "Sigma 1.2L CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1197, "powerBhp": 76.4, "torqueNm": 98.5, "exShowroom": 779000, "mileageArai": 28.51, "kerbWeightKg": 1030 },
+        { "name": "Delta Plus 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1197, "powerBhp": 88.5, "torqueNm": 113, "exShowroom": 804000, "mileageArai": 21.79, "kerbWeightKg": 970 },
+        { "name": "Delta 1.2L AGS Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AGS (AMT)", "engineCc": 1197, "powerBhp": 88.5, "torqueNm": 113, "exShowroom": 815000, "mileageArai": 22.89, "kerbWeightKg": 975 },
+        { "name": "Delta Plus 1.0L Turbo MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 998, "powerBhp": 98.7, "torqueNm": 147.6, "exShowroom": 892000, "mileageArai": 21.5, "kerbWeightKg": 1015 },
+        { "name": "Zeta 1.0L Turbo MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 998, "powerBhp": 98.7, "torqueNm": 147.6, "exShowroom": 971000, "mileageArai": 21.5, "kerbWeightKg": 1025 },
+        { "name": "Alpha 1.0L Turbo MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 998, "powerBhp": 98.7, "torqueNm": 147.6, "exShowroom": 1056000, "mileageArai": 21.5, "kerbWeightKg": 1035 },
+        { "name": "Zeta 1.0L Turbo 6AT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 998, "powerBhp": 98.7, "torqueNm": 147.6, "exShowroom": 1099000, "mileageArai": 20.01, "kerbWeightKg": 1055 },
+        { "name": "Alpha 1.0L Turbo 6AT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 998, "powerBhp": 98.7, "torqueNm": 147.6, "exShowroom": 1182000, "isTop": true, "mileageArai": 20.01, "kerbWeightKg": 1060 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3995, "groundClearanceMm": 190 },
+      "colours": [
+        { "name": "Nexa Blue", "hex": "#1E3A8A", "priceDelta": 0 },
+        { "name": "Earthen Brown", "hex": "#713F12", "priceDelta": 0 },
+        { "name": "Opulent Red with Bluish Black Roof", "hex": "#DC2626", "hex2": "#0F172A", "priceDelta": 16000 }
+      ]
+    },
+    {
+      "brandSlug": "maruti-suzuki",
+      "slug": "brezza",
+      "name": "Brezza",
+      "type": "CAR",
+      "bodyType": "Compact SUV",
+      "segment": "Compact SUV",
+      "seating": 5,
+      "heroFeatured": false,
+      "popularity": 89,
+      "modelYear": 2026,
+      "showroomChannel": "ARENA",
+      "wikimediaQuery": "Maruti Suzuki Brezza",
+      "summary": "Practical sub-4m family SUV featuring a smooth 1.5L K15C petrol engine, optional 6-speed torque converter AT, and 198mm ground clearance.",
+      "pros": ["Proven 1.5L four-cylinder reliability and wide service network", "Spacious cabin with upright SUV ergonomics", "Smooth 6-speed torque converter automatic"],
+      "cons": ["1.5L petrol triggers 40% GST slab vs 1.2L sub-4m rivals", "Interior plastics feel functional rather than plush"],
+      "dimensions": { "lengthMm": 3995, "widthMm": 1790, "heightMm": 1685, "wheelbaseMm": 2500, "groundClearanceMm": 198, "bootLitres": 328, "kerbWeightKg": 1150 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5L K15C Smart Hybrid", "engineCc": 1462, "cylinders": 4, "powerBhp": 101.6, "torqueNm": 136.8, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] },
+        { "fuel": "CNG", "engineName": "1.5L S-CNG", "engineCc": 1462, "cylinders": 4, "powerBhp": 86.6, "torqueNm": 121.5, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "LXi 1.5L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 830000, "isBase": true, "mileageArai": 19.96, "kerbWeightKg": 1150 },
+        { "name": "VXi 1.5L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 931000, "mileageArai": 19.96, "kerbWeightKg": 1165 },
+        { "name": "VXi S-CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 999000, "mileageArai": 26.9, "kerbWeightKg": 1225 },
+        { "name": "ZXi 1.5L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 1105000, "mileageArai": 19.96, "kerbWeightKg": 1185 },
+        { "name": "ZXi 1.5L Petrol AT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "exShowroom": 1245000, "mileageArai": 21.09, "kerbWeightKg": 1210 },
+        { "name": "ZXi Plus 1.5L Petrol AT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "exShowroom": 1376000, "isTop": true, "mileageArai": 21.09, "kerbWeightKg": 1220 }
+      ],
+      "specsCommon": { "gstRatePct": 40, "seating": 5, "lengthMm": 3995, "groundClearanceMm": 198 },
+      "colours": [
+        { "name": "Sizzling Red", "hex": "#B91C1C", "priceDelta": 0 },
+        { "name": "Brave Khaki", "hex": "#4D5D53", "priceDelta": 0 },
+        { "name": "Pearl Arctic White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Brave Khaki with Arctic White Roof", "hex": "#4D5D53", "hex2": "#F8FAFC", "priceDelta": 16000 }
+      ]
+    },
+    {
+      "brandSlug": "maruti-suzuki",
+      "slug": "grand-vitara",
+      "name": "Grand Vitara",
+      "type": "CAR",
+      "bodyType": "SUV",
+      "segment": "Midsize SUV",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 88,
+      "modelYear": 2026,
+      "showroomChannel": "NEXA",
+      "wikimediaQuery": "Maruti Suzuki Grand Vitara",
+      "summary": "Mid-size NEXA SUV featuring Toyota-co-developed Strong Hybrid e-CVT efficiency up to 27.97 km/l, panoramic sunroof, and ALLGRIP AWD option.",
+      "pros": ["Unmatched 27.97 km/l Strong Hybrid efficiency", "Composed ride quality on bad roads", "Available ALLGRIP AWD hardware"],
+      "cons": ["Strong Hybrid reduces boot space due to battery pack", "Outright acceleration trails turbo-petrol rivals"],
+      "dimensions": { "lengthMm": 4345, "widthMm": 1795, "heightMm": 1645, "wheelbaseMm": 2600, "groundClearanceMm": 210, "bootLitres": 373, "kerbWeightKg": 1140 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5L K15C Smart Hybrid", "engineCc": 1462, "cylinders": 4, "powerBhp": 101.6, "torqueNm": 136.8, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] },
+        { "fuel": "Hybrid", "engineName": "1.5L Intelligent Electric Strong Hybrid", "engineCc": 1490, "cylinders": 3, "powerBhp": 114.4, "torqueNm": 141, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "e-CVT Automatic", "code": "eCVT", "gears": 1 }] },
+        { "fuel": "CNG", "engineName": "1.5L S-CNG", "engineCc": 1462, "cylinders": 4, "powerBhp": 86.6, "torqueNm": 121.5, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "Sigma Mild Hybrid MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1462, "powerBhp": 101.6, "torqueNm": 136.8, "exShowroom": 1077000, "isBase": true, "mileageArai": 21.11, "kerbWeightKg": 1140 },
+        { "name": "Delta Mild Hybrid MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1462, "powerBhp": 101.6, "torqueNm": 136.8, "exShowroom": 1210000, "mileageArai": 21.11, "kerbWeightKg": 1155 },
+        { "name": "Delta CNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1462, "powerBhp": 86.6, "torqueNm": 121.5, "exShowroom": 1300000, "mileageArai": 26.6, "kerbWeightKg": 1245 },
+        { "name": "Delta Mild Hybrid 6AT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 1462, "powerBhp": 101.6, "torqueNm": 136.8, "exShowroom": 1349000, "mileageArai": 20.58, "kerbWeightKg": 1190 },
+        { "name": "Zeta Mild Hybrid MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1462, "powerBhp": 101.6, "torqueNm": 136.8, "exShowroom": 1385000, "mileageArai": 21.11, "kerbWeightKg": 1165 },
+        { "name": "Alpha Plus Strong Hybrid e-CVT", "fuel": "Hybrid", "transmission": "Automatic", "txLabel": "e-CVT Automatic", "engineCc": 1490, "powerBhp": 114.4, "torqueNm": 141, "exShowroom": 1966000, "isTop": true, "mileageArai": 27.97, "kerbWeightKg": 1295 }
+      ],
+      "specsCommon": { "gstRatePct": 40, "seating": 5, "lengthMm": 4345, "groundClearanceMm": 210 },
+      "colours": [
+        { "name": "Nexa Blue", "hex": "#1E3A8A", "priceDelta": 0 },
+        { "name": "Celestial Blue", "hex": "#2563EB", "priceDelta": 0 },
+        { "name": "Opulent Red with Midnight Black Roof", "hex": "#DC2626", "hex2": "#0F172A", "priceDelta": 16000 }
+      ]
+    },
+    {
+      "brandSlug": "tata",
+      "slug": "punch",
+      "name": "Punch",
+      "type": "CAR",
+      "bodyType": "SUV",
+      "segment": "Micro SUV",
+      "seating": 5,
+      "heroFeatured": false,
+      "popularity": 96,
+      "modelYear": 2026,
+      "wikimediaQuery": "Tata Punch SUV",
+      "summary": "5-star safety-rated micro SUV with upright stance, 193mm ground clearance, and dual-cylinder iCNG boot practicality.",
+      "pros": ["5-star Bharat NCAP rating with 6 airbags", "Clever twin-cylinder iCNG packaging retains usable boot", "Absorptive suspension built for Indian potholes"],
+      "cons": ["1.2L naturally aspirated engine feels sluggish when loaded", "AMT shifts pause slightly under hard throttle"],
+      "dimensions": { "lengthMm": 3876, "widthMm": 1742, "heightMm": 1615, "wheelbaseMm": 2445, "groundClearanceMm": 193, "bootLitres": 366, "kerbWeightKg": 1030 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L Revotron 3-Cyl", "engineCc": 1199, "cylinders": 3, "powerBhp": 86.6, "torqueNm": 115, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AMT", "code": "AMT", "gears": 5 }] },
+        { "fuel": "CNG", "engineName": "1.2L iCNG Twin-Cylinder", "engineCc": 1199, "cylinders": 3, "powerBhp": 72.5, "torqueNm": 103, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "5-Speed AMT", "code": "AMT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "Smart Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 574000, "isBase": true, "mileageArai": 20.09, "kerbWeightKg": 1030 },
+        { "name": "Pure Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 664000, "mileageArai": 20.09, "kerbWeightKg": 1040 },
+        { "name": "Adventure Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 776000, "mileageArai": 20.09, "kerbWeightKg": 1055 },
+        { "name": "Adventure Petrol AMT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 836000, "mileageArai": 18.8, "kerbWeightKg": 1070 },
+        { "name": "Adventure iCNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 869000, "mileageArai": 26.99, "kerbWeightKg": 1135 },
+        { "name": "Accomplished Plus S iCNG AMT", "fuel": "CNG", "transmission": "Automatic", "txLabel": "5-Speed AMT", "exShowroom": 1076000, "isTop": true, "mileageArai": 26.99, "kerbWeightKg": 1143 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3876, "groundClearanceMm": 193 },
+      "colours": [
+        { "name": "Tornado Blue", "hex": "#1D4ED8", "priceDelta": 0 },
+        { "name": "Orcus White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Daytona Grey", "hex": "#475569", "priceDelta": 0 },
+        { "name": "Calypso Red with Black Roof", "hex": "#DC2626", "hex2": "#0F172A", "priceDelta": 15000 }
+      ]
+    },
+    {
+      "brandSlug": "tata",
+      "slug": "nexon",
+      "name": "Nexon",
+      "type": "CAR",
+      "bodyType": "Compact SUV",
+      "segment": "Compact SUV",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 97,
+      "modelYear": 2026,
+      "wikimediaQuery": "Tata Nexon 2023",
+      "summary": "India's flagship 5-star sub-4m SUV offering 1.2L Turbo Petrol, 1.5L Diesel, and iCNG powertrains along with a 7-speed DCA and 208mm clearance.",
+      "pros": ["5-star GNCAP & Bharat NCAP safety rating", "Multiple powertrain and gearbox options (MT/AMT/7-DCA)", "Commanding 208mm ground clearance and mature ride"],
+      "cons": ["Fit-and-finish inconsistencies vs Korean rivals", "Rear middle seat slightly tight for three adults"],
+      "dimensions": { "lengthMm": 3995, "widthMm": 1804, "heightMm": 1620, "wheelbaseMm": 2498, "groundClearanceMm": 208, "bootLitres": 382, "kerbWeightKg": 1245 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L Turbo Revotron", "engineCc": 1199, "cylinders": 3, "powerBhp": 118.2, "torqueNm": 170, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }, { "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed AMT", "code": "AMT", "gears": 6 }, { "label": "7-Speed DCA", "code": "DCA", "gears": 7 }] },
+        { "fuel": "Diesel", "engineName": "1.5L Revotorq CRDi", "engineCc": 1497, "cylinders": 4, "powerBhp": 113.4, "torqueNm": 260, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed AMT", "code": "AMT", "gears": 6 }] },
+        { "fuel": "CNG", "engineName": "1.2L Turbo iCNG", "engineCc": 1199, "cylinders": 3, "powerBhp": 99, "torqueNm": 170, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }] }
+      ],
+      "variants": [
+        { "name": "Smart 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "engineCc": 1199, "powerBhp": 118.2, "torqueNm": 170, "exShowroom": 740000, "isBase": true, "mileageArai": 17.44, "kerbWeightKg": 1245 },
+        { "name": "Smart Plus 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1199, "powerBhp": 118.2, "torqueNm": 170, "exShowroom": 889000, "mileageArai": 17.44, "kerbWeightKg": 1255 },
+        { "name": "Smart Plus 1.5L Diesel MT", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 260, "exShowroom": 927000, "mileageArai": 23.23, "kerbWeightKg": 1315 },
+        { "name": "Pure Plus 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1199, "powerBhp": 118.2, "torqueNm": 170, "exShowroom": 970000, "mileageArai": 17.44, "kerbWeightKg": 1265 },
+        { "name": "Pure Plus 1.5L Diesel MT", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 260, "exShowroom": 1000000, "mileageArai": 23.23, "kerbWeightKg": 1320 },
+        { "name": "Pure Plus iCNG MT", "fuel": "CNG", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1199, "powerBhp": 99, "torqueNm": 170, "exShowroom": 1124000, "mileageArai": 24.0, "kerbWeightKg": 1335 },
+        { "name": "Creative Plus S 1.2L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1199, "powerBhp": 118.2, "torqueNm": 170, "exShowroom": 1218000, "mileageArai": 17.44, "kerbWeightKg": 1280 },
+        { "name": "Fearless Plus PS 1.2L Petrol 7-DCA", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "7-Speed DCA", "engineCc": 1199, "powerBhp": 118.2, "torqueNm": 170, "exShowroom": 1407000, "mileageArai": 17.01, "kerbWeightKg": 1310 },
+        { "name": "Fearless Plus PS 1.5L Diesel AMT", "fuel": "Diesel", "transmission": "Automatic", "txLabel": "6-Speed AMT", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 260, "exShowroom": 1452000, "isTop": true, "mileageArai": 24.08, "kerbWeightKg": 1350 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3995, "groundClearanceMm": 208 },
+      "colours": [
+        { "name": "Creative Ocean", "hex": "#0284C7", "priceDelta": 0 },
+        { "name": "Pristine White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Daytona Grey", "hex": "#475569", "priceDelta": 0 },
+        { "name": "Fearless Purple Dual Tone", "hex": "#6D28D9", "hex2": "#0F172A", "priceDelta": 15000 }
+      ]
+    },
+    {
+      "brandSlug": "tata",
+      "slug": "nexon-ev",
+      "name": "Nexon EV",
+      "type": "CAR",
+      "bodyType": "Compact SUV",
+      "segment": "Electric SUV",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 93,
+      "modelYear": 2026,
+      "wikimediaQuery": "Tata Nexon EV",
+      "summary": "All-electric sub-4m SUV offering Medium Range (30.2 kWh) and Long Range (45 kWh) LFP batteries, V2L charging, and 5% EV GST benefits.",
+      "pros": ["Real-world usable range on 45 kWh pack up to 350+ km", "Concessional 5% GST and EV state tax waivers", "12.3-inch Harman touchscreen and V2L tech"],
+      "cons": ["Higher upfront price than petrol Nexon trims", "Boot floor sits slightly higher"],
+      "dimensions": { "lengthMm": 3995, "widthMm": 1804, "heightMm": 1616, "wheelbaseMm": 2498, "groundClearanceMm": 190, "bootLitres": 350, "kerbWeightKg": 1400 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "Permanent Magnet Synchronous Motor (MR/45)", "motorKw": 106, "batteryKwh": 45, "rangeKmClaimed": 489, "powerBhp": 142, "torqueNm": 215, "emissionNorm": "Zero Emission", "chargeAcHours": 6.5, "chargeDcMins": 40, "transmissions": [{ "label": "Single-Speed Automatic", "code": "AT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "Creative Plus MR (30.2 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 94, "batteryKwh": 30.2, "rangeKm": 275, "powerBhp": 127, "torqueNm": 215, "exShowroom": 1249000, "isBase": true, "kerbWeightKg": 1360 },
+        { "name": "Fearless MR (30.2 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 94, "batteryKwh": 30.2, "rangeKm": 275, "powerBhp": 127, "torqueNm": 215, "exShowroom": 1329000, "kerbWeightKg": 1370 },
+        { "name": "Creative 45 LR (45 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 106, "batteryKwh": 45, "rangeKm": 489, "powerBhp": 142, "torqueNm": 215, "exShowroom": 1434000, "kerbWeightKg": 1400 },
+        { "name": "Fearless 45 LR (45 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 106, "batteryKwh": 45, "rangeKm": 489, "powerBhp": 142, "torqueNm": 215, "exShowroom": 1534000, "kerbWeightKg": 1410 },
+        { "name": "Empowered Plus A 45 LR", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 106, "batteryKwh": 45, "rangeKm": 489, "powerBhp": 142, "torqueNm": 215, "exShowroom": 1769000, "isTop": true, "kerbWeightKg": 1425 }
+      ],
+      "specsCommon": { "gstRatePct": 5, "seating": 5, "lengthMm": 3995, "groundClearanceMm": 190 },
+      "colours": [
+        { "name": "Empowered Oxide", "hex": "#9CA3AF", "priceDelta": 0 },
+        { "name": "Pristine White Dual Tone", "hex": "#F8FAFC", "hex2": "#0F172A", "priceDelta": 0 },
+        { "name": "Intensi-Teal Dual Tone", "hex": "#0D9488", "hex2": "#0F172A", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "hyundai",
+      "slug": "creta",
+      "name": "Creta",
+      "type": "CAR",
+      "bodyType": "SUV",
+      "segment": "Midsize SUV",
+      "seating": 5,
+      "heroFeatured": true,
+      "popularity": 99,
+      "modelYear": 2026,
+      "wikimediaQuery": "2024 Hyundai Creta",
+      "summary": "Segment-benchmark mid-size SUV combining twin 10.25-inch displays, Level 2 ADAS, panoramic sunroof, and Petrol, Turbo GDi & Diesel options.",
+      "pros": ["Refined cabin, Level 2 ADAS, and ventilated seats", "Wide engine-transmission choice: NA, Turbo-DCT & Diesel-AT", "Strong resale value across India"],
+      "cons": ["Higher trims cross ₹23–25 Lakh on-road in high-tax states", "1.5L NA petrol feels relaxed rather than sporty"],
+      "dimensions": { "lengthMm": 4330, "widthMm": 1790, "heightMm": 1635, "wheelbaseMm": 2610, "groundClearanceMm": 190, "bootLitres": 433, "kerbWeightKg": 1280 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5L MPi 4-Cyl", "engineCc": 1497, "cylinders": 4, "powerBhp": 113.4, "torqueNm": 144, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "IVT (CVT) Automatic", "code": "CVT", "gears": 1 }] },
+        { "fuel": "Diesel", "engineName": "1.5L U2 CRDi Diesel", "engineCc": 1493, "cylinders": 4, "powerBhp": 114.4, "torqueNm": 250, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] },
+        { "fuel": "Petrol", "engineName": "1.5L Turbo GDi", "engineCc": 1482, "cylinders": 4, "powerBhp": 157.8, "torqueNm": 253, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "7-Speed DCT", "code": "DCT", "gears": 7 }] }
+      ],
+      "variants": [
+        { "name": "E 1.5L MPi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1090700, "isBase": true, "mileageArai": 17.4, "kerbWeightKg": 1280 },
+        { "name": "EX 1.5L MPi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1206700, "mileageArai": 17.4, "kerbWeightKg": 1290 },
+        { "name": "E 1.5L CRDi Diesel MT", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "exShowroom": 1261000, "mileageArai": 21.8, "kerbWeightKg": 1355 },
+        { "name": "S(O) 1.5L MPi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1420700, "mileageArai": 17.4, "kerbWeightKg": 1310 },
+        { "name": "SX 1.5L MPi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1504400, "mileageArai": 17.4, "kerbWeightKg": 1320 },
+        { "name": "S(O) 1.5L MPi Petrol IVT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "IVT (CVT) Automatic", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1565700, "mileageArai": 17.7, "kerbWeightKg": 1330 },
+        { "name": "S(O) 1.5L CRDi Diesel MT", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "exShowroom": 1591700, "mileageArai": 21.8, "kerbWeightKg": 1380 },
+        { "name": "S(O) 1.5L CRDi Diesel AT", "fuel": "Diesel", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "exShowroom": 1736700, "mileageArai": 19.1, "kerbWeightKg": 1405 },
+        { "name": "SX(O) 1.5L MPi Petrol IVT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "IVT (CVT) Automatic", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1778700, "mileageArai": 17.7, "kerbWeightKg": 1345 },
+        { "name": "King 1.5L Turbo GDi DCT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "7-Speed DCT", "engineCc": 1482, "powerBhp": 157.8, "torqueNm": 253, "exShowroom": 1991300, "mileageArai": 18.4, "kerbWeightKg": 1390 },
+        { "name": "King Lounge 1.5L CRDi Diesel AT", "fuel": "Diesel", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "exShowroom": 2030700, "isTop": true, "mileageArai": 19.1, "kerbWeightKg": 1430 }
+      ],
+      "specsCommon": { "gstRatePct": 40, "seating": 5, "lengthMm": 4330, "groundClearanceMm": 190 },
+      "colours": [
+        { "name": "Atlas White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Abyss Black Pearl", "hex": "#0F172A", "priceDelta": 0 },
+        { "name": "Robust Emerald Pearl", "hex": "#065F46", "priceDelta": 0 },
+        { "name": "Atlas White with Abyss Black Roof", "hex": "#F8FAFC", "hex2": "#0F172A", "priceDelta": 15000 }
+      ]
+    },
+    {
+      "brandSlug": "mahindra",
+      "slug": "xuv-3xo",
+      "name": "XUV 3XO",
+      "type": "CAR",
+      "bodyType": "Compact SUV",
+      "segment": "Compact SUV",
+      "seating": 5,
+      "heroFeatured": false,
+      "popularity": 90,
+      "modelYear": 2026,
+      "wikimediaQuery": "Mahindra XUV 3XO",
+      "summary": "5-star Bharat NCAP compact SUV featuring punchy 1.2L TGDi & Diesel engines, panoramic skyroof, dual-zone climate control, and Level 2 ADAS.",
+      "pros": ["Segment-best 131 PS TGDi turbo petrol and 300 Nm Diesel", "Segment-first panoramic skyroof and Level 2 ADAS", "Sub-4m footprint attracts lower 18% GST"],
+      "cons": ["Small 364L boot depth compared to Brezza/Sonet", "Glossy black center console scuffs easily"],
+      "dimensions": { "lengthMm": 3990, "widthMm": 1821, "heightMm": 1647, "wheelbaseMm": 2600, "groundClearanceMm": 201, "bootLitres": 364, "kerbWeightKg": 1250 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2L TCMPFi / mStallion TGDi", "engineCc": 1197, "cylinders": 3, "powerBhp": 128.7, "torqueNm": 230, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed Torque Converter AT", "code": "AT", "gears": 6 }] },
+        { "fuel": "Diesel", "engineName": "1.5L mHawk CRDe", "engineCc": 1497, "cylinders": 4, "powerBhp": 115.4, "torqueNm": 300, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed AMT", "code": "AMT", "gears": 6 }] }
+      ],
+      "variants": [
+        { "name": "MX1 1.2L TCMPFi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1197, "powerBhp": 110, "torqueNm": 200, "exShowroom": 779000, "isBase": true, "mileageArai": 18.89, "kerbWeightKg": 1250 },
+        { "name": "MX2 1.5L Diesel MT", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 115.4, "torqueNm": 300, "exShowroom": 936000, "mileageArai": 20.6, "kerbWeightKg": 1350 },
+        { "name": "AX5 1.2L TCMPFi Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1197, "powerBhp": 110, "torqueNm": 200, "exShowroom": 1030000, "mileageArai": 18.89, "kerbWeightKg": 1290 },
+        { "name": "AX7 1.5L Diesel AMT", "fuel": "Diesel", "transmission": "Automatic", "txLabel": "6-Speed AMT", "engineCc": 1497, "powerBhp": 115.4, "torqueNm": 300, "exShowroom": 1380000, "mileageArai": 21.2, "kerbWeightKg": 1390 },
+        { "name": "AX7 L 1.2L TGDi Petrol AT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Torque Converter AT", "engineCc": 1197, "powerBhp": 128.7, "torqueNm": 230, "exShowroom": 1504000, "isTop": true, "mileageArai": 18.2, "kerbWeightKg": 1370 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 5, "lengthMm": 3990, "groundClearanceMm": 201 },
+      "colours": [
+        { "name": "Citrine Yellow", "hex": "#EAB308", "priceDelta": 0 },
+        { "name": "Tango Red", "hex": "#DC2626", "priceDelta": 0 },
+        { "name": "Everest White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Galaxy Grey Dual Tone", "hex": "#475569", "hex2": "#0F172A", "priceDelta": 15000 }
+      ]
+    },
+    {
+      "brandSlug": "mahindra",
+      "slug": "scorpio-n",
+      "name": "Scorpio-N",
+      "type": "CAR",
+      "bodyType": "SUV",
+      "segment": "Midsize 7-Seater SUV",
+      "seating": 7,
+      "heroFeatured": true,
+      "popularity": 95,
+      "modelYear": 2026,
+      "wikimediaQuery": "Mahindra Scorpio-N",
+      "summary": "Body-on-frame three-row flagship SUV offering 2.0L mStallion Petrol and 2.2L mHawk Diesel engines with genuine 4XPLOR 4WD capability.",
+      "pros": ["Strong ladder-frame toughness and commanding road presence", "Refined 175 PS / 400 Nm Diesel + 6AT powertrain", "5-star Global NCAP adult safety rating"],
+      "cons": ["Third-row fold reduces luggage capacity significantly", "Heavy body and 40% GST raise on-road outlay"],
+      "dimensions": { "lengthMm": 4662, "widthMm": 1917, "heightMm": 1857, "wheelbaseMm": 2750, "groundClearanceMm": 187, "kerbWeightKg": 1765 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "2.0L mStallion TGDi", "engineCc": 1997, "cylinders": 4, "powerBhp": 200, "torqueNm": 380, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] },
+        { "fuel": "Diesel", "engineName": "2.2L mHawk CRDe", "engineCc": 2184, "cylinders": 4, "powerBhp": 172.4, "torqueNm": 400, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] }
+      ],
+      "variants": [
+        { "name": "Z2 2.0L Petrol MT (7-Str)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1997, "powerBhp": 200, "torqueNm": 370, "exShowroom": 1369000, "isBase": true, "mileageArai": 12.17, "kerbWeightKg": 1685 },
+        { "name": "Z2 2.2L Diesel MT (7-Str)", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 2184, "powerBhp": 130.6, "torqueNm": 300, "exShowroom": 1419000, "mileageArai": 15.42, "kerbWeightKg": 1765 },
+        { "name": "Z4 2.2L Diesel MT (7-Str)", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 2184, "powerBhp": 172.4, "torqueNm": 370, "exShowroom": 1556000, "mileageArai": 15.42, "kerbWeightKg": 1790 },
+        { "name": "Z8L 2.0L Petrol AT (6-Str)", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 1997, "powerBhp": 200, "torqueNm": 380, "exShowroom": 2305000, "mileageArai": 11.8, "kerbWeightKg": 1820 },
+        { "name": "Z8L 2.2L Diesel 4WD AT (7-Str)", "fuel": "Diesel", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 2184, "powerBhp": 172.4, "torqueNm": 400, "exShowroom": 2549000, "isTop": true, "mileageArai": 14.5, "kerbWeightKg": 1960 }
+      ],
+      "specsCommon": { "gstRatePct": 40, "seating": 7, "lengthMm": 4662, "groundClearanceMm": 187 },
+      "colours": [
+        { "name": "Napoli Black", "hex": "#0F172A", "priceDelta": 0 },
+        { "name": "Everest White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Deep Forest", "hex": "#14532D", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "kia",
+      "slug": "seltos",
+      "name": "Seltos",
+      "type": "CAR",
+      "bodyType": "SUV",
+      "segment": "Midsize SUV",
+      "seating": 5,
+      "heroFeatured": false,
+      "popularity": 91,
+      "modelYear": 2026,
+      "wikimediaQuery": "Kia Seltos 2024",
+      "summary": "Feature-loaded mid-size SUV combining twin 10.25-inch panoramic displays, dual-pane sunroof, Level 2 ADAS, and three engine options.",
+      "pros": ["Sharp styling, dual-zone climate control, and 360-camera", "Crisp 160 PS 1.5L Turbo GDi + 7-DCT performance", "Well-tuned highway stability"],
+      "cons": ["Firm low-speed ride on 18-inch X-Line wheels", "Top variants command steep on-road prices"],
+      "dimensions": { "lengthMm": 4460, "widthMm": 1800, "heightMm": 1645, "wheelbaseMm": 2610, "groundClearanceMm": 190, "bootLitres": 447, "kerbWeightKg": 1310 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5L Smartstream Petrol", "engineCc": 1497, "cylinders": 4, "powerBhp": 113.4, "torqueNm": 144, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "IVT Automatic", "code": "CVT", "gears": 1 }] },
+        { "fuel": "Diesel", "engineName": "1.5L CRDi VGT Diesel", "engineCc": 1493, "cylinders": 4, "powerBhp": 114.4, "torqueNm": 250, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed Manual", "code": "MT", "gears": 6 }, { "label": "6-Speed Automatic", "code": "AT", "gears": 6 }] },
+        { "fuel": "Petrol", "engineName": "1.5L Turbo GDi", "engineCc": 1482, "cylinders": 4, "powerBhp": 157.8, "torqueNm": 253, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "7-Speed DCT", "code": "DCT", "gears": 7 }] }
+      ],
+      "variants": [
+        { "name": "HTE 1.5L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1125000, "isBase": true, "mileageArai": 17.0, "kerbWeightKg": 1310 },
+        { "name": "HTK 1.5L Petrol MT", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1341000, "mileageArai": 17.0, "kerbWeightKg": 1320 },
+        { "name": "HTX 1.5L Petrol IVT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "IVT Automatic", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 144, "exShowroom": 1591000, "mileageArai": 17.7, "kerbWeightKg": 1350 },
+        { "name": "HTX 1.5L Diesel MT", "fuel": "Diesel", "transmission": "Manual", "txLabel": "6-Speed Manual", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "exShowroom": 1613000, "mileageArai": 20.7, "kerbWeightKg": 1390 },
+        { "name": "GTX+ 1.5L Turbo GDi DCT", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "7-Speed DCT", "engineCc": 1482, "powerBhp": 157.8, "torqueNm": 253, "exShowroom": 2095000, "mileageArai": 17.9, "kerbWeightKg": 1410 },
+        { "name": "X-Line 1.5L Diesel AT", "fuel": "Diesel", "transmission": "Automatic", "txLabel": "6-Speed Automatic", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "exShowroom": 2182000, "isTop": true, "mileageArai": 19.1, "kerbWeightKg": 1440 }
+      ],
+      "specsCommon": { "gstRatePct": 40, "seating": 5, "lengthMm": 4460, "groundClearanceMm": 190 },
+      "colours": [
+        { "name": "Pewter Olive", "hex": "#4B5320", "priceDelta": 0 },
+        { "name": "Glacier White Pearl", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Aurora Black Pearl", "hex": "#0F172A", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "hero",
+      "slug": "splendor-plus",
+      "name": "Splendor Plus",
+      "type": "BIKE",
+      "bodyType": "Commuter",
+      "segment": "Commuter Motorcycle",
+      "seating": 2,
+      "heroFeatured": true,
+      "popularity": 99,
+      "modelYear": 2026,
+      "wikimediaQuery": "Hero Splendor motorcycle",
+      "summary": "India's highest-selling 97.2cc commuter motorcycle trusted for low maintenance, i3S idle stop-start economy, and bulletproof longevity.",
+      "pros": ["Real-world 63–69 kmpl economy", "Unrivalled rural and urban spares availability", "Comfortable upright ergonomics"],
+      "cons": ["Basic styling and narrow tyres", "Lacks ABS (uses drum IBS/CBS)"],
+      "dimensions": { "lengthMm": 2000, "widthMm": 720, "heightMm": 1052, "wheelbaseMm": 1236, "groundClearanceMm": 165, "kerbWeightKg": 112 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "97.2cc Air-Cooled 4-Stroke", "engineCc": 97, "cylinders": 1, "powerBhp": 7.91, "torqueNm": 8.05, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "4-Speed Constant Mesh", "code": "MT", "gears": 4 }] }
+      ],
+      "variants": [
+        { "name": "Drum Brake", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Constant Mesh", "exShowroom": 74152, "isBase": true, "mileageArai": 65, "kerbWeightKg": 112 },
+        { "name": "i3S Alloy", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Constant Mesh", "exShowroom": 75305, "mileageArai": 68, "kerbWeightKg": 112 },
+        { "name": "Xtec Digital", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Constant Mesh", "exShowroom": 77678, "mileageArai": 68, "kerbWeightKg": 112 },
+        { "name": "Xtec 2.0 Drum", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Constant Mesh", "exShowroom": 80214, "mileageArai": 69, "kerbWeightKg": 112 },
+        { "name": "Xtec 2.0 Disc", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Constant Mesh", "exShowroom": 80721, "isTop": true, "mileageArai": 69, "kerbWeightKg": 113 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 2000, "groundClearanceMm": 165 },
+      "colours": [
+        { "name": "Black with Purple", "hex": "#1E1B4B", "priceDelta": 0 },
+        { "name": "Matte Shield Gold", "hex": "#A16207", "priceDelta": 0 },
+        { "name": "Black with Sports Red", "hex": "#DC2626", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "honda-bikes",
+      "slug": "activa",
+      "name": "Activa",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "Gearless Scooter",
+      "seating": 2,
+      "heroFeatured": true,
+      "popularity": 98,
+      "modelYear": 2026,
+      "wikimediaQuery": "Honda Activa 6G scooter",
+      "summary": "India's benchmark 109.51cc family scooter featuring Honda eSP silent-start engine, all-metal body panels, and H-Smart keyless tech.",
+      "pros": ["Whisper-quiet ACG starter and refined engine", "All-metal body durability and high resale", "Strong nationwide service coverage"],
+      "cons": ["Stiffer rear suspension over sharp potholes", "Drum brakes only (no front disc option)"],
+      "dimensions": { "lengthMm": 1833, "widthMm": 697, "heightMm": 1156, "wheelbaseMm": 1260, "groundClearanceMm": 162, "kerbWeightKg": 106 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "109.51cc Fan-Cooled PGM-FI", "engineCc": 110, "cylinders": 1, "powerBhp": 7.68, "torqueNm": 8.79, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "V-Matic CVT", "code": "CVT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "STD", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "V-Matic CVT", "exShowroom": 74619, "isBase": true, "mileageArai": 50, "kerbWeightKg": 106 },
+        { "name": "DLX", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "V-Matic CVT", "exShowroom": 78619, "mileageArai": 50, "kerbWeightKg": 106 },
+        { "name": "H-Smart", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "V-Matic CVT", "exShowroom": 82136, "isTop": true, "mileageArai": 50, "kerbWeightKg": 105 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 1833, "groundClearanceMm": 162 },
+      "colours": [
+        { "name": "Pearl Precious White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Decent Blue Metallic", "hex": "#1D4ED8", "priceDelta": 0 },
+        { "name": "Matte Axis Grey", "hex": "#475569", "priceDelta": 0 },
+        { "name": "Rebel Red Metallic", "hex": "#B91C1C", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "honda-bikes",
+      "slug": "shine-100",
+      "name": "Shine 100",
+      "type": "BIKE",
+      "bodyType": "Commuter",
+      "segment": "Entry Commuter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 87,
+      "modelYear": 2026,
+      "wikimediaQuery": "Honda Shine motorcycle",
+      "summary": "Featherweight 99 kg commuter motorcycle built with Honda eSP 98.98cc PGM-FI engine for effortless city manoeuvrability.",
+      "pros": ["Ultra-light 99 kg kerb weight for easy handling", "Refined low-end pickup and ~65 kmpl economy", "Accessible pricing under ₹70,000 ex-showroom"],
+      "cons": ["Analogue cluster feels dated", "Narrow tyres best suited for urban speeds"],
+      "dimensions": { "lengthMm": 1955, "widthMm": 754, "heightMm": 1050, "wheelbaseMm": 1245, "groundClearanceMm": 168, "kerbWeightKg": 99 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "98.98cc Air-Cooled PGM-FI", "engineCc": 99, "cylinders": 1, "powerBhp": 7.28, "torqueNm": 8.04, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "4-Speed Manual", "code": "MT", "gears": 4 }] }
+      ],
+      "variants": [
+        { "name": "STD", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Manual", "exShowroom": 65970, "isBase": true, "mileageArai": 65, "kerbWeightKg": 99 },
+        { "name": "DX", "fuel": "Petrol", "transmission": "Manual", "txLabel": "4-Speed Manual", "exShowroom": 72146, "isTop": true, "mileageArai": 65, "kerbWeightKg": 100 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 1955, "groundClearanceMm": 168 },
+      "colours": [
+        { "name": "Black with Red Stripes", "hex": "#18181B", "priceDelta": 0 },
+        { "name": "Black with Blue Stripes", "hex": "#1E3A8A", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "bajaj",
+      "slug": "pulsar-n160",
+      "name": "Pulsar N160",
+      "type": "BIKE",
+      "bodyType": "Sports",
+      "segment": "160cc Streetfighter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 90,
+      "modelYear": 2026,
+      "wikimediaQuery": "BAJAJ Pulsar NS160",
+      "summary": "Refined 164.82cc oil-cooled streetfighter offering Dual-Channel ABS, USD front forks, and punchy mid-range grunt.",
+      "pros": ["Strong 14.65 Nm torque and tractable city gearing", "Dual-channel ABS and USD fork setup on top trim", "Aggressive Bi-functional LED projector headlamp"],
+      "cons": ["154 kg kerb weight feels slightly heavier than Apache 160", "Top-end power tapers above 8,500 rpm"],
+      "dimensions": { "lengthMm": 1989, "widthMm": 743, "heightMm": 1050, "wheelbaseMm": 1358, "groundClearanceMm": 165, "kerbWeightKg": 154 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "164.82cc Oil-Cooled 2-Valve", "engineCc": 165, "cylinders": 1, "powerBhp": 15.78, "torqueNm": 14.65, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "Single-Channel ABS", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 123000, "isBase": true, "mileageArai": 45, "kerbWeightKg": 152 },
+        { "name": "Dual-Channel ABS USD Fork", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 143000, "isTop": true, "mileageArai": 45, "kerbWeightKg": 154 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 1989, "groundClearanceMm": 165 },
+      "colours": [
+        { "name": "Brooklyn Black", "hex": "#0F172A", "priceDelta": 0 },
+        { "name": "Polar Sky Blue", "hex": "#0284C7", "priceDelta": 0 },
+        { "name": "Pearl Metallic White", "hex": "#F8FAFC", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "royal-enfield",
+      "slug": "classic-350",
+      "name": "Classic 350",
+      "type": "BIKE",
+      "bodyType": "Cruiser",
+      "segment": "Modern Classic 350cc",
+      "seating": 2,
+      "heroFeatured": true,
+      "popularity": 97,
+      "modelYear": 2026,
+      "wikimediaQuery": "Royal Enfield Classic 350",
+      "summary": "Iconic 349cc J-series modern-classic motorcycle pairing smooth low-end torque with LED lighting, adjustable levers, and timeless metal bodywork.",
+      "pros": ["Smooth vibration-free J-series 349cc engine", "Heavy planted stability at cruising speeds", "Eligible for 18% <=350cc motorcycle GST slab"],
+      "cons": ["195 kg kerb weight takes effort in tight parking", "High-speed cruising tops comfortably around 95-100 km/h"],
+      "dimensions": { "lengthMm": 2145, "widthMm": 785, "heightMm": 1090, "wheelbaseMm": 1390, "groundClearanceMm": 170, "kerbWeightKg": 195 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "349cc J-Series Air-Oil Cooled", "engineCc": 349, "cylinders": 1, "powerBhp": 20.2, "torqueNm": 27, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Constant Mesh", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "Heritage Redditch (Single ABS)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 187434, "isBase": true, "mileageArai": 35, "kerbWeightKg": 195 },
+        { "name": "Halcyon (Dual-Channel ABS)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 196000, "mileageArai": 35, "kerbWeightKg": 195 },
+        { "name": "Signals (Dual-Channel ABS)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 216000, "mileageArai": 35, "kerbWeightKg": 195 },
+        { "name": "Dark Stealth Black (Alloys)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 221000, "mileageArai": 35, "kerbWeightKg": 195 },
+        { "name": "Chrome (Dual-Channel ABS)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 226069, "isTop": true, "mileageArai": 35, "kerbWeightKg": 195 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 2145, "groundClearanceMm": 170 },
+      "colours": [
+        { "name": "Madras Red", "hex": "#991B1B", "priceDelta": 0 },
+        { "name": "Stealth Black", "hex": "#18181B", "priceDelta": 0 },
+        { "name": "Emerald Chrome", "hex": "#065F46", "priceDelta": 5000 }
+      ]
+    },
+    {
+      "brandSlug": "royal-enfield",
+      "slug": "hunter-350",
+      "name": "Hunter 350",
+      "type": "BIKE",
+      "bodyType": "Roadster",
+      "segment": "350cc Urban Roadster",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 93,
+      "modelYear": 2026,
+      "wikimediaQuery": "Royal Enfield Hunter 350",
+      "summary": "Agile 181 kg urban roadster built around the 349cc J-series engine with compact wheelbase and punchy city ergonomics.",
+      "pros": ["14 kg lighter than Classic 350 for brisk city flickability", "Accessible 790mm seat height", "18% <=350cc GST advantage"],
+      "cons": ["Rear suspension feels firm over square-edged bumps", "Compact dimensions feel snug for tall riders"],
+      "dimensions": { "lengthMm": 2055, "widthMm": 800, "heightMm": 1055, "wheelbaseMm": 1370, "groundClearanceMm": 150, "kerbWeightKg": 181 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "349cc J-Series Air-Oil Cooled", "engineCc": 349, "cylinders": 1, "powerBhp": 20.2, "torqueNm": 27, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Constant Mesh", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "Retro Factory", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 137640, "isBase": true, "mileageArai": 36.2, "kerbWeightKg": 177 },
+        { "name": "Metro Dapper", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 159000, "mileageArai": 36.2, "kerbWeightKg": 181 },
+        { "name": "Metro Rebel Dual-Tone", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Constant Mesh", "exShowroom": 174655, "isTop": true, "mileageArai": 36.2, "kerbWeightKg": 181 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 2055, "groundClearanceMm": 150 },
+      "colours": [
+        { "name": "Dapper Grey", "hex": "#64748B", "priceDelta": 0 },
+        { "name": "Rebel Blue", "hex": "#1D4ED8", "priceDelta": 0 },
+        { "name": "Rebel Red", "hex": "#DC2626", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "tvs",
+      "slug": "apache-rtr-160",
+      "name": "Apache RTR 160",
+      "type": "BIKE",
+      "bodyType": "Sports",
+      "segment": "160cc Sports Commuter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 89,
+      "modelYear": 2026,
+      "wikimediaQuery": "TVS Apache RTR 160",
+      "summary": "Agile 159.7cc street bike offering 3 Ride Modes, Glide Through Technology, and SmartXonnect Bluetooth navigation.",
+      "pros": ["Lightweight 137 kg chassis and snappy throttle", "3 ride modes (Sport/Urban/Rain) + GTT", "Crisp exhaust note and responsive handling"],
+      "cons": ["Snug pillion seat", "5-speed box misses a 6th cruising gear"],
+      "dimensions": { "lengthMm": 2085, "widthMm": 730, "heightMm": 1105, "wheelbaseMm": 1300, "groundClearanceMm": 180, "kerbWeightKg": 137 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "159.7cc SI 4-Stroke Oil/Air-Cooled", "engineCc": 160, "cylinders": 1, "powerBhp": 15.82, "torqueNm": 13.85, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "5-Speed Manual", "code": "MT", "gears": 5 }] }
+      ],
+      "variants": [
+        { "name": "RM Drum Single-Channel ABS", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 120420, "isBase": true, "mileageArai": 47, "kerbWeightKg": 137 },
+        { "name": "RM Disc", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 127420, "mileageArai": 47, "kerbWeightKg": 138 },
+        { "name": "Racing Edition SmartXonnect", "fuel": "Petrol", "transmission": "Manual", "txLabel": "5-Speed Manual", "exShowroom": 136900, "isTop": true, "mileageArai": 47, "kerbWeightKg": 138 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 2085, "groundClearanceMm": 180 },
+      "colours": [
+        { "name": "Racing Red", "hex": "#DC2626", "priceDelta": 0 },
+        { "name": "Matte Black", "hex": "#18181B", "priceDelta": 0 },
+        { "name": "Pearl White", "hex": "#F8FAFC", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "tvs",
+      "slug": "jupiter",
+      "name": "Jupiter",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "Family Scooter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 92,
+      "modelYear": 2026,
+      "wikimediaQuery": "TVS Jupiter scooter",
+      "summary": "Practical family scooter featuring front fuel filler cap, 33-litre twin-helmet underseat storage, and 12-inch alloy wheels.",
+      "pros": ["33L underseat space fits two half-face helmets", "Plush suspension over broken roads", "Front external fuel filler convenience"],
+      "cons": ["Switchgear quality feels utilitarian on lower trims", "Top-speed pickup is mild"],
+      "dimensions": { "lengthMm": 1848, "widthMm": 665, "heightMm": 1158, "wheelbaseMm": 1275, "groundClearanceMm": 163, "kerbWeightKg": 106 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "113.3cc Air-Cooled Fuel Injected", "engineCc": 113, "cylinders": 1, "powerBhp": 7.91, "torqueNm": 9.8, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "CVT Automatic", "code": "CVT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "Drum", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "CVT Automatic", "exShowroom": 76950, "isBase": true, "mileageArai": 52, "kerbWeightKg": 106 },
+        { "name": "Drum Alloy", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "CVT Automatic", "exShowroom": 82450, "mileageArai": 52, "kerbWeightKg": 106 },
+        { "name": "SmartXonnect Disc", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "CVT Automatic", "exShowroom": 90525, "isTop": true, "mileageArai": 52, "kerbWeightKg": 107 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 1848, "groundClearanceMm": 163 },
+      "colours": [
+        { "name": "Dawn Blue Matte", "hex": "#1E40AF", "priceDelta": 0 },
+        { "name": "Starlight Blue", "hex": "#2563EB", "priceDelta": 0 },
+        { "name": "Meteor Red", "hex": "#B91C1C", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "tvs",
+      "slug": "iqube",
+      "name": "iQube",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "Electric Scooter",
+      "seating": 2,
+      "heroFeatured": true,
+      "popularity": 94,
+      "modelYear": 2026,
+      "wikimediaQuery": "TVS iQube Electric",
+      "summary": "India's bestselling family electric scooter lineup spanning 2.3 kWh to 5.3 kWh battery options with predictable throttle calibration and 5% EV GST.",
+      "pros": ["Comfortable neutral scooter ergonomics and 30L+ boot", "Reliable IP67 battery pack and broad dealer network", "0% road tax in major EV-friendly states"],
+      "cons": ["Modest 78–82 km/h top speed vs Ather/Ola", "5.3 kWh ST trim carries a steeper price tag"],
+      "dimensions": { "lengthMm": 1805, "widthMm": 645, "heightMm": 1140, "wheelbaseMm": 1301, "groundClearanceMm": 157, "kerbWeightKg": 117 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "BLDC Hub Motor", "motorKw": 4.4, "batteryKwh": 3.5, "rangeKmClaimed": 145, "powerBhp": 5.9, "torqueNm": 140, "emissionNorm": "Zero Emission", "chargeAcHours": 4.5, "transmissions": [{ "label": "Direct Drive Automatic", "code": "AT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "2.3 kWh Base", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Direct Drive Automatic", "motorKw": 3.68, "batteryKwh": 2.3, "rangeKm": 114, "exShowroom": 96874, "isBase": true, "kerbWeightKg": 110 },
+        { "name": "3.1 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Direct Drive Automatic", "motorKw": 4.4, "batteryKwh": 3.1, "rangeKm": 123, "exShowroom": 107962, "kerbWeightKg": 117 },
+        { "name": "3.5 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Direct Drive Automatic", "motorKw": 4.4, "batteryKwh": 3.5, "rangeKm": 145, "exShowroom": 121700, "kerbWeightKg": 119 },
+        { "name": "S (4.7 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Direct Drive Automatic", "motorKw": 4.4, "batteryKwh": 4.7, "rangeKm": 175, "exShowroom": 138500, "kerbWeightKg": 119 },
+        { "name": "ST (5.3 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Direct Drive Automatic", "motorKw": 4.4, "batteryKwh": 5.3, "rangeKm": 212, "exShowroom": 158500, "isTop": true, "kerbWeightKg": 119 }
+      ],
+      "specsCommon": { "gstRatePct": 5, "seating": 2, "lengthMm": 1805, "groundClearanceMm": 157 },
+      "colours": [
+        { "name": "Pearl White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Titanium Grey", "hex": "#64748B", "priceDelta": 0 },
+        { "name": "Copper Bronze Matte", "hex": "#B45309", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "ather",
+      "slug": "450x",
+      "name": "450X",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "Performance Electric Scooter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 91,
+      "modelYear": 2026,
+      "wikimediaQuery": "Ather 450",
+      "summary": "Enthusiast electric scooter engineered around a rigid aluminium frame, 6.4 kW PMSM motor, multi-mode traction control, and Google Maps cluster.",
+      "pros": ["Sharp chassis handling and 90 km/h top speed", "Fast Ather Grid DC charging support", "Mature AtherStack touchscreen UI"],
+      "cons": ["Underseat storage is modest at 22 litres", "Pro Pack features cost extra at checkout"],
+      "dimensions": { "lengthMm": 1891, "widthMm": 739, "heightMm": 1114, "wheelbaseMm": 1296, "groundClearanceMm": 170, "kerbWeightKg": 108 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "6.4 kW PMSM Belt-Drive", "motorKw": 6.4, "batteryKwh": 3.7, "rangeKmClaimed": 161, "powerBhp": 8.58, "torqueNm": 26, "emissionNorm": "Zero Emission", "chargeAcHours": 5.75, "transmissions": [{ "label": "Single-Speed Automatic", "code": "AT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "450X 2.9 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 6.4, "batteryKwh": 2.9, "rangeKm": 126, "exShowroom": 146907, "isBase": true, "kerbWeightKg": 108 },
+        { "name": "450X 3.7 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 6.4, "batteryKwh": 3.7, "rangeKm": 161, "exShowroom": 164389, "isTop": true, "kerbWeightKg": 111 }
+      ],
+      "specsCommon": { "gstRatePct": 5, "seating": 2, "lengthMm": 1891, "groundClearanceMm": 170 },
+      "colours": [
+        { "name": "Space Grey", "hex": "#475569", "priceDelta": 0 },
+        { "name": "Cosmic Black", "hex": "#0F172A", "priceDelta": 0 },
+        { "name": "True Red", "hex": "#DC2626", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "ather",
+      "slug": "rizta",
+      "name": "Rizta",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "Family Electric Scooter",
+      "seating": 2,
+      "heroFeatured": true,
+      "popularity": 90,
+      "modelYear": 2026,
+      "wikimediaQuery": "Ather scooter",
+      "summary": "Family electric scooter boasting India's widest seat, 34-litre underseat boot, SkidControl traction assist, and 159 km IDC range.",
+      "pros": ["Massive wide seat and 34L underseat storage", "SkidControl wet-road traction safety", "Refined urban ride quality"],
+      "cons": ["Top speed capped at 80 km/h", "Pro Pack add-on required for WhatsApp/navigation alerts"],
+      "dimensions": { "lengthMm": 1850, "widthMm": 750, "heightMm": 1140, "wheelbaseMm": 1285, "groundClearanceMm": 165, "kerbWeightKg": 119 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "4.3 kW PMSM", "motorKw": 4.3, "batteryKwh": 2.9, "rangeKmClaimed": 123, "powerBhp": 5.76, "torqueNm": 22, "emissionNorm": "Zero Emission", "chargeAcHours": 5.75, "transmissions": [{ "label": "Single-Speed Automatic", "code": "AT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "Rizta S (2.9 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 4.3, "batteryKwh": 2.9, "rangeKm": 123, "exShowroom": 115000, "isBase": true, "kerbWeightKg": 119 },
+        { "name": "Rizta Z (2.9 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 4.3, "batteryKwh": 2.9, "rangeKm": 123, "exShowroom": 127000, "kerbWeightKg": 125 },
+        { "name": "Rizta S (3.7 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 4.3, "batteryKwh": 3.7, "rangeKm": 159, "exShowroom": 137000, "kerbWeightKg": 125 },
+        { "name": "Rizta Z (3.7 kWh)", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 4.3, "batteryKwh": 3.7, "rangeKm": 159, "exShowroom": 157000, "isTop": true, "kerbWeightKg": 125 }
+      ],
+      "specsCommon": { "gstRatePct": 5, "seating": 2, "lengthMm": 1850, "groundClearanceMm": 165 },
+      "colours": [
+        { "name": "Siachen White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Pangong Blue Dual Tone", "hex": "#0284C7", "hex2": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Deccan Grey", "hex": "#64748B", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "ola-electric",
+      "slug": "s1-pro",
+      "name": "S1 Pro",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "Performance Electric Scooter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 88,
+      "modelYear": 2026,
+      "wikimediaQuery": "Ola S1 Pro electric scooter",
+      "summary": "High-performance flagship electric scooter delivering up to 13 kW peak output, 34L boot space, and up to 320 km IDC range.",
+      "pros": ["Class-leading battery capacities (up to 5.2 kWh / 320 km IDC)", "Brisk acceleration and Hyper ride mode", "Large 34L underseat storage"],
+      "cons": ["Service turnaround varies by city", "Stiffer ride on sharp road joints"],
+      "dimensions": { "lengthMm": 1861, "widthMm": 850, "heightMm": 1288, "wheelbaseMm": 1359, "groundClearanceMm": 160, "kerbWeightKg": 113 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "11 kW – 13 kW Mid-Drive Motor", "motorKw": 11, "batteryKwh": 4.0, "rangeKmClaimed": 242, "powerBhp": 14.75, "torqueNm": 58, "emissionNorm": "Zero Emission", "chargeAcHours": 6.5, "transmissions": [{ "label": "Single-Speed Automatic", "code": "AT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "S1 Pro 3 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 11, "batteryKwh": 3.0, "rangeKm": 176, "exShowroom": 135846, "isBase": true, "kerbWeightKg": 109 },
+        { "name": "S1 Pro 4 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 11, "batteryKwh": 4.0, "rangeKm": 242, "exShowroom": 149999, "kerbWeightKg": 113 },
+        { "name": "S1 Pro Plus 4 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 13, "batteryKwh": 4.0, "rangeKm": 242, "exShowroom": 155000, "kerbWeightKg": 116 },
+        { "name": "S1 Pro Plus 5.2 kWh", "fuel": "Electric", "transmission": "Automatic", "txLabel": "Single-Speed Automatic", "motorKw": 13, "batteryKwh": 5.2, "rangeKm": 320, "exShowroom": 179871, "isTop": true, "kerbWeightKg": 118 }
+      ],
+      "specsCommon": { "gstRatePct": 5, "seating": 2, "lengthMm": 1861, "groundClearanceMm": 160 },
+      "colours": [
+        { "name": "Jet Black", "hex": "#0F172A", "priceDelta": 0 },
+        { "name": "Midnight Blue", "hex": "#1E3A8A", "priceDelta": 0 },
+        { "name": "Stellar Blue", "hex": "#0284C7", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "yamaha",
+      "slug": "r15-v4",
+      "name": "R15 V4",
+      "type": "BIKE",
+      "bodyType": "Sports",
+      "segment": "155cc Supersport",
+      "seating": 2,
+      "heroFeatured": true,
+      "popularity": 92,
+      "modelYear": 2026,
+      "wikimediaQuery": "Yamaha YZF-R15 V4",
+      "summary": "Track-focused 155cc liquid-cooled supersport featuring Variable Valve Actuation (VVA), Deltabox frame, USD forks, Traction Control, and Quickshifter.",
+      "pros": ["Razor-sharp Deltabox chassis and USD fork feedback", "High-revving VVA engine returns ~45+ kmpl when ridden calmly", "Standard Traction Control and Dual-Channel ABS"],
+      "cons": ["Aggressive clip-on posture strains wrists in traffic", "Tall pillion perch compromises two-up comfort"],
+      "dimensions": { "lengthMm": 1990, "widthMm": 725, "heightMm": 1135, "wheelbaseMm": 1325, "groundClearanceMm": 170, "kerbWeightKg": 141 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "155cc Liquid-Cooled SOHC 4V VVA", "engineCc": 155, "cylinders": 1, "powerBhp": 18.1, "torqueNm": 14.2, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "6-Speed with Assist & Slipper Clutch", "code": "MT", "gears": 6 }] }
+      ],
+      "variants": [
+        { "name": "Metallic Red", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed with Assist & Slipper Clutch", "exShowroom": 171000, "isBase": true, "mileageArai": 45, "kerbWeightKg": 141 },
+        { "name": "Dark Knight", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed with Assist & Slipper Clutch", "exShowroom": 176000, "mileageArai": 45, "kerbWeightKg": 141 },
+        { "name": "Racing Blue (Quickshifter)", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed with Assist & Slipper Clutch", "exShowroom": 186000, "mileageArai": 45, "kerbWeightKg": 141 },
+        { "name": "R15M Carbon Fibre Edition", "fuel": "Petrol", "transmission": "Manual", "txLabel": "6-Speed with Assist & Slipper Clutch", "exShowroom": 198000, "isTop": true, "mileageArai": 45, "kerbWeightKg": 142 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 1990, "groundClearanceMm": 170 },
+      "colours": [
+        { "name": "Racing Blue", "hex": "#1D4ED8", "priceDelta": 0 },
+        { "name": "Metallic Red", "hex": "#DC2626", "priceDelta": 0 },
+        { "name": "Dark Knight", "hex": "#18181B", "priceDelta": 0 }
+      ]
+    },
+    {
+      "brandSlug": "suzuki-bikes",
+      "slug": "access-125",
+      "name": "Access 125",
+      "type": "BIKE",
+      "bodyType": "Scooter",
+      "segment": "125cc Scooter",
+      "seating": 2,
+      "heroFeatured": false,
+      "popularity": 90,
+      "modelYear": 2026,
+      "wikimediaQuery": "Suzuki Access 125",
+      "summary": "Peppy 124cc urban scooter balancing sprightly pickup, retro-modern styling, lightweight 106 kg chassis, and optional ABS/TFT cluster.",
+      "pros": ["Lively 124cc engine with crisp low-end acceleration", "Lightweight 106 kg makes daily traffic effortless", "Good 45+ kmpl real-world economy"],
+      "cons": ["10-inch rear wheel settles slightly harshly over deep bumps", "Underseat space is smaller than Jupiter"],
+      "dimensions": { "lengthMm": 1870, "widthMm": 690, "heightMm": 1160, "wheelbaseMm": 1265, "groundClearanceMm": 160, "kerbWeightKg": 106 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "124cc Single-Cylinder Air-Cooled SEP", "engineCc": 124, "cylinders": 1, "powerBhp": 8.3, "torqueNm": 10.2, "emissionNorm": "BS6 Phase 2", "transmissions": [{ "label": "CVT Automatic", "code": "CVT", "gears": 1 }] }
+      ],
+      "variants": [
+        { "name": "Standard Drum", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "CVT Automatic", "exShowroom": 83086, "isBase": true, "mileageArai": 46, "kerbWeightKg": 106 },
+        { "name": "Special Edition Disc", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "CVT Automatic", "exShowroom": 90500, "mileageArai": 46, "kerbWeightKg": 106 },
+        { "name": "Ride Connect TFT ABS Edition", "fuel": "Petrol", "transmission": "Automatic", "txLabel": "CVT Automatic", "exShowroom": 103780, "isTop": true, "mileageArai": 46, "kerbWeightKg": 106 }
+      ],
+      "specsCommon": { "gstRatePct": 18, "seating": 2, "lengthMm": 1870, "groundClearanceMm": 160 },
+      "colours": [
+        { "name": "Pearl Grace White", "hex": "#F8FAFC", "priceDelta": 0 },
+        { "name": "Metallic Matte Platinum Silver", "hex": "#94A3B8", "priceDelta": 0 },
+        { "name": "Solid Ice Green", "hex": "#86EFAC", "priceDelta": 0 }
+      ]
+    }
+  ]
+}

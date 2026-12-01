@@ -18,6 +18,7 @@ const Body = z.object({ kind: z.enum(["ex_showroom", "rules"]), rows: z.array(z.
 const ExRow = z.object({
   variant_id: z.string().min(1),
   state_code: z.string().regex(/^[A-Z]{2}$/).nullable().optional(),
+  city_slug: z.string().min(1).nullable().optional(),
   price_rupees: z.coerce.number().int().positive(),
   effective_from: z.coerce.date(),
   source: z.string().min(3),
@@ -36,34 +37,44 @@ export async function POST(req: NextRequest) {
 
   if (kind === "ex_showroom") {
     const ds = await getPricingDataset();
-    const variants = new Map((await prisma.variant.findMany({ select: { id: true, name: true, exShowroomPrice: true, model: { select: { name: true } } } })).map((v) => [v.id, v]));
+    const [variantsList, citiesList] = await Promise.all([
+      prisma.variant.findMany({ select: { id: true, name: true, exShowroomPrice: true, model: { select: { name: true } } } }),
+      prisma.city.findMany({ select: { id: true, slug: true, stateCode: true } }),
+    ]);
+    const variants = new Map(variantsList.map((v) => [v.id, v]));
+    const cityBySlug = new Map(citiesList.map((c) => [c.slug, c]));
     const preview: Array<{ row: number; variant: string; state: string; current: number | null; next: number; change: number | null; error?: string }> = [];
-    const valid: Array<z.infer<typeof ExRow>> = [];
+    const valid: Array<z.infer<typeof ExRow> & { cityId: string | null }> = [];
     rows.forEach((raw, i) => {
-      const r = ExRow.safeParse({ ...raw, state_code: raw.state_code || null });
+      const r = ExRow.safeParse({ ...raw, state_code: raw.state_code || null, city_slug: raw.city_slug ? String(raw.city_slug).trim().toLowerCase() : null });
       if (!r.success) return preview.push({ row: i + 2, variant: String(raw.variant_id ?? ""), state: String(raw.state_code ?? "ALL"), current: null, next: 0, change: null, error: r.error.issues[0]?.message });
       const v = variants.get(r.data.variant_id);
       if (!v) return preview.push({ row: i + 2, variant: r.data.variant_id, state: r.data.state_code ?? "ALL", current: null, next: r.data.price_rupees, change: null, error: "Unknown variant_id" });
-      const cur = resolveExShowroom(ds, v.id, r.data.state_code ?? "XX", r.data.effective_from, null);
-      const current = cur && (r.data.state_code ? cur.source.stateSpecific : !cur.source.stateSpecific) ? Math.round(cur.pricePaise / 100) : null;
-      preview.push({ row: i + 2, variant: `${v.model.name} ${v.name}`, state: r.data.state_code ?? "ALL", current, next: r.data.price_rupees, change: current === null ? null : r.data.price_rupees - current });
-      valid.push(r.data);
+      const city = r.data.city_slug ? cityBySlug.get(r.data.city_slug) : null;
+      if (r.data.city_slug && !city) return preview.push({ row: i + 2, variant: `${v.model.name} ${v.name}`, state: r.data.state_code ?? "ALL", current: null, next: r.data.price_rupees, change: null, error: `Unknown city_slug "${r.data.city_slug}"` });
+      const effectiveState = r.data.state_code ?? city?.stateCode ?? null;
+      if (city && city.stateCode && effectiveState !== city.stateCode) return preview.push({ row: i + 2, variant: `${v.model.name} ${v.name}`, state: effectiveState ?? "ALL", current: null, next: r.data.price_rupees, change: null, error: `city_slug "${r.data.city_slug}" belongs to ${city.stateCode}` });
+      const cur = resolveExShowroom(ds, v.id, effectiveState ?? "XX", r.data.effective_from, null, city?.id ?? null);
+      const current = cur && (effectiveState ? cur.source.stateSpecific : !cur.source.stateSpecific) ? Math.round(cur.pricePaise / 100) : null;
+      preview.push({ row: i + 2, variant: `${v.model.name} ${v.name}`, state: city ? `${effectiveState}/${city.slug}` : effectiveState ?? "ALL", current, next: r.data.price_rupees, change: current === null ? null : r.data.price_rupees - current });
+      valid.push({ ...r.data, state_code: effectiveState, cityId: city?.id ?? null });
     });
     const errors = preview.filter((p) => p.error).length;
     if (!apply || errors) return json({ preview, errors, applied: false });
 
     for (const r of valid) {
       const stateCode = r.state_code ?? null;
+      const cityId = r.cityId;
       await prisma.$transaction([
         prisma.exShowroomPrice.updateMany({
-          where: { variantId: r.variant_id, stateCode, effectiveTo: null, effectiveFrom: { lt: r.effective_from } },
+          where: { variantId: r.variant_id, stateCode, cityId, effectiveTo: null, effectiveFrom: { lt: r.effective_from } },
           data: { effectiveTo: r.effective_from },
         }),
         prisma.exShowroomPrice.create({
-          data: { variantId: r.variant_id, stateCode, pricePaise: BigInt(r.price_rupees) * BigInt(100), effectiveFrom: r.effective_from, source: r.source, sourceUrl: r.source_url ?? null, updatedBy: s.userId },
+          data: { variantId: r.variant_id, stateCode, cityId, pricePaise: BigInt(r.price_rupees) * BigInt(100), effectiveFrom: r.effective_from, source: r.source, sourceUrl: r.source_url ?? null, updatedBy: s.userId },
         }),
         // An all-India price already in force is also the catalogue price (search, admin tables, fallbacks).
-        ...(stateCode === null && r.effective_from <= new Date()
+        ...(stateCode === null && cityId === null && r.effective_from <= new Date()
           ? [prisma.variant.update({ where: { id: r.variant_id }, data: { exShowroomPrice: r.price_rupees } })]
           : []),
       ]);

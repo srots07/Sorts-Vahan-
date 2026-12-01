@@ -9,6 +9,21 @@ npx prisma migrate resolve --rolled-back <migration_name>
 
 Roll back newest first. Take a Neon branch or snapshot of the database before any rollback.
 
+## 20261201195000_city_exshowroom_and_ev_od
+
+Drops city-level ex-showroom links and EV kW bands on insurance OD estimate rules.
+
+```sql
+BEGIN;
+
+DROP INDEX IF EXISTS "ex_showroom_prices_variant_id_state_code_city_id_effective__idx";
+ALTER TABLE "ex_showroom_prices" DROP COLUMN IF EXISTS "city_id";
+ALTER TABLE "insurance_od_estimate_rules" DROP COLUMN IF EXISTS "kw_to";
+ALTER TABLE "insurance_od_estimate_rules" DROP COLUMN IF EXISTS "kw_from";
+
+COMMIT;
+```
+
 ## 20261130150100_launch_alert_notified
 
 Drops the "launch email sent" timestamps (subscribers may be emailed again).

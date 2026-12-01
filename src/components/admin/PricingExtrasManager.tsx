@@ -24,8 +24,11 @@ type OdRule = {
   id: string;
   vehicleType: string;
   stateCode: string | null;
+  zone: string;
   ccFrom: number;
   ccTo: number | null;
+  kwFrom: number;
+  kwTo: number | null;
   fuels: string[];
   ratePct: number;
   depreciationPct: number;
@@ -111,7 +114,7 @@ export function PricingExtrasManager(props: {
 
   /* ---------- Insurance ---------- */
   const [tp, setTp] = useState({ vehicleType: "CAR", unit: "CC", rangeFrom: "0", rangeTo: "", termYears: "3", premium: "", effectiveFrom: today(), source: "IRDAI notification" });
-  const [od, setOd] = useState({ vehicleType: "CAR", stateCode: "", ccFrom: "0", ccTo: "", fuels: "", ratePct: "", depreciationPct: "5", gstPct: "18", includesTp: false, effectiveFrom: today(), source: "" });
+  const [od, setOd] = useState({ vehicleType: "CAR", stateCode: "", zone: "ALL", ccFrom: "0", ccTo: "", kwFrom: "0", kwTo: "", fuels: "", ratePct: "", depreciationPct: "5", gstPct: "18", includesTp: false, effectiveFrom: today(), source: "" });
 
   /* ---------- Accessories / cities ---------- */
   const [acc, setAcc] = useState({ variantId: "", name: "", price: "", optional: true });
@@ -295,8 +298,11 @@ export function PricingExtrasManager(props: {
                     data: {
                       vehicleType: od.vehicleType,
                       stateCode: od.stateCode || null,
+                      zone: od.zone,
                       ccFrom: Number(od.ccFrom),
                       ccTo: od.ccTo ? Number(od.ccTo) : null,
+                      kwFrom: Number(od.kwFrom) || 0,
+                      kwTo: od.kwTo ? Number(od.kwTo) : null,
                       fuels: od.fuels.split(",").map((f) => f.trim()).filter(Boolean),
                       ratePct: Number(od.ratePct),
                       depreciationPct: Number(od.depreciationPct),
@@ -318,8 +324,15 @@ export function PricingExtrasManager(props: {
                   <option key={s.code} value={s.code}>{s.name}</option>
                 ))}
               </select>
+              <select value={od.zone} onChange={(e) => setOd({ ...od, zone: e.target.value })} className={input}>
+                <option value="ALL">All Zones</option>
+                <option value="A">Zone A (Metros)</option>
+                <option value="B">Zone B (Rest of India)</option>
+              </select>
               <input inputMode="numeric" value={od.ccFrom} onChange={(e) => setOd({ ...od, ccFrom: e.target.value })} placeholder="cc from" className={input} />
               <input inputMode="numeric" value={od.ccTo} onChange={(e) => setOd({ ...od, ccTo: e.target.value })} placeholder="cc to" className={input} />
+              <input inputMode="decimal" value={od.kwFrom} onChange={(e) => setOd({ ...od, kwFrom: e.target.value })} placeholder="kW from (EV)" className={input} />
+              <input inputMode="decimal" value={od.kwTo} onChange={(e) => setOd({ ...od, kwTo: e.target.value })} placeholder="kW to (EV)" className={input} />
               <input required inputMode="decimal" value={od.ratePct} onChange={(e) => setOd({ ...od, ratePct: e.target.value })} placeholder="OD rate % of IDV" className={input} />
               <input inputMode="decimal" value={od.depreciationPct} onChange={(e) => setOd({ ...od, depreciationPct: e.target.value })} placeholder="Depreciation %" className={input} />
               <input inputMode="decimal" value={od.gstPct} onChange={(e) => setOd({ ...od, gstPct: e.target.value })} placeholder="GST %" className={input} />
@@ -333,7 +346,7 @@ export function PricingExtrasManager(props: {
               rows={props.odRules.map((o) => ({
                 id: o.id,
                 live: isLive(o.effectiveFrom, o.effectiveTo),
-                text: `${o.vehicleType} · ${o.stateCode ?? "All India"} · ${o.ccFrom}–${o.ccTo ?? "∞"} cc · ${o.ratePct}% OD${o.isSample ? " · SAMPLE" : ""}`,
+                text: `${o.vehicleType} · ${o.stateCode ?? "All India"} · Zone ${o.zone} · ${o.kwTo != null || o.kwFrom > 0 ? `${o.kwFrom}–${o.kwTo ?? "∞"} kW` : `${o.ccFrom}–${o.ccTo ?? "∞"} cc`} · ${o.ratePct}% OD${o.isSample ? " · SAMPLE" : ""}`,
                 sub: `${day(o.effectiveFrom)} → ${o.effectiveTo ? day(o.effectiveTo) : "open"} · dep ${o.depreciationPct}% · GST ${o.gstPct}% · ${o.source}`,
               }))}
               onEnd={(id) => call({ entity: "od", action: "end", id }, "Rule ended today.")}

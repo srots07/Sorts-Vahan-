@@ -39,13 +39,19 @@ export type HomeCard = {
 
 export type CityLite = { id: string; name: string; slug: string; state: string; stateCode: string };
 
-export function toHomeCard(m: CatalogModel, city: { stateCode: string }, ctx: PricingCtx): HomeCard {
+export function toHomeCard(m: CatalogModel, city: { id?: string; slug?: string; stateCode: string }, ctx: PricingCtx): HomeCard {
   const specs = m.baseSpecs as Record<string, unknown>;
   const prices = computeModelPriceRange(m.variants, m.type, city.stateCode, ctx, {
     modelId: m.id,
     cc: Number(specs.engineCc) || null,
+    kw: Number(specs.motorKw) || null,
     seating: Number(specs.seating) || null,
+    weightKg: Number(specs.kerbWeightKg) || null,
+    lengthMm: Number(specs.lengthMm) || null,
     bodyType: m.bodyType,
+    gstRatePct: Number(specs.gstRatePct) || null,
+    cityId: city.id ?? null,
+    citySlug: city.slug ?? null,
   });
   return {
     id: m.id,

@@ -577,8 +577,9 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
                   </div>
 
                   {pt.fuel === "ELECTRIC" ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                       <input type="number" value={pt.batteryKwh} onChange={(e) => setPowertrains((prev) => prev.map((x, i) => (i === pIdx ? { ...x, batteryKwh: Number(e.target.value) } : x)))} placeholder="Battery (kWh)" className="h-9 px-2 rounded-lg bg-surface border border-border" />
+                      <input type="number" step="0.1" value={pt.motorKw ?? 0} onChange={(e) => setPowertrains((prev) => prev.map((x, i) => (i === pIdx ? { ...x, motorKw: Number(e.target.value) } : x)))} placeholder="Motor (kW)" className="h-9 px-2 rounded-lg bg-surface border border-border" />
                       <input type="number" value={pt.rangeKmClaimed} onChange={(e) => setPowertrains((prev) => prev.map((x, i) => (i === pIdx ? { ...x, rangeKmClaimed: Number(e.target.value) } : x)))} placeholder="Claimed Range (km)" className="h-9 px-2 rounded-lg bg-surface border border-border" />
                       <input type="number" value={pt.chargeAcHours} onChange={(e) => setPowertrains((prev) => prev.map((x, i) => (i === pIdx ? { ...x, chargeAcHours: Number(e.target.value) } : x)))} placeholder="AC Charge (hrs)" className="h-9 px-2 rounded-lg bg-surface border border-border" />
                       <input type="number" value={pt.chargeDcMins} onChange={(e) => setPowertrains((prev) => prev.map((x, i) => (i === pIdx ? { ...x, chargeDcMins: Number(e.target.value) } : x)))} placeholder="DC Fast Charge (mins)" className="h-9 px-2 rounded-lg bg-surface border border-border" />
