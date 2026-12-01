@@ -41,30 +41,39 @@ export function rateLimitResponse(retryAfterSec: number, message?: string): Next
   );
 }
 
-async function checkUpstash(key: string, limit: number, windowSec: number): Promise<RateLimitResult> {
-  const url = env.UPSTASH_REDIS_REST_URL!;
-  const token = env.UPSTASH_REDIS_REST_TOKEN!;
-  const call = async (...args: (string | number)[]) => {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: JSON.stringify(args),
-      cache: "no-store",
-    });
-    if (!res.ok) throw new Error(`Upstash ${res.status}`);
-    return ((await res.json()) as { result: unknown }).result;
-  };
+/**
+ * One atomic Upstash transaction (MULTI/EXEC). `EXPIRE … NX` only sets an expiry when the key has none, so it is
+ * safe to send on every call: a key can never be left without an expiry (which would block a user forever).
+ */
+async function upstash(commands: (string | number)[][]): Promise<unknown[]> {
+  const res = await fetch(`${env.UPSTASH_REDIS_REST_URL!.replace(/\/$/, "")}/multi-exec`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN!}` },
+    body: JSON.stringify(commands),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Upstash ${res.status}`);
+  const out = (await res.json()) as { result?: unknown; error?: string }[];
+  const failed = out.find((r) => r.error);
+  if (failed) throw new Error(`Upstash ${failed.error}`);
+  return out.map((r) => r.result);
+}
 
-  const count = Number(await call("INCR", key));
-  if (count === 1) {
-    await call("EXPIRE", key, windowSec);
-  }
-  const ttl = Math.max(1, Number(await call("TTL", key)) || windowSec);
-  return {
-    ok: count <= limit,
-    remaining: Math.max(0, limit - count),
-    retryAfterSec: count <= limit ? 0 : ttl,
-  };
+function ttlOrWindow(ttl: unknown, windowSec: number): number {
+  const n = Number(ttl);
+  return n > 0 ? n : windowSec;
+}
+
+async function checkUpstash(key: string, limit: number, windowSec: number): Promise<RateLimitResult> {
+  const [count, , ttl] = await upstash([["INCR", key], ["EXPIRE", key, windowSec, "NX"], ["TTL", key]]);
+  const n = Number(count);
+  return { ok: n <= limit, remaining: Math.max(0, limit - n), retryAfterSec: n <= limit ? 0 : ttlOrWindow(ttl, windowSec) };
+}
+
+async function peekUpstash(key: string, limit: number, windowSec: number): Promise<RateLimitResult> {
+  const [count, ttl] = await upstash([["GET", key], ["TTL", key]]);
+  const n = Number(count ?? 0);
+  return { ok: n < limit, remaining: Math.max(0, limit - n), retryAfterSec: n < limit ? 0 : ttlOrWindow(ttl, windowSec) };
 }
 
 async function checkDb(key: string, limit: number, windowSec: number): Promise<RateLimitResult> {
@@ -95,16 +104,24 @@ async function checkDb(key: string, limit: number, windowSec: number): Promise<R
   });
 }
 
+async function peekDb(key: string, limit: number): Promise<RateLimitResult> {
+  const now = new Date();
+  const row = await prisma.rateLimit.findUnique({ where: { key } });
+  if (!row || row.resetAt <= now || row.count < limit) {
+    return { ok: true, remaining: Math.max(0, limit - (row && row.resetAt > now ? row.count : 0)), retryAfterSec: 0 };
+  }
+  return { ok: false, remaining: 0, retryAfterSec: Math.max(1, Math.ceil((row.resetAt.getTime() - now.getTime()) / 1000)) };
+}
+
+type RateLimitOpts = { key: string; limit: number; windowSec: number };
+const storageKey = (key: string) => `rl:${hashKey(key)}`;
+
 /**
- * Reusable rate limiter: uses Upstash Redis when configured, otherwise falls back to
- * the PostgreSQL `rate_limits` table so it works in dev and production without Redis.
+ * Reusable rate limiter: counts one hit and says whether the caller is still within the limit.
+ * Uses Upstash Redis when configured, otherwise the PostgreSQL `rate_limits` table, so it works without Redis.
  */
-export async function checkRateLimit(opts: {
-  key: string;
-  limit: number;
-  windowSec: number;
-}): Promise<RateLimitResult> {
-  const hashed = `rl:${hashKey(opts.key)}`;
+export async function checkRateLimit(opts: RateLimitOpts): Promise<RateLimitResult> {
+  const hashed = storageKey(opts.key);
   if (env.upstashEnabled) {
     try {
       return await checkUpstash(hashed, opts.limit, opts.windowSec);
@@ -115,3 +132,28 @@ export async function checkRateLimit(opts: {
   return checkDb(hashed, opts.limit, opts.windowSec);
 }
 
+/** Reads a counter without adding to it: ok=false once `limit` hits were recorded in the window. */
+export async function peekRateLimit(opts: RateLimitOpts): Promise<RateLimitResult> {
+  const hashed = storageKey(opts.key);
+  if (env.upstashEnabled) {
+    try {
+      return await peekUpstash(hashed, opts.limit, opts.windowSec);
+    } catch {
+      // fall through
+    }
+  }
+  return peekDb(hashed, opts.limit);
+}
+
+/** Clears a counter (e.g. failed sign-ins after a successful one). Best effort. */
+export async function resetRateLimit(key: string): Promise<void> {
+  const hashed = storageKey(key);
+  if (env.upstashEnabled) {
+    try {
+      await upstash([["DEL", hashed]]);
+    } catch {
+      // ignore: the DB row is cleared below either way
+    }
+  }
+  await prisma.rateLimit.deleteMany({ where: { key: hashed } }).catch(() => {});
+}

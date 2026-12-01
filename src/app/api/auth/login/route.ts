@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { verifyPassword, signSession, isAdminRole, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { verifyPassword, signSession, isAdminRole, isAllowedAdminEmail, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { checkSecondFactor } from "@/lib/totp";
 import { extractRequestMeta, recordAudit } from "@/lib/audit";
-import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp, peekRateLimit, rateLimitResponse, resetRateLimit } from "@/lib/rate-limit";
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MS = 15 * 60 * 1000;
@@ -32,7 +32,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Email and password required" }, { status: 400 });
   }
 
-  const failCheck = await checkRateLimit({ key: `login:fail:${email}`, limit: 5, windowSec: 15 * 60 });
+  // Only FAILED attempts count toward this per-email limit (added below); a good sign-in clears it.
+  const failKey = { key: `login:fail:${email}`, limit: 5, windowSec: 15 * 60 };
+  const countFailure = () => checkRateLimit(failKey).catch(() => null);
+  const failCheck = await peekRateLimit(failKey);
   if (!failCheck.ok) {
     return rateLimitResponse(failCheck.retryAfterSec, "Too many failed login attempts. Try again later.");
   }
@@ -41,6 +44,7 @@ export async function POST(req: NextRequest) {
   const user = await prisma.user.findUnique({ where: { email } });
 
   if (!user || !user.passwordHash) {
+    await countFailure();
     await prisma.loginHistory.create({
       data: { email, success: false, reason: "User not found", ipAddress, userAgent },
     });
@@ -67,6 +71,7 @@ export async function POST(req: NextRequest) {
    * (otherwise anyone could log a user out by typing wrong passwords), and the counter restarts after each lock.
    */
   const recordFailure = async (reason: string, extra: Record<string, unknown> = {}) => {
+    await countFailure();
     const nextAttempts = user.failedLoginAttempts + 1;
     const lockNow = nextAttempts >= MAX_FAILED_ATTEMPTS;
     await prisma.user.update({
@@ -87,6 +92,14 @@ export async function POST(req: NextRequest) {
   const valid = await verifyPassword(password, user.passwordHash);
   if (!valid) return recordFailure("Invalid password");
 
+  // Staff accounts outside ADMIN_EMAILS can't use /admin; say so instead of signing in and bouncing back to /login.
+  if (isAdminRole(user.role) && !isAllowedAdminEmail(user.email)) {
+    await prisma.loginHistory.create({
+      data: { userId: user.id, email, success: false, reason: "Not on ADMIN_EMAILS", ipAddress, userAgent },
+    });
+    return NextResponse.json({ error: "This staff account is not allowed to sign in. Ask a Super Admin to add your email." }, { status: 403 });
+  }
+
   // TOTP 2FA or one-time recovery code verification when enabled
   if (user.twoFaEnabled && user.totpSecretEncrypted) {
     if (!totpCode) {
@@ -99,6 +112,8 @@ export async function POST(req: NextRequest) {
       await prisma.user.update({ where: { id: user.id }, data: { recoveryCodesHash: remaining } });
     }
   }
+
+  await resetRateLimit(failKey.key);
 
   const tokenId = crypto.randomUUID();
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);

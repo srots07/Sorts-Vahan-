@@ -56,10 +56,18 @@ class UpstashStore implements KvStore {
   async set(key: string, v: string, ttlSec: number) {
     await this.cmd("SET", key, v, "EX", ttlSec);
   }
+  /** INCR + EXPIRE NX in one atomic transaction, so a counter can never be left without an expiry. */
   async incr(key: string, ttlSec: number) {
-    const n = Number(await this.cmd("INCR", key));
-    if (n === 1) await this.cmd("EXPIRE", key, ttlSec);
-    return n;
+    const res = await fetch(`${this.url.replace(/\/$/, "")}/multi-exec`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${this.token}` },
+      body: JSON.stringify([["INCR", key], ["EXPIRE", key, ttlSec, "NX"]]),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`Upstash ${res.status}`);
+    const [count] = (await res.json()) as { result?: unknown; error?: string }[];
+    if (!count || count.error) throw new Error(`Upstash ${count?.error ?? "no result"}`);
+    return Number(count.result);
   }
 }
 

@@ -60,6 +60,8 @@ export async function sendOtp(phone: string): Promise<SendResult> {
   }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  // Only the newest code ever works: older open codes are cancelled (they still count toward the send limit).
+  await prisma.otpChallenge.updateMany({ where: { phone, verifiedAt: null, expiresAt: { gt: new Date() } }, data: { expiresAt: new Date(0) } });
   await prisma.otpChallenge.create({
     data: { phone, codeHash: hashCode(phone, code), expiresAt: new Date(Date.now() + CODE_TTL_MS) },
   });
@@ -112,10 +114,11 @@ export async function verifyOtp(phone: string, code: string): Promise<VerifyResu
 
   if (!match) {
     const nextAttempts = challenge.attempts + 1;
-    await prisma.otpChallenge.update({
-      where: { id: challenge.id },
-      data: nextAttempts >= MAX_ATTEMPTS ? { attempts: nextAttempts, expiresAt: new Date(0) } : { attempts: nextAttempts },
-    });
+    await prisma.otpChallenge.update({ where: { id: challenge.id }, data: { attempts: nextAttempts } });
+    if (nextAttempts >= MAX_ATTEMPTS) {
+      // Cancel EVERY open code for this phone, so an older code can't give an attacker fresh guesses.
+      await prisma.otpChallenge.updateMany({ where: { phone, verifiedAt: null, expiresAt: { gt: new Date() } }, data: { expiresAt: new Date(0) } });
+    }
     return {
       ok: false,
       error: nextAttempts >= MAX_ATTEMPTS ? "Too many failed attempts. This code has been invalidated; request a new one." : "Incorrect code. Please try again.",
@@ -124,6 +127,7 @@ export async function verifyOtp(phone: string, code: string): Promise<VerifyResu
   }
 
   await prisma.otpChallenge.update({ where: { id: challenge.id }, data: { verifiedAt: new Date() } });
+  await prisma.otpChallenge.updateMany({ where: { phone, verifiedAt: null, expiresAt: { gt: new Date() } }, data: { expiresAt: new Date(0) } });
   const token = await new SignJWT({ phone, purpose: "lead" })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()

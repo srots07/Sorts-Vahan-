@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { getSession, isAdminRole, isTwoFaValid, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { checkRateLimit, rateLimitResponse, resetRateLimit } from "@/lib/rate-limit";
 import { encryptSecret, decryptSecret, generateRecoveryCodes, hashRecoveryCode } from "@/lib/crypto";
 import { getUserPermissions, ROLE_PERMISSION_DEFAULTS } from "@/lib/rbac";
 import { recordAudit } from "@/lib/audit";
@@ -13,7 +14,7 @@ export async function GET() {
   if (!session || !isAdminRole(session.role)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  if (!session.twoFaVerified) {
+  if (!isTwoFaValid(session)) {
     return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
   }
 
@@ -80,7 +81,7 @@ export async function PATCH(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
   const action = body.action as string;
 
-  if (!session.twoFaVerified && action !== "setup2fa" && action !== "verify2fa") {
+  if (!isTwoFaValid(session) && action !== "setup2fa" && action !== "verify2fa" && action !== "reverify2fa") {
     return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
   }
 
@@ -130,8 +131,9 @@ export async function PATCH(req: NextRequest) {
     // (e.g. a stolen password) swap in their own app. Changing it goes through "disable2fa" (needs a current code)
     // or a Super Admin reset.
     if (existing?.twoFaEnabled) {
+      // The page then asks for a current code instead (action "reverify2fa").
       return NextResponse.json(
-        { error: "Two-factor authentication is already enabled. Sign in with your authenticator code, or ask a Super Admin to reset it." },
+        { error: "Two-factor authentication is already enabled. Enter your authenticator code to continue.", reverify: true },
         { status: 409 },
       );
     }
@@ -177,6 +179,37 @@ export async function PATCH(req: NextRequest) {
     });
     const res = NextResponse.json({ ok: true, recoveryCodes });
     res.cookies.set(SESSION_COOKIE, newToken, sessionCookieOptions());
+    return res;
+  }
+
+  if (action === "reverify2fa") {
+    // The 2FA check of this session is older than 12 hours (or missing): confirm a current code to continue.
+    const attemptsKey = `2fa:reverify:${session.userId}`;
+    const attempts = await checkRateLimit({ key: attemptsKey, limit: 5, windowSec: 15 * 60 });
+    if (!attempts.ok) return rateLimitResponse(attempts.retryAfterSec, "Too many wrong codes. Try again later.");
+    const user = await prisma.user.findUnique({ where: { id: session.userId } });
+    if (!user?.twoFaEnabled || !user.totpSecretEncrypted) {
+      return NextResponse.json({ error: "Two-factor authentication is not set up yet.", setup: true }, { status: 409 });
+    }
+    const check = checkSecondFactor(user, String(body.code || ""));
+    if (!check.ok) return NextResponse.json({ error: "Invalid 6-digit code or recovery code" }, { status: 400 });
+    if (check.recoveryIndex !== null) {
+      const remaining = user.recoveryCodesHash.filter((_, idx) => idx !== check.recoveryIndex);
+      await prisma.user.update({ where: { id: user.id }, data: { recoveryCodesHash: remaining } });
+    }
+    await resetRateLimit(attemptsKey);
+    await recordAudit({ userId: session.userId, action: "REVERIFY_2FA", entity: "User", entityId: session.userId, req });
+    const refreshed = await signSession({
+      userId: session.userId,
+      email: session.email,
+      name: session.name,
+      role: session.role,
+      tokenId: session.tokenId,
+      twoFaVerified: true,
+      twoFaVerifiedAt: Date.now(),
+    });
+    const res = NextResponse.json({ ok: true });
+    res.cookies.set(SESSION_COOKIE, refreshed, sessionCookieOptions());
     return res;
   }
 

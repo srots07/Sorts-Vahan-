@@ -28,12 +28,13 @@ export function isAllowedAdminEmail(email?: string | null): boolean {
   return env.adminEmails.includes(email.trim().toLowerCase());
 }
 
+/**
+ * A session's second factor counts for TWO_FA_MAX_AGE_MS after it was checked. Tokens without a timestamp (signed
+ * before the limit existed) count as expired; the admin confirms a current code on /admin/setup-2fa and carries on.
+ */
 export function isTwoFaValid(session?: SessionPayload | null): boolean {
-  if (!session?.twoFaVerified) return false;
-  if (typeof session.twoFaVerifiedAt === "number") {
-    return Date.now() - session.twoFaVerifiedAt < TWO_FA_MAX_AGE_MS;
-  }
-  return true;
+  if (!session?.twoFaVerified || typeof session.twoFaVerifiedAt !== "number") return false;
+  return Date.now() - session.twoFaVerifiedAt < TWO_FA_MAX_AGE_MS;
 }
 
 export async function hashPassword(password: string): Promise<string> {

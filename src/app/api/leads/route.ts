@@ -4,7 +4,6 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { readOtpToken, isOtpConfigured } from "@/lib/otp";
 import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
-import { rateLimit } from "@/modules/pricing/server/http";
 import { emailLayout, escapeHtml, sendEmail } from "@/lib/mailer";
 
 const LeadSchema = z.object({

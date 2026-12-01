@@ -1740,7 +1740,7 @@ export function AdminDashboardClient(props: AdminProps) {
                 className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border"
               >
                 <option value="">All Actions</option>
-                {["CREATE", "UPDATE", "DELETE", "BULK_DELETE", "PUBLISH", "UNPUBLISH", "LOGIN", "ENABLE_2FA"].map((act) => (
+                {["CREATE", "UPDATE", "DELETE", "BULK_DELETE", "PUBLISH", "UNPUBLISH", "VERIFY", "LOGIN", "ENABLE_2FA", "REVERIFY_2FA", "UPLOAD_MEDIA"].map((act) => (
                   <option key={act} value={act}>{act}</option>
                 ))}
               </select>
@@ -1751,7 +1751,7 @@ export function AdminDashboardClient(props: AdminProps) {
                 className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border"
               >
                 <option value="">All Entities</option>
-                {["car", "bike", "variant", "news", "ad", "media", "brand", "pricing", "auth", "privacy"].map((ent) => (
+                {["vehicle", "variant", "pricing", "news", "ad", "media", "brand", "dealer", "user", "auth", "privacy", "site"].map((ent) => (
                   <option key={ent} value={ent}>{ent}</option>
                 ))}
               </select>

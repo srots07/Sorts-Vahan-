@@ -39,14 +39,15 @@ async function setLocationViaHeader(pin, rto) {
   if (!(await waitFor(rtoSelect, 15000))) return false;
   await selectValue(rtoSelect, rto);
   await click(`[...document.querySelectorAll('[role=dialog] button')].find(b => b.textContent.includes("Save location"))`);
-  return waitFor(`!document.querySelector('[role=dialog]')`, 15000);
+  // The cookie banner is also role=dialog (and stays until answered): wait for the location dialog only.
+  return waitFor(`!document.querySelector('[role=dialog]:not([data-cookie-banner])')`, 15000);
 }
 
 async function openBreakdown() {
   await click(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === "View price breakup")`);
   if (!(await waitFor(`document.querySelector('[role=dialog] dl')`, 20000))) return null;
   return js(`(() => {
-    const d = document.querySelector('[role=dialog]');
+    const d = document.querySelector('[role=dialog]:not([data-cookie-banner])');
     const lines = [...d.querySelectorAll('dl > div')];
     return { text: d.innerText, lines: lines.length, withSource: lines.filter(l => [...l.querySelectorAll('[role=tooltip]')].some(t => t.textContent.includes("Source:"))).length };
   })()`);

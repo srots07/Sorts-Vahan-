@@ -5,7 +5,6 @@ import { hashPassword } from "@/lib/auth";
 import { assignUserRoleIfExists, createCustomerSession } from "@/lib/email-otp";
 import { extractRequestMeta } from "@/lib/audit";
 import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
-import { rateLimit } from "@/modules/pricing/server/http";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),

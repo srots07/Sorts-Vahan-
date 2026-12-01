@@ -10,20 +10,36 @@ export function extractRequestMeta(req?: NextRequest | Request) {
   return { ipAddress, userAgent };
 }
 
-function normalizeEntityType(entity: string): string {
-  const e = entity.toLowerCase();
-  if (e.includes("car")) return "car";
-  if (e.includes("bike")) return "bike";
-  if (e.includes("variant")) return "variant";
-  if (e.includes("article") || e.includes("news")) return "news";
-  if (e.includes("ad")) return "ad";
-  if (e.includes("media") || e.includes("hero")) return "media";
-  if (e.includes("brand")) return "brand";
-  if (e.includes("pricing") || e.includes("rto") || e.includes("rule")) return "pricing";
-  if (e.includes("privacy")) return "privacy";
-  if (e.includes("auth")) return "auth";
-  return e;
+/**
+ * Audit Log tab groups: the exact `entity` names stored in audit_logs for each filter option. Exact names, not
+ * substring matches ("AdminSession" contains "ad", "Lead" contains "ad"…). New entity names belong here.
+ */
+export const AUDIT_ENTITY_TYPES: Record<string, string[]> = {
+  vehicle: ["Model", "Car", "Bike", "SpecReport"],
+  variant: ["Variant"],
+  pricing: [
+    "PricingRule", "RtoOffice", "PinRtoMap", "ExShowroomPrice", "OnroadPriceSnapshot", "VehicleOffer",
+    "Accessory", "City", "offer", "accessory", "city", "tp", "od",
+  ],
+  news: ["Article", "News"],
+  ad: ["Ad"],
+  media: ["Media", "HeroSlide"],
+  brand: ["Brand"],
+  dealer: ["Dealer", "Lead"],
+  user: ["User", "AccessRequest", "RoleRecord", "AdminSession"],
+  auth: ["auth"],
+  privacy: ["PrivacyRequest"],
+  site: ["SiteSetting", "Review", "ContactMessage", "LaunchAlert"],
+};
+
+const ENTITY_TYPE_BY_NAME = new Map(Object.entries(AUDIT_ENTITY_TYPES).flatMap(([type, names]) => names.map((n) => [n, type] as const)));
+
+/** Filter group of a stored entity name; unknown names show as themselves (lower-case). */
+export function auditEntityType(entity: string): string {
+  return ENTITY_TYPE_BY_NAME.get(entity) ?? entity.toLowerCase();
 }
+
+const normalizeEntityType = auditEntityType;
 
 export async function recordAudit(opts: {
   userId: string;

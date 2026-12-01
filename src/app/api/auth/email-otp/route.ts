@@ -83,11 +83,17 @@ export async function POST(req: NextRequest) {
 
     const origin = req.nextUrl.origin;
     const res = await sendEmailOtp(email, purpose, origin);
-    if (!res.ok && res.status === 400) return NextResponse.json({ error: res.error }, { status: 400 });
+    // sendEmailOtp behaves the same for every address (it never looks up the account), so returning real failures
+    // (bad address, too many codes, email provider down) reveals nothing about which accounts exist.
+    if (!res.ok) {
+      return res.status === 429
+        ? rateLimitResponse(600, res.error)
+        : NextResponse.json({ error: res.error }, { status: res.status });
+    }
     return NextResponse.json({
       ok: true,
       message: "If an account exists, we've sent a code.",
-      ...(res.ok && res.devCode ? { devCode: res.devCode } : {}),
+      ...(res.devCode ? { devCode: res.devCode } : {}),
     });
   }
 

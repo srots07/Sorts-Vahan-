@@ -38,6 +38,8 @@ export async function sendEmailOtp(
   }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  // Only the newest code ever works: older open codes are cancelled (they still count toward the send limit).
+  await prisma.emailOtpToken.updateMany({ where: { email, purpose, usedAt: null }, data: { usedAt: new Date() } });
   await prisma.emailOtpToken.create({
     data: {
       email,
@@ -139,10 +141,11 @@ export async function verifyEmailOtp(
 
   if (!match) {
     const nextAttempts = row.attempts + 1;
-    await prisma.emailOtpToken.update({
-      where: { id: row.id },
-      data: nextAttempts >= MAX_ATTEMPTS ? { attempts: nextAttempts, usedAt: new Date() } : { attempts: nextAttempts },
-    });
+    await prisma.emailOtpToken.update({ where: { id: row.id }, data: { attempts: nextAttempts } });
+    if (nextAttempts >= MAX_ATTEMPTS) {
+      // Cancel EVERY open code for this email + purpose, so an older code can't give an attacker fresh guesses.
+      await prisma.emailOtpToken.updateMany({ where: { email, purpose, usedAt: null }, data: { usedAt: new Date() } });
+    }
     return {
       ok: false,
       error: nextAttempts >= MAX_ATTEMPTS ? "Too many failed attempts. This code has been invalidated; please request a new one." : "Incorrect verification code.",
@@ -150,10 +153,8 @@ export async function verifyEmailOtp(
     };
   }
 
-  await prisma.emailOtpToken.update({
-    where: { id: row.id },
-    data: { usedAt: new Date() },
-  });
+  // Use this code and cancel any other open ones.
+  await prisma.emailOtpToken.updateMany({ where: { email, purpose, usedAt: null }, data: { usedAt: new Date() } });
   return { ok: true };
 }
 

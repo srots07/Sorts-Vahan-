@@ -123,7 +123,7 @@ chat.** If a key is ever shared by mistake, create a new one in that service and
   | Job | When |
   |---|---|
   | `/api/v1/jobs/launch-alerts` | daily, 09:00 IST (Hobby plan limit; on Pro change it to every hour: `0 * * * *` in `vercel.json`) |
-  | `/api/v1/jobs/privacy-deletions` | daily, 02:00 IST |
+  | `/api/v1/jobs/privacy-deletions` | daily, 02:00 IST (also deletes unchecked uploads left in `staging/`) |
   | `/api/v1/jobs/pincode-refresh` | monthly, 2nd at 02:30 IST |
 
 - **Steps:** sign up with the GitHub account that owns the repository, choose **Pro**, Add New → Project → import this

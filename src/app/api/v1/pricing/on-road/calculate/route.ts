@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { getSession, isAdminRole, isTwoFaValid } from "@/lib/auth";
 import { CalculateError, CalculateSchema, calculateForRequest } from "@/modules/pricing/server/calculate";
 import { json, rateLimit, zodError } from "@/modules/pricing/server/http";
 
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     }
     return json(
       await calculateForRequest(parsed.data, session?.userId ?? null, {
-        allowDraft: Boolean(session && isAdminRole(session.role) && session.twoFaVerified),
+        allowDraft: Boolean(session && isAdminRole(session.role) && isTwoFaValid(session)),
       }),
     );
   } catch (e) {

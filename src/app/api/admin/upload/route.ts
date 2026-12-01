@@ -11,14 +11,18 @@ import {
   MAX_IMAGE_BYTES,
   MAX_VIDEO_BYTES,
   UPLOAD_TYPES,
+  contentPathFor,
   createSignedUpload,
   deleteObject,
-  isContentPath,
+  isStagingPath,
+  moveObject,
   newContentPath,
+  newStagingPath,
   publicObjectUrl,
   putObject,
   readObjectHead,
   readObjectText,
+  resolveUploadType,
   storageConfig,
 } from "@/lib/storage";
 
@@ -27,8 +31,9 @@ import {
  *
  * 1. Direct to cloud storage (production; any size up to the limits):
  *    POST JSON { action: "sign", fileName, size, type } → { uploadUrl, path, contentType }
- *    browser PUTs the file to uploadUrl (Supabase), then
- *    POST JSON { action: "complete", path } → { url, kind }. The stored bytes are checked; failures are deleted.
+ *    browser PUTs the file to uploadUrl (Supabase, under staging/), then
+ *    POST JSON { action: "complete", path } → { url, kind }. The stored bytes are checked; a good file moves to
+ *    content/ with the extension of its real type, a bad one is deleted. Unchecked staging/ files are deleted daily.
  *    Needed on Vercel, which caps a request body at 4.5 MB.
  * 2. POST multipart { file } through this server: small files, and local development without cloud storage.
  *
@@ -45,7 +50,7 @@ const SignBody = z.object({
   action: z.literal("sign"),
   fileName: z.string().trim().min(1).max(200),
   size: z.number().int().positive(),
-  type: z.string().trim().toLowerCase(),
+  type: z.string().trim().toLowerCase().max(100).default(""),
 });
 const CompleteBody = z.object({ action: z.literal("complete"), path: z.string() });
 
@@ -85,33 +90,41 @@ async function handleDirect(req: NextRequest, userId: string) {
   if (body?.action === "sign") {
     const parsed = SignBody.safeParse(body);
     if (!parsed.success) return NextResponse.json({ error: "Select a file to upload." }, { status: 400 });
-    const type = UPLOAD_TYPES[parsed.data.type];
-    if (!type) return NextResponse.json({ error: UNSUPPORTED }, { status: 400 });
-    if (tooBig(type.kind, parsed.data.size)) return NextResponse.json({ error: sizeError(type.kind) }, { status: 400 });
-    const objectPath = newContentPath(parsed.data.fileName, type.ext);
-    const uploadUrl = await createSignedUpload(cfg, objectPath);
-    return NextResponse.json({ ok: true, uploadUrl, path: objectPath, contentType: parsed.data.type });
+    // A first guess from the declared type or the file name; the bytes decide in "complete".
+    const contentType = resolveUploadType(parsed.data.type, parsed.data.fileName);
+    if (!contentType) return NextResponse.json({ error: UNSUPPORTED }, { status: 400 });
+    const kind = UPLOAD_TYPES[contentType].kind;
+    if (tooBig(kind, parsed.data.size)) return NextResponse.json({ error: sizeError(kind) }, { status: 400 });
+    const stagingPath = newStagingPath(parsed.data.fileName);
+    const uploadUrl = await createSignedUpload(cfg, stagingPath);
+    return NextResponse.json({ ok: true, uploadUrl, path: stagingPath, contentType });
   }
 
   const parsed = CompleteBody.safeParse(body);
-  if (!parsed.success || !isContentPath(parsed.data.path)) return NextResponse.json({ error: "Unknown upload." }, { status: 400 });
-  const objectPath = parsed.data.path;
+  if (!parsed.success || !isStagingPath(parsed.data.path)) return NextResponse.json({ error: "Unknown upload." }, { status: 400 });
+  const stagingPath = parsed.data.path;
 
   const reject = async (error: string) => {
-    await deleteObject(cfg, objectPath);
+    await deleteObject(cfg, stagingPath);
     return NextResponse.json({ error }, { status: 400 });
   };
-  const stored = await readObjectHead(cfg, objectPath);
+  const stored = await readObjectHead(cfg, stagingPath);
   if (!stored) return NextResponse.json({ error: "The upload didn't reach storage. Try again." }, { status: 400 });
   const detected = detectMediaType(stored.head);
   if (!detected) return reject(UNSUPPORTED);
-  // The extension in the path came from the declared type; the bytes must agree with it.
-  if (!objectPath.endsWith(detected.ext)) return reject(UNSUPPORTED);
+  // The file is served with the Content-Type the browser stored. It must be an allowed type of the same kind as the
+  // real bytes, and SVG (the only type that can carry script) only when the bytes really are an SVG.
+  const storedType = UPLOAD_TYPES[stored.contentType];
+  if (!storedType || storedType.kind !== detected.kind) return reject(UNSUPPORTED);
+  if ((stored.contentType === "image/svg+xml") !== (detected.mime === "image/svg+xml")) return reject(UNSUPPORTED);
   if (stored.size <= 0 || tooBig(detected.kind, stored.size)) return reject(sizeError(detected.kind));
-  if (detected.mime === "image/svg+xml" && !isSafeSvg(await readObjectText(cfg, objectPath))) {
+  if (detected.mime === "image/svg+xml" && !isSafeSvg(await readObjectText(cfg, stagingPath))) {
     return reject("This SVG contains scripts or embedded content and can't be used. Export it as a plain SVG or PNG.");
   }
 
+  // The public path gets the extension of the real type, never the name's or the browser's claim.
+  const objectPath = contentPathFor(stagingPath, detected.ext);
+  await moveObject(cfg, stagingPath, objectPath);
   const url = publicObjectUrl(cfg, objectPath);
   await recordAudit({ userId, action: "UPLOAD_MEDIA", entity: "Media", entityId: objectPath, newValue: { url, type: detected.mime, bytes: stored.size }, req });
   return NextResponse.json({ ok: true, url, kind: detected.kind });
