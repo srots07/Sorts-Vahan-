@@ -5,7 +5,7 @@ import { sendDueLaunchAlerts } from "@/lib/launch-alerts";
 export const maxDuration = 300;
 
 /**
- * /api/v1/jobs/launch-alerts — run hourly (vercel.json cron). Emails "notify me" subscribers once their model is
+ * /api/v1/jobs/launch-alerts — run by Vercel Cron (vercel.json: daily on Hobby, hourly on Pro). Emails "notify me" subscribers once their model is
  * LAUNCHED. Needs `Authorization: Bearer $CRON_SECRET` (or $JOB_SECRET), and RESEND_API_KEY to actually send.
  */
 export async function POST(req: NextRequest) {

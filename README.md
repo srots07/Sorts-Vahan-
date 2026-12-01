@@ -122,12 +122,12 @@ chat.** If a key is ever shared by mistake, create a new one in that service and
 
   | Job | When |
   |---|---|
-  | `/api/v1/jobs/launch-alerts` | every hour |
+  | `/api/v1/jobs/launch-alerts` | daily, 09:00 IST (Hobby plan limit; on Pro change it to every hour: `0 * * * *` in `vercel.json`) |
   | `/api/v1/jobs/privacy-deletions` | daily, 02:00 IST |
   | `/api/v1/jobs/pincode-refresh` | monthly, 2nd at 02:30 IST |
 
 - **Steps:** sign up with the GitHub account that owns the repository, choose **Pro**, Add New → Project → import this
-  repository, add the variables below, Deploy. Then Settings → Git → Production Branch = `integration/all`, and
+  repository, add the variables below, Deploy. (Hobby is fine while developing; Pro before real users.) Then Settings → Git → Production Branch = `integration/all`, and
   Settings → Build → Node.js 24. Full guide: [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Variables to add in Vercel (Production):**
 
@@ -234,7 +234,8 @@ Work through these in order. Each item says who does it, the steps, and the sett
 
 ### H. Vercel, go live (you, 20 min)
 
-- [ ] vercel.com → **Sign up with GitHub** (the account that owns the repository) → **Pro** plan.
+- [ ] vercel.com → **Sign up with GitHub** (the account that owns the repository). **Hobby** (free) while developing;
+  **Pro** before real users (see J).
 - [ ] Add New → Project → import the repository. **Before Deploy**, open Environment Variables and add every row of the
   Vercel table in section 6 (production database URLs, the same `AUTH_SECRET` / `ENCRYPTION_KEY` / `CRON_SECRET` as
   `.env`, `SUPABASE_STORAGE_BUCKET=media`, …).
@@ -255,7 +256,7 @@ Work through these in order. Each item says who does it, the steps, and the sett
 
 | Service | Plan | Why |
 |---|---|---|
-| Vercel | Pro | commercial use is not allowed on Hobby; longer job time limits |
+| Vercel | Pro | commercial use is not allowed on Hobby; Hobby runs scheduled jobs only once a day. After upgrading, set launch-alerts back to every hour in `vercel.json` (`0 * * * *`). |
 | Neon | Launch, production scale-to-zero **off** | no cold starts, backups / restore window |
 | Supabase | Pro, upload limit 100 MB | Free caps files at 50 MB and pauses idle projects |
 | Upstash | Pay-as-you-go | Free stops at 500k commands a month |

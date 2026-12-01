@@ -83,7 +83,7 @@ Fix every FAIL line; WARN lines are advice.
    Settings → Build → Node.js version 24.
 2. Add the variables from step 2, then Deploy. `postinstall` regenerates the Prisma client on every build.
 3. Settings → Domains → add your domain and set the DNS records Vercel shows; HTTPS is automatic.
-4. Settings → Functions: confirm the region is Singapore. Settings → Cron Jobs: 3 jobs listed (hourly launch
+4. Settings → Functions: confirm the region is Singapore. Settings → Cron Jobs: 3 jobs listed (daily launch
    alerts, daily 02:00 IST privacy deletions, monthly PIN refresh).
 5. Set spend alerts in Vercel (Settings → Billing) and Neon.
 
