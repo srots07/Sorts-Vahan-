@@ -8,6 +8,7 @@ import { uploadMedia } from "@/lib/media-upload";
 import {
   Car,
   Bike,
+  Truck,
   Building2,
   Newspaper,
   Megaphone,
@@ -92,7 +93,7 @@ const AD_PLACEMENTS = [
 /** "2026-11-30T10:00:00.000Z" → "2026-11-30" for <input type="date">. */
 const toDateInput = (iso: string) => iso.slice(0, 10);
 
-type TabId = "overview" | "cars" | "bikes" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
+type TabId = "overview" | "cars" | "bikes" | "trucks" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
 
 interface AdminProps {
   user: { name: string; role: string };
@@ -168,7 +169,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const setMsg = (text: string) => setNotice(text ? { text, ok: true } : null);
   const setErr = (text: string) => setNotice({ text, ok: false });
   const onNotice = useCallback((text: string, ok: boolean) => setNotice({ text, ok }), []);
-  const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE">("CAR");
+  const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE" | "TRUCK">("CAR");
   // Bumped on every open so the wizard remounts with fresh state (no data left over from the last model).
   const [wizardKey, setWizardKey] = useState(0);
 
@@ -178,6 +179,7 @@ export function AdminDashboardClient(props: AdminProps) {
     overview: true,
     cars: can("vehicles.view") || can("vehicles.edit"),
     bikes: can("vehicles.view") || can("vehicles.edit"),
+    trucks: can("vehicles.view") || can("vehicles.edit"),
     brands: can("vehicles.view") || can("vehicles.edit"),
     content: can("content.manage"),
     ads: can("ads.manage"),
@@ -191,6 +193,7 @@ export function AdminDashboardClient(props: AdminProps) {
 
   const carModels = props.models.filter((m) => m.type === "CAR");
   const bikeModels = props.models.filter((m) => m.type === "BIKE");
+  const truckModels = props.models.filter((m) => m.type === "TRUCK");
   const carBrands = props.brands.filter((b) => b.type === "CAR" || b.type === "BOTH");
   const bikeBrands = props.brands.filter((b) => b.type === "BIKE" || b.type === "BOTH");
 
@@ -790,6 +793,7 @@ export function AdminDashboardClient(props: AdminProps) {
             { id: "overview", label: "Analytics", icon: BarChart3 },
             { id: "cars", label: `Cars (${carModels.length})`, icon: Car },
             { id: "bikes", label: `Bikes & Scooters (${bikeModels.length})`, icon: Bike },
+            { id: "trucks", label: `Trucks (${truckModels.length})`, icon: Truck },
             { id: "brands", label: `Brands (${props.brands.length})`, icon: Building2 },
             { id: "content", label: `News & Reviews (${props.articles.length})`, icon: Newspaper },
             { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
@@ -871,10 +875,11 @@ export function AdminDashboardClient(props: AdminProps) {
         </div>
       )}
 
-      {/* Separate Cars Tab & Bikes Tab */}
-      {(tab === "cars" || tab === "bikes") && (() => {
+      {/* Separate Cars Tab, Bikes Tab & Trucks Tab */}
+      {(tab === "cars" || tab === "bikes" || tab === "trucks") && (() => {
         const isCar = tab === "cars";
-        const activeList = isCar ? carModels : bikeModels;
+        const isTruck = tab === "trucks";
+        const activeList = isCar ? carModels : isTruck ? truckModels : bikeModels;
         const brandNames = Array.from(new Set(activeList.map((m) => m.brandName))).sort((a, b) => a.localeCompare(b));
         const visibleModels = activeList.filter((m) => {
           if (modelStatusFilter !== "ALL" && m.status !== modelStatusFilter) return false;
@@ -897,12 +902,18 @@ export function AdminDashboardClient(props: AdminProps) {
             <div className="rounded-[14px] border border-border bg-surface p-5 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="font-display font-bold text-lg">
-                  {isCar ? "Cars Catalogue (Hatchbacks, SUVs, Sedans, EVs)" : "Bikes & Scooters Catalogue (Motorcycles, Scooters, EVs)"}
+                  {isCar
+                    ? "Cars Catalogue (Hatchbacks, SUVs, Sedans, EVs)"
+                    : isTruck
+                      ? "Commercial Trucks Catalogue (Mini Trucks, Pickups, LCVs, Tippers)"
+                      : "Bikes & Scooters Catalogue (Motorcycles, Scooters, EVs)"}
                 </h2>
                 <p className="text-xs text-muted">
                   {isCar
                     ? "Manage car models with car-only brands, seating, boot space, NCAP safety, and variants."
-                    : "Manage two-wheelers with bike-only brands, cc displacement, seat height, ABS, and variants."}
+                    : isTruck
+                      ? "Manage commercial vehicles with truck brands, GVW, payload, wheelbase, and variants."
+                      : "Manage two-wheelers with bike-only brands, cc displacement, seat height, ABS, and variants."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -918,15 +929,15 @@ export function AdminDashboardClient(props: AdminProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    setWizardInitialType(isCar ? "CAR" : "BIKE");
+                    setWizardInitialType(isCar ? "CAR" : isTruck ? "TRUCK" : "BIKE");
                     setWizardEditId(null);
                     setWizardKey((k) => k + 1);
                     setWizardOpen(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : "bg-coral hover:bg-coral-hover"
+                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : isTruck ? "bg-emerald-600 hover:bg-emerald-700" : "bg-coral hover:bg-coral-hover"
                     }`}
                 >
-                  <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : "Bike / Scooter"}
+                  <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : isTruck ? "Truck" : "Bike / Scooter"}
                 </button>
               </div>
             </div>
@@ -997,13 +1008,13 @@ export function AdminDashboardClient(props: AdminProps) {
             <div className="rounded-[14px] border border-border bg-surface p-6 space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display font-bold text-lg">
-                  {isCar ? `All Cars (${carModels.length})` : `All Bikes & Scooters (${bikeModels.length})`}
+                  {isCar ? `All Cars (${carModels.length})` : isTruck ? `All Trucks (${truckModels.length})` : `All Bikes & Scooters (${bikeModels.length})`}
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     value={modelSearch}
                     onChange={(e) => setModelSearch(e.target.value)}
-                    placeholder={`Search ${isCar ? "car" : "bike"} or brand...`}
+                    placeholder={`Search ${isCar ? "car" : isTruck ? "truck" : "bike"} or brand...`}
                     className="h-9 px-3 rounded-lg bg-surface-2 border border-border"
                   />
                   <select

@@ -621,6 +621,51 @@ async function main() {
       }
     }
 
+    // Ensure primary media exists (clean vector showcase card with GVW & Payload)
+    const existingMedia = await prisma.media.findFirst({ where: { modelId: model.id } });
+    if (!existingMedia) {
+      const brandLabel = t.brandSlug.replace("-trucks", "").replace(/-/g, " ").toUpperCase();
+      const cardSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="36" y="36" width="160" height="32" rx="16" fill="#0ea5e9" fill-opacity="0.2"/><text x="116" y="57" text-anchor="middle" fill="#38bdf8" font-family="Arial,sans-serif" font-weight="700" font-size="14">${t.bodyType.toUpperCase()}</text><text x="40" y="130" fill="#94a3b8" font-family="Arial,sans-serif" font-weight="700" font-size="22">${brandLabel}</text><text x="40" y="180" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="44">${t.name}</text><g transform="translate(40,235)" fill="none" stroke="#38bdf8" stroke-width="3"><rect x="0" y="20" width="140" height="75" rx="8" fill="#1e3a8a" fill-opacity="0.35"/><path d="M140 38h52l22 28v29h-74V38z" fill="#0284c7" fill-opacity="0.35"/><circle cx="42" cy="102" r="16" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/><circle cx="176" cy="102" r="16" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/></g><rect x="40" y="370" width="210" height="44" rx="10" fill="#ffffff" fill-opacity="0.08"/><text x="58" y="397" fill="#e2e8f0" font-family="Arial,sans-serif" font-weight="700" font-size="16">GVW: ${t.specs.gvwKg} kg</text><rect x="270" y="370" width="230" height="44" rx="10" fill="#ffffff" fill-opacity="0.08"/><text x="288" y="397" fill="#34d399" font-family="Arial,sans-serif" font-weight="700" font-size="16">Payload: ${t.specs.payloadKg} kg</text></svg>`,
+      )}`;
+      await prisma.media.create({
+        data: {
+          modelId: model.id,
+          kind: "EXTERIOR",
+          url: cardSvg,
+          alt: `${t.name} ${t.bodyType} (${t.specs.gvwKg} kg GVW)`,
+          order: 1,
+        },
+      });
+    }
+
+    // Ensure 3 helpful FAQs exist per truck
+    const faqCount = await prisma.fAQ.count({ where: { modelId: model.id } });
+    if (faqCount === 0) {
+      await prisma.fAQ.createMany({
+        data: [
+          {
+            modelId: model.id,
+            question: `What is the GVW and payload capacity of ${t.name}?`,
+            answer: `${t.name} has a Gross Vehicle Weight (GVW) of ${t.specs.gvwKg} kg and a rated payload capacity of ${t.specs.payloadKg} kg.`,
+            order: 1,
+          },
+          {
+            modelId: model.id,
+            question: `What is the mileage and engine specification of ${t.name}?`,
+            answer: `${t.name} is powered by a ${t.specs.engineCc} cc engine producing ${t.specs.powerBhp} hp and ${t.specs.torqueNm} Nm torque, with a claimed mileage of ${t.specs.mileageArai} kmpl.`,
+            order: 2,
+          },
+          {
+            modelId: model.id,
+            question: `What is the ex-showroom price range of ${t.name}?`,
+            answer: `${t.name} is priced from ₹${(t.variants[0].exShowroomPrice / 100000).toFixed(2)} Lakh ex-showroom across ${t.variants.length} variant(s).`,
+            order: 3,
+          },
+        ],
+      });
+    }
+
     // Ensure variants + ExShowroomPrice exist
     for (let i = 0; i < t.variants.length; i++) {
       const v = t.variants[i];
@@ -677,7 +722,122 @@ async function main() {
     }
   }
 
-  console.log(`Loaded ${TRUCK_BRANDS.length} truck brands, ${modelsUpserted} truck models, ${variantsUpserted} variants.`);
+  // Seed Commercial Vehicle (TRUCK) RTO & Insurance rules (idempotent)
+  const effectiveFrom = new Date("2026-01-01T00:00:00Z");
+  await prisma.insuranceTpRate.deleteMany({ where: { vehicleType: "TRUCK" } });
+  await prisma.insuranceTpRate.createMany({
+    data: [
+      {
+        vehicleType: "TRUCK",
+        unit: "CC",
+        rangeFrom: 0,
+        rangeTo: 1500,
+        termYears: 1,
+        premiumPaise: BigInt(1604900),
+        effectiveFrom,
+        source: "IRDAI Commercial Goods Carrying Vehicle TP Schedule",
+      },
+      {
+        vehicleType: "TRUCK",
+        unit: "CC",
+        rangeFrom: 1501,
+        rangeTo: 3500,
+        termYears: 1,
+        premiumPaise: BigInt(2687000),
+        effectiveFrom,
+        source: "IRDAI Commercial Goods Carrying Vehicle TP Schedule",
+      },
+      {
+        vehicleType: "TRUCK",
+        unit: "CC",
+        rangeFrom: 3501,
+        rangeTo: null,
+        termYears: 1,
+        premiumPaise: BigInt(4424200),
+        effectiveFrom,
+        source: "IRDAI Commercial Goods Carrying Vehicle TP Schedule",
+      },
+    ],
+  });
+
+  await prisma.insuranceOdEstimateRule.deleteMany({ where: { vehicleType: "TRUCK" } });
+  await prisma.insuranceOdEstimateRule.createMany({
+    data: [
+      {
+        vehicleType: "TRUCK",
+        stateCode: null,
+        zone: "A",
+        ccFrom: 0,
+        ccTo: null,
+        ageBand: "NEW",
+        fuels: [],
+        ratePct: 1.75,
+        depreciationPct: 5,
+        includesTp: false,
+        gstPct: 18,
+        effectiveFrom,
+        source: "IMT Commercial Vehicle OD Estimate (Zone A)",
+        isSample: false,
+      },
+      {
+        vehicleType: "TRUCK",
+        stateCode: null,
+        zone: "B",
+        ccFrom: 0,
+        ccTo: null,
+        ageBand: "NEW",
+        fuels: [],
+        ratePct: 1.68,
+        depreciationPct: 5,
+        includesTp: false,
+        gstPct: 18,
+        effectiveFrom,
+        source: "IMT Commercial Vehicle OD Estimate (Zone B)",
+        isSample: false,
+      },
+    ],
+  });
+
+  await prisma.pricingRule.deleteMany({ where: { createdBy: "system:trucks-loader" } });
+  const truckStates = [
+    { code: "MH", pct: 7.0, label: "Maharashtra Commercial MV Tax (7%)" },
+    { code: "KA", pct: 8.5, label: "Karnataka Goods Vehicle Tax (8.5%)" },
+    { code: "DL", pct: 6.0, label: "Delhi Commercial Vehicle Tax (6%)" },
+    { code: "TN", pct: 7.5, label: "Tamil Nadu Goods Vehicle Tax (7.5%)" },
+    { code: "TG", pct: 7.5, label: "Telangana Goods Vehicle Tax (7.5%)" },
+    { code: "GJ", pct: 6.0, label: "Gujarat Commercial MV Tax (6%)" },
+    { code: "UP", pct: 7.0, label: "Uttar Pradesh Commercial MV Tax (7%)" },
+    { code: "RJ", pct: 7.0, label: "Rajasthan Commercial MV Tax (7%)" },
+    { code: "WB", pct: 6.5, label: "West Bengal Commercial MV Tax (6.5%)" },
+    { code: "KL", pct: 8.0, label: "Kerala Goods Vehicle Tax (8%)" },
+    { code: "AP", pct: 7.5, label: "Andhra Pradesh Commercial MV Tax (7.5%)" },
+    { code: "HR", pct: 6.5, label: "Haryana Commercial MV Tax (6.5%)" },
+    { code: "PB", pct: 7.0, label: "Punjab Commercial MV Tax (7%)" },
+    { code: "MP", pct: 7.0, label: "Madhya Pradesh Commercial MV Tax (7%)" },
+  ];
+  const now = new Date();
+  await prisma.pricingRule.createMany({
+    data: truckStates.map((st) => ({
+      component: "ROAD_TAX",
+      stateCode: st.code,
+      vehicleType: "TRUCK",
+      fuels: [],
+      usage: "PRIVATE",
+      conditions: {},
+      calc: { kind: "PCT", rate: st.pct / 100, base: "EX_SHOWROOM" },
+      label: st.label,
+      effectiveFrom,
+      priority: 10,
+      sourceTitle: `${st.code} State Transport Commercial Tax Schedule`,
+      isSample: false,
+      status: "ACTIVE",
+      createdBy: "system:trucks-loader",
+      verifiedBy: "system:trucks-loader",
+      verifiedAt: now,
+    })),
+  });
+
+  console.log(`Loaded ${TRUCK_BRANDS.length} truck brands, ${modelsUpserted} truck models, ${variantsUpserted} variants, plus TRUCK RTO & insurance rules.`);
 }
 
 main()

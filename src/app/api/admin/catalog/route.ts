@@ -9,7 +9,7 @@ import { FullVehicleWizardSchema } from "@/modules/catalog/schemas";
 import { bustPricing } from "@/modules/pricing/server/admin";
 import { setAllIndiaExShowroom } from "@/modules/pricing/server/ex-showroom";
 
-const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/upcoming-cars", "/upcoming-bikes", "/electric", "/scooters", "/just-launched"];
+const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/upcoming-cars", "/upcoming-bikes", "/electric", "/scooters", "/just-launched"];
 
 export async function GET(req: NextRequest) {
   try {

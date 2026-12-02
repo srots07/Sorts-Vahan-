@@ -18,7 +18,7 @@ interface FeatureCatalogItem {
 
 interface WizardProps {
   open: boolean;
-  initialType?: "CAR" | "BIKE";
+  initialType?: "CAR" | "BIKE" | "TRUCK";
   editModelId?: string | null;
   brands: Array<{ id: string; name: string; type: string }>;
   onClose: () => void;
@@ -40,6 +40,7 @@ const STEPS = [
 
 const CAR_BODIES = ["Hatchback", "Sedan", "Compact SUV", "SUV", "MUV", "Coupe", "Pickup", "Convertible"];
 const BIKE_BODIES = ["Commuter", "Street", "Sports", "Super Bike", "Cruiser", "Cafe Racer", "Scrambler", "Adventure", "Tourer", "Scooter", "Maxi-Scooter", "Moped"];
+const TRUCK_BODIES = ["Mini Truck", "Pickup Truck", "Light Commercial (LCV)", "Intermediate Commercial (ICV)", "Medium Duty Truck", "Heavy Duty Tipper", "Tractor Trailer"];
 
 export function VehicleWizardModal({ open, initialType = "CAR", editModelId, brands, onClose, onSaved }: WizardProps) {
   const [step, setStep] = useState(0);
@@ -49,7 +50,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   const [featSearch, setFeatSearch] = useState("");
 
   // Step 1: Basics
-  const [type, setType] = useState<"CAR" | "BIKE">(initialType);
+  const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK">(initialType);
   const typeBrands = useMemo(
     () => brands.filter((b) => b.type === type || b.type === "BOTH"),
     [brands, type]
@@ -467,13 +468,14 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
                 <label className="font-bold block mb-1">Category</label>
-                <select value={type} onChange={(e) => setType(e.target.value as "CAR" | "BIKE")} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border">
+                <select value={type} onChange={(e) => setType(e.target.value as "CAR" | "BIKE" | "TRUCK")} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border">
                   <option value="CAR">Car / EV Car</option>
                   <option value="BIKE">Bike / Scooter / EV Two-Wheeler</option>
+                  <option value="TRUCK">Commercial Truck / Pickup / Tipper</option>
                 </select>
               </div>
               <div>
-                <label className="font-bold block mb-1">{type === "CAR" ? "Car Brand *" : "Bike / Scooter Brand *"}</label>
+                <label className="font-bold block mb-1">{type === "CAR" ? "Car Brand *" : type === "TRUCK" ? "Truck Brand *" : "Bike / Scooter Brand *"}</label>
                 <select value={brandId} onChange={(e) => setBrandId(e.target.value)} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border">
                   {typeBrands.map((b) => (
                     <option key={b.id} value={b.id}>{b.name}</option>

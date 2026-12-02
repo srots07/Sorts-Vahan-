@@ -20,6 +20,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "import:pincodes": "tsx --env-file=.env scripts/import-pincodes.ts",
     "import:data-pack": "tsx --env-file=.env scripts/import-data-pack.ts",
+    "load:trucks": "tsx --env-file=.env scripts/load-trucks-data.ts",
     "publish:models": "tsx --env-file=.env scripts/publish-models.ts",
     "rbac:seed": "tsx --env-file=.env scripts/rbac-seed.ts",
     "seed:pricing": "tsx --env-file=.env prisma/seed-pricing.ts",
