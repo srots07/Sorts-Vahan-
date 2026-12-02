@@ -142,7 +142,7 @@ export function computeModelPriceRange(
 
 export async function getTargetedAd(
   placement: AdPlacement,
-  context: { type?: "CAR" | "BIKE"; citySlug?: string; brandId?: string }
+  context: { type?: "CAR" | "BIKE" | "TRUCK"; citySlug?: string; brandId?: string }
 ): Promise<CachedAd | null> {
   const now = Date.now();
   const ads = await getActiveAds();

@@ -70,7 +70,7 @@ export function ModelDetailClient({
     id: string;
     name: string;
     slug: string;
-    type: "CAR" | "BIKE";
+    type: "CAR" | "BIKE" | "TRUCK";
     brandId: string;
     brandName: string;
     brandSlug: string;

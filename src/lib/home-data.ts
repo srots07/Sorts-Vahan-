@@ -18,7 +18,7 @@ export type HomeCard = {
   image: string;
   /** Shown on a white tile when the model has no photo yet. */
   brandLogo: string;
-  type: "CAR" | "BIKE";
+  type: "CAR" | "BIKE" | "TRUCK";
   bodyType: string;
   status: string;
   /** On-road range for the current city; falls back to expected prices for upcoming models. */
@@ -173,7 +173,7 @@ export function recommendFrom(catalog: CatalogModel[], recentIds: string[], limi
 /* ------------------------------------------------------------------ */
 
 export type Facet = {
-  t: "CAR" | "BIKE";
+  t: "CAR" | "BIKE" | "TRUCK";
   p: number; // ex-showroom min
   b: string; // body type
   f: string[]; // fuels

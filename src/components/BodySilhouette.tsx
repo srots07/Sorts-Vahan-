@@ -2,9 +2,12 @@ import React from "react";
 
 type SilhouetteKind = "hatchback" | "sedan" | "suv" | "bike" | "scooter";
 
-function resolveKind(bodyType?: string, type?: "CAR" | "BIKE"): SilhouetteKind {
+function resolveKind(bodyType?: string, type?: "CAR" | "BIKE" | "TRUCK"): SilhouetteKind {
   const b = (bodyType ?? "").toLowerCase();
   if (b.includes("scooter") || b.includes("moped")) return "scooter";
+  if (type === "TRUCK" || b.includes("truck") || b.includes("tipper") || b.includes("trailer") || b.includes("pickup") || b.includes("scv") || b.includes("lcv") || b.includes("icv") || b.includes("hcv")) {
+    return "suv";
+  }
   if (
     type === "BIKE" ||
     b.includes("bike") ||
@@ -30,7 +33,7 @@ export function BodySilhouette({
   className = "w-24 h-12 text-slate-300",
 }: {
   bodyType?: string;
-  type?: "CAR" | "BIKE";
+  type?: "CAR" | "BIKE" | "TRUCK";
   className?: string;
 }) {
   const kind = resolveKind(bodyType, type);

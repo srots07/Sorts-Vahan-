@@ -13,7 +13,7 @@ export interface VehicleCardProps {
   slug: string;
   brandName: string;
   brandSlug: string;
-  type: "CAR" | "BIKE";
+  type: "CAR" | "BIKE" | "TRUCK";
   bodyType: string;
   status: string;
   image: string;

@@ -72,7 +72,7 @@ export type BrandItem = {
   id: string;
   name: string;
   slug: string;
-  type: "CAR" | "BIKE" | "BOTH";
+  type: "CAR" | "BIKE" | "TRUCK" | "BOTH";
   logo: string;
   country: string;
   about: string;

@@ -39,7 +39,7 @@ export const BRAND_ALIASES: Record<string, string> = {
   "bike:hero-motocorp": "hero",
 };
 
-export type DbBrand = { id: string; slug: string; type: "CAR" | "BIKE" | "BOTH"; logo: string };
+export type DbBrand = { id: string; slug: string; type: "CAR" | "BIKE" | "TRUCK" | "BOTH"; logo: string };
 
 export type BrandPlan =
   | { action: "update-logo"; packKey: string; slug: string; logo: string }

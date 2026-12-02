@@ -8,6 +8,7 @@ export default async function CompareLandingPage() {
   const launched = catalog.filter((m) => m.status === "LAUNCHED");
   const cars = launched.filter((m) => m.type === "CAR").slice(0, 12);
   const bikes = launched.filter((m) => m.type === "BIKE").slice(0, 12);
+  const trucks = launched.filter((m) => m.type === "TRUCK").slice(0, 12);
 
   // Build live popular duels dynamically from launched cars & bikes so both Cars and Bikes always appear.
   const evCars = cars.filter((c) => c.fuels.some((f) => f.toLowerCase() === "electric"));
@@ -32,6 +33,7 @@ export default async function CompareLandingPage() {
     makeDuel("Electric Cars", evCars, 2),
     makeDuel("Popular Motorcycles", motorcycles.length >= 2 ? motorcycles : bikes, 3),
     makeDuel("Popular Scooters", scooters, 2),
+    makeDuel("Popular Commercial Trucks", trucks, 3),
   ].filter((p) => p.ok);
 
   return (

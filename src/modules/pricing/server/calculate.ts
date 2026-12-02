@@ -61,7 +61,7 @@ export type CalculateResponse = {
   insurance_label: string | null;
   unavailable_addons: string[];
   ineligible_offers: Array<{ id: string; title: string; reason: string }>;
-  vehicle: { variant_id: string; model_id: string; name: string; variant: string; type: "CAR" | "BIKE"; fuel: string; transmission: string; image: string | null };
+  vehicle: { variant_id: string; model_id: string; name: string; variant: string; type: "CAR" | "BIKE" | "TRUCK"; fuel: string; transmission: string; image: string | null };
   location: { state_code: string; state_name: string; rto_code: string | null; rto_name: string | null; pin: string | null };
   model_variants: Array<{ id: string; name: string; fuel: string; transmission: string }>;
   model_colours: Array<{ id: string; name: string; hex: string; hex2: string | null; price_delta_paise: number }>;

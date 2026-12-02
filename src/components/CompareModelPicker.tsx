@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Search, X, Scale, ArrowRight, CarFront, Bike } from "lucide-react";
+import { Plus, Search, X, Scale, ArrowRight, CarFront, Bike, Truck } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
 import { useCompare } from "@/components/CompareContext";
@@ -15,7 +15,7 @@ export interface CompareCatalogOption {
   brandSlug: string;
   brandLogo: string;
   bodyType: string;
-  type: "CAR" | "BIKE";
+  type: "CAR" | "BIKE" | "TRUCK";
   image: string;
   exMin: number;
 }
@@ -29,7 +29,7 @@ export function CompareAddSearch({
 }: {
   options: CompareCatalogOption[];
   selectedSlugs: string[];
-  vehicleType?: "CAR" | "BIKE" | null;
+  vehicleType?: "CAR" | "BIKE" | "TRUCK" | null;
   onSelect: (option: CompareCatalogOption) => void;
   placeholder?: string;
 }) {
@@ -131,7 +131,7 @@ export function CompareAddSearch({
 export function CompareLandingBuilder({ options }: { options: CompareCatalogOption[] }) {
   const router = useRouter();
   const { items, addItem, removeItem, clear } = useCompare();
-  const [typeFilter, setTypeFilter] = useState<"ALL" | "CAR" | "BIKE">("ALL");
+  const [typeFilter, setTypeFilter] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK">("ALL");
 
   const lockedType = items[0]?.type ?? (typeFilter === "ALL" ? null : typeFilter);
   const selectedSlugs = items.map((s) => `${s.brandSlug}-${s.slug}`);
@@ -192,6 +192,13 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${typeFilter === "BIKE" ? "bg-coral text-white" : "text-muted"}`}
               >
                 <Bike className="w-3.5 h-3.5" /> Bikes
+              </button>
+              <button
+                type="button"
+                onClick={() => setTypeFilter("TRUCK")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${typeFilter === "TRUCK" ? "bg-emerald-600 text-white" : "text-muted"}`}
+              >
+                <Truck className="w-3.5 h-3.5" /> Trucks
               </button>
             </div>
           )}

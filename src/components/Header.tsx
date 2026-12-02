@@ -14,6 +14,7 @@ import { setTheme } from "./shell/theme";
 const NAV = [
   { href: "/new-cars", key: "newCars" },
   { href: "/new-bikes", key: "newBikes" },
+  { href: "/new-trucks", key: "newTrucks" },
   { href: "/electric", key: "electricShort" },
   { href: "/news", key: "reviewsNews", match: ["/news", "/expert-reviews", "/videos"] },
   { href: "/compare", key: "compare" },

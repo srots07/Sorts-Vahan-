@@ -11,7 +11,7 @@ export interface CompareItem {
   brandSlug: string;
   name: string;
   brandName: string;
-  type: "CAR" | "BIKE";
+  type: "CAR" | "BIKE" | "TRUCK";
   image: string;
   price: number;
 }

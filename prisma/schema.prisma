@@ -11,11 +11,13 @@ datasource db {
 enum VehicleType {
   CAR
   BIKE
+  TRUCK
 }
 
 enum BrandType {
   CAR
   BIKE
+  TRUCK
   BOTH
 }
 

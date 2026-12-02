@@ -17,7 +17,7 @@ interface CompareVehicle {
   brandSlug: string;
   brandLogo?: string | null;
   bodyType?: string;
-  type: "CAR" | "BIKE";
+  type: "CAR" | "BIKE" | "TRUCK";
   image: string;
   /** null when on-road pricing is not available for the selected state. */
   onRoadPrice: number | null;
@@ -45,7 +45,7 @@ export function CompareTableClient({
   const currentSlugs = vehicles.map((v) => `${v.brandSlug}-${v.slug}`);
   const vehicleType = vehicles[0]?.type ?? null;
 
-  const syncCompareTray = (list: Array<{ id: string; slug: string; brandSlug: string; name: string; brandName: string; type: "CAR" | "BIKE"; image: string; price: number }>) => {
+  const syncCompareTray = (list: Array<{ id: string; slug: string; brandSlug: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK"; image: string; price: number }>) => {
     setItemsList(list);
   };
 

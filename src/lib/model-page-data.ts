@@ -10,10 +10,11 @@ import { getCatalogModels, getDealers, getLiveArticles, getModelDetail } from ".
 export const loadModelPage = cache(async (segment: string, modelSlug: string, cityOverrideSlug?: string) => {
   const isCarSeg = segment.endsWith("-cars");
   const isBikeSeg = segment.endsWith("-bikes");
-  if (!isCarSeg && !isBikeSeg) notFound();
+  const isTruckSeg = segment.endsWith("-trucks");
+  if (!isCarSeg && !isBikeSeg && !isTruckSeg) notFound();
 
-  const brandSlug = segment.replace(/-(cars|bikes)$/, "");
-  const expectedType = isCarSeg ? "CAR" : "BIKE";
+  const brandSlug = segment.replace(/-(cars|bikes|trucks)$/, "");
+  const expectedType = isCarSeg ? "CAR" : isTruckSeg ? "TRUCK" : "BIKE";
 
   const [{ cities, currentCity: cookieCity }, ctx, model, catalog, allDealers, articles] = await Promise.all([
     getCitiesAndCurrent(),

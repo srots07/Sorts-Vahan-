@@ -23,7 +23,7 @@ export function TotalCostOfOwnership({
   reportedMileages,
 }: {
   modelName: string;
-  vehicleType: "CAR" | "BIKE";
+  vehicleType: "CAR" | "BIKE" | "TRUCK";
   onRoadPrice: number;
   fuel: string;
   claimedMileage?: number | null;

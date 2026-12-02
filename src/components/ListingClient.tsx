@@ -63,7 +63,7 @@ export function ListingClient({
   subtitle: string;
   items: ListingItem[];
   brands: Array<{ id: string; name: string }>;
-  mode: "CAR" | "BIKE" | "ALL";
+  mode: "CAR" | "BIKE" | "TRUCK" | "ALL";
   inlineAd: AdData | null;
   pagePath: string;
   citySlug: string;

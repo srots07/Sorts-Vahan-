@@ -41,13 +41,14 @@ export default async function SegmentPage({
     );
   }
 
-  // Brand page: /tata-cars or /royal-enfield-bikes
+  // Brand page: /tata-cars, /royal-enfield-bikes, or /tata-trucks
   const isCar = segment.endsWith("-cars");
   const isBike = segment.endsWith("-bikes");
-  if (!isCar && !isBike) notFound();
+  const isTruck = segment.endsWith("-trucks");
+  if (!isCar && !isBike && !isTruck) notFound();
 
-  const strippedSlug = segment.replace(/-(cars|bikes)$/, "");
-  const type = isCar ? "CAR" : "BIKE";
+  const strippedSlug = segment.replace(/-(cars|bikes|trucks)$/, "");
+  const type = isCar ? "CAR" : isTruck ? "TRUCK" : "BIKE";
   const fits = (b: { type: string } | null) => Boolean(b && (b.type === type || b.type === "BOTH"));
 
   // Some brands' own slug already ends in -bikes (e.g. "honda-bikes" = Honda Two-Wheelers, separate from the
@@ -75,7 +76,7 @@ export default async function SegmentPage({
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-coral">{brand.country}</div>
             <h1 className="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">
-              {brand.name} {type === "CAR" ? "Cars" : "Bikes & Scooters"}
+              {brand.name} {type === "CAR" ? "Cars" : type === "TRUCK" ? "Commercial Trucks" : "Bikes & Scooters"}
             </h1>
             <p className="text-sm text-muted mt-1">{brand.about}</p>
           </div>
