@@ -294,3 +294,19 @@ npm run dev            # http://localhost:3000
 
 All other data (models, prices, news, dealers) is added through the admin panel or the import scripts and lives only
 in the database, not in the code.
+
+## Team Roles & Login
+
+For a lean team, Sorts Vahan uses **6 active roles** (all other `UserRole` enum values remain in the schema for future expansion):
+
+| Role | Who it is for | What it can do |
+|---|---|---|
+| `SUPER_ADMIN` | Platform owner | Full unrestricted access, including system settings, `users.manage`, and creating other `SUPER_ADMIN` accounts |
+| `ADMIN` | Operations lead | Full module access (catalog, pricing, RTOs, insurance, dealers, leads, staff creation) except granting `SUPER_ADMIN` |
+| `DATA_ENTRY` | Maker | Creates draft vehicles, variants, specs, and draft road-tax/pricing rules (`vehicles.edit`, `pricing.rule.edit`) |
+| `DATA_REVIEWER` | Checker | Reviews and approves/publishes vehicles, RTOs, and tax rules under the two-person rule (`vehicles.publish`, `pricing.rule.approve`, `rto.verify`) |
+| `DEALER` | Showroom partner | Manages dealer quotes and buyer leads (no `/admin` staff permissions) |
+| `USER` | Public buyer | Saved searches, price calculations, and launch alerts (no admin permissions) |
+
+- **How everyone logs in:** Sign in at `/login` with **email + password** (or **Email OTP** when `RESEND_API_KEY` is configured). TOTP 2FA is disabled by default (`REQUIRE_ADMIN_2FA=false`) and can be re-enabled later by setting `REQUIRE_ADMIN_2FA=true`.
+- **Creating staff users:** Sign in as `SUPER_ADMIN` or `ADMIN`, open **`/admin` → Users & Roles**, and create a user with their role (`ADMIN`, `DATA_ENTRY`, `DATA_REVIEWER`, or `SUPER_ADMIN` if you are `SUPER_ADMIN`).

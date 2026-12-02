@@ -8,8 +8,8 @@ import { recordAudit } from "@/lib/audit";
 import { checkSecondFactor } from "@/lib/totp";
 import { HttpError, errorResponse } from "@/lib/http-error";
 
-/** Staff role keys: the admin roles (never the customer USER role or DEALER). */
-const STAFF_ROLE_KEYS: UserRole[] = ADMIN_ROLES;
+/** Small-team staff role keys shown and assignable in /admin. */
+const STAFF_ROLE_KEYS: UserRole[] = ["SUPER_ADMIN", "ADMIN", "DATA_ENTRY", "DATA_REVIEWER"];
 
 const CreateAdminSchema = z.object({
   name: z.string().trim().min(2),
@@ -65,8 +65,7 @@ export async function GET() {
         orderBy: { createdAt: "desc" },
       }),
       prisma.roleRecord.findMany({
-        // The customer role is not a staff role: it is never assigned here and must never hold permissions.
-        where: { key: { not: CUSTOMER_ROLE.key } },
+        where: { key: { in: STAFF_ROLE_KEYS } },
         include: { permissions: { include: { permission: true } } },
         orderBy: { key: "asc" },
       }),
