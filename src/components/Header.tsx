@@ -4,7 +4,7 @@ import React, { useEffect, useId, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronRight, Languages, LogIn, MapPin, Menu, Moon, Search, ShieldCheck, Sun, User, X } from "lucide-react";
+import { ChevronRight, Languages, LogIn, LogOut, MapPin, Menu, Moon, Search, ShieldCheck, Sun, User, X } from "lucide-react";
 import { t, type Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { useCityPicker } from "./shell/CityPicker";
@@ -68,6 +68,13 @@ export function Header({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ locale: locale === "en" ? "hi" : "en" }),
     });
+    router.refresh();
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setSheet(false);
+    router.push("/");
     router.refresh();
   };
 
@@ -151,12 +158,23 @@ export function Header({
           </button>
 
           {user ? (
-            <Link href="/account" className="hidden md:inline-flex h-11 items-center gap-2 pl-1.5 pr-3 rounded-full hover:bg-surface-2 text-sm font-semibold" aria-label="Your account">
-              <span className="h-8 w-8 rounded-full bg-cta text-white inline-flex items-center justify-center text-xs font-bold">
-                {user.name.slice(0, 1).toUpperCase()}
-              </span>
-              <span className="max-w-[90px] truncate">{user.name.split(" ")[0]}</span>
-            </Link>
+            <div className="hidden md:inline-flex items-center gap-1">
+              <Link href="/account" className="inline-flex h-11 items-center gap-2 pl-1.5 pr-3 rounded-full hover:bg-surface-2 text-sm font-semibold" aria-label="Your account">
+                <span className="h-8 w-8 rounded-full bg-cta text-white inline-flex items-center justify-center text-xs font-bold">
+                  {user.name.slice(0, 1).toUpperCase()}
+                </span>
+                <span className="max-w-[90px] truncate">{user.name.split(" ")[0]}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex h-10 items-center gap-1.5 px-3 rounded-full border border-border hover:bg-surface-2 text-xs font-semibold"
+                aria-label="Sign out"
+              >
+                <LogOut className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+                Sign out
+              </button>
+            </div>
           ) : (
             <Link href="/login" className="hidden md:inline-flex h-11 items-center gap-1.5 px-4 rounded-full bg-cta text-white text-sm font-semibold hover:brightness-110">
               <LogIn className="w-4 h-4" aria-hidden="true" /> {t(locale, "login")}
@@ -221,6 +239,15 @@ export function Header({
                 <Link href="/admin" onClick={() => setSheet(false)} className="h-12 rounded-[14px] bg-surface-2 border border-border inline-flex items-center justify-center gap-2 text-sm font-semibold">
                   <ShieldCheck className="w-4 h-4" /> Admin
                 </Link>
+              )}
+              {user && (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="h-12 rounded-[14px] bg-surface-2 border border-border inline-flex items-center justify-center gap-2 text-sm font-semibold text-danger col-span-2"
+                >
+                  <LogOut className="w-4 h-4" /> Sign out
+                </button>
               )}
             </div>
           </div>
