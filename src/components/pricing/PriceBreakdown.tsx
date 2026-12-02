@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, BadgeCheck, ChevronDown, Info, Loader2, MapPin, X } from "lucide-react";
@@ -488,7 +489,7 @@ export function PriceBreakdownSheet({ variantId, title, onClose }: { variantId: 
       document.body.style.overflow = prev;
     };
   }, [onClose]);
-  return (
+  const modal = (
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-lg rounded-t-[24px] sm:rounded-[24px] bg-surface border border-border p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3 mb-3">
@@ -503,4 +504,5 @@ export function PriceBreakdownSheet({ variantId, title, onClose }: { variantId: 
       </div>
     </div>
   );
+  return typeof document !== "undefined" ? createPortal(modal, document.body) : modal;
 }

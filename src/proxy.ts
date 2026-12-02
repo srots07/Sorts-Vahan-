@@ -26,6 +26,9 @@ export async function proxy(request: NextRequest) {
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
+    if (!REQUIRE_ADMIN_2FA && pathname === "/admin/setup-2fa") {
+      return NextResponse.redirect(new URL("/admin", request.url));
+    }
     if (REQUIRE_ADMIN_2FA && !isTwoFaValid(session) && pathname !== "/admin/setup-2fa") {
       return NextResponse.redirect(new URL("/admin/setup-2fa", request.url));
     }

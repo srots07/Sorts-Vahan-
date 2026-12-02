@@ -123,6 +123,9 @@ export async function PATCH(req: NextRequest) {
   }
 
   if (action === "setup2fa") {
+    if (!REQUIRE_ADMIN_2FA) {
+      return NextResponse.json({ disabled: true, redirect: "/admin" });
+    }
     const existing = await prisma.user.findUnique({
       where: { id: session.userId },
       select: { totpSecretEncrypted: true, twoFaEnabled: true },

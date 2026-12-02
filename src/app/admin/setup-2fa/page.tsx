@@ -27,6 +27,10 @@ export default function Mandatory2faSetupPage() {
     })
       .then((r) => r.json())
       .then((d) => {
+        if (d.disabled) {
+          router.replace(d.redirect || "/admin");
+          return;
+        }
         if (d.qrDataUrl) {
           setQrUrl(d.qrDataUrl);
           setManualKey(d.manualKey);
