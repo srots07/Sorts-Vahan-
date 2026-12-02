@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Scale, X, ArrowRight } from "lucide-react";
 
 export interface CompareItem {
@@ -19,6 +20,7 @@ interface CompareCtx {
   items: CompareItem[];
   addItem: (item: CompareItem) => void;
   removeItem: (id: string) => void;
+  setItemsList: (next: CompareItem[]) => void;
   clear: () => void;
   hasItem: (id: string) => boolean;
   toast: string | null;
@@ -28,12 +30,14 @@ const CompareContext = createContext<CompareCtx>({
   items: [],
   addItem: () => {},
   removeItem: () => {},
+  setItemsList: () => {},
   clear: () => {},
   hasItem: () => false,
   toast: null,
 });
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [items, setItems] = useState<CompareItem[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -78,6 +82,10 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => prev.filter((p) => p.id !== id));
   };
 
+  const setItemsList = (next: CompareItem[]) => {
+    setItems(next.slice(0, 4));
+  };
+
   const clear = () => setItems([]);
   const hasItem = (id: string) => items.some((p) => p.id === id);
 
@@ -86,8 +94,10 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       ? `/compare/${items.map((i) => `${i.brandSlug}-${i.slug}`).join("-vs-")}`
       : "/compare";
 
+  const hideFloatingBar = pathname?.startsWith("/compare");
+
   return (
-    <CompareContext.Provider value={{ items, addItem, removeItem, clear, hasItem, toast }}>
+    <CompareContext.Provider value={{ items, addItem, removeItem, setItemsList, clear, hasItem, toast }}>
       {children}
 
       {toast && (
@@ -100,7 +110,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {items.length > 0 && (
+      {items.length > 0 && !hideFloatingBar && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl rounded-2xl border border-border bg-surface/95 shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 overflow-x-auto">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt shrink-0">

@@ -7,6 +7,7 @@ import { Share2, Trophy, Check, X } from "lucide-react";
 import { formatINR, getModelUrl } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
 import { CompareAddSearch, type CompareCatalogOption } from "@/components/CompareModelPicker";
+import { useCompare } from "@/components/CompareContext";
 
 interface CompareVehicle {
   id: string;
@@ -37,14 +38,31 @@ export function CompareTableClient({
   catalogOptions?: CompareCatalogOption[];
 }) {
   const router = useRouter();
+  const { setItemsList } = useCompare();
   const [diffOnly, setDiffOnly] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const currentSlugs = vehicles.map((v) => `${v.brandSlug}-${v.slug}`);
   const vehicleType = vehicles[0]?.type ?? null;
 
+  const syncCompareTray = (list: Array<{ id: string; slug: string; brandSlug: string; name: string; brandName: string; type: "CAR" | "BIKE"; image: string; price: number }>) => {
+    setItemsList(list);
+  };
+
   const handleRemoveVehicle = (v: CompareVehicle) => {
     const remaining = vehicles.filter((x) => x.id !== v.id);
+    syncCompareTray(
+      remaining.map((x) => ({
+        id: x.id,
+        slug: x.slug,
+        brandSlug: x.brandSlug,
+        name: x.name,
+        brandName: x.brandName,
+        type: x.type,
+        image: x.image,
+        price: x.onRoadPrice ?? x.exShowroomPrice,
+      })),
+    );
     if (remaining.length < 2) {
       router.push("/compare");
       return;
@@ -54,6 +72,28 @@ export function CompareTableClient({
 
   const handleAddVehicle = (opt: CompareCatalogOption) => {
     if (vehicles.length >= 4) return;
+    syncCompareTray([
+      ...vehicles.map((x) => ({
+        id: x.id,
+        slug: x.slug,
+        brandSlug: x.brandSlug,
+        name: x.name,
+        brandName: x.brandName,
+        type: x.type,
+        image: x.image,
+        price: x.onRoadPrice ?? x.exShowroomPrice,
+      })),
+      {
+        id: opt.id,
+        slug: opt.slug,
+        brandSlug: opt.brandSlug,
+        name: opt.name,
+        brandName: opt.brandName,
+        type: opt.type,
+        image: opt.image,
+        price: opt.exMin,
+      },
+    ]);
     const next = [...currentSlugs, `${opt.brandSlug}-${opt.slug}`];
     router.push(`/compare/${next.join("-vs-")}`);
   };

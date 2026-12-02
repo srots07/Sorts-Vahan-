@@ -9,26 +9,30 @@ export default async function CompareLandingPage() {
   const cars = launched.filter((m) => m.type === "CAR").slice(0, 12);
   const bikes = launched.filter((m) => m.type === "BIKE").slice(0, 12);
 
-  // Popular duels. Each model lists the URL keys it may be published under; only models that are live are used,
-  // and a duel is shown only when at least two of its models exist (so these links never 404).
-  const byKey = new Map(catalog.map((m) => [`${m.brand.slug}-${m.slug}`, m]));
-  const PRESETS: Array<{ tag: string; models: string[][] }> = [
-    { tag: "Top Indian SUVs", models: [["tata-nexon"], ["hyundai-creta"], ["kia-seltos"]] },
-    { tag: "Mid-Size SUVs", models: [["mahindra-xuv700", "mahindra-xuv-7xo", "mahindra-xuv-700"], ["tata-harrier"], ["mahindra-scorpio-n"]] },
-    { tag: "350cc Classics", models: [["royal-enfield-classic-350"], ["honda-bikes-cb350rs", "honda-bikes-h-ness-cb350", "honda-cb350rs"]] },
-    { tag: "400cc Streetfighters", models: [["ktm-390-duke", "ktm-duke-390"], ["triumph-speed-400"], ["bajaj-pulsar-ns400z"]] },
-  ];
-  const presets = PRESETS.map((p) => {
-    const found = p.models
-      .map((keys) => keys.map((k) => byKey.get(k)).find(Boolean))
-      .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  // Build live popular duels dynamically from launched cars & bikes so both Cars and Bikes always appear.
+  const evCars = cars.filter((c) => c.fuels.some((f) => f.toLowerCase() === "electric"));
+  const iceSuvs = cars.filter((c) => c.bodyType.toLowerCase().includes("suv") && !c.fuels.every((f) => f.toLowerCase() === "electric"));
+  const hatchSedans = cars.filter((c) => /hatchback|sedan/i.test(c.bodyType));
+  const motorcycles = bikes.filter((b) => !b.bodyType.toLowerCase().includes("scooter"));
+  const scooters = bikes.filter((b) => b.bodyType.toLowerCase().includes("scooter"));
+
+  const makeDuel = (tag: string, list: typeof launched, count = 3) => {
+    const picked = list.slice(0, count);
     return {
-      tag: p.tag,
-      title: found.map((m) => `${m.brand.name} ${m.name}`).join(" vs "),
-      href: `/compare/${found.map((m) => `${m.brand.slug}-${m.slug}`).join("-vs-")}`,
-      ok: found.length >= 2,
+      tag,
+      title: picked.map((m) => `${m.brand.name} ${m.name}`).join(" vs "),
+      href: `/compare/${picked.map((m) => `${m.brand.slug}-${m.slug}`).join("-vs-")}`,
+      ok: picked.length >= 2,
     };
-  }).filter((p) => p.ok);
+  };
+
+  const presets = [
+    makeDuel("Popular SUVs", iceSuvs.length >= 2 ? iceSuvs : cars, 3),
+    makeDuel("Hatchbacks & Sedans", hatchSedans.length >= 2 ? hatchSedans : cars.slice(2), 2),
+    makeDuel("Electric Cars", evCars, 2),
+    makeDuel("Popular Motorcycles", motorcycles.length >= 2 ? motorcycles : bikes, 3),
+    makeDuel("Popular Scooters", scooters, 2),
+  ].filter((p) => p.ok);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 space-y-10">

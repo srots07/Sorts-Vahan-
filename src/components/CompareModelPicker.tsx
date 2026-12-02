@@ -2,9 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Search, X, Scale, ArrowRight } from "lucide-react";
+import { Plus, Search, X, Scale, ArrowRight, CarFront, Bike } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
+import { useCompare } from "@/components/CompareContext";
 
 export interface CompareCatalogOption {
   id: string;
@@ -129,21 +130,28 @@ export function CompareAddSearch({
 
 export function CompareLandingBuilder({ options }: { options: CompareCatalogOption[] }) {
   const router = useRouter();
-  const [selected, setSelected] = useState<CompareCatalogOption[]>([]);
-  const vehicleType = selected[0]?.type ?? null;
-  const selectedSlugs = selected.map((s) => `${s.brandSlug}-${s.slug}`);
+  const { items, addItem, removeItem, clear } = useCompare();
+  const [typeFilter, setTypeFilter] = useState<"ALL" | "CAR" | "BIKE">("ALL");
+
+  const lockedType = items[0]?.type ?? (typeFilter === "ALL" ? null : typeFilter);
+  const selectedSlugs = items.map((s) => `${s.brandSlug}-${s.slug}`);
+  const optionById = useMemo(() => new Map(options.map((o) => [o.id, o])), [options]);
 
   const handleAdd = (o: CompareCatalogOption) => {
-    if (selected.length >= 4) return;
-    setSelected((prev) => [...prev, o]);
-  };
-
-  const handleRemove = (id: string) => {
-    setSelected((prev) => prev.filter((s) => s.id !== id));
+    addItem({
+      id: o.id,
+      slug: o.slug,
+      brandSlug: o.brandSlug,
+      name: o.name,
+      brandName: o.brandName,
+      type: o.type,
+      image: o.image,
+      price: o.exMin,
+    });
   };
 
   const goCompare = () => {
-    if (selected.length < 2) return;
+    if (items.length < 2) return;
     router.push(`/compare/${selectedSlugs.join("-vs-")}`);
   };
 
@@ -152,87 +160,115 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display font-bold text-lg flex items-center gap-2">
-            <Scale className="w-4 h-4 text-cobalt" /> Build Your Own Comparison (2–4 Models)
+            <Scale className="w-4 h-4 text-cobalt" /> Build Your Own Comparison ({items.length}/4 Models)
           </h2>
           <p className="text-xs text-muted mt-0.5">
-            Search and pick {vehicleType ? `${vehicleType === "CAR" ? "cars" : "bikes/scooters"}` : "cars or bikes"} below to compare side-by-side.
+            {items.length > 0
+              ? `Synced with your "+ Compare" selection. Add or remove ${items[0].type === "CAR" ? "cars" : "bikes/scooters"} below.`
+              : "Pick Cars or Bikes/Scooters below, or use + Compare on any vehicle card."}
           </p>
         </div>
-        {selected.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setSelected([])}
-            className="text-xs font-semibold text-coral hover:underline"
-          >
-            Clear selection
-          </button>
-        )}
+
+        <div className="flex items-center gap-2">
+          {items.length === 0 && (
+            <div className="inline-flex rounded-lg border border-border bg-surface-2 p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setTypeFilter("ALL")}
+                className={`px-2.5 py-1 rounded-md transition ${typeFilter === "ALL" ? "bg-surface text-foreground shadow-sm" : "text-muted"}`}
+              >
+                All
+              </button>
+              <button
+                type="button"
+                onClick={() => setTypeFilter("CAR")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${typeFilter === "CAR" ? "bg-cobalt text-white" : "text-muted"}`}
+              >
+                <CarFront className="w-3.5 h-3.5" /> Cars
+              </button>
+              <button
+                type="button"
+                onClick={() => setTypeFilter("BIKE")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${typeFilter === "BIKE" ? "bg-coral text-white" : "text-muted"}`}
+              >
+                <Bike className="w-3.5 h-3.5" /> Bikes
+              </button>
+            </div>
+          )}
+
+          {items.length > 0 && (
+            <button
+              type="button"
+              onClick={clear}
+              className="text-xs font-semibold text-coral hover:underline"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {[0, 1, 2, 3].map((slot) => {
-          const item = selected[slot];
-          if (item) {
-            return (
-              <div key={item.id} className="relative rounded-xl border border-cobalt/40 bg-surface-2/60 p-3 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleRemove(item.id)}
-                  aria-label={`Remove ${item.brandName} ${item.name}`}
-                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-surface border border-border flex items-center justify-center text-muted hover:text-danger"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-                <div className="relative w-14 h-11 rounded-lg overflow-hidden bg-surface shrink-0">
-                  <ModelThumb
-                    image={item.image}
-                    brandLogo={item.brandLogo}
-                    brandName={item.brandName}
-                    bodyType={item.bodyType}
-                    type={item.type}
-                    alt={`${item.brandName} ${item.name}`}
-                    sizes="80px"
-                  />
-                </div>
-                <div className="min-w-0 pr-5">
-                  <div className="text-[10px] font-semibold text-muted truncate">{item.brandName}</div>
-                  <div className="font-display font-bold text-xs truncate">{item.name}</div>
-                  <div className="text-[11px] font-bold text-cobalt">
-                    {item.exMin > 0 ? formatINR(item.exMin) : "Coming soon"}
-                  </div>
-                </div>
-              </div>
-            );
-          }
-          if (slot === selected.length) {
-            return (
-              <div key={`add-${slot}`} className="rounded-xl border border-dashed border-border p-3 flex flex-col justify-center">
-                <CompareAddSearch
-                  options={options}
-                  selectedSlugs={selectedSlugs}
-                  vehicleType={vehicleType}
-                  onSelect={handleAdd}
-                  placeholder={`+ Add ${vehicleType === "CAR" ? "car" : vehicleType === "BIKE" ? "bike" : "vehicle"} ${slot + 1}`}
+        {items.map((item) => {
+          const opt = optionById.get(item.id);
+          return (
+            <div key={item.id} className="relative rounded-xl border border-cobalt/40 bg-surface-2/60 p-3 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => removeItem(item.id)}
+                aria-label={`Remove ${item.brandName} ${item.name}`}
+                className="absolute top-2 right-2 w-6 h-6 rounded-full bg-surface border border-border flex items-center justify-center text-muted hover:text-danger"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+              <div className="relative w-14 h-11 rounded-lg overflow-hidden bg-surface shrink-0">
+                <ModelThumb
+                  image={item.image}
+                  brandLogo={opt?.brandLogo}
+                  brandName={item.brandName}
+                  bodyType={opt?.bodyType}
+                  type={item.type}
+                  alt={`${item.brandName} ${item.name}`}
+                  sizes="80px"
                 />
               </div>
-            );
-          }
-          return (
-            <div key={`empty-${slot}`} className="rounded-xl border border-dashed border-border/60 p-3 flex items-center justify-center text-xs text-muted">
-              Slot {slot + 1} (optional)
+              <div className="min-w-0 pr-5">
+                <div className="text-[10px] font-semibold text-muted truncate">{item.brandName}</div>
+                <div className="font-display font-bold text-xs truncate">{item.name}</div>
+                <div className="text-[11px] font-bold text-cobalt">
+                  {item.price > 0 ? formatINR(item.price) : "Coming soon"}
+                </div>
+              </div>
             </div>
           );
         })}
+
+        {items.length < 4 && (
+          <div className="rounded-xl border border-dashed border-border p-3 flex flex-col justify-center">
+            <CompareAddSearch
+              options={options}
+              selectedSlugs={selectedSlugs}
+              vehicleType={lockedType}
+              onSelect={handleAdd}
+              placeholder={`+ Add ${lockedType === "CAR" ? "car" : lockedType === "BIKE" ? "bike / scooter" : "car or bike"} (${items.length + 1}/4)`}
+            />
+          </div>
+        )}
       </div>
 
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs text-muted">
+          {items.length < 2
+            ? `Add ${2 - items.length} more ${lockedType === "BIKE" ? "bike" : lockedType === "CAR" ? "car" : "vehicle"} to start comparing.`
+            : `Ready to compare ${items.length} ${items[0].type === "BIKE" ? "bikes" : "cars"} side-by-side.`}
+        </span>
         <button
           type="button"
-          disabled={selected.length < 2}
+          disabled={items.length < 2}
           onClick={goCompare}
           className="inline-flex items-center gap-2 rounded-[10px] bg-cobalt text-white px-5 py-2.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95 transition"
         >
-          Compare {selected.length >= 2 ? `${selected.length} Models` : "(Select at least 2)"}
+          Compare {items.length >= 2 ? `${items.length} Models` : "(Select at least 2)"}
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
