@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole, isTwoFaValid, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { getSession, isAdminRole, isTwoFaValid, REQUIRE_ADMIN_2FA, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { checkRateLimit, rateLimitResponse, resetRateLimit } from "@/lib/rate-limit";
 import { encryptSecret, decryptSecret, generateRecoveryCodes, hashRecoveryCode } from "@/lib/crypto";
 import { getUserPermissions, ROLE_PERMISSION_DEFAULTS } from "@/lib/rbac";
@@ -14,7 +14,7 @@ export async function GET() {
   if (!session || !isAdminRole(session.role)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  if (!isTwoFaValid(session)) {
+  if (REQUIRE_ADMIN_2FA && !isTwoFaValid(session)) {
     return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
   }
 
@@ -81,7 +81,7 @@ export async function PATCH(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
   const action = body.action as string;
 
-  if (!isTwoFaValid(session) && action !== "setup2fa" && action !== "verify2fa" && action !== "reverify2fa") {
+  if (REQUIRE_ADMIN_2FA && !isTwoFaValid(session) && action !== "setup2fa" && action !== "verify2fa" && action !== "reverify2fa") {
     return NextResponse.json({ error: "Finish two-factor setup before accessing admin APIs." }, { status: 403 });
   }
 

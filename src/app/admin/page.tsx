@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid } from "@/lib/auth";
+import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid, REQUIRE_ADMIN_2FA } from "@/lib/auth";
 import { getUserPermissions } from "@/lib/rbac";
 import { prisma } from "@/lib/prisma";
 import { maskPhone } from "@/lib/mask";
@@ -12,7 +12,7 @@ export default async function AdminPage() {
   if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) {
     redirect("/login?next=/admin");
   }
-  if (!isTwoFaValid(session)) {
+  if (REQUIRE_ADMIN_2FA && !isTwoFaValid(session)) {
     redirect("/admin/setup-2fa");
   }
 
