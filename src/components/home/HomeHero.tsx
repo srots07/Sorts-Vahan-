@@ -140,7 +140,7 @@ function HeroBanner({ slides }: { slides: HeroSlideView[] }) {
 }
 
 export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
-  const [type, setType] = useState<"CAR" | "BIKE">("CAR");
+  const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK">("CAR");
 
   return (
     <div className="container-sv pt-4 md:pt-6">
@@ -160,7 +160,7 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div role="radiogroup" aria-label="Vehicle type" className="inline-flex p-1 rounded-full bg-surface-2 border border-border">
-            {(["CAR", "BIKE"] as const).map((t) => (
+            {(["CAR", "BIKE", "TRUCK"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -171,7 +171,7 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
                   type === t ? "bg-cta text-white shadow" : "text-muted hover:text-foreground"
                 }`}
               >
-                {t === "CAR" ? "Cars" : "Bikes"}
+                {t === "CAR" ? "Cars" : t === "BIKE" ? "Bikes" : "Trucks"}
               </button>
             ))}
           </div>

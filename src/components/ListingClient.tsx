@@ -14,6 +14,7 @@ export interface ListingItem extends VehicleCardProps {
   transmissions?: string[];
   features?: string[];
   engineCc: number;
+  gvwKg?: number;
   createdAtMs: number;
   /** Every fuel the model comes in (variants, or the data source's list when unpriced). */
   fuels: string[];
@@ -46,6 +47,14 @@ const CC_BANDS = [
   { id: "160-250", label: "160 – 250 cc" },
   { id: "250-500", label: "250 – 500 cc" },
   { id: "500+", label: "500+ cc" },
+];
+
+const GVW_BANDS = [
+  { id: "all", label: "All Tonnage" },
+  { id: "0-2000", label: "≤ 2T (Mini)" },
+  { id: "2000-5000", label: "2T – 5T (Pickup/LCV)" },
+  { id: "5000-16500", label: "5T – 16.5T (ICV)" },
+  { id: "16500+", label: "16.5T+ (Heavy)" },
 ];
 
 export function ListingClient({
@@ -81,6 +90,7 @@ export function ListingClient({
   });
   const [transFilter, setTransFilter] = useState(() => params.get("trans") || "all");
   const [ccFilter, setCcFilter] = useState(() => params.get("cc") || "all");
+  const [gvwFilter, setGvwFilter] = useState("all");
   const [featureFilters, setFeatureFilters] = useState<string[]>([]);
   const sliderMax = mode === "BIKE" ? 1500000 : 8000000;
   const [maxBudget, setMaxBudget] = useState(initialMaxBudget ?? (mode === "BIKE" ? 1500000 : 8000000));
@@ -118,6 +128,13 @@ export function ListingClient({
         if (ccFilter === "250-500" && (cc <= 250 || cc > 500)) return false;
         if (ccFilter === "500+" && cc <= 500) return false;
       }
+      if (gvwFilter !== "all") {
+        const gvw = item.gvwKg || 0;
+        if (gvwFilter === "0-2000" && gvw > 2000) return false;
+        if (gvwFilter === "2000-5000" && (gvw <= 2000 || gvw > 5000)) return false;
+        if (gvwFilter === "5000-16500" && (gvw <= 5000 || gvw > 16500)) return false;
+        if (gvwFilter === "16500+" && gvw <= 16500) return false;
+      }
       return true;
     });
 
@@ -126,7 +143,7 @@ export function ListingClient({
     if (sortBy === "mileage") list = [...list].sort((a, b) => (b.mileage ?? b.rangeKm ?? 0) - (a.mileage ?? a.rangeKm ?? 0));
     if (sortBy === "newest") list = [...list].sort((a, b) => b.createdAtMs - a.createdAtMs);
     return list;
-  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, maxBudget, exRange, sliderMax, sortBy]);
+  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, gvwFilter, maxBudget, exRange, sliderMax, sortBy]);
 
   const visible = filtered.slice(0, visibleCount);
 
@@ -137,6 +154,7 @@ export function ListingClient({
     setTransFilter("all");
     setFeatureFilters([]);
     setCcFilter("all");
+    setGvwFilter("all");
     setMaxBudget(mode === "BIKE" ? 1500000 : 8000000);
     setExRange(null);
   };
@@ -244,26 +262,46 @@ export function ListingClient({
         </select>
       </div>
 
-      <div>
-        <label className="block text-xs font-bold uppercase text-muted mb-1.5">Must-Have Features</label>
-        <div className="flex flex-wrap gap-1.5">
-          {featureOptions.map((feat) => {
-            const active = featureFilters.includes(feat.key);
-            return (
+      {mode === "TRUCK" ? (
+        <div>
+          <label className="block text-xs font-bold uppercase text-muted mb-1.5">GVW / Tonnage</label>
+          <div className="flex flex-wrap gap-1.5">
+            {GVW_BANDS.map((b) => (
               <button
-                key={feat.key}
+                key={b.id}
                 type="button"
-                onClick={() => toggleFeature(feat.key)}
+                onClick={() => setGvwFilter(b.id)}
                 className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
-                  active ? "bg-cobalt text-white border-cobalt" : "bg-surface-2 border-border hover:border-cobalt/50"
+                  gvwFilter === b.id ? "bg-emerald-600 text-white border-emerald-600" : "bg-surface-2 border-border"
                 }`}
               >
-                {feat.label}
+                {b.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div>
+          <label className="block text-xs font-bold uppercase text-muted mb-1.5">Must-Have Features</label>
+          <div className="flex flex-wrap gap-1.5">
+            {featureOptions.map((feat) => {
+              const active = featureFilters.includes(feat.key);
+              return (
+                <button
+                  key={feat.key}
+                  type="button"
+                  onClick={() => toggleFeature(feat.key)}
+                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                    active ? "bg-cobalt text-white border-cobalt" : "bg-surface-2 border-border hover:border-cobalt/50"
+                  }`}
+                >
+                  {feat.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {mode === "BIKE" && (
         <div>

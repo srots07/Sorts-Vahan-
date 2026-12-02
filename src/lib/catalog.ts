@@ -3,6 +3,7 @@ import type { AdPlacement, ArticleKind, ModelStatus, VehicleType } from "@prisma
 import { prisma } from "./prisma";
 import { packListedFuels } from "@/modules/catalog/pack-meta";
 import { normalizeTransmission } from "./transmissions";
+import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
 
 /**
  * Cached read layer.
@@ -88,7 +89,7 @@ export const getActiveBrands = unstable_cache(
     });
     return rows.map(({ updatedAt, ...b }) => ({ ...b, updatedAtMs: updatedAt.getTime() }));
   },
-  ["brands-v1"],
+  ["brands-v2"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -160,45 +161,52 @@ const PUBLIC_MODEL = { deletedAt: null, status: { not: "DRAFT" } } as const;
  */
 export const getCatalogModels = unstable_cache(
   async (): Promise<CatalogModel[]> => {
-    const rows = await prisma.model.findMany({
-      where: PUBLIC_MODEL,
-      select: {
-        id: true,
-        brandId: true,
-        name: true,
-        slug: true,
-        type: true,
-        bodyType: true,
-        segment: true,
-        status: true,
-        heroFeatured: true,
-        popularity: true,
-        expertScore: true,
-        isSample: true,
-        expectedPriceMin: true,
-        expectedPriceMax: true,
-        launchDate: true,
-        createdAt: true,
-        updatedAt: true,
-        dataSource: true,
-        brand: { select: { name: true, slug: true, logo: true } },
-        media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
-        variants: {
-          select: {
-            id: true,
-            name: true,
-            exShowroomPrice: true,
-            fuel: true,
-            transmission: true,
-            transmissionRef: { select: { type: true } },
-            specs: true,
-            features: true,
+    const queryModels = () =>
+      prisma.model.findMany({
+        where: PUBLIC_MODEL,
+        select: {
+          id: true,
+          brandId: true,
+          name: true,
+          slug: true,
+          type: true,
+          bodyType: true,
+          segment: true,
+          status: true,
+          heroFeatured: true,
+          popularity: true,
+          expertScore: true,
+          isSample: true,
+          expectedPriceMin: true,
+          expectedPriceMax: true,
+          launchDate: true,
+          createdAt: true,
+          updatedAt: true,
+          dataSource: true,
+          brand: { select: { name: true, slug: true, logo: true } },
+          media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
+          variants: {
+            select: {
+              id: true,
+              name: true,
+              exShowroomPrice: true,
+              fuel: true,
+              transmission: true,
+              transmissionRef: { select: { type: true } },
+              specs: true,
+              features: true,
+            },
+            orderBy: { exShowroomPrice: "asc" },
           },
-          orderBy: { exShowroomPrice: "asc" },
         },
-      },
-      orderBy: { popularity: "desc" },
-    });
+        orderBy: { popularity: "desc" },
+      });
+
+    let rows = await queryModels();
+    if (!rows.some((m) => m.type === "TRUCK")) {
+      await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
+      rows = await queryModels();
+    }
 
     const extractFeatureTags = (variants: typeof rows[number]["variants"]) => {
       const tags = new Set<string>();
@@ -260,7 +268,7 @@ export const getCatalogModels = unstable_cache(
       };
     });
   },
-  ["catalog-models-v8"], // v8: normalized transmissions + feature tags
+  ["catalog-models-v9"], // v9: auto-seed trucks if missing + normalized transmissions
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 

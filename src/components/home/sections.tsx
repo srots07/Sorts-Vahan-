@@ -137,6 +137,28 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
       ))}
     </div>
   );
+  const truckModels = launched.filter((m) => m.type === "TRUCK");
+  const truckPane = (
+    <div className="space-y-8">
+      {[
+        { label: "Mini Trucks & Pickups (Under ₹10 Lakh)", list: truckModels.filter((m) => (m.variants[0]?.exShowroomPrice ?? 0) <= 1_000_000) },
+        { label: "LCVs & Intermediate Trucks (₹10–25 Lakh)", list: truckModels.filter((m) => { const p = m.variants[0]?.exShowroomPrice ?? 0; return p > 1_000_000 && p <= 2_500_000; }) },
+        { label: "Medium & Heavy-Duty Trucks (Above ₹25 Lakh)", list: truckModels.filter((m) => (m.variants[0]?.exShowroomPrice ?? 0) > 2_500_000) },
+      ]
+        .filter((g) => g.list.length > 0)
+        .map((g) => (
+          <div key={g.label} className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-display font-bold text-base sm:text-lg">{g.label}</h3>
+              <Link href="/new-trucks" className="text-xs font-semibold text-accent hover:underline">
+                View all trucks →
+              </Link>
+            </div>
+            <CardRail label={g.label} cards={g.list.map(card)} />
+          </div>
+        ))}
+    </div>
+  );
   return (
     <Panel labelledBy="budget-title">
       <Tabs
@@ -146,6 +168,7 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
         items={[
           { id: "CAR", label: t(locale, "cars"), content: pane("CAR") },
           { id: "BIKE", label: t(locale, "bikes"), content: pane("BIKE") },
+          { id: "TRUCK", label: t(locale, "trucks"), content: truckPane },
         ]}
       />
     </Panel>
@@ -327,11 +350,13 @@ export async function CompareSection({ locale }: { locale: Locale }) {
 
 export async function BrandsSection({ locale }: { locale: Locale }) {
   const brands = await getActiveBrands();
-  const grid = (type: "CAR" | "BIKE") => {
+  const grid = (type: "CAR" | "BIKE" | "TRUCK") => {
     const list = brands.filter((b) => b.type === type || b.type === "BOTH");
-    const tile = (b: (typeof list)[number]) => (
+    const tile = (b: (typeof list)[number]) => {
+      const href = type === "CAR" ? `/${b.slug}-cars` : type === "TRUCK" ? (b.slug.endsWith("-trucks") ? `/${b.slug}` : `/${b.slug}-trucks`) : `/${b.slug}-bikes`;
+      return (
       <li key={b.id}>
-        <Link href={`/${b.slug}-${type === "CAR" ? "cars" : "bikes"}`} className="group flex flex-col items-center gap-2 text-center">
+        <Link href={href} className="group flex flex-col items-center gap-2 text-center">
           {/* White tile keeps every uploaded logo legible in dark mode */}
           <span className="w-full aspect-[4/3] rounded-[18px] bg-white border border-border flex items-center justify-center p-4 transition group-hover:shadow-lg group-hover:-translate-y-0.5">
             <SmartImage logo src={b.logo} alt="" width={96} height={96} className="max-h-full w-auto object-contain" />
@@ -339,7 +364,8 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
           <span className="text-xs sm:text-sm font-semibold group-hover:text-accent">{b.name}</span>
         </Link>
       </li>
-    );
+      );
+    };
     const first = list.slice(0, 12);
     const rest = list.slice(12);
     return (
@@ -366,6 +392,7 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
         items={[
           { id: "CAR", label: t(locale, "cars"), content: grid("CAR") },
           { id: "BIKE", label: t(locale, "bikes"), content: grid("BIKE") },
+          { id: "TRUCK", label: t(locale, "trucks"), content: grid("TRUCK") },
         ]}
       />
     </Panel>

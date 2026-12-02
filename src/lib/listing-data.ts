@@ -41,6 +41,7 @@ export async function getListingPageData(opts: {
     transmissions: m.transmissions,
     features: m.features,
     engineCc: Number(m.baseSpecs.engineCc) || 0,
+    gvwKg: Number(m.baseSpecs.gvwKg) || 0,
     createdAtMs: m.createdAtMs,
     fuels: m.fuels,
     priced: m.variants.length > 0,

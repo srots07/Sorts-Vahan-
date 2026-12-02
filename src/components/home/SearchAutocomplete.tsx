@@ -11,7 +11,7 @@ type Suggestion = { id: string; label: string; meta: string; href: string };
  * Category-aware autocomplete (combobox + listbox, ↑/↓/Enter/Esc).
  * Backed by the cached /api/search; the fetcher can be swapped for Meilisearch.
  */
-export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" }) {
+export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "TRUCK" }) {
   const router = useRouter();
   const listId = useId();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -29,8 +29,8 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" }) {
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: ctrl.signal });
         if (!res.ok) return;
         const d = await res.json();
-        const seg = category === "CAR" ? "cars" : "bikes";
-        const models = (category === "CAR" ? d.cars : d.bikes) as Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
+        const seg = category === "CAR" ? "cars" : category === "TRUCK" ? "trucks" : "bikes";
+        const models = (category === "CAR" ? d.cars : category === "TRUCK" ? d.trucks : d.bikes) as Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
         const brands = (d.brands as Array<{ id: string; name: string; slug: string; type: string }>).filter(
           (b) => b.type === category || b.type === "BOTH"
         );

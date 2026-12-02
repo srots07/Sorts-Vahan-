@@ -2,12 +2,12 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, SlidersHorizontal, Wallet, X } from "lucide-react";
+import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, Truck, SlidersHorizontal, Wallet, X } from "lucide-react";
 import type { Facet } from "@/lib/home-data";
 
 type Range = { label: string; min: number; max: number | null };
 
-const BUDGETS: Record<"CAR" | "BIKE", Range[]> = {
+const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK", Range[]> = {
   CAR: [
     { label: "Under ₹5 Lakh", min: 0, max: 500_000 },
     { label: "₹5–10 Lakh", min: 500_000, max: 1_000_000 },
@@ -23,6 +23,12 @@ const BUDGETS: Record<"CAR" | "BIKE", Range[]> = {
     { label: "₹2.5–5 Lakh", min: 250_000, max: 500_000 },
     { label: "Above ₹5 Lakh", min: 500_000, max: null },
   ],
+  TRUCK: [
+    { label: "Under ₹8 Lakh", min: 0, max: 800_000 },
+    { label: "₹8–15 Lakh", min: 800_000, max: 1_500_000 },
+    { label: "₹15–25 Lakh", min: 1_500_000, max: 2_500_000 },
+    { label: "Above ₹25 Lakh", min: 2_500_000, max: null },
+  ],
 };
 
 /** Same buckets as the listing page's cc filter (ids are passed through the URL). */
@@ -37,7 +43,7 @@ const CC_BUCKETS = [
 type Sel = { budget?: number; body?: string; fuel?: string; trans?: string; cc?: string };
 type ChipKey = "budget" | "body" | "fuel" | "trans" | "cc";
 
-function matches(f: Facet, s: Sel, type: "CAR" | "BIKE") {
+function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK") {
   if (f.t !== type) return false;
   if (s.budget !== undefined) {
     const r = BUDGETS[type][s.budget];
@@ -53,7 +59,7 @@ function matches(f: Facet, s: Sel, type: "CAR" | "BIKE") {
   return true;
 }
 
-function listingUrl(type: "CAR" | "BIKE", s: Sel) {
+function listingUrl(type: "CAR" | "BIKE" | "TRUCK", s: Sel) {
   const p = new URLSearchParams();
   if (s.budget !== undefined) {
     const r = BUDGETS[type][s.budget];
@@ -64,10 +70,11 @@ function listingUrl(type: "CAR" | "BIKE", s: Sel) {
   if (s.trans) p.set("trans", s.trans);
   if (s.cc) p.set("cc", s.cc);
   const qs = p.toString();
-  return `${type === "CAR" ? "/new-cars" : "/new-bikes"}${qs ? `?${qs}` : ""}`;
+  const base = type === "CAR" ? "/new-cars" : type === "TRUCK" ? "/new-trucks" : "/new-bikes";
+  return `${base}${qs ? `?${qs}` : ""}`;
 }
 
-export function FilterChips({ type, facets }: { type: "CAR" | "BIKE"; facets: Facet[] }) {
+export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; facets: Facet[] }) {
   const [sel, setSel] = useState<Sel>({});
   const [open, setOpen] = useState<ChipKey | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -116,12 +123,19 @@ export function FilterChips({ type, facets }: { type: "CAR" | "BIKE"; facets: Fa
           { key: "fuel", label: "Fuel type", Icon: Fuel },
           { key: "trans", label: "Transmission", Icon: Cog },
         ]
-      : [
-          { key: "budget", label: "Budget", Icon: Wallet },
-          { key: "cc", label: "Engine (cc)", Icon: Gauge },
-          { key: "body", label: "Style", Icon: Bike },
-          { key: "fuel", label: "Fuel type", Icon: Fuel },
-        ];
+      : type === "TRUCK"
+        ? [
+            { key: "budget", label: "Budget", Icon: Wallet },
+            { key: "body", label: "Category", Icon: Truck },
+            { key: "fuel", label: "Fuel type", Icon: Fuel },
+            { key: "trans", label: "Transmission", Icon: Cog },
+          ]
+        : [
+            { key: "budget", label: "Budget", Icon: Wallet },
+            { key: "cc", label: "Engine (cc)", Icon: Gauge },
+            { key: "body", label: "Style", Icon: Bike },
+            { key: "fuel", label: "Fuel type", Icon: Fuel },
+          ];
 
   const valueLabel = (key: ChipKey) => {
     const v = key === "budget" ? (sel.budget !== undefined ? String(sel.budget) : undefined) : sel[key];
