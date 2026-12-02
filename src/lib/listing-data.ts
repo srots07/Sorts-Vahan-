@@ -37,7 +37,9 @@ export async function getListingPageData(opts: {
   const items: ListingItem[] = models.map((m) => ({
     ...toVehicleCard(m, currentCity, ctx),
     brandId: m.brandId,
-    transmission: m.baseTransmission || "Manual",
+    transmission: m.baseTransmission || "Manual (MT)",
+    transmissions: m.transmissions,
+    features: m.features,
     engineCc: Number(m.baseSpecs.engineCc) || 0,
     createdAtMs: m.createdAtMs,
     fuels: m.fuels,

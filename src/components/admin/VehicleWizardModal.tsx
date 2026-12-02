@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { X, Plus, Trash2, Copy, Check, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatINR, slugify } from "@/lib/utils";
+import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, normalizeTransmission } from "@/lib/transmissions";
 
 interface FeatureCatalogItem {
   key: string;
@@ -650,7 +651,18 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
                           <input value={v.fuel} onChange={(e) => setVariants((prev) => prev.map((x, i) => (i === idx ? { ...x, fuel: e.target.value } : x)))} className="w-24 h-8 px-2 rounded bg-surface-2 border border-border" />
                         </td>
                         <td className="py-2 pr-2">
-                          <input value={v.transmission} onChange={(e) => setVariants((prev) => prev.map((x, i) => (i === idx ? { ...x, transmission: e.target.value } : x)))} className="w-28 h-8 px-2 rounded bg-surface-2 border border-border" />
+                          <select
+                            value={normalizeTransmission(v.transmission, type, v.name)}
+                            onChange={(e) => setVariants((prev) => prev.map((x, i) => (i === idx ? { ...x, transmission: e.target.value } : x)))}
+                            className="w-40 h-8 px-2 rounded bg-surface-2 border border-border text-xs"
+                            aria-label="Variant transmission"
+                          >
+                            {(type === "CAR" ? CAR_TRANSMISSIONS : BIKE_TRANSMISSIONS).map((opt) => (
+                              <option key={opt.value} value={opt.value} title={opt.label}>
+                                {opt.value}
+                              </option>
+                            ))}
+                          </select>
                         </td>
                         <td className="py-2 pr-2">
                           <input type="number" value={v.exShowroomPrice} onChange={(e) => setVariants((prev) => prev.map((x, i) => (i === idx ? { ...x, exShowroomPrice: Number(e.target.value) } : x)))} className="w-28 h-8 px-2 rounded bg-surface-2 border border-border" />

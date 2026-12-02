@@ -51,8 +51,55 @@ export function CompareTableClient({
     }
   };
 
+  const effectivePrice = (v: CompareVehicle) => v.onRoadPrice ?? v.exShowroomPrice;
+  const pricedVehicles = vehicles.filter((v) => effectivePrice(v) > 0);
+  const lowestPrice = pricedVehicles.length ? Math.min(...pricedVehicles.map(effectivePrice)) : null;
+  const bestPriceVehicle = pricedVehicles.find((v) => effectivePrice(v) === lowestPrice) ?? null;
+
+  const effValue = (v: CompareVehicle) => Number(v.specs.mileageArai ?? v.specs.mileage ?? v.specs.rangeKm ?? 0);
+  const maxEff = Math.max(...vehicles.map(effValue));
+  const bestEffVehicle = maxEff > 0 ? vehicles.find((v) => effValue(v) === maxEff) ?? null : null;
+
+  const maxScore = Math.max(...vehicles.map((v) => v.expertScore ?? 0));
+  const bestScoreVehicle = maxScore > 0 ? vehicles.find((v) => (v.expertScore ?? 0) === maxScore) ?? null : null;
+
   return (
     <div className="space-y-6">
+      {/* Quick Winner Summary Cards */}
+      {(bestPriceVehicle || bestEffVehicle || bestScoreVehicle) && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {bestPriceVehicle && (
+            <div className="rounded-[14px] border border-success/30 bg-success/5 p-4 space-y-1">
+              <div className="text-[11px] font-bold uppercase text-success flex items-center gap-1">
+                <Trophy className="w-3.5 h-3.5" /> Best Value
+              </div>
+              <div className="font-display font-bold text-sm">{bestPriceVehicle.brandName} {bestPriceVehicle.name}</div>
+              <div className="text-xs text-muted">Lowest price at {formatINR(effectivePrice(bestPriceVehicle))}</div>
+            </div>
+          )}
+          {bestEffVehicle && (
+            <div className="rounded-[14px] border border-cobalt/30 bg-cobalt/5 p-4 space-y-1">
+              <div className="text-[11px] font-bold uppercase text-cobalt flex items-center gap-1">
+                <Trophy className="w-3.5 h-3.5" /> Best Mileage / Range
+              </div>
+              <div className="font-display font-bold text-sm">{bestEffVehicle.brandName} {bestEffVehicle.name}</div>
+              <div className="text-xs text-muted">
+                {bestEffVehicle.specs.rangeKm ? `${bestEffVehicle.specs.rangeKm} km range` : `${effValue(bestEffVehicle)} kmpl claimed`}
+              </div>
+            </div>
+          )}
+          {bestScoreVehicle && (
+            <div className="rounded-[14px] border border-warning/40 bg-warning/10 p-4 space-y-1">
+              <div className="text-[11px] font-bold uppercase text-warning flex items-center gap-1">
+                <Trophy className="w-3.5 h-3.5" /> Highest Expert Score
+              </div>
+              <div className="font-display font-bold text-sm">{bestScoreVehicle.brandName} {bestScoreVehicle.name}</div>
+              <div className="text-xs text-muted">{bestScoreVehicle.expertScore}/10 Sorts Vahan rating</div>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
           <input

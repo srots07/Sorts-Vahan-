@@ -6,10 +6,13 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
+import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
 
 export interface ListingItem extends VehicleCardProps {
   brandId: string;
   transmission: string;
+  transmissions?: string[];
+  features?: string[];
   engineCc: number;
   createdAtMs: number;
   /** Every fuel the model comes in (variants, or the data source's list when unpriced). */
@@ -17,6 +20,24 @@ export interface ListingItem extends VehicleCardProps {
   /** False when the model has no price yet ("Price coming soon"). */
   priced: boolean;
 }
+
+const CAR_FEATURE_FILTERS = [
+  { key: "sunroof", label: "Sunroof" },
+  { key: "adas", label: "ADAS" },
+  { key: "sixAirbags", label: "6+ Airbags" },
+  { key: "camera360", label: "360° Camera" },
+  { key: "ventilatedSeats", label: "Ventilated Seats" },
+  { key: "cruiseControl", label: "Cruise Control" },
+];
+
+const BIKE_FEATURE_FILTERS = [
+  { key: "abs", label: "ABS" },
+  { key: "tractionControl", label: "Traction Control" },
+  { key: "ridingModes", label: "Riding Modes" },
+  { key: "quickshifter", label: "Quickshifter" },
+  { key: "tftDisplay", label: "TFT Display" },
+  { key: "ledHeadlamps", label: "LED Headlamps" },
+];
 
 const CC_BANDS = [
   { id: "all", label: "All CC" },
@@ -60,6 +81,7 @@ export function ListingClient({
   });
   const [transFilter, setTransFilter] = useState(() => params.get("trans") || "all");
   const [ccFilter, setCcFilter] = useState(() => params.get("cc") || "all");
+  const [featureFilters, setFeatureFilters] = useState<string[]>([]);
   const sliderMax = mode === "BIKE" ? 1500000 : 8000000;
   const [maxBudget, setMaxBudget] = useState(initialMaxBudget ?? (mode === "BIKE" ? 1500000 : 8000000));
   const [sortBy, setSortBy] = useState<"popularity" | "price-asc" | "price-desc" | "mileage" | "newest">("popularity");
@@ -68,13 +90,24 @@ export function ListingClient({
 
   const bodyTypes = useMemo(() => Array.from(new Set(items.map((i) => i.bodyType))).sort(), [items]);
   const fuels = useMemo(() => Array.from(new Set(items.flatMap((i) => i.fuels))).sort(), [items]);
+  const featureOptions = mode === "BIKE" ? BIKE_FEATURE_FILTERS : CAR_FEATURE_FILTERS;
+
+  const toggleFeature = (key: string) =>
+    setFeatureFilters((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
 
   const filtered = useMemo(() => {
     let list = items.filter((item) => {
       if (brandFilter !== "all" && item.brandId !== brandFilter) return false;
       if (bodyFilter !== "all" && item.bodyType !== bodyFilter) return false;
       if (fuelFilter !== "all" && !item.fuels.some((f) => f.toLowerCase() === fuelFilter.toLowerCase())) return false;
-      if (transFilter !== "all" && item.transmission !== transFilter) return false;
+      if (transFilter !== "all") {
+        const txList = item.transmissions?.length ? item.transmissions : [item.transmission];
+        if (!matchesTransmissionFilter(txList, transFilter)) return false;
+      }
+      if (featureFilters.length > 0) {
+        const itemFeats = item.features ?? [];
+        if (!featureFilters.every((fk) => itemFeats.includes(fk))) return false;
+      }
       // Slider at its maximum means "any budget"; a URL budget range takes precedence over the slider.
       if (!passesBudget(item, { maxBudget, sliderMax, exRange })) return false;
       if (ccFilter !== "all") {
@@ -93,7 +126,7 @@ export function ListingClient({
     if (sortBy === "mileage") list = [...list].sort((a, b) => (b.mileage ?? b.rangeKm ?? 0) - (a.mileage ?? a.rangeKm ?? 0));
     if (sortBy === "newest") list = [...list].sort((a, b) => b.createdAtMs - a.createdAtMs);
     return list;
-  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, ccFilter, maxBudget, exRange, sliderMax, sortBy]);
+  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, maxBudget, exRange, sliderMax, sortBy]);
 
   const visible = filtered.slice(0, visibleCount);
 
@@ -102,6 +135,7 @@ export function ListingClient({
     setBodyFilter("all");
     setFuelFilter("all");
     setTransFilter("all");
+    setFeatureFilters([]);
     setCcFilter("all");
     setMaxBudget(mode === "BIKE" ? 1500000 : 8000000);
     setExRange(null);
@@ -194,10 +228,41 @@ export function ListingClient({
           onChange={(e) => setTransFilter(e.target.value)}
           className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
         >
-          <option value="all">All</option>
-          <option value="Manual">Manual</option>
-          <option value="Automatic">Automatic</option>
+          <option value="all">All Transmissions</option>
+          {mode === "BIKE" ? (
+            BIKE_TRANSMISSIONS.map((t) => (
+              <option key={t.value} value={t.value}>{t.label}</option>
+            ))
+          ) : (
+            <>
+              <option value="All Automatics">All Automatics (AMT / AT / CVT / DCT / EV)</option>
+              {CAR_TRANSMISSIONS.map((t) => (
+                <option key={t.value} value={t.value}>{t.label}</option>
+              ))}
+            </>
+          )}
         </select>
+      </div>
+
+      <div>
+        <label className="block text-xs font-bold uppercase text-muted mb-1.5">Must-Have Features</label>
+        <div className="flex flex-wrap gap-1.5">
+          {featureOptions.map((feat) => {
+            const active = featureFilters.includes(feat.key);
+            return (
+              <button
+                key={feat.key}
+                type="button"
+                onClick={() => toggleFeature(feat.key)}
+                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                  active ? "bg-cobalt text-white border-cobalt" : "bg-surface-2 border-border hover:border-cobalt/50"
+                }`}
+              >
+                {feat.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {mode === "BIKE" && (

@@ -2,6 +2,7 @@ import { revalidateTag, unstable_cache } from "next/cache";
 import type { AdPlacement, ArticleKind, ModelStatus, VehicleType } from "@prisma/client";
 import { prisma } from "./prisma";
 import { packListedFuels } from "@/modules/catalog/pack-meta";
+import { normalizeTransmission } from "./transmissions";
 
 /**
  * Cached read layer.
@@ -141,6 +142,8 @@ export type CatalogModel = {
   fuels: string[];
   /** Distinct transmissions across variants (for filters). */
   transmissions: string[];
+  /** Distinct highlight feature tags across variants (e.g. sunroof, adas, abs). */
+  features?: string[];
   /** Cheapest variant details (what cards/compare show). */
   baseFuel: string | null;
   baseTransmission: string | null;
@@ -181,15 +184,47 @@ export const getCatalogModels = unstable_cache(
         brand: { select: { name: true, slug: true, logo: true } },
         media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
         variants: {
-          select: { id: true, exShowroomPrice: true, fuel: true, transmission: true, specs: true },
+          select: {
+            id: true,
+            name: true,
+            exShowroomPrice: true,
+            fuel: true,
+            transmission: true,
+            transmissionRef: { select: { type: true } },
+            specs: true,
+            features: true,
+          },
           orderBy: { exShowroomPrice: "asc" },
         },
       },
       orderBy: { popularity: "desc" },
     });
 
+    const extractFeatureTags = (variants: typeof rows[number]["variants"]) => {
+      const tags = new Set<string>();
+      for (const v of variants) {
+        const f = ((v.features ?? {}) as Record<string, unknown>) || {};
+        if (f.sunroof === true || (typeof f.sunroof === "string" && f.sunroof !== "None")) tags.add("sunroof");
+        if (f.adas === true || f.adasLevel === "Level 1" || f.adasLevel === "Level 2") tags.add("adas");
+        if (Number(f.airbagsCount) >= 6 || f.sixAirbags === true) tags.add("sixAirbags");
+        if (f.camera360 === true) tags.add("camera360");
+        if (f.ventilatedSeats === true) tags.add("ventilatedSeats");
+        if (f.cruiseControl === true) tags.add("cruiseControl");
+        if (f.abs === true) tags.add("abs");
+        if (f.tractionControl === true) tags.add("tractionControl");
+        if (f.ridingModes === true) tags.add("ridingModes");
+        if (f.quickshifter === true) tags.add("quickshifter");
+        if (f.tftDisplay === true) tags.add("tftDisplay");
+        if (f.ledHeadlamps === true) tags.add("ledHeadlamps");
+      }
+      return [...tags];
+    };
+
     return rows.map((m) => {
       const base = m.variants[0];
+      const normalizedTx = m.variants.map((v) =>
+        normalizeTransmission(v.transmissionRef?.type || v.transmission, m.type, v.name),
+      );
       return {
         id: m.id,
         brandId: m.brandId,
@@ -217,14 +252,15 @@ export const getCatalogModels = unstable_cache(
           specs: ((v.specs ?? {}) as Record<string, string | number | boolean>) || {},
         })),
         fuels: m.variants.length ? [...new Set(m.variants.map((v) => v.fuel))] : packListedFuels(m.dataSource),
-        transmissions: [...new Set(m.variants.map((v) => v.transmission))],
+        transmissions: [...new Set(normalizedTx)],
+        features: extractFeatureTags(m.variants),
         baseFuel: base?.fuel ?? null,
-        baseTransmission: base?.transmission ?? null,
+        baseTransmission: normalizedTx[0] ?? base?.transmission ?? null,
         baseSpecs: ((base?.specs ?? {}) as Record<string, string | number | boolean>) || {},
       };
     });
   },
-  ["catalog-models-v7"], // v7: force refresh after rematched gallery photos
+  ["catalog-models-v8"], // v8: normalized transmissions + feature tags
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 

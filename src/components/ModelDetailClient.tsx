@@ -17,6 +17,7 @@ import {
 import { ModelHeader } from "./model/ModelHeader";
 import { PriceBreakdown } from "./pricing/PriceBreakdown";
 import { EmiCalculatorWidget } from "./EmiCalculatorWidget";
+import { TotalCostOfOwnership } from "./TotalCostOfOwnership";
 import { LeadModal } from "./LeadModal";
 import { AdSlot, type AdData } from "./AdSlot";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
@@ -709,6 +710,20 @@ export function ModelDetailClient({
               key={selectedVariant?.id ?? "default"}
               vehiclePrice={selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad}
               modelName={`${model.brandName} ${model.name}${selectedVariant ? ` · ${selectedVariant.name}` : ""}`}
+            />
+          )}
+
+          {/* 5-Year Total Cost of Ownership */}
+          {(selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad) > 0 && (
+            <TotalCostOfOwnership
+              modelName={`${model.brandName} ${model.name}`}
+              vehicleType={model.type}
+              onRoadPrice={selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad}
+              fuel={selectedVariant?.fuel ?? "Petrol"}
+              claimedMileage={Number(selectedVariant?.specs?.mileageArai ?? selectedVariant?.specs?.mileage ?? 0) || null}
+              rangeKm={Number(selectedVariant?.specs?.rangeKm ?? 0) || null}
+              batteryKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || null}
+              reportedMileages={reviewList.map((r) => r.reportedMileage).filter((m): m is number => typeof m === "number" && m > 0)}
             />
           )}
 

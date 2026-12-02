@@ -280,6 +280,36 @@ export function PriceBreakdown({
         <badge.Icon className="w-3.5 h-3.5" aria-hidden="true" /> {badge.text}
       </span>
 
+      {/* Visual price share bar */}
+      {!incomplete && total && total > 0 && (() => {
+        const ex = data.lines.find((l) => l.component === "EX_SHOWROOM")?.amount_paise ?? 0;
+        const rto = data.lines
+          .filter((l) => l.component === "RTO_TAX" || l.component === "CESS_OR_SURCHARGE" || l.component === "TCS")
+          .reduce((s, l) => s + Math.max(0, l.amount_paise), 0);
+        const ins = data.lines.find((l) => l.component === "INSURANCE")?.amount_paise ?? 0;
+        const other = Math.max(0, total - ex - rto - ins);
+        const pEx = Math.round((ex / total) * 100);
+        const pRto = Math.round((rto / total) * 100);
+        const pIns = Math.round((ins / total) * 100);
+        const pOther = Math.max(0, 100 - pEx - pRto - pIns);
+        return (
+          <div className="space-y-1.5 rounded-xl bg-surface-2/60 border border-border p-3">
+            <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-surface-2">
+              <div style={{ width: `${pEx}%` }} className="bg-cobalt" title={`Ex-Showroom: ${pEx}%`} />
+              <div style={{ width: `${pRto}%` }} className="bg-coral" title={`RTO & Taxes: ${pRto}%`} />
+              <div style={{ width: `${pIns}%` }} className="bg-warning" title={`Insurance: ${pIns}%`} />
+              {pOther > 0 && <div style={{ width: `${pOther}%` }} className="bg-muted" title={`Fees/Other: ${pOther}%`} />}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-cobalt" /> Ex-Showroom {pEx}%</span>
+              <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-coral" /> RTO &amp; Taxes {pRto}%</span>
+              <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-warning" /> Insurance {pIns}%</span>
+              {pOther > 0 && <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-muted" /> Fees {pOther}%</span>}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Lines */}
       <dl className="divide-y divide-border text-sm">
         {data.lines.map((l, i) => {
