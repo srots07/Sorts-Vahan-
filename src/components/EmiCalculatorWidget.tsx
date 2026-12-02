@@ -19,7 +19,7 @@ export function EmiCalculatorWidget({
   const res = calculateEmi(vehiclePrice, downPayment, rate, tenure);
 
   return (
-    <div id="emi" className="rounded-[14px] border border-border bg-surface p-6 space-y-5">
+    <div id="emi" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <Calculator className="w-5 h-5 text-cobalt" />

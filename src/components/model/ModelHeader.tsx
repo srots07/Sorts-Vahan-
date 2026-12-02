@@ -31,6 +31,7 @@ const MORE_TABS = [
   { id: "emi", label: "EMI calculator" },
   { id: "faqs", label: "FAQs" },
 ];
+const ALL_TAB_IDS = [...PRIMARY_TABS, ...MORE_TABS].map((t) => t.id);
 
 /** EMI assumptions — same defaults as the EMI calculator section. */
 const EMI = { downPct: 0.2, rate: 9.2, months: 60 };
@@ -39,10 +40,11 @@ const offerMonth = () => new Intl.DateTimeFormat("en-IN", { month: "long", timeZ
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) return false;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const y = el.getBoundingClientRect().top + window.scrollY - 72 - 52 - 8; // header + tab bar
+  const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72 - 52 - 8); // header + tab bar
   window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  return true;
 }
 
 function useScrollSpy(ids: string[]) {
@@ -60,7 +62,7 @@ function useScrollSpy(ids: string[]) {
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
   }, [ids]);
-  return active;
+  return { active, setActive };
 }
 
 export function ModelHeader({
@@ -104,8 +106,7 @@ export function ModelHeader({
   const [moreOpen, setMoreOpen] = useState(false);
   const moreId = useId();
   const moreRef = useRef<HTMLDivElement>(null);
-  const [allIds] = useState(() => [...PRIMARY_TABS, ...MORE_TABS].map((t) => t.id));
-  const active = useScrollSpy(allIds);
+  const { active, setActive } = useScrollSpy(ALL_TAB_IDS);
   const month = offerMonth();
   const emi = priceMin ? calculateEmi(priceMin, Math.round(priceMin * EMI.downPct), EMI.rate, EMI.months).monthlyEmi : 0;
 
@@ -194,56 +195,61 @@ export function ModelHeader({
 
       {/* Sticky tab bar with scroll-spy */}
       <nav aria-label={`${fullName} sections`} className="sticky top-[72px] z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-background border-b border-border">
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-          {PRIMARY_TABS.map((t) => (
-            <a
-              key={t.id}
-              href={`#${t.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId(t.id);
-              }}
-              aria-current={active === t.id ? "location" : undefined}
-              className={`relative shrink-0 px-3 h-[52px] inline-flex items-center text-sm font-semibold whitespace-nowrap ${
-                active === t.id ? "text-accent" : "text-muted hover:text-foreground"
-              }`}
-            >
-              {t.label}
-              {active === t.id && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-cyan" aria-hidden="true" />}
-            </a>
-          ))}
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0">
+            {PRIMARY_TABS.map((t) => (
+              <a
+                key={t.id}
+                href={`#${t.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMoreOpen(false);
+                  if (scrollToId(t.id)) setActive(t.id);
+                }}
+                aria-current={active === t.id ? "location" : undefined}
+                className={`relative shrink-0 px-3 h-[52px] inline-flex items-center text-sm font-semibold whitespace-nowrap ${
+                  active === t.id ? "text-accent" : "text-muted hover:text-foreground"
+                }`}
+              >
+                {t.label}
+                {active === t.id && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-cyan" aria-hidden="true" />}
+              </a>
+            ))}
+          </div>
+
           <div ref={moreRef} className="relative shrink-0">
             <button
               type="button"
               aria-expanded={moreOpen}
               aria-controls={moreId}
               onClick={() => setMoreOpen((v) => !v)}
-              className={`relative px-3 h-[52px] inline-flex items-center gap-1 text-sm font-semibold ${moreActive ? "text-accent" : "text-muted hover:text-foreground"}`}
+              className={`relative px-3 h-[52px] inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap ${moreActive ? "text-accent" : "text-muted hover:text-foreground"}`}
             >
-              More <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              More <ChevronDown className={`w-4 h-4 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               {moreActive && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-cyan" aria-hidden="true" />}
             </button>
+
+            {moreOpen && (
+              <ul id={moreId} className="absolute right-0 top-full mt-1 z-40 w-56 rounded-[18px] bg-surface border border-border shadow-2xl py-2">
+                {MORE_TABS.map((t) => (
+                  <li key={t.id}>
+                    <a
+                      href={`#${t.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMoreOpen(false);
+                        if (scrollToId(t.id)) setActive(t.id);
+                      }}
+                      className={`block px-4 py-2 text-sm ${active === t.id ? "text-accent font-semibold bg-accent-soft/40" : "hover:bg-surface-2"}`}
+                    >
+                      {t.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
-        {moreOpen && (
-          <ul id={moreId} className="absolute right-0 md:right-auto top-full mt-1 z-40 w-56 rounded-[18px] bg-surface border border-border shadow-2xl py-2">
-            {MORE_TABS.map((t) => (
-              <li key={t.id}>
-                <a
-                  href={`#${t.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMoreOpen(false);
-                    scrollToId(t.id);
-                  }}
-                  className={`block px-4 py-2 text-sm ${active === t.id ? "text-accent font-semibold" : "hover:bg-surface-2"}`}
-                >
-                  {t.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
       </nav>
 
       {/* Hero panel */}
