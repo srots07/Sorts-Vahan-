@@ -552,7 +552,13 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
     await prisma.$executeRawUnsafe(`ALTER TYPE "BrandType" ADD VALUE IF NOT EXISTS 'TRUCK'`).catch(() => {});
 
     const existingCount = await prisma.model.count({ where: { type: "TRUCK" } }).catch(() => 0);
-    if (existingCount >= TRUCKS.length) return;
+    const hasRegRule = (await prisma.pricingRule.count({ where: { vehicleType: "TRUCK", component: "REGISTRATION", status: "ACTIVE" } }).catch(() => 0)) > 0;
+    const hasSvgMedia =
+      (await prisma.media.count({
+        where: { model: { type: "TRUCK" }, url: { startsWith: "data:image/svg+xml" } },
+      }).catch(() => 0)) > 0;
+
+    if (existingCount >= TRUCKS.length && hasRegRule && !hasSvgMedia) return;
 
     const brandIdBySlug = new Map<string, string>();
   for (const b of TRUCK_BRANDS) {
@@ -634,20 +640,25 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
       }
     }
 
-    // Ensure primary media exists (clean vector showcase card with GVW & Payload)
+    // Ensure primary media exists with real truck photograph
+    const photoUrl = `/trucks/${t.slug}.jpg`;
     const existingMedia = await prisma.media.findFirst({ where: { modelId: model.id } });
     if (!existingMedia) {
-      const brandLabel = t.brandSlug.replace("-trucks", "").replace(/-/g, " ").toUpperCase();
-      const cardSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="36" y="36" width="160" height="32" rx="16" fill="#0ea5e9" fill-opacity="0.2"/><text x="116" y="57" text-anchor="middle" fill="#38bdf8" font-family="Arial,sans-serif" font-weight="700" font-size="14">${t.bodyType.toUpperCase()}</text><text x="40" y="130" fill="#94a3b8" font-family="Arial,sans-serif" font-weight="700" font-size="22">${brandLabel}</text><text x="40" y="180" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="44">${t.name}</text><g transform="translate(40,235)" fill="none" stroke="#38bdf8" stroke-width="3"><rect x="0" y="20" width="140" height="75" rx="8" fill="#1e3a8a" fill-opacity="0.35"/><path d="M140 38h52l22 28v29h-74V38z" fill="#0284c7" fill-opacity="0.35"/><circle cx="42" cy="102" r="16" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/><circle cx="176" cy="102" r="16" fill="#0f172a" stroke="#e2e8f0" stroke-width="4"/></g><rect x="40" y="370" width="210" height="44" rx="10" fill="#ffffff" fill-opacity="0.08"/><text x="58" y="397" fill="#e2e8f0" font-family="Arial,sans-serif" font-weight="700" font-size="16">GVW: ${t.specs.gvwKg} kg</text><rect x="270" y="370" width="230" height="44" rx="10" fill="#ffffff" fill-opacity="0.08"/><text x="288" y="397" fill="#34d399" font-family="Arial,sans-serif" font-weight="700" font-size="16">Payload: ${t.specs.payloadKg} kg</text></svg>`,
-      )}`;
       await prisma.media.create({
         data: {
           modelId: model.id,
           kind: "EXTERIOR",
-          url: cardSvg,
+          url: photoUrl,
           alt: `${t.name} ${t.bodyType} (${t.specs.gvwKg} kg GVW)`,
           order: 1,
+        },
+      });
+    } else if (existingMedia.url !== photoUrl) {
+      await prisma.media.update({
+        where: { id: existingMedia.id },
+        data: {
+          url: photoUrl,
+          alt: `${t.name} ${t.bodyType} (${t.specs.gvwKg} kg GVW)`,
         },
       });
     }
@@ -830,24 +841,98 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
   ];
   const now = new Date();
   await prisma.pricingRule.createMany({
-    data: truckStates.map((st) => ({
-      component: "ROAD_TAX",
-      stateCode: st.code,
-      vehicleType: "TRUCK",
-      fuels: [],
-      usage: "PRIVATE",
-      conditions: {},
-      calc: { kind: "PCT", rate: st.pct / 100, base: "EX_SHOWROOM" },
-      label: st.label,
-      effectiveFrom,
-      priority: 10,
-      sourceTitle: `${st.code} State Transport Commercial Tax Schedule`,
-      isSample: false,
-      status: "ACTIVE",
-      createdBy: "system:trucks-loader",
-      verifiedBy: "system:trucks-loader",
-      verifiedAt: now,
-    })),
+    data: [
+      ...truckStates.map((st) => ({
+        component: "ROAD_TAX" as const,
+        stateCode: st.code,
+        vehicleType: "TRUCK" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "percent", base: "EX_SHOWROOM", rate: st.pct / 100 },
+        label: st.label,
+        effectiveFrom,
+        priority: 10,
+        sourceTitle: `${st.code} State Transport Commercial Tax Schedule`,
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:trucks-loader",
+        verifiedBy: "system:trucks-loader",
+        verifiedAt: now,
+      })),
+      {
+        component: "REGISTRATION" as const,
+        stateCode: null,
+        vehicleType: "TRUCK" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 1500 },
+        label: "RTO Goods Vehicle Registration Fee",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "Central Motor Vehicles Rules (CMVR) 1989 — Rule 81 (Goods Carriage Registration)",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:trucks-loader",
+        verifiedBy: "system:trucks-loader",
+        verifiedAt: now,
+      },
+      {
+        component: "RC_CARD" as const,
+        stateCode: null,
+        vehicleType: "TRUCK" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 200 },
+        label: "Smart Card RC Fee",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "CMVR Smart Card Registration Certificate Fee",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:trucks-loader",
+        verifiedBy: "system:trucks-loader",
+        verifiedAt: now,
+      },
+      {
+        component: "HSRP" as const,
+        stateCode: null,
+        vehicleType: "TRUCK" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 450 },
+        label: "HSRP Number Plates",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "MoRTH High Security Registration Plate Standard Fee",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:trucks-loader",
+        verifiedBy: "system:trucks-loader",
+        verifiedAt: now,
+      },
+      {
+        component: "FASTAG" as const,
+        stateCode: null,
+        vehicleType: "TRUCK" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 500 },
+        label: "Commercial FASTag",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "NHAI / IHMCL Commercial Vehicle FASTag Issuance Fee",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:trucks-loader",
+        verifiedBy: "system:trucks-loader",
+        verifiedAt: now,
+      },
+    ],
   });
 
     console.log(`Loaded ${TRUCK_BRANDS.length} truck brands, ${modelsUpserted} truck models, ${variantsUpserted} variants, plus TRUCK RTO & insurance rules.`);

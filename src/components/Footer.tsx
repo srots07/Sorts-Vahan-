@@ -15,6 +15,7 @@ const COLUMNS = [
     links: [
       { href: "/new-cars", label: "New cars" },
       { href: "/new-bikes", label: "New bikes" },
+      { href: "/new-trucks", label: "New trucks" },
       { href: "/scooters", label: "Scooters" },
       { href: "/electric", label: "Electric" },
       { href: "/upcoming-cars", label: "Upcoming cars" },

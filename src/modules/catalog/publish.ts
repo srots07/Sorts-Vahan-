@@ -78,9 +78,21 @@ export async function publishModels(
     published: plan.publish.length,
     launched: idsFor("LAUNCHED").length,
     upcoming: idsFor("UPCOMING").length,
-    segments: [...new Set(rows.filter((r) => published.has(r.id)).map((r) => `/${r.brand.slug}-${r.type === "CAR" ? "cars" : "bikes"}`))],
+    segments: [
+      ...new Set(
+        rows
+          .filter((r) => published.has(r.id))
+          .map((r) =>
+            r.type === "CAR"
+              ? `/${r.brand.slug}-cars`
+              : r.type === "TRUCK"
+                ? (r.brand.slug.endsWith("-trucks") ? `/${r.brand.slug}` : `/${r.brand.slug}-trucks`)
+                : `/${r.brand.slug}-bikes`,
+          ),
+      ),
+    ],
   };
 }
 
 /** Public pages that list models; revalidated after a publish. */
-export const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/electric", "/scooters", "/upcoming-cars", "/upcoming-bikes", "/just-launched", "/search"];
+export const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/electric", "/scooters", "/upcoming-cars", "/upcoming-bikes", "/just-launched", "/search"];

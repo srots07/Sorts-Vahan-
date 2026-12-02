@@ -349,7 +349,12 @@ export async function POST(req: NextRequest) {
     bustPricing();
     revalidateCatalog("models");
     for (const p of LISTING_PATHS) revalidatePath(p);
-    const seg = `/${brand.slug}-${d.type === "CAR" ? "cars" : "bikes"}`;
+    const seg =
+      d.type === "CAR"
+        ? `/${brand.slug}-cars`
+        : d.type === "TRUCK"
+          ? (brand.slug.endsWith("-trucks") ? `/${brand.slug}` : `/${brand.slug}-trucks`)
+          : `/${brand.slug}-bikes`;
     revalidatePath(seg);
     revalidatePath(`${seg}/${saved.slug}`);
     if (before && before.slug !== saved.slug) revalidatePath(`${seg}/${before.slug}`);

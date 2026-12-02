@@ -258,7 +258,20 @@ export function ModelDetailClient({
     }
   };
 
-  const modelBaseUrl = model.type === "CAR" ? `/${model.brandSlug}-cars/${model.slug}` : `/${model.brandSlug}-bikes/${model.slug}`;
+  const modelBaseUrl =
+    model.type === "CAR"
+      ? `/${model.brandSlug}-cars/${model.slug}`
+      : model.type === "TRUCK"
+        ? `/${model.brandSlug.endsWith("-trucks") ? model.brandSlug : `${model.brandSlug}-trucks`}/${model.slug}`
+        : `/${model.brandSlug}-bikes/${model.slug}`;
+  const categoryHref = model.type === "CAR" ? "/new-cars" : model.type === "TRUCK" ? "/new-trucks" : "/new-bikes";
+  const categoryLabel = model.type === "CAR" ? "New Cars" : model.type === "TRUCK" ? "New Trucks" : "New Bikes";
+  const brandHref =
+    model.type === "CAR"
+      ? `/${model.brandSlug}-cars`
+      : model.type === "TRUCK"
+        ? `/${model.brandSlug.endsWith("-trucks") ? model.brandSlug : `${model.brandSlug}-trucks`}`
+        : `/${model.brandSlug}-bikes`;
 
   return (
     <div className="container-sv py-6 pb-28 lg:pb-6 space-y-6">
@@ -266,12 +279,12 @@ export function ModelDetailClient({
       <nav aria-label="Breadcrumb" className="text-xs text-muted flex flex-wrap items-center gap-1.5">
         <Link href="/" className="hover:text-foreground">Home</Link>
         <span>/</span>
-        <Link href={model.type === "CAR" ? "/new-cars" : "/new-bikes"} className="hover:text-foreground">
-          {model.type === "CAR" ? "New Cars" : "New Bikes"}
+        <Link href={categoryHref} className="hover:text-foreground">
+          {categoryLabel}
         </Link>
         <span>/</span>
         <Link
-          href={model.type === "CAR" ? `/${model.brandSlug}-cars` : `/${model.brandSlug}-bikes`}
+          href={brandHref}
           className="hover:text-foreground"
         >
           {model.brandName}

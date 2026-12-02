@@ -46,14 +46,19 @@ const BulkPriceSchema = z.object({
     .max(5000, "Upload at most 5000 rows at a time"),
 });
 
-const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/upcoming-cars", "/upcoming-bikes", "/electric", "/scooters", "/just-launched"];
+const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/upcoming-cars", "/upcoming-bikes", "/electric", "/scooters", "/just-launched"];
 
 /** Model edits show everywhere the cached catalogue is read (cards, model pages, search, compare). */
 function refreshModel(model?: { slug: string; type: string; brand: { slug: string } }) {
   revalidateCatalog("models");
   for (const p of LISTING_PATHS) revalidatePath(p);
   if (model) {
-    const seg = `/${model.brand.slug}-${model.type === "CAR" ? "cars" : "bikes"}`;
+    const seg =
+      model.type === "CAR"
+        ? `/${model.brand.slug}-cars`
+        : model.type === "TRUCK"
+          ? (model.brand.slug.endsWith("-trucks") ? `/${model.brand.slug}` : `/${model.brand.slug}-trucks`)
+          : `/${model.brand.slug}-bikes`;
     revalidatePath(seg);
     revalidatePath(`${seg}/${model.slug}`);
   }

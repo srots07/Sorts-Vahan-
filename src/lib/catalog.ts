@@ -203,7 +203,8 @@ export const getCatalogModels = unstable_cache(
       });
 
     let rows = await queryModels();
-    if (!rows.some((m) => m.type === "TRUCK")) {
+    const truckRows = rows.filter((m) => m.type === "TRUCK");
+    if (truckRows.length < 15 || truckRows.some((m) => !m.media[0]?.url || m.media[0].url.startsWith("data:image/svg+xml"))) {
       await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
       rows = await queryModels();
     }
@@ -268,7 +269,7 @@ export const getCatalogModels = unstable_cache(
       };
     });
   },
-  ["catalog-models-v9"], // v9: auto-seed trucks if missing + normalized transmissions
+  ["catalog-models-v10"], // v10: real truck photos + complete TRUCK pricing rules
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -277,7 +278,16 @@ export const getCatalogModels = unstable_cache(
 export const getModelDetail = unstable_cache(
   async (brandSlug: string, slug: string, type: VehicleType) => {
     const m = await prisma.model.findFirst({
-      where: { slug, type, ...PUBLIC_MODEL, brand: { slug: brandSlug } },
+      where: {
+        slug,
+        type,
+        ...PUBLIC_MODEL,
+        brand: {
+          slug: {
+            in: [brandSlug, `${brandSlug}-cars`, `${brandSlug}-bikes`, `${brandSlug}-trucks`],
+          },
+        },
+      },
       include: {
         brand: { select: { name: true, slug: true } },
         variants: {

@@ -36,6 +36,7 @@ export async function POST(req: NextRequest) {
     revalidatePath("/");
     revalidatePath("/new-cars");
     revalidatePath("/new-bikes");
+    revalidatePath("/new-trucks");
 
     return NextResponse.json({ ok: true, count: res.count });
   } catch (err) {

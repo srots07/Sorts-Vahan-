@@ -115,6 +115,8 @@ async function main() {
     { model: "classic-350", variantMatch: "Halcyon", state: "TN", rto: "TN01", reg: "STATE" as const },
     { model: "iqube", variantMatch: "2.3 kWh Base", state: "KA", rto: "KA01", reg: "STATE" as const },
     { model: "splendor-plus", variantMatch: "i3S Alloy", state: "TG", rto: "TG09", reg: "STATE" as const },
+    { model: "ace-gold", variantMatch: "Petrol CX", state: "AP", rto: "AP09", reg: "STATE" as const },
+    { model: "bolero-pik-up", variantMatch: "ExtraLong CBC", state: "KA", rto: "KA01", reg: "STATE" as const },
   ];
 
   const now = new Date();

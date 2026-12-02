@@ -43,6 +43,7 @@ export async function POST(req: NextRequest) {
   revalidatePath("/");
   revalidatePath("/new-cars");
   revalidatePath("/new-bikes");
+  revalidatePath("/new-trucks");
   revalidatePath("/electric");
   revalidatePath("/scooters");
   revalidatePath("/just-launched");
