@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Share2, Trophy, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Share2, Trophy, Check, X } from "lucide-react";
 import { formatINR, getModelUrl } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
+import { CompareAddSearch, type CompareCatalogOption } from "@/components/CompareModelPicker";
 
 interface CompareVehicle {
   id: string;
@@ -28,12 +30,33 @@ interface CompareVehicle {
 export function CompareTableClient({
   vehicles,
   cityName,
+  catalogOptions = [],
 }: {
   vehicles: CompareVehicle[];
   cityName: string;
+  catalogOptions?: CompareCatalogOption[];
 }) {
+  const router = useRouter();
   const [diffOnly, setDiffOnly] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const currentSlugs = vehicles.map((v) => `${v.brandSlug}-${v.slug}`);
+  const vehicleType = vehicles[0]?.type ?? null;
+
+  const handleRemoveVehicle = (v: CompareVehicle) => {
+    const remaining = vehicles.filter((x) => x.id !== v.id);
+    if (remaining.length < 2) {
+      router.push("/compare");
+      return;
+    }
+    router.push(`/compare/${remaining.map((x) => `${x.brandSlug}-${x.slug}`).join("-vs-")}`);
+  };
+
+  const handleAddVehicle = (opt: CompareCatalogOption) => {
+    if (vehicles.length >= 4) return;
+    const next = [...currentSlugs, `${opt.brandSlug}-${opt.slug}`];
+    router.push(`/compare/${next.join("-vs-")}`);
+  };
 
   const allKeys = Array.from(
     new Set(vehicles.flatMap((v) => Object.keys(v.specs)))
@@ -101,15 +124,29 @@ export function CompareTableClient({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
-          <input
-            type="checkbox"
-            checked={diffOnly}
-            onChange={(e) => setDiffOnly(e.target.checked)}
-            className="accent-cobalt w-4 h-4"
-          />
-          Highlight Differences Only
-        </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input
+              type="checkbox"
+              checked={diffOnly}
+              onChange={(e) => setDiffOnly(e.target.checked)}
+              className="accent-cobalt w-4 h-4"
+            />
+            Highlight Differences Only
+          </label>
+
+          {vehicles.length < 4 && catalogOptions.length > 0 && (
+            <div className="w-64 sm:w-72">
+              <CompareAddSearch
+                options={catalogOptions}
+                selectedSlugs={currentSlugs}
+                vehicleType={vehicleType}
+                onSelect={handleAddVehicle}
+                placeholder={`+ Add ${vehicleType === "BIKE" ? "bike" : "car"} (${vehicles.length}/4)`}
+              />
+            </div>
+          )}
+        </div>
 
         <button
           type="button"
@@ -127,8 +164,17 @@ export function CompareTableClient({
             <tr>
               <th className="p-4 w-44 text-muted uppercase">Specification</th>
               {vehicles.map((v) => (
-                <th key={v.id} className="p-4 align-top">
-                  <Link href={getModelUrl(v.type, v.brandSlug, v.slug)} className="block group space-y-2">
+                <th key={v.id} className="p-4 align-top relative">
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveVehicle(v)}
+                    title={`Remove ${v.brandName} ${v.name}`}
+                    aria-label={`Remove ${v.brandName} ${v.name} from comparison`}
+                    className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-surface-2 border border-border flex items-center justify-center text-muted hover:text-danger hover:border-danger/40 transition"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                  <Link href={getModelUrl(v.type, v.brandSlug, v.slug)} className="block group space-y-2 pr-4">
                     <div className="relative w-full h-28 rounded-lg overflow-hidden bg-surface-2">
                       <ModelThumb
                         image={v.image}

@@ -61,6 +61,19 @@ export default async function CompareSlugsPage({
     };
   });
 
+  const catalogOptions = allModels.map((m) => ({
+    id: m.id,
+    name: m.name,
+    slug: m.slug,
+    brandName: m.brand.name,
+    brandSlug: m.brand.slug,
+    brandLogo: m.brand.logo,
+    bodyType: m.bodyType,
+    type: m.type,
+    image: m.image,
+    exMin: m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0,
+  }));
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -69,7 +82,7 @@ export default async function CompareSlugsPage({
         </h1>
         <SaveComparisonButton slugs={vehicles.map((v) => `${v.brandSlug}-${v.slug}`)} />
       </div>
-      <CompareTableClient vehicles={vehicles} cityName={currentCity.name} />
+      <CompareTableClient vehicles={vehicles} cityName={currentCity.name} catalogOptions={catalogOptions} />
     </div>
   );
 }

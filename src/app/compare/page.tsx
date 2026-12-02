@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCatalogModels } from "@/lib/catalog";
 import { Scale, ArrowRight } from "lucide-react";
+import { CompareLandingBuilder } from "@/components/CompareModelPicker";
 
 export default async function CompareLandingPage() {
   const catalog = await getCatalogModels();
@@ -40,6 +41,21 @@ export default async function CompareLandingPage() {
           Use the &ldquo;+ Compare&rdquo; button on any vehicle card to compare up to 4 models, or pick a popular duel below.
         </p>
       </div>
+
+      <CompareLandingBuilder
+        options={catalog.map((m) => ({
+          id: m.id,
+          name: m.name,
+          slug: m.slug,
+          brandName: m.brand.name,
+          brandSlug: m.brand.slug,
+          brandLogo: m.brand.logo,
+          bodyType: m.bodyType,
+          type: m.type,
+          image: m.image,
+          exMin: m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0,
+        }))}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {presets.map((p) => (
