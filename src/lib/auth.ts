@@ -32,6 +32,9 @@ export function isAllowedAdminEmail(email?: string | null): boolean {
  * A session's second factor counts for TWO_FA_MAX_AGE_MS after it was checked. Tokens without a timestamp (signed
  * before the limit existed) count as expired; the admin confirms a current code on /admin/setup-2fa and carries on.
  */
+/** Re-enable admin 2FA enforcement later by setting REQUIRE_ADMIN_2FA=true. */
+export const REQUIRE_ADMIN_2FA = process.env.REQUIRE_ADMIN_2FA === "true";
+
 export function isTwoFaValid(session?: SessionPayload | null): boolean {
   if (!session?.twoFaVerified || typeof session.twoFaVerifiedAt !== "number") return false;
   return Date.now() - session.twoFaVerifiedAt < TWO_FA_MAX_AGE_MS;
@@ -124,7 +127,7 @@ export async function requireRole(allowed: UserRole[]): Promise<SessionPayload> 
     if (!isAllowedAdminEmail(session.email)) {
       throw new HttpError(403, "Forbidden: email not in ADMIN_EMAILS allowlist");
     }
-    if (!isTwoFaValid(session)) {
+    if (REQUIRE_ADMIN_2FA && !isTwoFaValid(session)) {
       throw new HttpError(403, "Forbidden: 2FA verification required");
     }
   }

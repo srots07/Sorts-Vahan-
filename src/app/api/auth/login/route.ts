@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { verifyPassword, signSession, isAdminRole, isAllowedAdminEmail, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { verifyPassword, signSession, isAdminRole, isAllowedAdminEmail, SESSION_COOKIE, sessionCookieOptions, REQUIRE_ADMIN_2FA } from "@/lib/auth";
 import { checkSecondFactor } from "@/lib/totp";
 import { extractRequestMeta, recordAudit } from "@/lib/audit";
 import { checkRateLimit, getClientIp, peekRateLimit, rateLimitResponse, resetRateLimit } from "@/lib/rate-limit";
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
   }
 
   // TOTP 2FA or one-time recovery code verification when enabled
-  if (user.twoFaEnabled && user.totpSecretEncrypted) {
+  if (REQUIRE_ADMIN_2FA && user.twoFaEnabled && user.totpSecretEncrypted) {
     if (!totpCode) {
       return NextResponse.json({ requires2fa: true });
     }
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
     ...(user.twoFaEnabled ? { twoFaVerifiedAt: Date.now() } : {}),
   });
 
-  const requires2faSetup = isAdminRole(user.role) && !user.twoFaEnabled;
+  const requires2faSetup = REQUIRE_ADMIN_2FA && isAdminRole(user.role) && !user.twoFaEnabled;
 
   const res = NextResponse.json({
     ok: true,
