@@ -301,8 +301,8 @@ export function CustomerAccountClient({
       {statusMsg && <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 font-semibold">{statusMsg}</div>}
       {errorMsg && <div className="p-3 rounded-lg bg-danger/10 border border-danger/30 text-xs text-danger font-semibold">{errorMsg}</div>}
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <nav className="rounded-[14px] border border-border bg-surface p-2 space-y-1 h-fit">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6 min-w-0">
+        <nav className="rounded-[14px] border border-border bg-surface p-2 flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto lg:overflow-visible no-scrollbar [touch-action:pan-x_pan-y] h-fit min-w-0">
           {TABS.map((t) => {
             const Icon = t.icon;
             return (
@@ -310,7 +310,7 @@ export function CustomerAccountClient({
                 key={t.id}
                 type="button"
                 onClick={() => { setTab(t.id); setStatusMsg(""); setErrorMsg(""); }}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold transition-colors text-left ${
+                className={`shrink-0 lg:w-full flex items-center gap-2 px-3 py-2 sm:py-2.5 rounded-lg text-xs font-semibold transition-colors text-left whitespace-nowrap ${
                   tab === t.id ? "bg-cobalt text-white" : "text-muted hover:bg-surface-2 hover:text-foreground"
                 }`}
               >
@@ -321,7 +321,7 @@ export function CustomerAccountClient({
           })}
         </nav>
 
-        <div className="lg:col-span-3 rounded-[14px] border border-border bg-surface p-6">
+        <div className="lg:col-span-3 rounded-[14px] border border-border bg-surface p-4 sm:p-6 min-w-0">
           {tab === "profile" && (
             <form onSubmit={saveProfile} className="space-y-5 text-sm">
               <h2 className="font-display font-bold text-lg">Profile &amp; Preferences</h2>

@@ -152,15 +152,15 @@ export function ModelHeader({
             </button>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="inline-flex items-stretch rounded-full border border-border bg-surface overflow-hidden text-sm">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-2">
-              <Star className="w-4 h-4 fill-warning text-warning" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <div className="inline-flex flex-wrap sm:flex-nowrap items-stretch rounded-2xl sm:rounded-full border border-border bg-surface overflow-hidden text-xs sm:text-sm max-w-full">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
+              <Star className="w-4 h-4 fill-warning text-warning shrink-0" aria-hidden="true" />
               <strong>{expertScore !== null ? (expertScore / 2).toFixed(1) : "—"}</strong>
               <span className="text-muted">Expert rating</span>
             </span>
-            <span className="w-px bg-border" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-2">
+            <span className="hidden sm:block w-px bg-border" aria-hidden="true" />
+            <span className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
               {userRating !== null ? (
                 <>
                   <strong>{userRating.toFixed(1)}</strong>
@@ -186,7 +186,7 @@ export function ModelHeader({
             type="button"
             onClick={compare.onAdd}
             aria-pressed={compare.added}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold ${compare.added ? "border-accent text-accent bg-accent-soft" : "border-border hover:border-accent"}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs sm:text-sm font-semibold ${compare.added ? "border-accent text-accent bg-accent-soft" : "border-border hover:border-accent"}`}
           >
             <Scale className="w-4 h-4" aria-hidden="true" /> {compare.added ? "Added" : "Compare"}
           </button>
@@ -194,9 +194,9 @@ export function ModelHeader({
       </div>
 
       {/* Sticky tab bar with scroll-spy */}
-      <nav aria-label={`${fullName} sections`} className="sticky top-[72px] z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-background border-b border-border">
+      <nav aria-label={`${fullName} sections`} className="sticky top-16 md:top-[72px] z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-background border-b border-border">
         <div className="flex items-center justify-between gap-1">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] min-w-0">
             {PRIMARY_TABS.map((t) => (
               <a
                 key={t.id}

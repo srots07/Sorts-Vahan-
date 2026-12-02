@@ -51,7 +51,7 @@ export function Rail({
     "hidden md:inline-flex absolute top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full bg-surface border border-border shadow-lg hover:border-accent hover:text-accent transition disabled:opacity-0 disabled:pointer-events-none";
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative min-w-0 ${className}`}>
       <div
         ref={ref}
         role="region"
@@ -66,7 +66,7 @@ export function Rail({
             scrollBy(-1);
           }
         }}
-        className={`flex ${itemGap} overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-px-1 px-1 py-2 -mx-1 focus-visible:outline-offset-4`}
+        className={`flex ${itemGap} overflow-x-auto snap-x snap-mandatory no-scrollbar overscroll-x-contain [touch-action:pan-x_pan-y] scroll-px-1 px-1 py-2 -mx-1 focus-visible:outline-offset-4`}
       >
         {children}
       </div>

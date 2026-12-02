@@ -84,7 +84,7 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          aria-label={category === "CAR" ? "Search cars or brands" : "Search bikes, scooters or brands"}
+          aria-label={category === "CAR" ? "Search cars or brands" : category === "TRUCK" ? "Search trucks or brands" : "Search bikes, scooters or brands"}
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -104,8 +104,8 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
               setActive(-1);
             }
           }}
-          placeholder={category === "CAR" ? "Type a car or brand, e.g. Creta, Tata" : "Type a bike or brand, e.g. Classic 350, Ather"}
-          className="w-full h-12 sm:h-14 pl-5 pr-16 rounded-full bg-surface-2 border border-border text-sm sm:text-base text-foreground placeholder:text-muted focus:border-accent outline-none"
+          placeholder={category === "CAR" ? "Type a car or brand, e.g. Creta, Tata" : category === "TRUCK" ? "Type a truck or brand, e.g. Ace Gold, Eicher" : "Type a bike or brand, e.g. Classic 350, Ather"}
+          className="w-full h-12 sm:h-14 pl-4 sm:pl-5 pr-14 sm:pr-16 rounded-full bg-surface-2 border border-border text-base text-foreground placeholder:text-muted focus:border-accent outline-none"
         />
         <button type="submit" aria-label="Search" className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-cta text-white inline-flex items-center justify-center hover:brightness-110">
           <Search className="w-4 h-4 sm:w-5 sm:h-5" />

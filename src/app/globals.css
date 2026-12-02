@@ -68,13 +68,17 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 h1, h2, h3, h4, .font-display {
@@ -148,11 +152,9 @@ h1, h2, h3, h4, .font-display {
   text-decoration-thickness: 1.5px;
 }
 
-/* Below-the-fold panels: skip style/layout/paint until near the viewport (big win on slow phones).
-   contain-intrinsic-size "auto" remembers the real height once rendered, so scrolling stays stable. */
+/* Kept as a lightweight class hook without content-visibility:auto so mobile touch scrolling never stutters or miscalculates height. */
 .cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  contain: layout style;
 }
 
 /* ---------- Section reveal: 12px fade-up, pure CSS (no hidden content without JS) ---------- */

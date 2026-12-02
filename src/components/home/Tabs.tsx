@@ -49,14 +49,14 @@ export function Tabs({
 
   const tabClass = (on: boolean, disabled?: boolean) => {
     if (variant === "underline")
-      return `relative pb-2.5 text-sm font-semibold transition ${on ? "text-accent" : "text-muted hover:text-foreground"} ${
+      return `relative shrink-0 whitespace-nowrap pb-2.5 text-sm font-semibold transition ${on ? "text-accent" : "text-muted hover:text-foreground"} ${
         disabled ? "opacity-40 cursor-not-allowed" : ""
       }`;
     if (variant === "segmented")
-      return `rounded-full px-4 py-2 text-sm font-semibold transition ${on ? "bg-cta text-white shadow" : "text-muted hover:text-foreground"} ${
+      return `shrink-0 whitespace-nowrap rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold transition ${on ? "bg-cta text-white shadow" : "text-muted hover:text-foreground"} ${
         disabled ? "opacity-50 cursor-not-allowed" : ""
       }`;
-    return `rounded-full px-4 py-2 text-sm font-semibold border transition ${
+    return `shrink-0 whitespace-nowrap rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold border transition ${
       on ? "border-accent bg-accent-soft text-accent" : "border-border text-foreground hover:border-accent/50"
     } ${disabled ? "opacity-40 cursor-not-allowed" : ""}`;
   };
@@ -66,7 +66,11 @@ export function Tabs({
       role="tablist"
       aria-label={label}
       className={`${
-        variant === "segmented" ? "inline-flex p-1 rounded-full bg-surface-2 border border-border" : variant === "underline" ? "flex gap-6 border-b border-border" : "flex flex-wrap gap-2"
+        variant === "segmented"
+          ? "inline-flex max-w-full overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] p-1 rounded-full bg-surface-2 border border-border"
+          : variant === "underline"
+            ? "flex max-w-full overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] gap-4 sm:gap-6 border-b border-border"
+            : "flex flex-wrap gap-2"
       } ${listClassName}`}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") move(1);

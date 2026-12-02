@@ -75,7 +75,7 @@ export default async function RootLayout({
                 logoSrc={logoSrc()}
                 initialDark={dark}
               />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 min-w-0 w-full">{children}</main>
               <Footer locale={locale} />
               <PageEnhancers />
               <CookieConsent />

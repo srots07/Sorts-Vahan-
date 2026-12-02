@@ -157,20 +157,20 @@ export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; 
                 aria-expanded={open === key}
                 aria-controls={open === key ? popId : undefined}
                 onClick={() => setOpen(open === key ? null : key)}
-                className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border text-sm font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border text-xs sm:text-sm font-semibold transition ${
                   v ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60"
                 }`}
               >
-                <Icon className="w-4 h-4" aria-hidden="true" />
-                <span className="max-w-[140px] truncate">{v ?? label}</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition ${open === key ? "rotate-180" : ""}`} aria-hidden="true" />
+                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+                <span className="max-w-[120px] sm:max-w-[140px] truncate">{v ?? label}</span>
+                <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition ${open === key ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
             </li>
           );
         })}
         <li>
-          <Link href={listingUrl(type, sel)} className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-border text-sm font-semibold hover:border-accent/60">
-            <SlidersHorizontal className="w-4 h-4" aria-hidden="true" /> All filters
+          <Link href={listingUrl(type, sel)} className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border border-border text-xs sm:text-sm font-semibold hover:border-accent/60">
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" /> All filters
           </Link>
         </li>
       </ul>
@@ -180,7 +180,7 @@ export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; 
           id={popId}
           role="dialog"
           aria-label={chips.find((c) => c.key === open)?.label}
-          className="absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 sm:w-[420px] rounded-[18px] bg-surface border border-border shadow-2xl p-4"
+          className="absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 sm:w-[420px] max-w-full max-h-[70vh] overflow-y-auto rounded-[18px] bg-surface border border-border shadow-2xl p-4"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-bold">{chips.find((c) => c.key === open)?.label}</span>

@@ -176,13 +176,13 @@ export function CompareTableClient({
           </label>
 
           {vehicles.length < 4 && catalogOptions.length > 0 && (
-            <div className="w-64 sm:w-72">
+            <div className="w-full sm:w-72">
               <CompareAddSearch
                 options={catalogOptions}
                 selectedSlugs={currentSlugs}
                 vehicleType={vehicleType}
                 onSelect={handleAddVehicle}
-                placeholder={`+ Add ${vehicleType === "BIKE" ? "bike" : "car"} (${vehicles.length}/4)`}
+                placeholder={`+ Add ${vehicleType === "BIKE" ? "bike" : vehicleType === "TRUCK" ? "truck" : "car"} (${vehicles.length}/4)`}
               />
             </div>
           )}

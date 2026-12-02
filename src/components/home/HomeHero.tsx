@@ -47,16 +47,16 @@ function Slide({ slide, first, playVideo }: { slide: HeroSlideView; first: boole
         />
       )}
       {(slide.headline || slide.ctaLabel) && (
-        <div className="absolute inset-x-0 top-0 z-10 p-6 md:p-12 bg-gradient-to-b from-[#050B1A]/70 via-[#050B1A]/25 to-transparent">
-          <div className="max-w-xl space-y-3 text-white">
-            {slide.headline && <p className="font-display font-extrabold text-2xl md:text-4xl leading-tight drop-shadow">{slide.headline}</p>}
-            {slide.subheadline && <p className="text-sm md:text-base text-white/85">{slide.subheadline}</p>}
+        <div className="absolute inset-x-0 top-0 z-10 p-4 sm:p-6 md:p-12 bg-gradient-to-b from-[#050B1A]/70 via-[#050B1A]/25 to-transparent">
+          <div className="max-w-xl space-y-2 sm:space-y-3 text-white">
+            {slide.headline && <p className="font-display font-extrabold text-lg sm:text-2xl md:text-4xl leading-tight drop-shadow">{slide.headline}</p>}
+            {slide.subheadline && <p className="text-xs sm:text-sm md:text-base text-white/85 line-clamp-2 sm:line-clamp-none">{slide.subheadline}</p>}
             {slide.ctaLabel && safeHref(slide.link) && (
               <Link
                 href={safeHref(slide.link)!}
-                className="inline-flex items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-cta px-3.5 py-1.5 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition hover:-translate-y-0.5"
               >
-                {slide.ctaLabel} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {slide.ctaLabel} <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
               </Link>
             )}
           </div>
@@ -86,7 +86,7 @@ function HeroBanner({ slides }: { slides: HeroSlideView[] }) {
 
   return (
     <div
-      className="relative h-[360px] md:h-[520px] rounded-[24px] overflow-hidden bg-[#0B1B4D] isolate"
+      className="relative aspect-[16/9] sm:aspect-[16/8] md:aspect-auto md:h-[460px] lg:h-[520px] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#0B1B4D] isolate"
       role={n > 1 ? "region" : undefined}
       aria-roledescription={n > 1 ? "carousel" : undefined}
       aria-label={n > 1 ? "Featured" : undefined}
@@ -143,23 +143,23 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
   const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK">("CAR");
 
   return (
-    <div className="container-sv pt-4 md:pt-6">
+    <div className="container-sv pt-3 sm:pt-4 md:pt-6">
       <HeroBanner slides={slides} />
 
-      {/* SEARCH CARD — overlaps the hero's bottom edge by ~50% of its height */}
+      {/* SEARCH CARD — overlaps the hero gently on mobile so artwork remains visible, and ~50% on desktop */}
       <section
         aria-labelledby="find-ride"
-        className="relative z-20 mx-auto max-w-[1080px] -mt-[170px] md:-mt-[136px] rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-4 sm:p-6 space-y-4"
+        className="relative z-20 mx-auto max-w-[1080px] -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[20px] sm:rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3 sm:space-y-4"
       >
-        <div className="flex items-center justify-between gap-3">
-          <h1 id="find-ride" className="font-display font-extrabold text-xl sm:text-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+          <h1 id="find-ride" className="font-display font-extrabold text-lg sm:text-2xl">
             {title}
           </h1>
           <CityLink />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div role="radiogroup" aria-label="Vehicle type" className="inline-flex p-1 rounded-full bg-surface-2 border border-border">
+          <div role="radiogroup" aria-label="Vehicle type" className="inline-flex max-w-full p-1 rounded-full bg-surface-2 border border-border">
             {(["CAR", "BIKE", "TRUCK"] as const).map((t) => (
               <button
                 key={t}
@@ -167,7 +167,7 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
                 role="radio"
                 aria-checked={type === t}
                 onClick={() => setType(t)}
-                className={`rounded-full px-4 sm:px-5 py-2 text-sm font-semibold transition ${
+                className={`rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold transition ${
                   type === t ? "bg-cta text-white shadow" : "text-muted hover:text-foreground"
                 }`}
               >
@@ -175,8 +175,8 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
               </button>
             ))}
           </div>
-          <div role="radiogroup" aria-label="Condition" className="inline-flex p-1 rounded-full bg-surface-2 border border-border">
-            <button type="button" role="radio" aria-checked="true" className="rounded-full px-4 sm:px-5 py-2 text-sm font-semibold bg-accent-soft text-accent">
+          <div role="radiogroup" aria-label="Condition" className="inline-flex max-w-full p-1 rounded-full bg-surface-2 border border-border">
+            <button type="button" role="radio" aria-checked="true" className="rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold bg-accent-soft text-accent">
               New
             </button>
             <button
@@ -186,7 +186,7 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
               aria-disabled="true"
               disabled
               title="Used vehicles — coming soon"
-              className="rounded-full px-4 sm:px-5 py-2 text-sm font-semibold text-muted opacity-60 cursor-not-allowed"
+              className="rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-muted opacity-60 cursor-not-allowed"
             >
               Used <span className="text-[10px] font-bold uppercase">soon</span>
             </button>

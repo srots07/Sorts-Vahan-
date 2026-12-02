@@ -29,8 +29,16 @@ const isDarkNow = () => document.documentElement.classList.contains("dark");
 
 function Logo({ src }: { src: string | null }) {
   return src ? (
-    <span className="inline-flex items-center dark:bg-white dark:rounded-[12px] dark:px-2.5 dark:py-1">
-      <Image src={src} alt="Sorts Vahan" width={640} height={150} sizes="171px" priority style={{ height: 40, width: "auto" }} />
+    <span className="inline-flex items-center dark:bg-white dark:rounded-[10px] sm:dark:rounded-[12px] dark:px-1.5 sm:dark:px-2.5 dark:py-0.5 sm:dark:py-1">
+      <Image
+        src={src}
+        alt="Sorts Vahan"
+        width={640}
+        height={150}
+        sizes="(min-width: 768px) 171px, (min-width: 640px) 154px, 120px"
+        priority
+        className="h-6 min-[360px]:h-7 sm:h-9 md:h-10 w-auto object-contain"
+      />
     </span>
   ) : (
     <SortsVahanLogo />
@@ -82,12 +90,12 @@ export function Header({
   const isActive = (item: (typeof NAV)[number]) =>
     ("match" in item ? item.match : [item.href]).some((m) => pathname === m || pathname.startsWith(m + "/"));
 
-  const iconBtn = "h-11 w-11 inline-flex items-center justify-center rounded-full hover:bg-surface-2 transition";
+  const iconBtn = "h-9 w-9 sm:h-11 sm:w-11 shrink-0 inline-flex items-center justify-center rounded-full hover:bg-surface-2 transition";
 
   return (
-    <header className="sticky top-0 z-50 h-[72px] bg-surface border-b border-border">
-      <div className="container-sv h-full flex items-center gap-3 xl:gap-6">
-        <Link href="/" aria-label="Sorts Vahan home" className="shrink-0 flex items-center">
+    <header className="sticky top-0 z-50 h-16 md:h-[72px] bg-surface border-b border-border">
+      <div className="container-sv h-full flex items-center justify-between md:justify-start gap-2 sm:gap-3 xl:gap-6 min-w-0">
+        <Link href="/" aria-label="Sorts Vahan home" className="shrink-0 flex items-center min-w-0">
           <Logo src={logoSrc} />
         </Link>
 
@@ -124,9 +132,9 @@ export function Header({
           <kbd className="hidden xl:inline-flex items-center rounded-md border border-border bg-surface px-1.5 py-0.5 text-[10px] font-semibold">⌘K</kbd>
         </button>
 
-        <div className="flex items-center gap-1 ml-auto md:ml-0">
+        <div className="flex items-center gap-0.5 sm:gap-1 ml-auto md:ml-0 shrink-0 min-w-0">
           <button type="button" onClick={openPalette} className={`md:hidden ${iconBtn}`} aria-label="Search">
-            <Search className="w-5 h-5" />
+            <Search className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           <button
@@ -141,17 +149,17 @@ export function Header({
           <button
             type="button"
             onClick={openPicker}
-            className="h-11 inline-flex items-center gap-1.5 px-3 rounded-full hover:bg-surface-2 text-sm font-semibold transition"
+            className="h-9 sm:h-11 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 rounded-full hover:bg-surface-2 text-xs sm:text-sm font-semibold transition min-w-0 shrink-0"
             aria-label={`Change city, current: ${city.name}`}
           >
-            <MapPin className="w-4 h-4 text-accent" aria-hidden="true" />
-            <span className="max-w-[88px] truncate">{city.name}</span>
+            <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent shrink-0" aria-hidden="true" />
+            <span className="max-w-[58px] min-[360px]:max-w-[76px] sm:max-w-[110px] truncate">{city.name}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleLocale}
-            className="hidden md:inline-flex h-11 items-center gap-1 px-3 rounded-full hover:bg-surface-2 text-sm font-semibold"
+            className="hidden md:inline-flex h-11 items-center gap-1 px-3 rounded-full hover:bg-surface-2 text-sm font-semibold shrink-0"
             aria-label={locale === "en" ? "हिंदी में देखें" : "View in English"}
           >
             <Languages className="w-4 h-4 text-accent" aria-hidden="true" />
@@ -159,7 +167,7 @@ export function Header({
           </button>
 
           {user ? (
-            <div className="hidden md:inline-flex items-center gap-1">
+            <div className="hidden md:inline-flex items-center gap-1 shrink-0">
               <Link href="/account" className="inline-flex h-11 items-center gap-2 pl-1.5 pr-3 rounded-full hover:bg-surface-2 text-sm font-semibold" aria-label="Your account">
                 <span className="h-8 w-8 rounded-full bg-cta text-white inline-flex items-center justify-center text-xs font-bold">
                   {user.name.slice(0, 1).toUpperCase()}
@@ -169,7 +177,7 @@ export function Header({
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex h-10 items-center gap-1.5 px-3 rounded-full border border-border hover:bg-surface-2 text-xs font-semibold"
+                className="hidden lg:inline-flex h-10 items-center gap-1.5 px-3 rounded-full border border-border hover:bg-surface-2 text-xs font-semibold"
                 aria-label="Sign out"
               >
                 <LogOut className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
@@ -177,7 +185,7 @@ export function Header({
               </button>
             </div>
           ) : (
-            <Link href="/login" className="hidden md:inline-flex h-11 items-center gap-1.5 px-4 rounded-full bg-cta text-white text-sm font-semibold hover:brightness-110">
+            <Link href="/login" className="hidden md:inline-flex h-11 items-center gap-1.5 px-4 rounded-full bg-cta text-white text-sm font-semibold hover:brightness-110 shrink-0">
               <LogIn className="w-4 h-4" aria-hidden="true" /> {t(locale, "login")}
             </Link>
           )}
