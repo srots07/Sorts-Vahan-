@@ -162,7 +162,7 @@ const VEHICLE_CARDS: VehicleCardOption[] = [
   { id: "e-rickshaw", label: "EV Auto Rickshaw", category: "AUTO", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
 ];
 
-export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
+export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
   const [selectedId, setSelectedId] = useState<string>("cars");
   const selected = VEHICLE_CARDS.find((c) => c.id === selectedId) ?? VEHICLE_CARDS[0];
   const type = selected.category;
