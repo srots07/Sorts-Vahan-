@@ -23,14 +23,14 @@ export function EvSavingsCalculator() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
         <div>
-          <label className="font-semibold block mb-1">Daily Distance: {dailyKm} km</label>
+          <label className="font-semibold block mb-1">Daily Distance (km)</label>
           <input
-            type="range"
-            min={10}
-            max={150}
+            type="number"
+            min={1}
+            max={1000}
             value={dailyKm}
-            onChange={(e) => setDailyKm(Number(e.target.value))}
-            className="w-full accent-success"
+            onChange={(e) => setDailyKm(Math.max(0, Number(e.target.value)))}
+            className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border"
           />
         </div>
         <div>
