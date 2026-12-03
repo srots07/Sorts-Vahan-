@@ -144,22 +144,23 @@ type VehicleCardOption = {
   id: string;
   label: string;
   category: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  href: string;
   body?: string;
   image: string;
   contain?: boolean;
 };
 
 const VEHICLE_CARDS: VehicleCardOption[] = [
-  { id: "bikes", label: "Bikes", category: "BIKE", image: "/brand/vehicle-types/bikes.png", contain: true },
-  { id: "cars", label: "Cars", category: "CAR", image: "/brand/vehicle-types/cars.png", contain: true },
-  { id: "pickup", label: "Pickup", category: "TRUCK", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true },
-  { id: "mini-truck", label: "Mini Truck", category: "TRUCK", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true },
-  { id: "trucks", label: "Trucks", category: "TRUCK", image: "/brand/vehicle-types/trucks.png", contain: true },
-  { id: "tipper", label: "Tipper", category: "TRUCK", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true },
-  { id: "trailer", label: "Trailer", category: "TRUCK", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true },
-  { id: "three-wheeler", label: "Auto Goods Carrier", category: "AUTO", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true },
-  { id: "auto-rickshaw", label: "Auto Rickshaw", category: "AUTO", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true },
-  { id: "e-rickshaw", label: "EV Auto Rickshaw", category: "AUTO", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
+  { id: "bikes", label: "Bikes", category: "BIKE", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png", contain: true },
+  { id: "cars", label: "Cars", category: "CAR", href: "/new-cars", image: "/brand/vehicle-types/cars.png", contain: true },
+  { id: "pickup", label: "Pickup", category: "TRUCK", href: "/new-trucks/pickup", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true },
+  { id: "mini-truck", label: "Mini Truck", category: "TRUCK", href: "/new-trucks/mini-trucks", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true },
+  { id: "trucks", label: "Trucks", category: "TRUCK", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png", contain: true },
+  { id: "tipper", label: "Tipper", category: "TRUCK", href: "/new-trucks/tipper", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true },
+  { id: "trailer", label: "Trailer", category: "TRUCK", href: "/new-trucks/trailers", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true },
+  { id: "three-wheeler", label: "Auto Goods Carrier", category: "AUTO", href: "/new-autos/goods-carrier", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true },
+  { id: "auto-rickshaw", label: "Auto Rickshaw", category: "AUTO", href: "/new-autos/passenger", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true },
+  { id: "e-rickshaw", label: "EV Auto Rickshaw", category: "AUTO", href: "/new-autos/electric", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
 ];
 
 export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
@@ -194,19 +195,17 @@ export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlide
         {/* 10-card slanted vehicle-type selector: one row on desktop, a swipeable row on phones and tablets */}
         <div className="relative">
         <div
-          role="radiogroup"
           aria-label="Explore by Vehicle Type"
           className="flex lg:grid lg:grid-cols-10 gap-2 overflow-x-auto no-scrollbar px-1.5 py-1 pr-8 lg:pr-1.5 snap-x"
         >
           {VEHICLE_CARDS.map((card) => {
             const active = card.id === selectedId;
             return (
-              <button
+              <Link
                 key={card.id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => setSelectedId(card.id)}
+                href={card.href}
+                onMouseEnter={() => setSelectedId(card.id)}
+                onFocus={() => setSelectedId(card.id)}
                 className={`group relative h-[112px] sm:h-[128px] w-[126px] sm:w-[136px] lg:w-auto shrink-0 snap-start -skew-x-[10deg] rounded-[14px] overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-accent ${
                   active
                     ? "bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#3730A3] shadow-[0_12px_24px_-8px_rgba(91,33,182,0.55)] ring-2 ring-[#7C3AED]/45"
@@ -235,7 +234,7 @@ export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlide
                 <span className="absolute inset-x-1.5 bottom-1.5 skew-x-[10deg] text-center text-[11px] sm:text-xs font-bold leading-tight text-white drop-shadow-sm">
                   {card.label}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
