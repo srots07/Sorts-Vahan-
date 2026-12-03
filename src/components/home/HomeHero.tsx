@@ -8,7 +8,6 @@ import type { Facet } from "@/lib/home-data";
 import type { HeroSlideView } from "@/lib/hero-slides";
 import { CityLink } from "@/components/shell/CityPicker";
 import { SearchAutocomplete } from "./SearchAutocomplete";
-import { FilterChips } from "./FilterChips";
 import { safeHref } from "@/lib/validation";
 
 const AUTOPLAY_MS = 6500;
@@ -264,8 +263,6 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
           </div>
           <SearchAutocomplete category={type} />
         </div>
-
-        <FilterChips type={type} facets={facets} initialBody={selected.body} />
       </section>
     </div>
   );
