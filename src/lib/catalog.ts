@@ -5,6 +5,7 @@ import { packListedFuels } from "@/modules/catalog/pack-meta";
 import { normalizeTransmission } from "./transmissions";
 import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
 import { ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
+import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
 
 /**
  * Cached read layer.
@@ -431,8 +432,9 @@ export type ArticleListItem = {
  */
 export const getPublishedArticles = unstable_cache(
   async (): Promise<ArticleListItem[]> => {
-    const rows = await prisma.article.findMany({
-      where: { status: { in: ["PUBLISHED", "SCHEDULED"] } },
+    const queryArticles = () =>
+      prisma.article.findMany({
+        where: { status: { in: ["PUBLISHED", "SCHEDULED"] } },
       select: {
         id: true,
         kind: true,
@@ -450,6 +452,11 @@ export const getPublishedArticles = unstable_cache(
       },
       orderBy: { publishAt: "desc" },
     });
+    let rows = await queryArticles();
+    if (rows.length === 0) {
+      await ensureNewsSeeded(prisma).catch((err) => console.error("[news-seed]", err));
+      rows = await queryArticles();
+    }
     return rows.map(({ author, publishAt, updatedAt, ...a }) => ({
       ...a,
       authorName: author.name,
@@ -481,6 +488,7 @@ export const getArticleBySlug = unstable_cache(
         coverUrl: true,
         videoUrl: true,
         readingMinutes: true,
+        viewCount: true,
         publishAt: true,
         status: true,
         author: { select: { name: true } },
