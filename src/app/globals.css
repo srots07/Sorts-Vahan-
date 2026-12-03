@@ -197,3 +197,43 @@ h1, h2, h3, h4, .font-display {
     color: #000 !important;
   }
 }
+
+/* ---------- Footer 3D auto-moving vehicle showcase ---------- */
+@keyframes sv-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes sv-3d-drive {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-10deg) rotateX(4deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(700px) rotateY(8deg) rotateX(2deg) translateY(-4px);
+  }
+}
+
+.sv-road-track {
+  display: flex;
+  width: max-content;
+  animation: sv-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.sv-road-wrap:hover .sv-road-track {
+  animation-play-state: paused;
+}
+
+.sv-3d-vehicle {
+  animation: sv-3d-drive 4.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-road-track,
+  .sv-3d-vehicle {
+    animation: none !important;
+    transform: none !important;
+  }
+}
