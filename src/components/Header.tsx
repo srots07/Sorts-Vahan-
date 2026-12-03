@@ -26,9 +26,9 @@ const BIKE_LINKS: readonly MenuItem[] = [
 ];
 
 const TRUCK_LINKS: readonly MenuItem[] = [
-  { href: "/new-trucks", key: "newTrucks" },
   { href: "/new-trucks/pickup", key: "pickup" },
   { href: "/new-trucks/mini-trucks", key: "miniTrucks" },
+  { href: "/new-trucks", key: "newTrucks" },
   { href: "/new-trucks/tipper", key: "tipper" },
   { href: "/new-trucks/trailers", key: "trailers" },
   { href: "/used-trucks", key: "usedHeavyVehicle", soon: true },
@@ -36,18 +36,18 @@ const TRUCK_LINKS: readonly MenuItem[] = [
 ];
 
 const AUTO_LINKS: readonly MenuItem[] = [
-  { href: "/new-autos/passenger", key: "autoRickshaw" },
   { href: "/new-autos/goods-carrier", key: "threeWheelers" },
+  { href: "/new-autos/passenger", key: "autoRickshaw" },
   { href: "/new-autos/electric", key: "eRickshaw" },
   { href: "/used-autos", key: "usedAuto", soon: true },
   { href: "/upcoming-autos", key: "upcomingAuto" },
 ];
 
 const NAV = [
-  { href: "/new-cars", key: "newCars", menu: "car" as const, items: CAR_LINKS },
   { href: "/new-bikes", key: "newBikes", menu: "bike" as const, items: BIKE_LINKS },
+  { href: "/new-autos", key: "autoThreeWheel", menu: "auto" as const, items: AUTO_LINKS },
+  { href: "/new-cars", key: "newCars", menu: "car" as const, items: CAR_LINKS },
   { href: "/new-trucks", key: "newTrucks", menu: "trucks" as const, items: TRUCK_LINKS },
-  { href: "/new-trucks?body=Auto+Rickshaw", key: "autoThreeWheel", menu: "auto" as const, items: AUTO_LINKS },
   { href: "/electric", key: "electricShort" },
   { href: "/news", key: "reviewsNews", match: ["/news", "/expert-reviews", "/videos"] },
   { href: "/compare", key: "compare" },
