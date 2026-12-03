@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { formatINR } from "@/lib/utils";
+import { formatINR, getBrandUrl, getModelUrl } from "@/lib/utils";
 
 type Suggestion = { id: string; label: string; meta: string; href: string };
 
@@ -38,16 +38,35 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: ctrl.signal });
         if (!res.ok) return;
         const d = await res.json();
-        const seg = category === "CAR" ? "cars" : category === "TRUCK" ? "trucks" : category === "AUTO" ? "autos" : "bikes";
-        const models = (category === "CAR" ? d.cars : category === "TRUCK" ? d.trucks : category === "AUTO" ? (d.autos ?? []) : d.bikes) as Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
-        const brands = (d.brands as Array<{ id: string; name: string; slug: string; type: string }>).filter(
-          (b) => b.type === category || b.type === "BOTH"
-        );
+        const allModels = [
+          ...(d.cars ?? []),
+          ...(d.bikes ?? []),
+          ...(d.trucks ?? []),
+          ...(d.autos ?? []),
+        ] as Array<{ id: string; name: string; slug: string; brandSlug: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; price: number }>;
+        // Prioritize models matching the active category card, then include all other matching vehicles
+        const prioritized = [
+          ...allModels.filter((m) => m.type === category),
+          ...allModels.filter((m) => m.type !== category),
+        ];
+        const brands = (d.brands ?? []) as Array<{ id: string; name: string; slug: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BOTH" }>;
+        const typeLabel = (t: "CAR" | "BIKE" | "TRUCK" | "AUTO") =>
+          t === "CAR" ? "Car" : t === "BIKE" ? "Bike" : t === "TRUCK" ? "Truck" : "Auto";
         setItems(
           [
-            ...models.map((m) => ({ id: m.id, label: m.name, meta: m.price ? `From ${formatINR(m.price)}` : "", href: `/${m.brandSlug}-${seg}/${m.slug}` })),
-            ...brands.map((b) => ({ id: b.id, label: b.name, meta: "Brand", href: `/${b.slug}-${seg}` })),
-          ].slice(0, 7)
+            ...prioritized.map((m) => ({
+              id: m.id,
+              label: m.name,
+              meta: m.price ? `${typeLabel(m.type)} · From ${formatINR(m.price)}` : typeLabel(m.type),
+              href: getModelUrl(m.type, m.brandSlug, m.slug),
+            })),
+            ...brands.map((b) => ({
+              id: b.id,
+              label: b.name,
+              meta: "Brand",
+              href: getBrandUrl(b.type === "BOTH" ? category : b.type, b.slug),
+            })),
+          ].slice(0, 8)
         );
         setActive(-1);
         setOpen(true);
