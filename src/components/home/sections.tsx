@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Flame, Newspaper, PlayCircle, Scale, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight, Newspaper, PlayCircle, Scale, TrendingUp, Zap } from "lucide-react";
 import { getHomeContext, getTrendingModels, type HomeCard } from "@/lib/home-data";
 import { getActiveBrands, getLiveArticles, type ArticleListItem, type CatalogModel } from "@/lib/catalog";
 import { getTargetedAd } from "@/lib/queries";
@@ -492,11 +492,7 @@ export async function LatestUpdates({ locale }: { locale: Locale }) {
         variant="pill"
         label="Update type"
         headerSlot={
-          <SectionTitle id="updates-title">
-            <span className="inline-flex items-center gap-2">
-              <Flame className="w-5 h-5 text-accent" aria-hidden="true" /> {t(locale, "latestUpdates")}
-            </span>
-          </SectionTitle>
+          <SectionTitle id="updates-title">{t(locale, "latestUpdates")}</SectionTitle>
         }
         items={[tab("NEWS", "News"), tab("EXPERT_REVIEW", "Expert reviews"), tab("VIDEO", "Videos")]}
       />
