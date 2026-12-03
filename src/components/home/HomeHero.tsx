@@ -174,7 +174,7 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
       {/* SEARCH CARD — overlaps the hero gently on mobile so artwork remains visible, and ~50% on desktop */}
       <section
         aria-labelledby="find-ride"
-        className="relative z-20 mx-auto max-w-[1160px] -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[20px] sm:rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
+        className="relative z-20 mx-auto sm:mx-4 -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[20px] sm:rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
@@ -207,7 +207,7 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelectedId(card.id)}
-                className={`group relative h-[112px] sm:h-[128px] w-[104px] sm:w-[112px] lg:w-auto shrink-0 snap-start -skew-x-[10deg] rounded-[14px] overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-accent ${
+                className={`group relative h-[112px] sm:h-[128px] w-[126px] sm:w-[136px] lg:w-auto shrink-0 snap-start -skew-x-[10deg] rounded-[14px] overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-accent ${
                   active
                     ? "bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#3730A3] shadow-[0_12px_24px_-8px_rgba(91,33,182,0.55)] ring-2 ring-[#7C3AED]/45"
                     : "bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-border/60 hover:border-accent/50"
