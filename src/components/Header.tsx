@@ -31,7 +31,7 @@ const TRUCK_LINKS: readonly MenuItem[] = [
   { href: "/new-trucks/mini-trucks", key: "miniTrucks" },
   { href: "/new-trucks/tipper", key: "tipper" },
   { href: "/new-trucks/trailers", key: "trailers" },
-  { href: "/used-trucks", key: "usedHeavyVehicle" },
+  { href: "/used-trucks", key: "usedHeavyVehicle", soon: true },
   { href: "/upcoming-trucks", key: "upcomingHeavyVehicle" },
 ];
 
@@ -39,7 +39,7 @@ const AUTO_LINKS: readonly MenuItem[] = [
   { href: "/new-autos/passenger", key: "autoRickshaw" },
   { href: "/new-autos/goods-carrier", key: "threeWheelers" },
   { href: "/new-autos/electric", key: "eRickshaw" },
-  { href: "/used-autos", key: "usedAuto" },
+  { href: "/used-autos", key: "usedAuto", soon: true },
   { href: "/upcoming-autos", key: "upcomingAuto" },
 ];
 
@@ -171,7 +171,7 @@ export function Header({
                     <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
                   {isOpen && (
-                    <div className="absolute left-0 top-[calc(100%-4px)] z-50 min-w-[210px] rounded-[18px] bg-surface border border-border shadow-2xl p-2 flex flex-col gap-0.5">
+                    <div className="absolute left-0 top-[calc(100%-4px)] z-50 min-w-[260px] rounded-[18px] bg-surface border border-border shadow-2xl p-2 flex flex-col gap-0.5">
                       {item.items.map((sub) =>
                         sub.soon ? (
                           <span
