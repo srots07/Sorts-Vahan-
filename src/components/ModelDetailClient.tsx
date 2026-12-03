@@ -35,7 +35,7 @@ export function ModelDetailClient({
     id: string;
     name: string;
     slug: string;
-    type: "CAR" | "BIKE" | "TRUCK";
+    type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
     brandId: string;
     brandName: string;
     brandSlug: string;

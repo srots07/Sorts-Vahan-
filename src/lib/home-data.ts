@@ -18,7 +18,7 @@ export type HomeCard = {
   image: string;
   /** Shown on a white tile when the model has no photo yet. */
   brandLogo: string;
-  type: "CAR" | "BIKE" | "TRUCK";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
   bodyType: string;
   status: string;
   /** On-road range for the current city; falls back to expected prices for upcoming models. */
@@ -173,12 +173,13 @@ export function recommendFrom(catalog: CatalogModel[], recentIds: string[], limi
 /* ------------------------------------------------------------------ */
 
 export type Facet = {
-  t: "CAR" | "BIKE" | "TRUCK";
+  t: "CAR" | "BIKE" | "TRUCK" | "AUTO";
   p: number; // ex-showroom min
   b: string; // body type
   f: string[]; // fuels
   tr: string[]; // transmissions
   cc: number; // engine cc (0 for EVs)
+  br: string; // brand name
 };
 
 export async function getSearchFacets(): Promise<Facet[]> {
@@ -193,5 +194,6 @@ export async function getSearchFacets(): Promise<Facet[]> {
       f: [m.baseFuel || "Petrol"],
       tr: [m.baseTransmission || "Manual"],
       cc: Number(m.baseSpecs.engineCc) || 0,
+      br: m.brand.name,
     }));
 }

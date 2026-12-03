@@ -82,7 +82,7 @@ export function ModelHeader({
   variants,
   compare,
 }: {
-  model: { id: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK"; summary: string };
+  model: { id: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; summary: string };
   priceMin: number;
   priceMax: number;
   /** Set when the on-road price is unavailable and the range shown is ex-showroom. */

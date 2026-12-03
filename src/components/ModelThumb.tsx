@@ -21,7 +21,7 @@ export function ModelThumb({
   brandLogo?: string | null;
   brandName: string;
   bodyType?: string;
-  type?: "CAR" | "BIKE" | "TRUCK";
+  type?: "CAR" | "BIKE" | "TRUCK" | "AUTO";
   alt: string;
   sizes: string;
   priority?: boolean;

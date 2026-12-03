@@ -64,7 +64,7 @@ export function MediaViewer({
   colours,
   spin360Frames,
 }: {
-  type: "CAR" | "BIKE" | "TRUCK";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
   modelName: string;
   media: GalleryMedia[];
   colours: GalleryColour[];

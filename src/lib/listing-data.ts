@@ -1,5 +1,6 @@
 import { getCitiesAndCurrent, getOnRoadRules, getTargetedAd, toVehicleCard } from "./queries";
 import { getActiveBrands, getCatalogModels } from "./catalog";
+import { matchesCommercialCategory, type CommercialCategoryConfig } from "./commercial-categories";
 import type { ListingItem } from "@/components/ListingClient";
 import type { ModelStatus, VehicleType } from "@prisma/client";
 
@@ -9,6 +10,7 @@ export async function getListingPageData(opts: {
   onlyScooters?: boolean;
   onlyElectric?: boolean;
   brandSlug?: string;
+  category?: CommercialCategoryConfig;
   pagePath: string;
 }) {
   // Everything below is served from the data cache; nothing waits on another query.
@@ -18,20 +20,27 @@ export async function getListingPageData(opts: {
     getCatalogModels(),
     getActiveBrands(),
   ]);
-  const inlineAd = await getTargetedAd("LISTING_INLINE", { type: opts.type, citySlug: currentCity.slug });
+  const effectiveType = opts.category?.type ?? opts.type;
+  const inlineAd = await getTargetedAd("LISTING_INLINE", { type: effectiveType, citySlug: currentCity.slug });
 
   const models = allModels.filter(
     (m) =>
-      (!opts.type || m.type === opts.type) &&
+      (!effectiveType || m.type === effectiveType) &&
       (!opts.status || m.status === opts.status) &&
       (!opts.onlyScooters || m.bodyType.toLowerCase().includes("scooter")) &&
       (!opts.brandSlug || m.brand.slug === opts.brandSlug) &&
       // fuels = variant fuels, or the listed fuels of a model that has no variants yet
-      (!opts.onlyElectric || m.fuels.some((f) => f.toLowerCase() === "electric"))
+      (!opts.onlyElectric || m.fuels.some((f) => f.toLowerCase() === "electric")) &&
+      (!opts.category ||
+        matchesCommercialCategory(
+          { type: m.type, bodyType: m.bodyType, gvwKg: Number(m.baseSpecs.gvwKg) || 0, fuels: m.fuels },
+          opts.category
+        ))
   );
 
+  const modelBrandIds = new Set(models.map((m) => m.brandId));
   const brands = allBrands
-    .filter((b) => !opts.type || b.type === opts.type || b.type === "BOTH")
+    .filter((b) => (!effectiveType || b.type === effectiveType || b.type === "BOTH") && (!opts.category || modelBrandIds.has(b.id)))
     .map((b) => ({ id: b.id, name: b.name }));
 
   const items: ListingItem[] = models.map((m) => ({
@@ -42,6 +51,13 @@ export async function getListingPageData(opts: {
     features: m.features,
     engineCc: Number(m.baseSpecs.engineCc) || 0,
     gvwKg: Number(m.baseSpecs.gvwKg) || 0,
+    payloadKg: Number(m.baseSpecs.payloadKg) || 0,
+    axleConfig: typeof m.baseSpecs.axleConfig === "string" ? m.baseSpecs.axleConfig : undefined,
+    seating: Number(m.baseSpecs.seating) || 0,
+    batteryKwh: Number(m.baseSpecs.batteryKwh) || 0,
+    gcwKg: Number(m.baseSpecs.gcwKg) || 0,
+    deckLengthFt: Number(m.baseSpecs.deckLengthFt) || 0,
+    tyres: Number(m.baseSpecs.tyres) || 0,
     createdAtMs: m.createdAtMs,
     fuels: m.fuels,
     priced: m.variants.length > 0,

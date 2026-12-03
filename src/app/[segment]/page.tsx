@@ -41,14 +41,15 @@ export default async function SegmentPage({
     );
   }
 
-  // Brand page: /tata-cars, /royal-enfield-bikes, or /tata-trucks
+  // Brand page: /tata-cars, /royal-enfield-bikes, /tata-trucks, or /bajaj-autos
   const isCar = segment.endsWith("-cars");
   const isBike = segment.endsWith("-bikes");
   const isTruck = segment.endsWith("-trucks");
-  if (!isCar && !isBike && !isTruck) notFound();
+  const isAuto = segment.endsWith("-autos");
+  if (!isCar && !isBike && !isTruck && !isAuto) notFound();
 
-  const strippedSlug = segment.replace(/-(cars|bikes|trucks)$/, "");
-  const type = isCar ? "CAR" : isTruck ? "TRUCK" : "BIKE";
+  const strippedSlug = segment.replace(/-(cars|bikes|trucks|autos)$/, "");
+  const type = isCar ? "CAR" : isTruck ? "TRUCK" : isAuto ? "AUTO" : "BIKE";
   const fits = (b: { type: string } | null) => Boolean(b && (b.type === type || b.type === "BOTH"));
 
   // Some brands' own slug already ends in -bikes (e.g. "honda-bikes" = Honda Two-Wheelers, separate from the

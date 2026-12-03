@@ -142,7 +142,7 @@ export function computeModelPriceRange(
 
 export async function getTargetedAd(
   placement: AdPlacement,
-  context: { type?: "CAR" | "BIKE" | "TRUCK"; citySlug?: string; brandId?: string }
+  context: { type?: "CAR" | "BIKE" | "TRUCK" | "AUTO"; citySlug?: string; brandId?: string }
 ): Promise<CachedAd | null> {
   const now = Date.now();
   const ads = await getActiveAds();
@@ -204,7 +204,7 @@ export function toVehicleCard(
     // Unpriced models carry the fuels their data source listed; "" when unknown (no chip, no guess).
     fuel: m.baseFuel || m.fuels.join(" / "),
     powerBhp: specs.powerBhp,
-    mileage: specs.mileageArai || specs.mileage,
+    mileage: specs.mileageArai || specs.mileage || specs.mileageKmpl,
     rangeKm: specs.rangeKm,
     expertScore: m.expertScore,
     isSample: m.isSample,

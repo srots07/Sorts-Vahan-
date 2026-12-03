@@ -41,13 +41,14 @@ export function slugify(input: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function getBrandUrl(type: "CAR" | "BIKE" | "TRUCK", brandSlug: string): string {
+export function getBrandUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO", brandSlug: string): string {
   if (type === "CAR") return `/${brandSlug}-cars`;
   if (type === "TRUCK") return brandSlug.endsWith("-trucks") ? `/${brandSlug}` : `/${brandSlug}-trucks`;
+  if (type === "AUTO") return brandSlug.endsWith("-autos") ? `/${brandSlug}` : `/${brandSlug}-autos`;
   return brandSlug.endsWith("-bikes") ? `/${brandSlug}` : `/${brandSlug}-bikes`;
 }
 
-export function getModelUrl(type: "CAR" | "BIKE" | "TRUCK", brandSlug: string, modelSlug: string): string {
+export function getModelUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO", brandSlug: string, modelSlug: string): string {
   return `${getBrandUrl(type, brandSlug)}/${modelSlug}`;
 }
 

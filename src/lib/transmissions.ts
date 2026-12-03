@@ -39,13 +39,13 @@ const AUTOMATIC_TOKENS = new Set([
  */
 export function normalizeTransmission(
   raw: string | null | undefined,
-  vehicleType: "CAR" | "BIKE" | "TRUCK",
+  vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO",
   hint?: string | null,
 ): string {
   const combined = `${raw ?? ""} ${hint ?? ""}`.trim();
   const low = combined.toLowerCase();
 
-  if (vehicleType === "TRUCK") {
+  if (vehicleType === "TRUCK" || vehicleType === "AUTO") {
     if (!low) return "Manual";
     if (low.includes("amt") || low.includes("automated")) return "AMT";
     if (low.includes("automatic") || /\bat\b/.test(low)) return "Automatic";

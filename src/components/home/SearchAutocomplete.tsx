@@ -11,7 +11,7 @@ type Suggestion = { id: string; label: string; meta: string; href: string };
  * Category-aware autocomplete (combobox + listbox, ↑/↓/Enter/Esc).
  * Backed by the cached /api/search; the fetcher can be swapped for Meilisearch.
  */
-export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "TRUCK" }) {
+export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "TRUCK" | "AUTO" }) {
   const router = useRouter();
   const listId = useId();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -19,6 +19,15 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
   const [items, setItems] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  // Short placeholder on phones (< 640px). Starts false so the server and first render match.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setNarrow(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const query = q.trim();
@@ -29,8 +38,8 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: ctrl.signal });
         if (!res.ok) return;
         const d = await res.json();
-        const seg = category === "CAR" ? "cars" : category === "TRUCK" ? "trucks" : "bikes";
-        const models = (category === "CAR" ? d.cars : category === "TRUCK" ? d.trucks : d.bikes) as Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
+        const seg = category === "CAR" ? "cars" : category === "TRUCK" ? "trucks" : category === "AUTO" ? "autos" : "bikes";
+        const models = (category === "CAR" ? d.cars : category === "TRUCK" ? d.trucks : category === "AUTO" ? (d.autos ?? []) : d.bikes) as Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
         const brands = (d.brands as Array<{ id: string; name: string; slug: string; type: string }>).filter(
           (b) => b.type === category || b.type === "BOTH"
         );
@@ -62,7 +71,17 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
     const pick = active >= 0 ? items[active] : null;
     if (pick) return router.push(pick.href);
     const query = q.trim();
-    router.push(query ? `/search?q=${encodeURIComponent(query)}` : category === "CAR" ? "/new-cars" : "/new-bikes");
+    router.push(
+      query
+        ? `/search?q=${encodeURIComponent(query)}`
+        : category === "CAR"
+          ? "/new-cars"
+          : category === "TRUCK"
+            ? "/new-trucks"
+            : category === "AUTO"
+              ? "/new-autos"
+              : "/new-bikes"
+    );
   };
 
   const showList = open && q.trim().length > 0 && items.length > 0;
@@ -84,7 +103,15 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          aria-label={category === "CAR" ? "Search cars or brands" : category === "TRUCK" ? "Search trucks or brands" : "Search bikes, scooters or brands"}
+          aria-label={
+            category === "CAR"
+              ? "Search cars or brands"
+              : category === "TRUCK"
+                ? "Search trucks or brands"
+                : category === "AUTO"
+                  ? "Search auto rickshaws or brands"
+                  : "Search bikes, scooters or brands"
+          }
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -104,7 +131,24 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
               setActive(-1);
             }
           }}
-          placeholder={category === "CAR" ? "Type a car or brand, e.g. Creta, Tata" : category === "TRUCK" ? "Type a truck or brand, e.g. Ace Gold, Eicher" : "Type a bike or brand, e.g. Classic 350, Ather"}
+          placeholder={
+            // Phones get a short hint so it isn't cut off; wider screens get the full one.
+            narrow
+              ? category === "CAR"
+                ? "Search e.g. Creta, Nexon"
+                : category === "TRUCK"
+                  ? "Search e.g. Tata Ace"
+                  : category === "AUTO"
+                    ? "Search e.g. Bajaj RE"
+                    : "Search e.g. Classic 350"
+              : category === "CAR"
+                ? "Type a vehicle, brand, model, or variant, e.g. Creta, Tata Nexon"
+                : category === "TRUCK"
+                  ? "Type a vehicle, brand, model, or variant, e.g. Tata Ace, Mahindra Bolero Pickup"
+                  : category === "AUTO"
+                    ? "Type an auto or brand, e.g. Bajaj RE, Mahindra Treo, Piaggio Ape"
+                    : "Type a vehicle, brand, model, or variant, e.g. Classic 350, Ather"
+          }
           className="w-full h-12 sm:h-14 pl-4 sm:pl-5 pr-14 sm:pr-16 rounded-full bg-surface-2 border border-border text-base text-foreground placeholder:text-muted focus:border-accent outline-none"
         />
         <button type="submit" aria-label="Search" className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-cta text-white inline-flex items-center justify-center hover:brightness-110">

@@ -1,20 +1,53 @@
 "use client";
 
-import React, { useEffect, useId, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronRight, Languages, LogIn, LogOut, MapPin, Menu, Moon, Search, ShieldCheck, Sun, User, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Languages, LogIn, LogOut, MapPin, Menu, Moon, Search, ShieldCheck, Sun, User, X } from "lucide-react";
 import { t, type Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { useCityPicker } from "./shell/CityPicker";
 import { useCommandPalette } from "./shell/CommandPalette";
 import { setTheme } from "./shell/theme";
 
-const NAV = [
-  { href: "/new-cars", key: "newCars" },
-  { href: "/new-bikes", key: "newBikes" },
+type MenuItem = { href: string; key: string; soon?: boolean };
+
+const CAR_LINKS: readonly MenuItem[] = [
+  { href: "/new-cars", key: "newCar" },
+  { href: "#used-cars", key: "usedCar", soon: true },
+  { href: "/upcoming-cars", key: "upcomingCar" },
+];
+
+const BIKE_LINKS: readonly MenuItem[] = [
+  { href: "/new-bikes", key: "newBike" },
+  { href: "#used-bikes", key: "usedBike", soon: true },
+  { href: "/upcoming-bikes", key: "upcomingBike" },
+];
+
+const TRUCK_LINKS: readonly MenuItem[] = [
   { href: "/new-trucks", key: "newTrucks" },
+  { href: "/new-trucks/pickup", key: "pickup" },
+  { href: "/new-trucks/mini-trucks", key: "miniTrucks" },
+  { href: "/new-trucks/tipper", key: "tipper" },
+  { href: "/new-trucks/trailers", key: "trailers" },
+  { href: "/used-trucks", key: "usedHeavyVehicle" },
+  { href: "/upcoming-trucks", key: "upcomingHeavyVehicle" },
+];
+
+const AUTO_LINKS: readonly MenuItem[] = [
+  { href: "/new-autos/passenger", key: "autoRickshaw" },
+  { href: "/new-autos/goods-carrier", key: "threeWheelers" },
+  { href: "/new-autos/electric", key: "eRickshaw" },
+  { href: "/used-autos", key: "usedAuto" },
+  { href: "/upcoming-autos", key: "upcomingAuto" },
+];
+
+const NAV = [
+  { href: "/new-cars", key: "newCars", menu: "car" as const, items: CAR_LINKS },
+  { href: "/new-bikes", key: "newBikes", menu: "bike" as const, items: BIKE_LINKS },
+  { href: "/new-trucks", key: "newTrucks", menu: "trucks" as const, items: TRUCK_LINKS },
+  { href: "/new-trucks?body=Auto+Rickshaw", key: "autoThreeWheel", menu: "auto" as const, items: AUTO_LINKS },
   { href: "/electric", key: "electricShort" },
   { href: "/news", key: "reviewsNews", match: ["/news", "/expert-reviews", "/videos"] },
   { href: "/compare", key: "compare" },
@@ -33,11 +66,11 @@ function Logo({ src }: { src: string | null }) {
       <Image
         src={src}
         alt="Sorts Vahan"
-        width={640}
-        height={150}
-        sizes="(min-width: 768px) 171px, (min-width: 640px) 154px, 120px"
+        width={1024}
+        height={341}
+        unoptimized
         priority
-        className="h-6 min-[360px]:h-7 sm:h-9 md:h-10 w-auto object-contain"
+        className="h-10 min-[360px]:h-11 sm:h-12 md:h-14 w-auto object-contain"
       />
     </span>
   ) : (
@@ -62,7 +95,21 @@ export function Header({
   const { openPalette } = useCommandPalette();
   const dark = useSyncExternalStore(themeSubscribe, isDarkNow, () => initialDark);
   const [sheet, setSheet] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"car" | "bike" | "trucks" | "auto" | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const sheetTitle = useId();
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const onDown = (e: MouseEvent) => navRef.current && !navRef.current.contains(e.target as Node) && setOpenMenu(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenMenu(null);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openMenu]);
 
   useEffect(() => {
     if (!sheet) return;
@@ -88,7 +135,7 @@ export function Header({
   };
 
   const isActive = (item: (typeof NAV)[number]) =>
-    ("match" in item ? item.match : [item.href]).some((m) => pathname === m || pathname.startsWith(m + "/"));
+    !("menu" in item) && ("match" in item ? item.match : [item.href]).some((m) => pathname === m || pathname.startsWith(m + "/"));
 
   const iconBtn = "h-9 w-9 sm:h-11 sm:w-11 shrink-0 inline-flex items-center justify-center rounded-full hover:bg-surface-2 transition";
 
@@ -100,9 +147,59 @@ export function Header({
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Main" className="hidden xl:flex items-center gap-5 text-sm font-semibold">
+        <nav ref={navRef} aria-label="Main" className="hidden xl:flex items-center gap-4 2xl:gap-5 text-sm font-semibold">
           {NAV.map((item) => {
             const active = isActive(item);
+            if ("menu" in item) {
+              const isOpen = openMenu === item.menu;
+              return (
+                <div
+                  key={item.menu}
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(item.menu)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenMenu(isOpen ? null : item.menu)}
+                    className={`relative h-[72px] inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+                      isOpen ? "text-accent" : "text-foreground hover:text-accent"
+                    }`}
+                  >
+                    {t(locale, item.key)}
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                  </button>
+                  {isOpen && (
+                    <div className="absolute left-0 top-[calc(100%-4px)] z-50 min-w-[210px] rounded-[18px] bg-surface border border-border shadow-2xl p-2 flex flex-col gap-0.5">
+                      {item.items.map((sub) =>
+                        sub.soon ? (
+                          <span
+                            key={sub.href}
+                            aria-disabled="true"
+                            className="rounded-[12px] px-3 py-2 text-[13px] font-semibold text-muted flex items-center justify-between gap-2 cursor-not-allowed opacity-70 whitespace-nowrap"
+                          >
+                            {t(locale, sub.key)}
+                            <span className="rounded-full bg-surface-2 border border-border px-1.5 py-0.5 text-[10px] font-bold uppercase">
+                              {t(locale, "soon")}
+                            </span>
+                          </span>
+                        ) : (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={() => setOpenMenu(null)}
+                            className="rounded-[12px] px-3 py-2 text-[13px] font-semibold text-foreground hover:bg-accent-soft hover:text-accent transition-colors whitespace-nowrap"
+                          >
+                            {t(locale, sub.key)}
+                          </Link>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            }
             return (
               <Link
                 key={item.href}
@@ -119,21 +216,15 @@ export function Header({
           })}
         </nav>
 
-        {/* Desktop search → command palette */}
-        <button
-          type="button"
-          onClick={openPalette}
-          className="hidden md:flex flex-1 min-w-0 max-w-sm ml-auto items-center gap-2.5 h-11 px-4 rounded-full bg-surface-2 border border-border text-sm text-muted hover:border-accent/50 transition"
-          aria-label="Search cars, bikes, brands and news"
-          aria-keyshortcuts="Control+K Meta+K"
-        >
-          <Search className="w-4 h-4" aria-hidden="true" />
-          <span className="flex-1 text-left truncate">{t(locale, "searchShort")}</span>
-          <kbd className="hidden xl:inline-flex items-center rounded-md border border-border bg-surface px-1.5 py-0.5 text-[10px] font-semibold">⌘K</kbd>
-        </button>
-
-        <div className="flex items-center gap-0.5 sm:gap-1 ml-auto md:ml-0 shrink-0 min-w-0">
-          <button type="button" onClick={openPalette} className={`md:hidden ${iconBtn}`} aria-label="Search">
+        <div className="flex items-center gap-1 sm:gap-1.5 ml-auto shrink-0 min-w-0">
+          <button
+            type="button"
+            onClick={openPalette}
+            className={`${iconBtn} md:bg-surface-2 md:border md:border-border md:hover:border-accent/50`}
+            aria-label="Search cars, bikes, brands and news"
+            aria-keyshortcuts="Control+K Meta+K"
+            title="Search (⌘K)"
+          >
             <Search className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
@@ -220,6 +311,112 @@ export function Header({
                 </Link>
               ))}
             </nav>
+            <div className="mt-3 pt-3 border-t border-border space-y-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">{t(locale, "newCars")}</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {CAR_LINKS.map((sub) =>
+                    sub.soon ? (
+                      <span
+                        key={sub.href}
+                        aria-disabled="true"
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
+                      >
+                        {t(locale, sub.key)}
+                        <span className="text-[10px] font-bold uppercase">{t(locale, "soon")}</span>
+                      </span>
+                    ) : (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => setSheet(false)}
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
+                      >
+                        {t(locale, sub.key)}
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">{t(locale, "newBikes")}</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {BIKE_LINKS.map((sub) =>
+                    sub.soon ? (
+                      <span
+                        key={sub.href}
+                        aria-disabled="true"
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
+                      >
+                        {t(locale, sub.key)}
+                        <span className="text-[10px] font-bold uppercase">{t(locale, "soon")}</span>
+                      </span>
+                    ) : (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => setSheet(false)}
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
+                      >
+                        {t(locale, sub.key)}
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">Trucks</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {TRUCK_LINKS.slice(1).map((sub) =>
+                    sub.soon ? (
+                      <span
+                        key={sub.href}
+                        aria-disabled="true"
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
+                      >
+                        <span className="truncate">{t(locale, sub.key)}</span>
+                        <span className="text-[10px] font-bold uppercase shrink-0">{t(locale, "soon")}</span>
+                      </span>
+                    ) : (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => setSheet(false)}
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
+                      >
+                        {t(locale, sub.key)}
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">{t(locale, "autoThreeWheel")}</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {AUTO_LINKS.map((sub) =>
+                    sub.soon ? (
+                      <span
+                        key={sub.href}
+                        aria-disabled="true"
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
+                      >
+                        <span className="truncate">{t(locale, sub.key)}</span>
+                        <span className="text-[10px] font-bold uppercase shrink-0">{t(locale, "soon")}</span>
+                      </span>
+                    ) : (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        onClick={() => setSheet(false)}
+                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
+                      >
+                        {t(locale, sub.key)}
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button
                 type="button"

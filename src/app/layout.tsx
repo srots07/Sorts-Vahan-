@@ -31,7 +31,7 @@ const inter = Inter({
 
 // Header shows /brand/logo.png once it is added to public/; until then the SVG mark.
 function logoSrc() {
-  return existsSync(path.join(process.cwd(), "public", "brand", "logo.png")) ? "/brand/logo.png" : null;
+  return existsSync(path.join(process.cwd(), "public", "brand", "logo.png")) ? "/brand/logo.png?v=2" : null;
 }
 
 export const metadata: Metadata = {

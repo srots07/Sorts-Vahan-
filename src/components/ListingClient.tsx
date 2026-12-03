@@ -7,6 +7,7 @@ import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
 import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
+import { matchesBodyAlias } from "@/lib/commercial-categories";
 
 export interface ListingItem extends VehicleCardProps {
   brandId: string;
@@ -15,6 +16,13 @@ export interface ListingItem extends VehicleCardProps {
   features?: string[];
   engineCc: number;
   gvwKg?: number;
+  payloadKg?: number;
+  axleConfig?: string;
+  seating?: number;
+  batteryKwh?: number;
+  gcwKg?: number;
+  deckLengthFt?: number;
+  tyres?: number;
   createdAtMs: number;
   /** Every fuel the model comes in (variants, or the data source's list when unpriced). */
   fuels: string[];
@@ -51,10 +59,19 @@ const CC_BANDS = [
 
 const GVW_BANDS = [
   { id: "all", label: "All Tonnage" },
-  { id: "0-2000", label: "≤ 2T (Mini)" },
+  { id: "0-1000", label: "< 1T (3-Wheeler)" },
+  { id: "1000-2000", label: "1T – 2T (Mini)" },
   { id: "2000-5000", label: "2T – 5T (Pickup/LCV)" },
   { id: "5000-16500", label: "5T – 16.5T (ICV)" },
   { id: "16500+", label: "16.5T+ (Heavy)" },
+];
+
+const PAYLOAD_BANDS = [
+  { id: "all", label: "All Payloads" },
+  { id: "0-750", label: "≤ 750 kg" },
+  { id: "750-1500", label: "750 – 1,500 kg" },
+  { id: "1500-5000", label: "1.5T – 5T" },
+  { id: "5000+", label: "5T+" },
 ];
 
 export function ListingClient({
@@ -72,16 +89,21 @@ export function ListingClient({
   subtitle: string;
   items: ListingItem[];
   brands: Array<{ id: string; name: string }>;
-  mode: "CAR" | "BIKE" | "TRUCK" | "ALL";
+  mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL";
   inlineAd: AdData | null;
   pagePath: string;
   citySlug: string;
   initialMaxBudget?: number;
 }) {
-  const [brandFilter, setBrandFilter] = useState("all");
-  // Deep-link filters (home search card): ?body=SUV&fuel=Electric&trans=Automatic&cc=110-160&budget=500000-1000000
+  // Deep-link filters (home search card): ?brand=Tata&body=SUV&fuel=Electric&trans=Automatic&cc=110-160&budget=500000-1000000
   // budget is an ex-showroom range — the same rule the home search card uses to count results.
   const params = useSearchParams();
+  const [brandFilter, setBrandFilter] = useState(() => {
+    const b = params.get("brand");
+    if (!b) return "all";
+    const found = brands.find((x) => x.id === b || x.name.toLowerCase() === b.toLowerCase());
+    return found ? found.id : "all";
+  });
   const [bodyFilter, setBodyFilter] = useState(() => params.get("body") || "all");
   const [fuelFilter, setFuelFilter] = useState(() => params.get("fuel") || "all");
   const [exRange, setExRange] = useState<[number, number] | null>(() => {
@@ -91,15 +113,22 @@ export function ListingClient({
   const [transFilter, setTransFilter] = useState(() => params.get("trans") || "all");
   const [ccFilter, setCcFilter] = useState(() => params.get("cc") || "all");
   const [gvwFilter, setGvwFilter] = useState("all");
+  const [payloadFilter, setPayloadFilter] = useState("all");
+  const [axleFilter, setAxleFilter] = useState("all");
+  const [seatingFilter, setSeatingFilter] = useState("all");
   const [featureFilters, setFeatureFilters] = useState<string[]>([]);
-  const sliderMax = mode === "BIKE" ? 1500000 : 8000000;
-  const [maxBudget, setMaxBudget] = useState(initialMaxBudget ?? (mode === "BIKE" ? 1500000 : 8000000));
+  const sliderMin = mode === "BIKE" ? 75000 : mode === "AUTO" ? 100000 : mode === "TRUCK" ? 250000 : 500000;
+  const sliderMax = mode === "BIKE" ? 1500000 : mode === "AUTO" ? 800000 : 8000000;
+  const sliderStep = mode === "BIKE" || mode === "AUTO" ? 25000 : 100000;
+  const [maxBudget, setMaxBudget] = useState(initialMaxBudget ?? sliderMax);
   const [sortBy, setSortBy] = useState<"popularity" | "price-asc" | "price-desc" | "mileage" | "newest">("popularity");
   const [visibleCount, setVisibleCount] = useState(12);
   const [mobileFilters, setMobileFilters] = useState(false);
 
   const bodyTypes = useMemo(() => Array.from(new Set(items.map((i) => i.bodyType))).sort(), [items]);
   const fuels = useMemo(() => Array.from(new Set(items.flatMap((i) => i.fuels))).sort(), [items]);
+  const axleOptions = useMemo(() => Array.from(new Set(items.map((i) => i.axleConfig).filter((x): x is string => Boolean(x)))).sort(), [items]);
+  const seatingOptions = useMemo(() => Array.from(new Set(items.map((i) => i.seating).filter((x): x is number => Boolean(x && x > 0)))).sort((a, b) => a - b), [items]);
   const featureOptions = mode === "BIKE" ? BIKE_FEATURE_FILTERS : CAR_FEATURE_FILTERS;
 
   const toggleFeature = (key: string) =>
@@ -108,7 +137,7 @@ export function ListingClient({
   const filtered = useMemo(() => {
     let list = items.filter((item) => {
       if (brandFilter !== "all" && item.brandId !== brandFilter) return false;
-      if (bodyFilter !== "all" && item.bodyType !== bodyFilter) return false;
+      if (bodyFilter !== "all" && !matchesBodyAlias(item.bodyType, bodyFilter)) return false;
       if (fuelFilter !== "all" && !item.fuels.some((f) => f.toLowerCase() === fuelFilter.toLowerCase())) return false;
       if (transFilter !== "all") {
         const txList = item.transmissions?.length ? item.transmissions : [item.transmission];
@@ -130,11 +159,21 @@ export function ListingClient({
       }
       if (gvwFilter !== "all") {
         const gvw = item.gvwKg || 0;
-        if (gvwFilter === "0-2000" && gvw > 2000) return false;
+        if (gvwFilter === "0-1000" && gvw > 1000) return false;
+        if (gvwFilter === "1000-2000" && (gvw <= 1000 || gvw > 2000)) return false;
         if (gvwFilter === "2000-5000" && (gvw <= 2000 || gvw > 5000)) return false;
         if (gvwFilter === "5000-16500" && (gvw <= 5000 || gvw > 16500)) return false;
         if (gvwFilter === "16500+" && gvw <= 16500) return false;
       }
+      if (payloadFilter !== "all") {
+        const p = item.payloadKg || 0;
+        if (payloadFilter === "0-750" && p > 750) return false;
+        if (payloadFilter === "750-1500" && (p <= 750 || p > 1500)) return false;
+        if (payloadFilter === "1500-5000" && (p <= 1500 || p > 5000)) return false;
+        if (payloadFilter === "5000+" && p <= 5000) return false;
+      }
+      if (axleFilter !== "all" && item.axleConfig !== axleFilter) return false;
+      if (seatingFilter !== "all" && String(item.seating || 0) !== seatingFilter) return false;
       return true;
     });
 
@@ -143,7 +182,7 @@ export function ListingClient({
     if (sortBy === "mileage") list = [...list].sort((a, b) => (b.mileage ?? b.rangeKm ?? 0) - (a.mileage ?? a.rangeKm ?? 0));
     if (sortBy === "newest") list = [...list].sort((a, b) => b.createdAtMs - a.createdAtMs);
     return list;
-  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, gvwFilter, maxBudget, exRange, sliderMax, sortBy]);
+  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, gvwFilter, payloadFilter, axleFilter, seatingFilter, maxBudget, exRange, sliderMax, sortBy]);
 
   const visible = filtered.slice(0, visibleCount);
 
@@ -155,7 +194,10 @@ export function ListingClient({
     setFeatureFilters([]);
     setCcFilter("all");
     setGvwFilter("all");
-    setMaxBudget(mode === "BIKE" ? 1500000 : 8000000);
+    setPayloadFilter("all");
+    setAxleFilter("all");
+    setSeatingFilter("all");
+    setMaxBudget(sliderMax);
     setExRange(null);
   };
 
@@ -186,9 +228,9 @@ export function ListingClient({
         </label>
         <input
           type="range"
-          min={mode === "BIKE" ? 75000 : 500000}
-          max={mode === "BIKE" ? 1500000 : 8000000}
-          step={mode === "BIKE" ? 25000 : 100000}
+          min={sliderMin}
+          max={sliderMax}
+          step={sliderStep}
           value={maxBudget}
           onChange={(e) => setMaxBudget(Number(e.target.value))}
           className="w-full accent-cobalt"
@@ -262,23 +304,75 @@ export function ListingClient({
         </select>
       </div>
 
-      {mode === "TRUCK" ? (
-        <div>
-          <label className="block text-xs font-bold uppercase text-muted mb-1.5">GVW / Tonnage</label>
-          <div className="flex flex-wrap gap-1.5">
-            {GVW_BANDS.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => setGvwFilter(b.id)}
-                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
-                  gvwFilter === b.id ? "bg-emerald-600 text-white border-emerald-600" : "bg-surface-2 border-border"
-                }`}
-              >
-                {b.label}
-              </button>
-            ))}
+      {mode === "TRUCK" || mode === "AUTO" ? (
+        <div className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase text-muted mb-1.5">GVW / Tonnage</label>
+            <div className="flex flex-wrap gap-1.5">
+              {GVW_BANDS.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setGvwFilter(b.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                    gvwFilter === b.id ? "bg-emerald-600 text-white border-emerald-600" : "bg-surface-2 border-border"
+                  }`}
+                >
+                  {b.label}
+                </button>
+              ))}
+            </div>
           </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase text-muted mb-1.5">Payload Capacity</label>
+            <div className="flex flex-wrap gap-1.5">
+              {PAYLOAD_BANDS.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setPayloadFilter(b.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                    payloadFilter === b.id ? "bg-cobalt text-white border-cobalt" : "bg-surface-2 border-border"
+                  }`}
+                >
+                  {b.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {axleOptions.length > 0 && (
+            <div>
+              <label className="block text-xs font-bold uppercase text-muted mb-1.5">Axle Configuration</label>
+              <select
+                value={axleFilter}
+                onChange={(e) => setAxleFilter(e.target.value)}
+                className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
+              >
+                <option value="all">All Axles</option>
+                {axleOptions.map((ax) => (
+                  <option key={ax} value={ax}>{ax}</option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {seatingOptions.length > 0 && (
+            <div>
+              <label className="block text-xs font-bold uppercase text-muted mb-1.5">Seating Capacity</label>
+              <select
+                value={seatingFilter}
+                onChange={(e) => setSeatingFilter(e.target.value)}
+                className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
+              >
+                <option value="all">Any Seating</option>
+                {seatingOptions.map((s) => (
+                  <option key={s} value={String(s)}>{s} Seater</option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
       ) : (
         <div>

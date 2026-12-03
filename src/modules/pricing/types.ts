@@ -66,7 +66,7 @@ export type RuleConditions = {
 
 export type Usage = "PRIVATE" | "COMMERCIAL";
 export type RegistrationType = "STATE" | "BH";
-export type VehicleType = "CAR" | "BIKE" | "TRUCK";
+export type VehicleType = "CAR" | "BIKE" | "TRUCK" | "AUTO";
 
 export type PricingRuleRecord = {
   id: string;

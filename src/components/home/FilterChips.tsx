@@ -2,12 +2,12 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, Truck, SlidersHorizontal, Wallet, X } from "lucide-react";
+import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, Truck, SlidersHorizontal, Tag, Wallet, X } from "lucide-react";
 import type { Facet } from "@/lib/home-data";
 
 type Range = { label: string; min: number; max: number | null };
 
-const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK", Range[]> = {
+const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK" | "AUTO", Range[]> = {
   CAR: [
     { label: "Under ₹5 Lakh", min: 0, max: 500_000 },
     { label: "₹5–10 Lakh", min: 500_000, max: 1_000_000 },
@@ -29,6 +29,12 @@ const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK", Range[]> = {
     { label: "₹15–25 Lakh", min: 1_500_000, max: 2_500_000 },
     { label: "Above ₹25 Lakh", min: 2_500_000, max: null },
   ],
+  AUTO: [
+    { label: "Under ₹2.5 Lakh", min: 0, max: 250_000 },
+    { label: "₹2.5–3.5 Lakh", min: 250_000, max: 350_000 },
+    { label: "₹3.5–4.5 Lakh", min: 350_000, max: 450_000 },
+    { label: "Above ₹4.5 Lakh", min: 450_000, max: null },
+  ],
 };
 
 /** Same buckets as the listing page's cc filter (ids are passed through the URL). */
@@ -40,26 +46,27 @@ const CC_BUCKETS = [
   { id: "500+", label: "500cc +", test: (cc: number) => cc > 500 },
 ];
 
-type Sel = { budget?: number; body?: string; fuel?: string; trans?: string; cc?: string };
-type ChipKey = "budget" | "body" | "fuel" | "trans" | "cc";
+type Sel = { budget?: number; body?: string; fuel?: string; trans?: string; cc?: string; brand?: string };
+type ChipKey = "budget" | "body" | "fuel" | "trans" | "cc" | "brand";
 
-function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK") {
+function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK" | "AUTO") {
   if (f.t !== type) return false;
   if (s.budget !== undefined) {
     const r = BUDGETS[type][s.budget];
     if (f.p < r.min || (r.max !== null && f.p > r.max)) return false;
   }
-  if (s.body && f.b !== s.body) return false;
+  if (s.body && f.b !== s.body && !(s.body === "Pickup" && f.b === "Pickup Truck") && !(s.body === "Tipper" && f.b === "Heavy Duty Tipper")) return false;
   if (s.fuel && !f.f.includes(s.fuel)) return false;
   if (s.trans && !f.tr.includes(s.trans)) return false;
   if (s.cc) {
     const b = CC_BUCKETS.find((x) => x.id === s.cc);
     if (b && !b.test(f.cc)) return false;
   }
+  if (s.brand && f.br !== s.brand) return false;
   return true;
 }
 
-function listingUrl(type: "CAR" | "BIKE" | "TRUCK", s: Sel) {
+function listingUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO", s: Sel) {
   const p = new URLSearchParams();
   if (s.budget !== undefined) {
     const r = BUDGETS[type][s.budget];
@@ -69,22 +76,24 @@ function listingUrl(type: "CAR" | "BIKE" | "TRUCK", s: Sel) {
   if (s.fuel) p.set("fuel", s.fuel);
   if (s.trans) p.set("trans", s.trans);
   if (s.cc) p.set("cc", s.cc);
+  if (s.brand) p.set("brand", s.brand);
   const qs = p.toString();
-  const base = type === "CAR" ? "/new-cars" : type === "TRUCK" ? "/new-trucks" : "/new-bikes";
+  const base = type === "CAR" ? "/new-cars" : type === "TRUCK" ? "/new-trucks" : type === "AUTO" ? "/new-autos" : "/new-bikes";
   return `${base}${qs ? `?${qs}` : ""}`;
 }
 
-export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; facets: Facet[] }) {
-  const [sel, setSel] = useState<Sel>({});
+export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; facets: Facet[]; initialBody?: string }) {
+  const [sel, setSel] = useState<Sel>(() => (initialBody ? { body: initialBody } : {}));
   const [open, setOpen] = useState<ChipKey | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const popId = useId();
 
-  // Reset selections when switching Cars ↔ Bikes.
-  const [lastType, setLastType] = useState(type);
-  if (lastType !== type) {
-    setLastType(type);
-    setSel({});
+  // Reset selections when switching vehicle type or body card.
+  const [lastKey, setLastKey] = useState(`${type}:${initialBody ?? ""}`);
+  const currentKey = `${type}:${initialBody ?? ""}`;
+  if (lastKey !== currentKey) {
+    setLastKey(currentKey);
+    setSel(initialBody ? { body: initialBody } : {});
     setOpen(null);
   }
 
@@ -109,6 +118,7 @@ export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; 
       fuel: uniq(typed.flatMap((f) => f.f)).map((v) => ({ value: v, label: v })),
       trans: uniq(typed.flatMap((f) => f.tr)).map((v) => ({ value: v, label: v })),
       cc: CC_BUCKETS.map((b) => ({ value: b.id, label: b.label })),
+      brand: uniq(typed.map((f) => f.br).filter(Boolean)).map((v) => ({ value: v, label: v })),
     }),
     [typed, type]
   );
@@ -119,22 +129,25 @@ export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; 
     type === "CAR"
       ? [
           { key: "budget", label: "Budget", Icon: Wallet },
-          { key: "body", label: "Body type", Icon: CarFront },
-          { key: "fuel", label: "Fuel type", Icon: Fuel },
+          { key: "body", label: "Body Type", Icon: CarFront },
+          { key: "fuel", label: "Fuel Type", Icon: Fuel },
           { key: "trans", label: "Transmission", Icon: Cog },
+          { key: "brand", label: "Brand", Icon: Tag },
         ]
-      : type === "TRUCK"
+      : type === "TRUCK" || type === "AUTO"
         ? [
             { key: "budget", label: "Budget", Icon: Wallet },
-            { key: "body", label: "Category", Icon: Truck },
-            { key: "fuel", label: "Fuel type", Icon: Fuel },
+            { key: "body", label: "Body Type", Icon: Truck },
+            { key: "fuel", label: "Fuel Type", Icon: Fuel },
             { key: "trans", label: "Transmission", Icon: Cog },
+            { key: "brand", label: "Brand", Icon: Tag },
           ]
         : [
             { key: "budget", label: "Budget", Icon: Wallet },
             { key: "cc", label: "Engine (cc)", Icon: Gauge },
             { key: "body", label: "Style", Icon: Bike },
-            { key: "fuel", label: "Fuel type", Icon: Fuel },
+            { key: "fuel", label: "Fuel Type", Icon: Fuel },
+            { key: "brand", label: "Brand", Icon: Tag },
           ];
 
   const valueLabel = (key: ChipKey) => {
@@ -169,8 +182,11 @@ export function FilterChips({ type, facets }: { type: "CAR" | "BIKE" | "TRUCK"; 
           );
         })}
         <li>
-          <Link href={listingUrl(type, sel)} className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border border-border text-xs sm:text-sm font-semibold hover:border-accent/60">
-            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" /> All filters
+          <Link
+            href={listingUrl(type, sel)}
+            className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-accent-soft text-accent border border-accent/20 text-xs sm:text-sm font-bold hover:border-accent/50 transition"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" /> All Filters
           </Link>
         </li>
       </ul>

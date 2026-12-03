@@ -60,7 +60,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="col-span-2 space-y-4">
           {existsSync(path.join(process.cwd(), "public", "brand", "logo.png")) ? (
             <span className="inline-flex rounded-[12px] bg-white px-2.5 py-1.5">
-              <Image src="/brand/logo.png" alt="Sorts Vahan" width={640} height={150} sizes="171px" style={{ height: 40, width: "auto" }} />
+              <Image src="/brand/logo.png?v=2" alt="Sorts Vahan" width={1024} height={341} unoptimized className="h-20 sm:h-24 w-auto object-contain" />
             </span>
           ) : (
             <SortsVahanLogo />

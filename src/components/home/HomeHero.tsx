@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Facet } from "@/lib/home-data";
 import type { HeroSlideView } from "@/lib/hero-slides";
@@ -27,22 +28,23 @@ function usePrefersReducedMotion() {
 /** One banner: art-directed <picture> (mobile/desktop), optional muted loop video, text + CTA. */
 function Slide({ slide, first, playVideo }: { slide: HeroSlideView; first: boolean; playVideo: boolean }) {
   const eager = first ? ({ loading: "eager", fetchPriority: "high" } as const) : ({ loading: "lazy" } as const);
+  const videoSrc = slide.videoUrl || (first ? "/brand/hero-bg.mp4" : null);
   return (
     <>
       <picture>
         {slide.imageMobile && <source media="(max-width: 767px)" srcSet={slide.imageMobile} />}
         <img src={slide.imageDesktop} alt={slide.alt} decoding="async" {...eager} className="absolute inset-0 h-full w-full object-cover object-center" />
       </picture>
-      {slide.videoUrl && playVideo && (
+      {videoSrc && playVideo && (
         <video
-          className="absolute inset-0 h-full w-full object-cover hidden md:block"
-          src={slide.videoUrl}
+          className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
+          src={videoSrc}
           poster={slide.imageDesktop}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
         />
       )}
@@ -105,7 +107,7 @@ function HeroBanner({ slides }: { slides: HeroSlideView[] }) {
             aria-label={n > 1 ? `${k + 1} of ${n}` : undefined}
             inert={k !== i}
           >
-            <Slide slide={slide} first={k === 0} playVideo={k === i && !reducedMotion} />
+            <Slide slide={slide} first={k === 0} playVideo={k === i} />
           </div>
         ) : null,
       )}
@@ -139,8 +141,32 @@ function HeroBanner({ slides }: { slides: HeroSlideView[] }) {
   );
 }
 
+type VehicleCardOption = {
+  id: string;
+  label: string;
+  category: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  body?: string;
+  image: string;
+  contain?: boolean;
+};
+
+const VEHICLE_CARDS: VehicleCardOption[] = [
+  { id: "cars", label: "Cars", category: "CAR", image: "/brand/vehicle-types/cars.png", contain: true },
+  { id: "bikes", label: "Bikes", category: "BIKE", image: "/brand/vehicle-types/bikes.png", contain: true },
+  { id: "trucks", label: "Trucks", category: "TRUCK", image: "/brand/vehicle-types/trucks.png", contain: true },
+  { id: "pickup", label: "Pickup", category: "TRUCK", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true },
+  { id: "mini-truck", label: "Mini Truck", category: "TRUCK", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true },
+  { id: "tipper", label: "Tipper", category: "TRUCK", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true },
+  { id: "trailer", label: "Trailer", category: "TRUCK", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true },
+  { id: "three-wheeler", label: "Auto Goods Carrier", category: "AUTO", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true },
+  { id: "auto-rickshaw", label: "Auto Rickshaw", category: "AUTO", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true },
+  { id: "e-rickshaw", label: "EV Auto Rickshaw", category: "AUTO", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
+];
+
 export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
-  const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK">("CAR");
+  const [selectedId, setSelectedId] = useState<string>("cars");
+  const selected = VEHICLE_CARDS.find((c) => c.id === selectedId) ?? VEHICLE_CARDS[0];
+  const type = selected.category;
 
   return (
     <div className="container-sv pt-3 sm:pt-4 md:pt-6">
@@ -149,34 +175,79 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
       {/* SEARCH CARD — overlaps the hero gently on mobile so artwork remains visible, and ~50% on desktop */}
       <section
         aria-labelledby="find-ride"
-        className="relative z-20 mx-auto max-w-[1080px] -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[20px] sm:rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3 sm:space-y-4"
+        className="relative z-20 mx-auto max-w-[1160px] -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[20px] sm:rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <h1 id="find-ride" className="font-display font-extrabold text-lg sm:text-2xl">
-            {title}
-          </h1>
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="w-1 h-9 sm:h-11 rounded-full bg-cta shrink-0" aria-hidden="true" />
+            <div>
+              <h1 id="find-ride" className="font-display font-extrabold text-lg sm:text-2xl leading-tight">
+                {title}
+              </h1>
+              <p className="text-xs sm:text-sm font-medium text-accent mt-0.5">
+                Explore by Vehicle Type
+              </p>
+            </div>
+          </div>
           <CityLink />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div role="radiogroup" aria-label="Vehicle type" className="inline-flex max-w-full p-1 rounded-full bg-surface-2 border border-border">
-            {(["CAR", "BIKE", "TRUCK"] as const).map((t) => (
+        {/* 10-card slanted vehicle-type selector: one row on desktop, a swipeable row on phones and tablets */}
+        <div className="relative">
+        <div
+          role="radiogroup"
+          aria-label="Explore by Vehicle Type"
+          className="flex lg:grid lg:grid-cols-10 gap-2 overflow-x-auto no-scrollbar px-1.5 py-1 pr-8 lg:pr-1.5 snap-x"
+        >
+          {VEHICLE_CARDS.map((card) => {
+            const active = card.id === selectedId;
+            return (
               <button
-                key={t}
+                key={card.id}
                 type="button"
                 role="radio"
-                aria-checked={type === t}
-                onClick={() => setType(t)}
-                className={`rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold transition ${
-                  type === t ? "bg-cta text-white shadow" : "text-muted hover:text-foreground"
+                aria-checked={active}
+                onClick={() => setSelectedId(card.id)}
+                className={`group relative h-[86px] sm:h-[96px] w-[104px] sm:w-[112px] lg:w-auto shrink-0 snap-start -skew-x-[10deg] rounded-[14px] overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-accent ${
+                  active
+                    ? "bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#3730A3] shadow-[0_12px_24px_-8px_rgba(91,33,182,0.55)] ring-2 ring-[#7C3AED]/45"
+                    : "bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-border/60 hover:border-accent/50"
                 }`}
               >
-                {t === "CAR" ? "Cars" : t === "BIKE" ? "Bikes" : "Trucks"}
+                <div className={`absolute inset-0 skew-x-[10deg] ${card.contain ? "px-2.5 pt-1.5 pb-6" : "scale-[1.18]"}`}>
+                  <Image
+                    src={card.image}
+                    alt={card.label}
+                    fill
+                    sizes="(max-width: 1024px) 120px, 140px"
+                    className={`transition-transform duration-300 group-hover:scale-105 ${
+                      card.contain ? "object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" : "object-cover"
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`absolute inset-0 ${
+                    active
+                      ? "bg-gradient-to-t from-[#3B0764]/95 via-[#5B21B6]/35 to-transparent"
+                      : "bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="absolute inset-x-1.5 bottom-1.5 skew-x-[10deg] text-center text-[11px] sm:text-xs font-bold leading-tight text-white drop-shadow-sm">
+                  {card.label}
+                </span>
               </button>
-            ))}
-          </div>
-          <div role="radiogroup" aria-label="Condition" className="inline-flex max-w-full p-1 rounded-full bg-surface-2 border border-border">
-            <button type="button" role="radio" aria-checked="true" className="rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold bg-accent-soft text-accent">
+            );
+          })}
+        </div>
+          {/* Fade at the right edge: shows there are more vehicle types to swipe to. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface to-transparent lg:hidden" />
+        </div>
+
+        {/* New / Used toggle + Search Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+          <div role="radiogroup" aria-label="Condition" className="inline-flex self-start sm:self-auto shrink-0 p-1 rounded-full bg-surface-2 border border-border">
+            <button type="button" role="radio" aria-checked="true" className="rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold bg-cta text-white shadow">
               New
             </button>
             <button
@@ -186,15 +257,15 @@ export function HomeHero({ slides, facets, title }: { slides: HeroSlideView[]; f
               aria-disabled="true"
               disabled
               title="Used vehicles — coming soon"
-              className="rounded-full px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-muted opacity-60 cursor-not-allowed"
+              className="rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-muted opacity-65 cursor-not-allowed"
             >
-              Used <span className="text-[10px] font-bold uppercase">soon</span>
+              Used
             </button>
           </div>
+          <SearchAutocomplete category={type} />
         </div>
 
-        <SearchAutocomplete category={type} />
-        <FilterChips type={type} facets={facets} />
+        <FilterChips type={type} facets={facets} initialBody={selected.body} />
       </section>
     </div>
   );

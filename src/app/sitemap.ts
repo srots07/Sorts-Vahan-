@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Only brands with at least one public model (empty brand pages are thin content), both segments for BOTH brands.
   const liveBrandTypes = new Set(models.map((m) => `${m.brand.slug}:${m.type}`));
   const brandRoutes = brands.flatMap((b) =>
-    (["CAR", "BIKE", "TRUCK"] as const)
+    (["CAR", "BIKE", "TRUCK", "AUTO"] as const)
       .filter((t) => (b.type === "BOTH" || b.type === t) && liveBrandTypes.has(`${b.slug}:${t}`))
       .map((t) => ({ url: `${baseUrl}${getBrandUrl(t, b.slug)}`, lastModified: new Date(b.updatedAtMs) })),
   );

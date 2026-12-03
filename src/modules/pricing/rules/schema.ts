@@ -56,7 +56,7 @@ export const RuleInputSchema = z
   .object({
     component: z.enum(RULE_COMPONENTS),
     stateCode: z.string().regex(/^[A-Z]{2}$/).nullable(),
-    vehicleType: z.enum(["CAR", "BIKE", "TRUCK"]).nullable(),
+    vehicleType: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]).nullable(),
     fuels: z.array(z.string().min(1)).default([]),
     usage: z.enum(["PRIVATE", "COMMERCIAL"]).default("PRIVATE"),
     conditions: ConditionsSchema.default({}),

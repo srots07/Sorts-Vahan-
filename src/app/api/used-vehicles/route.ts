@@ -1,0 +1,59 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { prisma } from "@/lib/prisma";
+
+const CreateUsedSchema = z.object({
+  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]),
+  brandName: z.string().trim().min(2).max(60),
+  modelName: z.string().trim().min(2).max(80),
+  bodyType: z.string().trim().min(2).max(50),
+  year: z.number().int().min(1995).max(2027),
+  price: z.number().int().min(10000).max(50000000),
+  kmDriven: z.number().int().min(0).max(2000000),
+  owners: z.number().int().min(1).max(10).default(1),
+  fuel: z.string().trim().min(2).max(30),
+  transmission: z.string().trim().min(2).max(30).default("Manual"),
+  city: z.string().trim().min(2).max(60),
+  state: z.string().trim().min(2).max(60),
+  sellerName: z.string().trim().min(2).max(80),
+  sellerPhone: z.string().trim().min(8).max(15),
+  description: z.string().trim().max(1000).optional(),
+});
+
+export async function GET(req: NextRequest) {
+  const type = req.nextUrl.searchParams.get("type");
+  const city = req.nextUrl.searchParams.get("city");
+  const validType = type && ["CAR", "BIKE", "TRUCK", "AUTO"].includes(type) ? (type as "CAR" | "BIKE" | "TRUCK" | "AUTO") : undefined;
+
+  const listings = await prisma.usedVehicleListing.findMany({
+    where: {
+      status: "PUBLISHED",
+      ...(validType ? { type: validType } : {}),
+      ...(city ? { city: { contains: city, mode: "insensitive" } } : {}),
+    },
+    orderBy: { createdAt: "desc" },
+    take: 48,
+  });
+
+  return NextResponse.json({ listings });
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const parsed = CreateUsedSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid listing details", issues: parsed.error.flatten() }, { status: 400 });
+    }
+    const created = await prisma.usedVehicleListing.create({
+      data: {
+        ...parsed.data,
+        status: "DRAFT",
+      },
+    });
+    return NextResponse.json({ id: created.id, status: created.status, message: "Submitted for moderation" }, { status: 201 });
+  } catch {
+    return NextResponse.json({ error: "Failed to submit used vehicle listing" }, { status: 500 });
+  }
+}
+

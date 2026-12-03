@@ -1,0 +1,183 @@
+import type { VehicleType } from "@prisma/client";
+
+export type CommercialCategorySlug =
+  | "trucks"
+  | "pickup"
+  | "mini-trucks"
+  | "medium-trucks"
+  | "heavy-trucks"
+  | "tipper"
+  | "trailers"
+  | "autos"
+  | "passenger"
+  | "goods-carrier"
+  | "electric";
+
+export interface CommercialCategoryConfig {
+  slug: CommercialCategorySlug;
+  type: VehicleType;
+  label: string;
+  titleTemplate: string;
+  descriptionTemplate: string;
+  href: string;
+  /** Canonical bodyType stored in Model.bodyType; empty means all models of `type`. */
+  bodyTypes: string[];
+  /** GVW filter (kg) for classification sub-routes like medium-trucks / heavy-trucks. */
+  gvwRange?: [number, number | null];
+  /** Only electric models (used by /new-autos/electric). */
+  onlyElectric?: boolean;
+  /** Primary 3 spec keys shown on VehicleCard for this category. */
+  cardSpecs: Array<"fuel" | "power" | "gvw" | "payload" | "mileage" | "range" | "seating" | "axle" | "gcw" | "battery">;
+}
+
+export const COMMERCIAL_CATEGORIES: Record<CommercialCategorySlug, CommercialCategoryConfig> = {
+  trucks: {
+    slug: "trucks",
+    type: "TRUCK",
+    label: "Trucks",
+    titleTemplate: "Commercial Trucks in {city}",
+    descriptionTemplate: "Compare mini trucks, pickups, LCVs, ICVs, tippers, and heavy-duty trucks in {city}.",
+    href: "/new-trucks",
+    bodyTypes: [],
+    cardSpecs: ["fuel", "power", "gvw"],
+  },
+  pickup: {
+    slug: "pickup",
+    type: "TRUCK",
+    label: "Pickup",
+    titleTemplate: "Pickup Trucks in {city}",
+    descriptionTemplate: "Explore commercial pickup trucks with payload, cabin options, and on-road prices in {city}.",
+    href: "/new-trucks/pickup",
+    bodyTypes: ["Pickup", "Pickup Truck"],
+    cardSpecs: ["fuel", "power", "payload"],
+  },
+  "mini-trucks": {
+    slug: "mini-trucks",
+    type: "TRUCK",
+    label: "Mini Trucks",
+    titleTemplate: "Mini Trucks in {city}",
+    descriptionTemplate: "Compare last-mile mini trucks and small commercial vehicles with mileage and payload in {city}.",
+    href: "/new-trucks/mini-trucks",
+    bodyTypes: ["Mini Truck", "Light Commercial (LCV)"],
+    cardSpecs: ["fuel", "payload", "mileage"],
+  },
+  "medium-trucks": {
+    slug: "medium-trucks",
+    type: "TRUCK",
+    label: "Medium Trucks",
+    titleTemplate: "Medium Duty Trucks in {city}",
+    descriptionTemplate: "Compare LCV and ICV medium-duty commercial trucks with GVW and on-road prices in {city}.",
+    href: "/new-trucks/medium-trucks",
+    bodyTypes: ["Medium Duty Truck", "Intermediate Commercial (ICV)"],
+    gvwRange: [5000, 16500],
+    cardSpecs: ["fuel", "power", "gvw"],
+  },
+  "heavy-trucks": {
+    slug: "heavy-trucks",
+    type: "TRUCK",
+    label: "Heavy Trucks",
+    titleTemplate: "Heavy Duty Trucks in {city}",
+    descriptionTemplate: "Compare 16.5T+ heavy-duty haulage trucks, tippers, and tractor-trailers in {city}.",
+    href: "/new-trucks/heavy-trucks",
+    bodyTypes: [],
+    gvwRange: [16500, null],
+    cardSpecs: ["fuel", "power", "gvw"],
+  },
+  tipper: {
+    slug: "tipper",
+    type: "TRUCK",
+    label: "Tipper",
+    titleTemplate: "Tipper Trucks in {city}",
+    descriptionTemplate: "Compare heavy-duty mining and construction tippers with GVW, payload, and prices in {city}.",
+    href: "/new-trucks/tipper",
+    bodyTypes: ["Tipper", "Heavy Duty Tipper"],
+    cardSpecs: ["fuel", "power", "gvw"],
+  },
+  trailers: {
+    slug: "trailers",
+    type: "TRUCK",
+    label: "Trailers",
+    titleTemplate: "Tractor Trailers in {city}",
+    descriptionTemplate: "Compare heavy-duty tractor-trailers with GCW, axle configuration, and prices in {city}.",
+    href: "/new-trucks/trailers",
+    bodyTypes: ["Trailer"],
+    cardSpecs: ["axle", "gcw", "payload"],
+  },
+  autos: {
+    slug: "autos",
+    type: "AUTO",
+    label: "Auto (3-Wheel)",
+    titleTemplate: "Auto Rickshaws & 3-Wheelers in {city}",
+    descriptionTemplate: "Compare passenger auto rickshaws, auto goods carriers, and EV 3-wheelers in {city}.",
+    href: "/new-autos",
+    bodyTypes: [],
+    cardSpecs: ["fuel", "mileage", "seating"],
+  },
+  passenger: {
+    slug: "passenger",
+    type: "AUTO",
+    label: "Auto Rickshaw",
+    titleTemplate: "Auto Rickshaws in {city}",
+    descriptionTemplate: "Compare CNG, petrol, and LPG passenger auto rickshaws with mileage and prices in {city}.",
+    href: "/new-autos/passenger",
+    bodyTypes: ["Auto Rickshaw"],
+    cardSpecs: ["fuel", "mileage", "seating"],
+  },
+  "goods-carrier": {
+    slug: "goods-carrier",
+    type: "AUTO",
+    label: "Auto Goods Carrier",
+    titleTemplate: "Auto Goods Carriers in {city}",
+    descriptionTemplate: "Compare 3-wheeler cargo goods carriers with payload, GVW, and on-road prices in {city}.",
+    href: "/new-autos/goods-carrier",
+    bodyTypes: ["Auto Goods Carrier", "3 Wheeler"],
+    cardSpecs: ["fuel", "payload", "gvw"],
+  },
+  electric: {
+    slug: "electric",
+    type: "AUTO",
+    label: "EV Auto Rickshaw",
+    titleTemplate: "EV Auto Rickshaws in {city}",
+    descriptionTemplate: "Compare electric 3-wheelers with battery capacity, certified range, and on-road prices in {city}.",
+    href: "/new-autos/electric",
+    bodyTypes: ["EV Auto Rickshaw", "E Rickshaw"],
+    onlyElectric: true,
+    cardSpecs: ["fuel", "battery", "range"],
+  },
+};
+
+export function matchesCommercialCategory(
+  model: { type: string; bodyType: string; gvwKg?: number; fuels?: string[] },
+  cat: CommercialCategoryConfig
+): boolean {
+  if (model.type !== cat.type) return false;
+  if (cat.onlyElectric && !(model.fuels ?? []).some((f) => f.toLowerCase() === "electric")) {
+    return false;
+  }
+  if (cat.bodyTypes.length > 0) {
+    const bt = model.bodyType.toLowerCase();
+    const bodyMatch = cat.bodyTypes.some((b) => b.toLowerCase() === bt);
+    if (!bodyMatch && !cat.gvwRange) return false;
+    if (bodyMatch) return true;
+  }
+  if (cat.gvwRange) {
+    const gvw = model.gvwKg ?? 0;
+    const [min, max] = cat.gvwRange;
+    if (gvw < min) return false;
+    if (max !== null && gvw > max) return false;
+  }
+  return true;
+}
+
+/** Normalize body query param aliases (e.g. "Pickup" matches "Pickup" or "Pickup Truck"). */
+export function matchesBodyAlias(modelBody: string, filterBody: string): boolean {
+  const m = modelBody.trim().toLowerCase();
+  const f = filterBody.trim().toLowerCase();
+  if (m === f) return true;
+  if (f === "pickup" && m === "pickup truck") return true;
+  if (f === "tipper" && m === "heavy duty tipper") return true;
+  if ((f === "3 wheeler" || f === "auto goods carrier") && (m === "3 wheeler" || m === "auto goods carrier")) return true;
+  if ((f === "e rickshaw" || f === "ev auto rickshaw") && (m === "e rickshaw" || m === "ev auto rickshaw")) return true;
+  return false;
+}
+

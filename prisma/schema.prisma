@@ -12,12 +12,14 @@ enum VehicleType {
   CAR
   BIKE
   TRUCK
+  AUTO
 }
 
 enum BrandType {
   CAR
   BIKE
   TRUCK
+  AUTO
   BOTH
 }
 
@@ -1317,6 +1319,33 @@ model AdminAuditLog {
   @@index([action, createdAt])
   @@index([entityType, createdAt])
   @@map("admin_audit_logs")
+}
+
+model UsedVehicleListing {
+  id           String        @id @default(cuid())
+  type         VehicleType
+  brandName    String
+  modelName    String
+  bodyType     String
+  year         Int
+  price        Int
+  kmDriven     Int
+  owners       Int           @default(1)
+  fuel         String
+  transmission String        @default("Manual")
+  city         String
+  state        String
+  sellerName   String
+  sellerPhone  String
+  description  String?
+  images       String[]      @default([])
+  status       PublishStatus @default(DRAFT)
+  userId       String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([type, status])
+  @@index([city])
 }
 
 

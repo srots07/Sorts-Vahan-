@@ -4,6 +4,7 @@ import { prisma } from "./prisma";
 import { packListedFuels } from "@/modules/catalog/pack-meta";
 import { normalizeTransmission } from "./transmissions";
 import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
+import { ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
 
 /**
  * Cached read layer.
@@ -73,7 +74,7 @@ export type BrandItem = {
   id: string;
   name: string;
   slug: string;
-  type: "CAR" | "BIKE" | "TRUCK" | "BOTH";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BOTH";
   logo: string;
   country: string;
   about: string;
@@ -204,8 +205,14 @@ export const getCatalogModels = unstable_cache(
 
     let rows = await queryModels();
     const truckRows = rows.filter((m) => m.type === "TRUCK");
-    if (truckRows.length < 15 || truckRows.some((m) => !m.media[0]?.url || m.media[0].url.startsWith("data:image/svg+xml"))) {
+    const autoRows = rows.filter((m) => m.type === "AUTO");
+    if (
+      truckRows.length < 15 ||
+      autoRows.length < 10 ||
+      truckRows.some((m) => !m.media[0]?.url || m.media[0].url.startsWith("data:image/svg+xml"))
+    ) {
       await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
+      await ensureAutosAndTrailersSeeded(prisma).catch((err) => console.error("[autos-trailers-seed]", err));
       rows = await queryModels();
     }
 
