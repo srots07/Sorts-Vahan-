@@ -45,9 +45,9 @@ const AUTO_LINKS: readonly MenuItem[] = [
 
 const NAV = [
   { href: "/new-bikes", key: "newBikes", menu: "bike" as const, items: BIKE_LINKS },
-  { href: "/new-autos", key: "autoThreeWheel", menu: "auto" as const, items: AUTO_LINKS },
   { href: "/new-cars", key: "newCars", menu: "car" as const, items: CAR_LINKS },
   { href: "/new-trucks", key: "newTrucks", menu: "trucks" as const, items: TRUCK_LINKS },
+  { href: "/new-autos", key: "autoThreeWheel", menu: "auto" as const, items: AUTO_LINKS },
   { href: "/electric", key: "electricShort" },
   { href: "/news", key: "reviewsNews", match: ["/news", "/expert-reviews", "/videos"] },
   { href: "/compare", key: "compare" },

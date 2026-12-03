@@ -151,15 +151,15 @@ type VehicleCardOption = {
 
 const VEHICLE_CARDS: VehicleCardOption[] = [
   { id: "bikes", label: "Bikes", category: "BIKE", image: "/brand/vehicle-types/bikes.png", contain: true },
-  { id: "three-wheeler", label: "Auto Goods Carrier", category: "AUTO", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true },
-  { id: "auto-rickshaw", label: "Auto Rickshaw", category: "AUTO", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true },
-  { id: "e-rickshaw", label: "EV Auto Rickshaw", category: "AUTO", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
   { id: "cars", label: "Cars", category: "CAR", image: "/brand/vehicle-types/cars.png", contain: true },
   { id: "pickup", label: "Pickup", category: "TRUCK", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true },
   { id: "mini-truck", label: "Mini Truck", category: "TRUCK", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true },
   { id: "trucks", label: "Trucks", category: "TRUCK", image: "/brand/vehicle-types/trucks.png", contain: true },
   { id: "tipper", label: "Tipper", category: "TRUCK", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true },
   { id: "trailer", label: "Trailer", category: "TRUCK", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true },
+  { id: "three-wheeler", label: "Auto Goods Carrier", category: "AUTO", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true },
+  { id: "auto-rickshaw", label: "Auto Rickshaw", category: "AUTO", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true },
+  { id: "e-rickshaw", label: "EV Auto Rickshaw", category: "AUTO", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
 ];
 
 export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
