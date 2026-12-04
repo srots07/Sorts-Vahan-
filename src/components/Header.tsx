@@ -96,6 +96,7 @@ export function Header({
   const dark = useSyncExternalStore(themeSubscribe, isDarkNow, () => initialDark);
   const [sheet, setSheet] = useState(false);
   const [openMenu, setOpenMenu] = useState<"car" | "bike" | "trucks" | "auto" | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<"car" | "bike" | "trucks" | "auto" | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const sheetTitle = useId();
 
@@ -283,124 +284,61 @@ export function Header({
               </button>
             </div>
             <nav aria-label="Main" className="mt-2 divide-y divide-border">
-              {NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setSheet(false)}
-                  aria-current={isActive(item) ? "page" : undefined}
-                  className={`flex items-center justify-between py-3.5 text-base font-semibold ${isActive(item) ? "text-accent" : ""}`}
-                >
-                  {t(locale, item.key)} <ChevronRight className="w-4 h-4 text-muted" aria-hidden="true" />
-                </Link>
-              ))}
+              {NAV.map((item) => {
+                if ("menu" in item) {
+                  const expanded = mobileGroup === item.menu;
+                  return (
+                    <div key={item.menu} className="py-1">
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        onClick={() => setMobileGroup(expanded ? null : item.menu)}
+                        className={`w-full flex items-center justify-between py-3 text-base font-semibold ${expanded ? "text-accent" : ""}`}
+                      >
+                        <span>{t(locale, item.key)}</span>
+                        <ChevronDown className={`w-4 h-4 text-muted transition-transform ${expanded ? "rotate-180 text-accent" : ""}`} aria-hidden="true" />
+                      </button>
+                      {expanded && (
+                        <div className="pb-3 grid grid-cols-2 gap-1.5">
+                          {item.items.map((sub) =>
+                            sub.soon ? (
+                              <span
+                                key={sub.href}
+                                aria-disabled="true"
+                                className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
+                              >
+                                <span className="truncate">{t(locale, sub.key)}</span>
+                                <span className="text-[10px] font-bold uppercase shrink-0">{t(locale, "soon")}</span>
+                              </span>
+                            ) : (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setSheet(false)}
+                                className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
+                              >
+                                {t(locale, sub.key)}
+                              </Link>
+                            )
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setSheet(false)}
+                    aria-current={isActive(item) ? "page" : undefined}
+                    className={`flex items-center justify-between py-3.5 text-base font-semibold ${isActive(item) ? "text-accent" : ""}`}
+                  >
+                    {t(locale, item.key)} <ChevronRight className="w-4 h-4 text-muted" aria-hidden="true" />
+                  </Link>
+                );
+              })}
             </nav>
-            <div className="mt-3 pt-3 border-t border-border space-y-3">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">{t(locale, "newCars")}</p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {CAR_LINKS.map((sub) =>
-                    sub.soon ? (
-                      <span
-                        key={sub.href}
-                        aria-disabled="true"
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
-                      >
-                        {t(locale, sub.key)}
-                        <span className="text-[10px] font-bold uppercase">{t(locale, "soon")}</span>
-                      </span>
-                    ) : (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        onClick={() => setSheet(false)}
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
-                      >
-                        {t(locale, sub.key)}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">{t(locale, "newBikes")}</p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {BIKE_LINKS.map((sub) =>
-                    sub.soon ? (
-                      <span
-                        key={sub.href}
-                        aria-disabled="true"
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
-                      >
-                        {t(locale, sub.key)}
-                        <span className="text-[10px] font-bold uppercase">{t(locale, "soon")}</span>
-                      </span>
-                    ) : (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        onClick={() => setSheet(false)}
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
-                      >
-                        {t(locale, sub.key)}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">Trucks</p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {TRUCK_LINKS.slice(1).map((sub) =>
-                    sub.soon ? (
-                      <span
-                        key={sub.href}
-                        aria-disabled="true"
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
-                      >
-                        <span className="truncate">{t(locale, sub.key)}</span>
-                        <span className="text-[10px] font-bold uppercase shrink-0">{t(locale, "soon")}</span>
-                      </span>
-                    ) : (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        onClick={() => setSheet(false)}
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
-                      >
-                        {t(locale, sub.key)}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">{t(locale, "autoThreeWheel")}</p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {AUTO_LINKS.map((sub) =>
-                    sub.soon ? (
-                      <span
-                        key={sub.href}
-                        aria-disabled="true"
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold text-muted opacity-65 flex items-center justify-between gap-1"
-                      >
-                        <span className="truncate">{t(locale, sub.key)}</span>
-                        <span className="text-[10px] font-bold uppercase shrink-0">{t(locale, "soon")}</span>
-                      </span>
-                    ) : (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        onClick={() => setSheet(false)}
-                        className="rounded-[12px] bg-surface-2 border border-border px-3 py-2 text-xs font-semibold hover:border-accent/60"
-                      >
-                        {t(locale, sub.key)}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-            </div>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button
                 type="button"

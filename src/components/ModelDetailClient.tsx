@@ -11,6 +11,7 @@ import { PriceBreakdown } from "./pricing/PriceBreakdown";
 import { EmiCalculatorWidget } from "./EmiCalculatorWidget";
 import { TotalCostOfOwnership } from "./TotalCostOfOwnership";
 import { CommercialRoiCalculator } from "./CommercialRoiCalculator";
+import { EvSubsidyChecker } from "./EvSubsidyChecker";
 import { ModelHighlights } from "./model/ModelHighlights";
 import { LeadModal } from "./LeadModal";
 import { type AdData } from "./AdSlot";
@@ -464,6 +465,14 @@ export function ModelDetailClient({
                   claimedMileage={Number(selectedVariant?.specs?.mileageArai ?? selectedVariant?.specs?.mileage ?? 0) || null}
                   rangeKm={Number(selectedVariant?.specs?.rangeKm ?? 0) || null}
                   batteryKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || null}
+                />
+              )}
+              {(selectedVariant?.fuel ?? "").toLowerCase().includes("electric") && (
+                <EvSubsidyChecker
+                  defaultType={model.type}
+                  defaultPrice={selectedVariant?.exShowroomPrice ?? effectiveVariantPrice}
+                  defaultKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || undefined}
+                  modelName={`${model.brandName} ${model.name}`}
                 />
               )}
             </>

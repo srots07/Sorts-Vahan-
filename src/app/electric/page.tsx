@@ -2,6 +2,7 @@ import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 import { EvSavingsCalculator } from "@/components/EvSavingsCalculator";
+import { EvSubsidyChecker } from "@/components/EvSubsidyChecker";
 
 export const revalidate = 60;
 
@@ -16,7 +17,8 @@ export default async function ElectricHubPage() {
 
   return (
     <div>
-      <div className="mx-auto max-w-7xl px-4 pt-8">
+      <div className="mx-auto max-w-7xl px-4 pt-8 space-y-6">
+        <EvSubsidyChecker />
         <EvSavingsCalculator />
       </div>
       <ListingClient
