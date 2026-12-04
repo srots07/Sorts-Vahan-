@@ -31,7 +31,9 @@ export function TotalCostOfOwnership({
   batteryKwh?: number | null;
   reportedMileages?: number[];
 }) {
-  const [dailyKm, setDailyKm] = useState(vehicleType === "BIKE" ? 30 : 35);
+  const [dailyKm, setDailyKm] = useState(
+    vehicleType === "TRUCK" ? 120 : vehicleType === "AUTO" ? 90 : vehicleType === "BIKE" ? 30 : 35
+  );
   const fuelKey = fuel.toLowerCase().includes("electric")
     ? "electric"
     : fuel.toLowerCase().includes("diesel")
@@ -50,12 +52,13 @@ export function TotalCostOfOwnership({
     let costPerKm = 0;
 
     if (isEv) {
-      const kwh = batteryKwh && batteryKwh > 0 ? batteryKwh : vehicleType === "BIKE" ? 3.5 : 40;
-      const realRange = rangeKm && rangeKm > 0 ? rangeKm * 0.8 : vehicleType === "BIKE" ? 100 : 320;
+      const kwh = batteryKwh && batteryKwh > 0 ? batteryKwh : vehicleType === "BIKE" ? 3.5 : vehicleType === "AUTO" ? 10 : vehicleType === "TRUCK" ? 35 : 40;
+      const realRange = rangeKm && rangeKm > 0 ? rangeKm * 0.8 : vehicleType === "BIKE" ? 100 : vehicleType === "AUTO" ? 120 : vehicleType === "TRUCK" ? 180 : 320;
       const kmPerKwh = realRange / kwh;
       costPerKm = rate.price / Math.max(1, kmPerKwh);
     } else {
-      const claimed = claimedMileage && claimedMileage > 0 ? claimedMileage : vehicleType === "BIKE" ? 45 : rate.defaultEff;
+      const fallback = vehicleType === "TRUCK" ? 10 : vehicleType === "AUTO" ? 28 : vehicleType === "BIKE" ? 45 : rate.defaultEff;
+      const claimed = claimedMileage && claimedMileage > 0 ? claimedMileage : fallback;
       // Real-world efficiency is typically ~82% of ARAI/WMTC figure.
       const realEff = claimed * 0.82;
       costPerKm = rate.price / Math.max(1, realEff);
@@ -63,8 +66,8 @@ export function TotalCostOfOwnership({
 
     const fiveYearEnergy = Math.round(fiveYearKm * costPerKm);
     const annualService = isEv
-      ? vehicleType === "BIKE" ? 2200 : 4500
-      : vehicleType === "BIKE" ? 3800 : 8500;
+      ? vehicleType === "BIKE" ? 2200 : vehicleType === "AUTO" ? 2800 : vehicleType === "TRUCK" ? 9500 : 4500
+      : vehicleType === "BIKE" ? 3800 : vehicleType === "AUTO" ? 6500 : vehicleType === "TRUCK" ? 18000 : 8500;
     const fiveYearService = annualService * 5;
     const totalFiveYear = onRoadPrice + fiveYearEnergy + fiveYearService;
 
@@ -122,7 +125,7 @@ export function TotalCostOfOwnership({
         <input
           type="range"
           min={10}
-          max={120}
+          max={vehicleType === "TRUCK" ? 350 : vehicleType === "AUTO" ? 200 : 120}
           step={5}
           value={dailyKm}
           onChange={(e) => setDailyKm(Number(e.target.value))}
@@ -131,8 +134,8 @@ export function TotalCostOfOwnership({
         />
         <div className="flex justify-between text-[10px] text-muted">
           <span>10 km/day (City)</span>
-          <span>50 km/day (Commute)</span>
-          <span>120 km/day (Heavy)</span>
+          <span>{vehicleType === "TRUCK" || vehicleType === "AUTO" ? "100 km/day (Fleet)" : "50 km/day (Commute)"}</span>
+          <span>{vehicleType === "TRUCK" ? "350 km/day (Highway)" : vehicleType === "AUTO" ? "200 km/day (Shift)" : "120 km/day (Heavy)"}</span>
         </div>
       </div>
 

@@ -5,6 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
+import { BodySilhouette } from "./BodySilhouette";
+import { SmartImage } from "./SmartImage";
+import { getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
 import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
 import { matchesBodyAlias } from "@/lib/commercial-categories";
@@ -88,7 +91,7 @@ export function ListingClient({
   title: string;
   subtitle: string;
   items: ListingItem[];
-  brands: Array<{ id: string; name: string }>;
+  brands: Array<{ id: string; name: string; logo?: string | null }>;
   mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL";
   inlineAd: AdData | null;
   pagePath: string;
@@ -238,47 +241,112 @@ export function ListingClient({
       </div>
 
       <div>
-        <label className="block text-xs font-bold uppercase text-muted mb-1.5">Brand</label>
-        <select
-          value={brandFilter}
-          onChange={(e) => setBrandFilter(e.target.value)}
-          className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
-        >
-          <option value="all">All Brands</option>
-          {brands.map((b) => (
-            <option key={b.id} value={b.id}>{b.name}</option>
-          ))}
-        </select>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-bold uppercase text-muted">
+            {mode === "BIKE" ? "Body Style" : "Body Type"}
+          </span>
+          {bodyFilter !== "all" && (
+            <button type="button" onClick={() => setBodyFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
+              All
+            </button>
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {bodyTypes.map((bt) => {
+            const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
+            const meta = getBodyVisualMeta(bt);
+            return (
+              <button
+                key={bt}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setBodyFilter(active ? "all" : bt)}
+                className={`flex flex-col items-start gap-1 rounded-[12px] p-2.5 text-left border transition ${
+                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
+                }`}
+              >
+                <BodySilhouette
+                  bodyType={bt}
+                  type={mode === "ALL" ? undefined : mode}
+                  className={`w-11 h-6 ${active ? "text-accent" : "text-muted"}`}
+                />
+                <span className="text-[11px] font-bold leading-tight line-clamp-1">{bt}</span>
+                <span className="text-[10px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div>
-        <label className="block text-xs font-bold uppercase text-muted mb-1.5">
-          {mode === "BIKE" ? "Body Style" : "Body Type"}
-        </label>
-        <select
-          value={bodyFilter}
-          onChange={(e) => setBodyFilter(e.target.value)}
-          className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
-        >
-          <option value="all">All Styles</option>
-          {bodyTypes.map((bt) => (
-            <option key={bt} value={bt}>{bt}</option>
-          ))}
-        </select>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-bold uppercase text-muted">Fuel</span>
+          {fuelFilter !== "all" && (
+            <button type="button" onClick={() => setFuelFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
+              All
+            </button>
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-1.5">
+          {fuels.map((f) => {
+            const active = fuelFilter.toLowerCase() === f.toLowerCase();
+            const meta = getFuelVisualMeta(f);
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFuelFilter(active ? "all" : f)}
+                className={`flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-left border transition ${
+                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
+                }`}
+              >
+                <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-extrabold border ${meta.accentClass}`}>
+                  {meta.short}
+                </span>
+                <span className="text-[11px] font-semibold truncate">{f}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div>
-        <label className="block text-xs font-bold uppercase text-muted mb-1.5">Fuel</label>
-        <select
-          value={fuelFilter}
-          onChange={(e) => setFuelFilter(e.target.value)}
-          className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
-        >
-          <option value="all">All Fuel Types</option>
-          {fuels.map((f) => (
-            <option key={f} value={f}>{f}</option>
-          ))}
-        </select>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-bold uppercase text-muted">Brand</span>
+          {brandFilter !== "all" && (
+            <button type="button" onClick={() => setBrandFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
+              All
+            </button>
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5">
+          {brands.map((b) => {
+            const active = brandFilter === b.id;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setBrandFilter(active ? "all" : b.id)}
+                className={`flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-left border transition ${
+                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
+                }`}
+              >
+                {b.logo ? (
+                  <span className="w-7 h-7 rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center p-1">
+                    <SmartImage logo src={b.logo} alt="" width={24} height={24} className="max-h-full w-auto object-contain" />
+                  </span>
+                ) : (
+                  <span className="w-7 h-7 rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted">
+                    {b.name.slice(0, 2).toUpperCase()}
+                  </span>
+                )}
+                <span className="text-[11px] font-semibold truncate">{b.name}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div>
@@ -450,6 +518,50 @@ export function ListingClient({
           </select>
         </div>
       </div>
+
+      {bodyTypes.length > 1 && (
+        <div
+          aria-label="Visual body style filter"
+          className="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] pb-1"
+        >
+          <button
+            type="button"
+            onClick={() => setBodyFilter("all")}
+            className={`shrink-0 flex flex-col justify-center rounded-[14px] border px-4 py-2.5 text-left transition ${
+              bodyFilter === "all" ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface hover:border-accent/50"
+            }`}
+          >
+            <span className="text-xs font-bold">All Styles</span>
+            <span className="text-[10px] text-muted">{items.length} models</span>
+          </button>
+          {bodyTypes.map((bt) => {
+            const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
+            const meta = getBodyVisualMeta(bt);
+            const count = items.filter((it) => matchesBodyAlias(it.bodyType, bt)).length;
+            return (
+              <button
+                key={bt}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setBodyFilter(active ? "all" : bt)}
+                className={`shrink-0 flex items-center gap-2.5 rounded-[14px] border px-3 py-2 text-left transition ${
+                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface hover:border-accent/50"
+                }`}
+              >
+                <BodySilhouette
+                  bodyType={bt}
+                  type={mode === "ALL" ? undefined : mode}
+                  className={`w-12 h-7 shrink-0 ${active ? "text-accent" : "text-muted"}`}
+                />
+                <div>
+                  <div className="text-xs font-bold whitespace-nowrap">{bt} <span className="text-[10px] font-normal text-muted">({count})</span></div>
+                  <div className="text-[10px] text-muted whitespace-nowrap">{meta.hint}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <aside className="hidden lg:block rounded-[14px] border border-border bg-surface p-5 h-fit sticky top-28">

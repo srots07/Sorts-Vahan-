@@ -4,6 +4,8 @@ import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, Truck, SlidersHorizontal, Tag, Wallet, X } from "lucide-react";
 import type { Facet } from "@/lib/home-data";
+import { BodySilhouette } from "@/components/BodySilhouette";
+import { getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
 
 type Range = { label: string; min: number; max: number | null };
 
@@ -196,7 +198,9 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
           id={popId}
           role="dialog"
           aria-label={chips.find((c) => c.key === open)?.label}
-          className="absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 sm:w-[420px] max-w-full max-h-[70vh] overflow-y-auto rounded-[18px] bg-surface border border-border shadow-2xl p-4"
+          className={`absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 max-w-full max-h-[70vh] overflow-y-auto rounded-[18px] bg-surface border border-border shadow-2xl p-4 ${
+            open === "body" || open === "fuel" ? "sm:w-[480px]" : "sm:w-[420px]"
+          }`}
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-bold">{chips.find((c) => c.key === open)?.label}</span>
@@ -204,25 +208,90 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
               <X className="w-4 h-4" />
             </button>
           </div>
-          <div className="flex flex-wrap gap-2" role="group">
-            {options[open].map((o) => {
-              const current = open === "budget" ? (sel.budget !== undefined ? String(sel.budget) : undefined) : sel[open];
-              const on = current === o.value;
-              return (
-                <button
-                  key={o.value}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setValue(open, on ? undefined : o.value)}
-                  className={`rounded-full px-3.5 py-2 text-sm font-semibold border transition ${
-                    on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60"
-                  }`}
-                >
-                  {o.label}
-                </button>
-              );
-            })}
-          </div>
+
+          {open === "body" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group">
+              {options.body.map((o) => {
+                const on = sel.body === o.value;
+                const meta = getBodyVisualMeta(o.label);
+                const optCount = facets.filter((f) => matches(f, { ...sel, body: o.value }, type)).length;
+                return (
+                  <button
+                    key={o.value}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setValue("body", on ? undefined : o.value)}
+                    className={`flex items-center gap-3 rounded-[14px] p-2.5 text-left border transition ${
+                      on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60 bg-surface-2/40"
+                    }`}
+                  >
+                    <BodySilhouette
+                      bodyType={o.label}
+                      type={type}
+                      className={`w-12 h-7 shrink-0 ${on ? "text-accent" : "text-muted"}`}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold truncate">{o.label}</span>
+                        <span className="text-[10px] font-semibold text-muted shrink-0">({optCount})</span>
+                      </div>
+                      <p className="text-[10px] text-muted truncate mt-0.5">{meta.hint}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ) : open === "fuel" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group">
+              {options.fuel.map((o) => {
+                const on = sel.fuel === o.value;
+                const meta = getFuelVisualMeta(o.label);
+                const optCount = facets.filter((f) => matches(f, { ...sel, fuel: o.value }, type)).length;
+                return (
+                  <button
+                    key={o.value}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setValue("fuel", on ? undefined : o.value)}
+                    className={`flex items-center gap-2.5 rounded-[14px] p-2.5 text-left border transition ${
+                      on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60 bg-surface-2/40"
+                    }`}
+                  >
+                    <span className={`shrink-0 rounded-lg border px-2 py-1 text-[10px] font-extrabold ${meta.accentClass}`}>
+                      {meta.short}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold truncate">{o.label}</span>
+                        <span className="text-[10px] font-semibold text-muted shrink-0">({optCount})</span>
+                      </div>
+                      <p className="text-[10px] text-muted truncate mt-0.5">{meta.hint}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2" role="group">
+              {options[open].map((o) => {
+                const current = open === "budget" ? (sel.budget !== undefined ? String(sel.budget) : undefined) : sel[open];
+                const on = current === o.value;
+                return (
+                  <button
+                    key={o.value}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setValue(open, on ? undefined : o.value)}
+                    className={`rounded-full px-3.5 py-2 text-sm font-semibold border transition ${
+                      on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60"
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <div className="mt-4 flex items-center justify-between gap-3">
             <button type="button" onClick={() => setValue(open, undefined)} className="text-sm font-semibold text-muted hover:text-foreground">
               Clear

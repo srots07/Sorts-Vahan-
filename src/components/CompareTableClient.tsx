@@ -123,14 +123,20 @@ export function CompareTableClient({
   const maxEff = Math.max(...vehicles.map(effValue));
   const bestEffVehicle = maxEff > 0 ? vehicles.find((v) => effValue(v) === maxEff) ?? null : null;
 
+  const payloadValue = (v: CompareVehicle) => Number(v.specs.payloadKg ?? 0);
+  const maxPayload = Math.max(...vehicles.map(payloadValue));
+  const bestPayloadVehicle = (vehicleType === "TRUCK" || vehicleType === "AUTO") && maxPayload > 0
+    ? vehicles.find((v) => payloadValue(v) === maxPayload) ?? null
+    : null;
+
   const maxScore = Math.max(...vehicles.map((v) => v.expertScore ?? 0));
   const bestScoreVehicle = maxScore > 0 ? vehicles.find((v) => (v.expertScore ?? 0) === maxScore) ?? null : null;
 
   return (
     <div className="space-y-6">
       {/* Quick Winner Summary Cards */}
-      {(bestPriceVehicle || bestEffVehicle || bestScoreVehicle) && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {(bestPriceVehicle || bestEffVehicle || bestPayloadVehicle || bestScoreVehicle) && (
+        <div className={`grid grid-cols-1 gap-4 ${bestPayloadVehicle ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
           {bestPriceVehicle && (
             <div className="rounded-[14px] border border-success/30 bg-success/5 p-4 space-y-1">
               <div className="text-[11px] font-bold uppercase text-success flex items-center gap-1">
@@ -138,6 +144,15 @@ export function CompareTableClient({
               </div>
               <div className="font-display font-bold text-sm">{bestPriceVehicle.brandName} {bestPriceVehicle.name}</div>
               <div className="text-xs text-muted">Lowest price at {formatINR(effectivePrice(bestPriceVehicle))}</div>
+            </div>
+          )}
+          {bestPayloadVehicle && (
+            <div className="rounded-[14px] border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1">
+              <div className="text-[11px] font-bold uppercase text-emerald-500 flex items-center gap-1">
+                <Trophy className="w-3.5 h-3.5" /> Highest Payload
+              </div>
+              <div className="font-display font-bold text-sm">{bestPayloadVehicle.brandName} {bestPayloadVehicle.name}</div>
+              <div className="text-xs text-muted">{maxPayload.toLocaleString("en-IN")} kg load capacity</div>
             </div>
           )}
           {bestEffVehicle && (

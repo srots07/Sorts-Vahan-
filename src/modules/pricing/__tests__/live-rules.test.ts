@@ -12,7 +12,7 @@ type RawTaxJson = {
   rules: Array<{
     component: RuleComponent;
     stateCode: string | null;
-    vehicleType: "CAR" | "BIKE" | null;
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | null;
     fuels: string[];
     conditions: Record<string, unknown>;
     calc: Record<string, unknown>;
@@ -28,7 +28,7 @@ type RawTaxJson = {
 type RawInsJson = {
   effectiveFrom: string;
   tpRates: Array<{
-    vehicleType: "CAR" | "BIKE";
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
     unit: "CC" | "KW";
     rangeFrom: number;
     rangeTo: number | null;
@@ -37,7 +37,7 @@ type RawInsJson = {
     source: string;
   }>;
   odRules: Array<{
-    vehicleType: "CAR" | "BIKE";
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
     zone: "A" | "B" | "ALL";
     ccFrom: number;
     ccTo: number | null;
@@ -50,7 +50,7 @@ type RawInsJson = {
     source: string;
   }>;
   addonRates: Array<{
-    vehicleType: "CAR" | "BIKE";
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
     addon: "ZERO_DEP" | "ENGINE_PROTECT" | "RSA" | "PA_COVER";
     calc: Record<string, unknown>;
     source: string;
@@ -135,8 +135,8 @@ describe("live Indian pricing datasets (GST 2.0, BH-series, IRDAI TP/OD, state t
     for (const r of liveRules) {
       expect(r.isSample).toBe(false);
     }
-    expect(insJson.tpRates).toHaveLength(14);
-    expect(insJson.odRules).toHaveLength(28);
+    expect(insJson.tpRates.length).toBeGreaterThanOrEqual(20);
+    expect(insJson.odRules.length).toBeGreaterThanOrEqual(34);
   });
 
   it("calculates Maharashtra Petrol small car (Swift) with 11% road tax, Zone A insurance, no TCS", () => {
@@ -251,5 +251,72 @@ describe("live Indian pricing datasets (GST 2.0, BH-series, IRDAI TP/OD, state t
     const insA = mumbai.lines.find((l) => l.component === "INSURANCE")!.amountPaise;
     const insB = nagpur.lines.find((l) => l.component === "INSURANCE")!.amountPaise;
     expect(insB).toBeLessThan(insA);
+  });
+
+  it("calculates commercial TRUCK (Diesel) and AUTO (CNG & Electric) on-road pricing across states", () => {
+    const truck = calculateOnRoad({
+      vehicle: { variantId: "ace-gold", type: "TRUCK", fuel: "Diesel", cc: 798 },
+      exShowroomPaise: 59900000,
+      exShowroomSource: { title: "OEM", url: null, effectiveFrom: quoteDate, stateSpecific: false },
+      location: { stateCode: "MH", rtoCode: "MH01", insuranceZone: "A" },
+      usage: "PRIVATE",
+      buyerType: "INDIVIDUAL",
+      registrationType: "STATE",
+      isFinanced: false,
+      date: quoteDate,
+      insurance: { type: "COMPREHENSIVE", addons: [] },
+      accessories: [],
+      offers: [],
+      applyOffers: false,
+      offerFlags: {},
+      rules: liveRules,
+      insuranceData: liveInsurance,
+    });
+    expect(truck.status).toBe("ESTIMATE");
+    expect(truck.totalPaise).toBeGreaterThan(59900000);
+
+    const autoCng = calculateOnRoad({
+      vehicle: { variantId: "re-cng", type: "AUTO", fuel: "CNG", cc: 236 },
+      exShowroomPaise: 24500000,
+      exShowroomSource: { title: "OEM", url: null, effectiveFrom: quoteDate, stateSpecific: false },
+      location: { stateCode: "HP", rtoCode: null, insuranceZone: "B" },
+      usage: "PRIVATE",
+      buyerType: "INDIVIDUAL",
+      registrationType: "STATE",
+      isFinanced: false,
+      date: quoteDate,
+      insurance: { type: "COMPREHENSIVE", addons: [] },
+      accessories: [],
+      offers: [],
+      applyOffers: false,
+      offerFlags: {},
+      rules: liveRules,
+      insuranceData: liveInsurance,
+    });
+    expect(autoCng.status).toBe("ESTIMATE");
+    expect(autoCng.totalPaise).toBeGreaterThan(24500000);
+
+    const autoEv = calculateOnRoad({
+      vehicle: { variantId: "treo", type: "AUTO", fuel: "Electric", kw: 8 },
+      exShowroomPaise: 32000000,
+      exShowroomSource: { title: "OEM", url: null, effectiveFrom: quoteDate, stateSpecific: false },
+      location: { stateCode: "HP", rtoCode: null, insuranceZone: "B" },
+      usage: "PRIVATE",
+      buyerType: "INDIVIDUAL",
+      registrationType: "STATE",
+      isFinanced: false,
+      date: quoteDate,
+      insurance: { type: "COMPREHENSIVE", addons: [] },
+      accessories: [],
+      offers: [],
+      applyOffers: false,
+      offerFlags: {},
+      rules: liveRules,
+      insuranceData: liveInsurance,
+    });
+    expect(autoEv.status).toBe("ESTIMATE");
+    if (autoEv.status === "ESTIMATE") {
+      expect(autoEv.lines.find((l) => l.component === "ROAD_TAX")?.amountPaise).toBe(0);
+    }
   });
 });

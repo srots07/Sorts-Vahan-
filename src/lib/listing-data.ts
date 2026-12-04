@@ -41,7 +41,7 @@ export async function getListingPageData(opts: {
   const modelBrandIds = new Set(models.map((m) => m.brandId));
   const brands = allBrands
     .filter((b) => (!effectiveType || b.type === effectiveType || b.type === "BOTH") && (!opts.category || modelBrandIds.has(b.id)))
-    .map((b) => ({ id: b.id, name: b.name }));
+    .map((b) => ({ id: b.id, name: b.name, logo: b.logo }));
 
   const items: ListingItem[] = models.map((m) => ({
     ...toVehicleCard(m, currentCity, ctx),

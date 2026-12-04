@@ -1344,6 +1344,181 @@
       "priority": 0,
       "sourceTitle": "Assam Taxation Schedule — 1% Surcharge on Motor Vehicle Tax",
       "sourceUrl": "https://transcom.assam.gov.in"
-    }
+    },
+
+    {
+      "component": "REGISTRATION",
+      "stateCode": null,
+      "vehicleType": "TRUCK",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 1500 },
+      "label": "RTO Registration & Fitness Fee (Goods Vehicle)",
+      "priority": 0,
+      "sourceTitle": "CMVR 1989 Rule 81 — Commercial Goods Carrier Registration & Initial Fitness",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "REGISTRATION",
+      "stateCode": null,
+      "vehicleType": "AUTO",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 1000 },
+      "label": "RTO Registration & Fitness Fee (Three-Wheeler)",
+      "priority": 0,
+      "sourceTitle": "CMVR 1989 Rule 81 — Three-Wheeler Passenger & Goods Registration",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "HSRP",
+      "stateCode": null,
+      "vehicleType": "TRUCK",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 650 },
+      "label": "Commercial HSRP Number Plates & Sticker",
+      "priority": 0,
+      "sourceTitle": "CMVR 1989 Rule 50 — Commercial Vehicle HSRP Plates",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "HSRP",
+      "stateCode": null,
+      "vehicleType": "AUTO",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 450 },
+      "label": "Three-Wheeler HSRP Number Plates",
+      "priority": 0,
+      "sourceTitle": "CMVR 1989 Rule 50 — Three-Wheeler HSRP Plates",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "HYPOTHECATION",
+      "stateCode": null,
+      "vehicleType": "TRUCK",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 3000 },
+      "label": "Commercial Hypothecation Endorsement (Form 34)",
+      "priority": 0,
+      "sourceTitle": "CMVR 1989 Rule 81 — Commercial Vehicle Hypothecation Fee",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "HYPOTHECATION",
+      "stateCode": null,
+      "vehicleType": "AUTO",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 1500 },
+      "label": "Three-Wheeler Hypothecation Endorsement (Form 34)",
+      "priority": 0,
+      "sourceTitle": "CMVR 1989 Rule 81 — Three-Wheeler Hypothecation Fee",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "FASTAG",
+      "stateCode": null,
+      "vehicleType": "TRUCK",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "fixed", "amount": 600 },
+      "label": "Commercial FASTag",
+      "priority": 0,
+      "sourceTitle": "MoRTH / NHAI Mandatory Commercial FASTag Issuance",
+      "sourceUrl": "https://ihmcl.co.in"
+    },
+    {
+      "component": "ROAD_TAX",
+      "stateCode": null,
+      "vehicleType": "TRUCK",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.045 },
+      "label": "Commercial Goods Vehicle Road Tax (4.5% Benchmark)",
+      "priority": 0,
+      "sourceTitle": "State Motor Vehicles Taxation Schedule — Commercial Goods Carrier Initial Tax",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "ROAD_TAX",
+      "stateCode": null,
+      "vehicleType": "TRUCK",
+      "fuels": ["Electric"],
+      "conditions": {},
+      "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.02 },
+      "label": "Electric Commercial Truck Road Tax (2% Concession)",
+      "priority": 10,
+      "sourceTitle": "State EV Commercial Transport Policy — Concessional EV Truck Tax",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "ROAD_TAX",
+      "stateCode": null,
+      "vehicleType": "AUTO",
+      "fuels": [],
+      "conditions": {},
+      "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 },
+      "label": "Three-Wheeler Motor Vehicle Tax (5% Benchmark)",
+      "priority": 0,
+      "sourceTitle": "State Motor Vehicles Taxation Schedule — Three-Wheeler Transport Tax",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+    {
+      "component": "ROAD_TAX",
+      "stateCode": null,
+      "vehicleType": "AUTO",
+      "fuels": ["Electric"],
+      "conditions": {},
+      "calc": { "type": "exempt" },
+      "label": "Electric Three-Wheeler Road Tax Exemption",
+      "priority": 10,
+      "sourceTitle": "State EV Transport Policy — E-Auto & E-Rickshaw Tax Exemption",
+      "sourceUrl": "https://parivahan.gov.in"
+    },
+
+    { "component": "ROAD_TAX", "stateCode": "HP", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "slab", "base": "EX_SHOWROOM", "mode": "WHOLE", "slabs": [{ "upTo": 1500000, "rate": 0.06 }, { "upTo": null, "rate": 0.08 }] }, "label": "Himachal Pradesh Car Road Tax (6%/8%)", "priority": 0, "sourceTitle": "HP Transport Department — Motor Vehicles Tax", "sourceUrl": "https://himachal.nic.in" },
+    { "component": "ROAD_TAX", "stateCode": "HP", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Himachal Pradesh Two-Wheeler Tax (5%)", "priority": 0, "sourceTitle": "HP Transport Department — Two-Wheeler Tax", "sourceUrl": "https://himachal.nic.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "JK", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "slab", "base": "EX_SHOWROOM", "mode": "WHOLE", "slabs": [{ "upTo": 2000000, "rate": 0.09 }, { "upTo": null, "rate": 0.11 }] }, "label": "J&K Private Car Road Tax (9%/11%)", "priority": 0, "sourceTitle": "J&K Motor Vehicles Department — Token Tax", "sourceUrl": "https://jaktrans.nic.in" },
+    { "component": "ROAD_TAX", "stateCode": "JK", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.09 }, "label": "J&K Two-Wheeler Road Tax (9%)", "priority": 0, "sourceTitle": "J&K Motor Vehicles Department — Two-Wheeler Tax", "sourceUrl": "https://jaktrans.nic.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "PY", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "slab", "base": "EX_SHOWROOM", "mode": "WHOLE", "slabs": [{ "upTo": 1000000, "rate": 0.04 }, { "upTo": null, "rate": 0.06 }] }, "label": "Puducherry Car Road Tax (4%/6%)", "priority": 0, "sourceTitle": "Puducherry Transport Department — LMV Tax", "sourceUrl": "https://transport.py.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "PY", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Puducherry Two-Wheeler Tax (4%)", "priority": 0, "sourceTitle": "Puducherry Transport Department — 2W Tax", "sourceUrl": "https://transport.py.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "AN", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.06 }, "label": "Andaman & Nicobar Car Tax (6%)", "priority": 0, "sourceTitle": "A&N Administration Transport Department", "sourceUrl": "https://andaman.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "AN", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Andaman & Nicobar 2W Tax (4%)", "priority": 0, "sourceTitle": "A&N Administration Transport Department", "sourceUrl": "https://andaman.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "AR", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Arunachal Pradesh Car Road Tax (5%)", "priority": 0, "sourceTitle": "Arunachal Pradesh Transport Department", "sourceUrl": "https://arunachalpradesh.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "AR", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Arunachal Pradesh 2W Road Tax (4%)", "priority": 0, "sourceTitle": "Arunachal Pradesh Transport Department", "sourceUrl": "https://arunachalpradesh.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "DD", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Dadra & Nagar Haveli and Daman & Diu Car Tax (5%)", "priority": 0, "sourceTitle": "DNHDD Transport Department", "sourceUrl": "https://daman.nic.in" },
+    { "component": "ROAD_TAX", "stateCode": "DD", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Dadra & Nagar Haveli and Daman & Diu 2W Tax (4%)", "priority": 0, "sourceTitle": "DNHDD Transport Department", "sourceUrl": "https://daman.nic.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "LA", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.07 }, "label": "Ladakh Car Road Tax (7%)", "priority": 0, "sourceTitle": "UT Ladakh Transport Department", "sourceUrl": "https://ladakh.nic.in" },
+    { "component": "ROAD_TAX", "stateCode": "LA", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Ladakh 2W Road Tax (5%)", "priority": 0, "sourceTitle": "UT Ladakh Transport Department", "sourceUrl": "https://ladakh.nic.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "LD", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Lakshadweep Car Road Tax (5%)", "priority": 0, "sourceTitle": "Lakshadweep Transport Department", "sourceUrl": "https://lakshadweep.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "LD", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Lakshadweep 2W Road Tax (4%)", "priority": 0, "sourceTitle": "Lakshadweep Transport Department", "sourceUrl": "https://lakshadweep.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "ML", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.06 }, "label": "Meghalaya Car Road Tax (6%)", "priority": 0, "sourceTitle": "Meghalaya Transport Department", "sourceUrl": "https://megtransport.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "ML", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Meghalaya 2W Road Tax (4%)", "priority": 0, "sourceTitle": "Meghalaya Transport Department", "sourceUrl": "https://megtransport.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "MN", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.06 }, "label": "Manipur Car Road Tax (6%)", "priority": 0, "sourceTitle": "Manipur Transport Department", "sourceUrl": "https://manipurtransport.nic.in" },
+    { "component": "ROAD_TAX", "stateCode": "MN", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Manipur 2W Road Tax (5%)", "priority": 0, "sourceTitle": "Manipur Transport Department", "sourceUrl": "https://manipurtransport.nic.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "MZ", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.06 }, "label": "Mizoram Car Road Tax (6%)", "priority": 0, "sourceTitle": "Mizoram Transport Department", "sourceUrl": "https://transport.mizoram.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "MZ", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Mizoram 2W Road Tax (5%)", "priority": 0, "sourceTitle": "Mizoram Transport Department", "sourceUrl": "https://transport.mizoram.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "NL", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.06 }, "label": "Nagaland Car Road Tax (6%)", "priority": 0, "sourceTitle": "Nagaland Motor Vehicles Department", "sourceUrl": "https://nagaland.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "NL", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Nagaland 2W Road Tax (4%)", "priority": 0, "sourceTitle": "Nagaland Motor Vehicles Department", "sourceUrl": "https://nagaland.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "SK", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Sikkim Car Road Tax (5%)", "priority": 0, "sourceTitle": "Sikkim Transport Department", "sourceUrl": "https://sikkim.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "SK", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.04 }, "label": "Sikkim 2W Road Tax (4%)", "priority": 0, "sourceTitle": "Sikkim Transport Department", "sourceUrl": "https://sikkim.gov.in" },
+
+    { "component": "ROAD_TAX", "stateCode": "TR", "vehicleType": "CAR", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.06 }, "label": "Tripura Car Road Tax (6%)", "priority": 0, "sourceTitle": "Tripura Transport Department", "sourceUrl": "https://transport.tripura.gov.in" },
+    { "component": "ROAD_TAX", "stateCode": "TR", "vehicleType": "BIKE", "fuels": [], "conditions": {}, "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.05 }, "label": "Tripura 2W Road Tax (5%)", "priority": 0, "sourceTitle": "Tripura Transport Department", "sourceUrl": "https://transport.tripura.gov.in" }
   ]
 }

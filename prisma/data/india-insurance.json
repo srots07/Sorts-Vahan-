@@ -18,7 +18,15 @@
     { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 0, "rangeTo": 3, "termYears": 5, "premiumRupees": 2466, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler <=3kW (5-year single premium)" },
     { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 4, "rangeTo": 7, "termYears": 5, "premiumRupees": 3273, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >3-7kW (5-year single premium)" },
     { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 8, "rangeTo": 16, "termYears": 5, "premiumRupees": 6260, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >7-16kW (5-year single premium)" },
-    { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 17, "rangeTo": null, "termYears": 5, "premiumRupees": 12849, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >16kW (5-year single premium)" }
+    { "vehicleType": "BIKE", "unit": "KW", "rangeFrom": 17, "rangeTo": null, "termYears": 5, "premiumRupees": 12849, "source": "IRDAI Motor Third-Party Tariff: Electric Two-Wheeler >16kW (5-year single premium)" },
+
+    { "vehicleType": "TRUCK", "unit": "CC", "rangeFrom": 0, "rangeTo": 1500, "termYears": 1, "premiumRupees": 16049, "source": "IRDAI Motor Third-Party Tariff: Light Commercial Goods Carrier (1-year)" },
+    { "vehicleType": "TRUCK", "unit": "CC", "rangeFrom": 1501, "rangeTo": 3500, "termYears": 1, "premiumRupees": 27186, "source": "IRDAI Motor Third-Party Tariff: Medium Commercial Goods Carrier (1-year)" },
+    { "vehicleType": "TRUCK", "unit": "CC", "rangeFrom": 3501, "rangeTo": null, "termYears": 1, "premiumRupees": 44242, "source": "IRDAI Motor Third-Party Tariff: Heavy Commercial Goods Carrier (1-year)" },
+    { "vehicleType": "TRUCK", "unit": "KW", "rangeFrom": 0, "rangeTo": null, "termYears": 1, "premiumRupees": 14444, "source": "IRDAI Motor Third-Party Tariff: Electric Goods Carrier (15% EV discount, 1-year)" },
+
+    { "vehicleType": "AUTO", "unit": "CC", "rangeFrom": 0, "rangeTo": null, "termYears": 1, "premiumRupees": 2539, "source": "IRDAI Motor Third-Party Tariff: Three-Wheeler Passenger/Goods (1-year)" },
+    { "vehicleType": "AUTO", "unit": "KW", "rangeFrom": 0, "rangeTo": null, "termYears": 1, "premiumRupees": 2158, "source": "IRDAI Motor Third-Party Tariff: Electric Three-Wheeler (15% EV discount, 1-year)" }
   ],
   "odRules": [
     { "vehicleType": "CAR", "zone": "A", "ccFrom": 0, "ccTo": 1000, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 3.127, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Private Car (0-5 yrs, <=1000cc)" },
@@ -55,16 +63,32 @@
     { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 1, "kwTo": 3, "fuels": ["Electric"], "ratePct": 1.676, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler <=3kW (0-5 yrs)" },
     { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 4, "kwTo": 7, "fuels": ["Electric"], "ratePct": 1.676, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler 4-7kW (0-5 yrs)" },
     { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 8, "kwTo": 16, "fuels": ["Electric"], "ratePct": 1.760, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler 8-16kW (0-5 yrs)" },
-    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 17, "kwTo": null, "fuels": ["Electric"], "ratePct": 1.844, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler >16kW (0-5 yrs)" }
+    { "vehicleType": "BIKE", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 17, "kwTo": null, "fuels": ["Electric"], "ratePct": 1.844, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Electric Two-Wheeler >16kW (0-5 yrs)" },
+
+    { "vehicleType": "TRUCK", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Diesel", "Petrol", "CNG", "LPG", "Hybrid"], "ratePct": 1.750, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Commercial Goods Vehicle OD" },
+    { "vehicleType": "TRUCK", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Diesel", "Petrol", "CNG", "LPG", "Hybrid"], "ratePct": 1.650, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Commercial Goods Vehicle OD" },
+    { "vehicleType": "TRUCK", "zone": "ALL", "ccFrom": 0, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Electric"], "ratePct": 1.550, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Electric Commercial Goods Vehicle OD" },
+
+    { "vehicleType": "AUTO", "zone": "A", "ccFrom": 0, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 1.650, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone A Three-Wheeler Commercial OD" },
+    { "vehicleType": "AUTO", "zone": "B", "ccFrom": 0, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Petrol", "Diesel", "CNG", "LPG", "Hybrid"], "ratePct": 1.550, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Zone B Three-Wheeler Commercial OD" },
+    { "vehicleType": "AUTO", "zone": "ALL", "ccFrom": 0, "ccTo": null, "kwFrom": 0, "kwTo": null, "fuels": ["Electric"], "ratePct": 1.450, "depreciationPct": 5, "gstPct": 18, "source": "India Motor Tariff (IMT): Electric Three-Wheeler OD" }
   ],
   "addonRates": [
     { "vehicleType": "CAR", "addon": "PA_COVER", "calc": { "type": "fixed", "amount": 275 }, "source": "IRDAI GR-36 Mandatory Compulsory Personal Accident (CPA) ₹15L cover (1-yr)" },
     { "vehicleType": "BIKE", "addon": "PA_COVER", "calc": { "type": "fixed", "amount": 275 }, "source": "IRDAI GR-36 Mandatory Compulsory Personal Accident (CPA) ₹15L cover (1-yr)" },
+    { "vehicleType": "TRUCK", "addon": "PA_COVER", "calc": { "type": "fixed", "amount": 275 }, "source": "IRDAI GR-36 Mandatory Compulsory Personal Accident (CPA) ₹15L cover (1-yr)" },
+    { "vehicleType": "AUTO", "addon": "PA_COVER", "calc": { "type": "fixed", "amount": 275 }, "source": "IRDAI GR-36 Mandatory Compulsory Personal Accident (CPA) ₹15L cover (1-yr)" },
     { "vehicleType": "CAR", "addon": "ZERO_DEP", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.0035 }, "source": "Standard Indian Private Car Zero Depreciation add-on benchmark (~0.35% of IDV)" },
     { "vehicleType": "BIKE", "addon": "ZERO_DEP", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.0025 }, "source": "Standard Indian Two-Wheeler Zero Depreciation add-on benchmark (~0.25% of IDV)" },
+    { "vehicleType": "TRUCK", "addon": "ZERO_DEP", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.004 }, "source": "Standard Indian Commercial Vehicle Zero Depreciation add-on benchmark (~0.40% of IDV)" },
+    { "vehicleType": "AUTO", "addon": "ZERO_DEP", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.003 }, "source": "Standard Indian Three-Wheeler Zero Depreciation add-on benchmark (~0.30% of IDV)" },
     { "vehicleType": "CAR", "addon": "ENGINE_PROTECT", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.0015 }, "source": "Standard Indian Private Car Engine Protect add-on benchmark (~0.15% of IDV)" },
     { "vehicleType": "BIKE", "addon": "ENGINE_PROTECT", "calc": { "type": "fixed", "amount": 200 }, "source": "Standard Indian Two-Wheeler Engine Protect add-on benchmark" },
+    { "vehicleType": "TRUCK", "addon": "ENGINE_PROTECT", "calc": { "type": "percent", "base": "EX_SHOWROOM", "rate": 0.002 }, "source": "Standard Indian Commercial Engine & Gearbox Protect add-on (~0.20% of IDV)" },
+    { "vehicleType": "AUTO", "addon": "ENGINE_PROTECT", "calc": { "type": "fixed", "amount": 450 }, "source": "Standard Indian Three-Wheeler Engine Protect add-on benchmark" },
     { "vehicleType": "CAR", "addon": "RSA", "calc": { "type": "fixed", "amount": 350 }, "source": "Standard Indian Private Car 24x7 Roadside Assistance (RSA) add-on" },
-    { "vehicleType": "BIKE", "addon": "RSA", "calc": { "type": "fixed", "amount": 150 }, "source": "Standard Indian Two-Wheeler 24x7 Roadside Assistance (RSA) add-on" }
+    { "vehicleType": "BIKE", "addon": "RSA", "calc": { "type": "fixed", "amount": 150 }, "source": "Standard Indian Two-Wheeler 24x7 Roadside Assistance (RSA) add-on" },
+    { "vehicleType": "TRUCK", "addon": "RSA", "calc": { "type": "fixed", "amount": 950 }, "source": "Standard Commercial 24x7 Highway Roadside Assistance & Towing add-on" },
+    { "vehicleType": "AUTO", "addon": "RSA", "calc": { "type": "fixed", "amount": 250 }, "source": "Standard Three-Wheeler 24x7 Roadside Assistance (RSA) add-on" }
   ]
 }

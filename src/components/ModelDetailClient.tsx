@@ -10,6 +10,8 @@ import { ModelSidebar } from "./model/ModelSidebar";
 import { PriceBreakdown } from "./pricing/PriceBreakdown";
 import { EmiCalculatorWidget } from "./EmiCalculatorWidget";
 import { TotalCostOfOwnership } from "./TotalCostOfOwnership";
+import { CommercialRoiCalculator } from "./CommercialRoiCalculator";
+import { ModelHighlights } from "./model/ModelHighlights";
 import { LeadModal } from "./LeadModal";
 import { type AdData } from "./AdSlot";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
@@ -229,6 +231,13 @@ export function ModelDetailClient({
         }}
       />
 
+      <ModelHighlights
+        type={model.type}
+        bodyType={model.bodyType}
+        fuel={selectedVariant?.fuel ?? ""}
+        specs={baseSpecs}
+      />
+
       {/* Offers + colours (anchors for the section tab bar) */}
       <div className="grid gap-6 md:grid-cols-2">
         <section id="offers" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-3">
@@ -444,6 +453,17 @@ export function ModelDetailClient({
                 batteryKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || null}
                 reportedMileages={reviewList.map((r) => r.reportedMileage).filter((m): m is number => typeof m === "number" && m > 0)}
               />
+              {(model.type === "TRUCK" || model.type === "AUTO") && (
+                <CommercialRoiCalculator
+                  modelName={`${model.brandName} ${model.name}`}
+                  vehicleType={model.type}
+                  onRoadPrice={effectiveVariantPrice}
+                  fuel={selectedVariant?.fuel ?? (model.type === "AUTO" ? "CNG" : "Diesel")}
+                  claimedMileage={Number(selectedVariant?.specs?.mileageArai ?? selectedVariant?.specs?.mileage ?? 0) || null}
+                  rangeKm={Number(selectedVariant?.specs?.rangeKm ?? 0) || null}
+                  batteryKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || null}
+                />
+              )}
             </>
           )}
 
