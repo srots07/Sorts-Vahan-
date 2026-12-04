@@ -4,7 +4,7 @@ import { prisma } from "./prisma";
 import { packListedFuels } from "@/modules/catalog/pack-meta";
 import { normalizeTransmission } from "./transmissions";
 import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
-import { ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
+import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
 import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
 
 /**
@@ -215,6 +215,8 @@ export const getCatalogModels = unstable_cache(
       await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
       await ensureAutosAndTrailersSeeded(prisma).catch((err) => console.error("[autos-trailers-seed]", err));
       rows = await queryModels();
+    } else {
+      await ensureAutoPricingSeeded(prisma).catch((err) => console.error("[auto-pricing-seed]", err));
     }
 
     const extractFeatureTags = (variants: typeof rows[number]["variants"]) => {

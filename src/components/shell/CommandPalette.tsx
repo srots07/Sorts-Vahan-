@@ -3,7 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Bike, Car, Truck, CornerDownLeft, Newspaper, Search, Tag, X, Zap } from "lucide-react";
-import { formatINR } from "@/lib/utils";
+import { formatINR, getBrandUrl, getModelUrl } from "@/lib/utils";
 
 /**
  * ⌘K / Ctrl+K command palette with grouped results.
@@ -16,6 +16,7 @@ type SearchResponse = {
   cars: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   bikes: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   trucks?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
+  autos?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   brands: Array<{ id: string; name: string; slug: string; type: string }>;
   news: Array<{ id: string; title: string; slug: string; kind: string }>;
 };
@@ -24,16 +25,18 @@ const QUICK_LINKS: Item[] = [
   { id: "q-cars", group: "Quick links", label: "New cars", href: "/new-cars" },
   { id: "q-bikes", group: "Quick links", label: "New bikes", href: "/new-bikes" },
   { id: "q-trucks", group: "Quick links", label: "New trucks", href: "/new-trucks" },
+  { id: "q-autos", group: "Quick links", label: "Auto (3-Wheel)", href: "/new-autos" },
   { id: "q-ev", group: "Quick links", label: "Electric vehicles", href: "/electric" },
   { id: "q-upcoming", group: "Quick links", label: "Upcoming cars", href: "/upcoming-cars" },
   { id: "q-compare", group: "Quick links", label: "Compare vehicles", href: "/compare" },
-  { id: "q-news", group: "Quick links", label: "Reviews & news", href: "/news" },
+  { id: "q-news", group: "Quick links", label: "Automobile News Live", href: "/news" },
 ];
 
 const GROUP_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Cars: Car,
   Bikes: Bike,
   Trucks: Truck,
+  Autos: Truck,
   Brands: Tag,
   News: Newspaper,
   "Quick links": Zap,
@@ -45,16 +48,20 @@ async function searchCatalogue(q: string, signal: AbortSignal): Promise<Item[]> 
   if (!res.ok) return [];
   const d = (await res.json()) as SearchResponse;
   return [
-    ...d.cars.map((c) => ({ id: c.id, group: "Cars", label: c.name, meta: c.price ? `From ${formatINR(c.price)}` : undefined, href: `/${c.brandSlug}-cars/${c.slug}` })),
-    ...d.bikes.map((b) => ({ id: b.id, group: "Bikes", label: b.name, meta: b.price ? `From ${formatINR(b.price)}` : undefined, href: `/${b.brandSlug}-bikes/${b.slug}` })),
-    ...(d.trucks ?? []).map((t) => ({ id: t.id, group: "Trucks", label: t.name, meta: t.price ? `From ${formatINR(t.price)}` : undefined, href: `/${t.brandSlug.endsWith("-trucks") ? t.brandSlug : `${t.brandSlug}-trucks`}/${t.slug}` })),
-    ...d.brands.map((b) => ({
-      id: b.id,
-      group: "Brands",
-      label: b.name,
-      meta: b.type === "BIKE" ? "Bikes" : b.type === "TRUCK" ? "Trucks" : "Cars",
-      href: b.type === "BIKE" ? `/${b.slug}-bikes` : b.type === "TRUCK" ? (b.slug.endsWith("-trucks") ? `/${b.slug}` : `/${b.slug}-trucks`) : `/${b.slug}-cars`,
-    })),
+    ...d.cars.map((c) => ({ id: c.id, group: "Cars", label: c.name, meta: c.price ? `From ${formatINR(c.price)}` : undefined, href: getModelUrl("CAR", c.brandSlug, c.slug) })),
+    ...d.bikes.map((b) => ({ id: b.id, group: "Bikes", label: b.name, meta: b.price ? `From ${formatINR(b.price)}` : undefined, href: getModelUrl("BIKE", b.brandSlug, b.slug) })),
+    ...(d.trucks ?? []).map((t) => ({ id: t.id, group: "Trucks", label: t.name, meta: t.price ? `From ${formatINR(t.price)}` : undefined, href: getModelUrl("TRUCK", t.brandSlug, t.slug) })),
+    ...(d.autos ?? []).map((a) => ({ id: a.id, group: "Autos", label: a.name, meta: a.price ? `From ${formatINR(a.price)}` : undefined, href: getModelUrl("AUTO", a.brandSlug, a.slug) })),
+    ...d.brands.map((b) => {
+      const brandType = b.type === "BIKE" ? "BIKE" : b.type === "TRUCK" ? "TRUCK" : b.type === "AUTO" ? "AUTO" : "CAR";
+      return {
+        id: b.id,
+        group: "Brands",
+        label: b.name,
+        meta: b.type === "BIKE" ? "Bikes" : b.type === "TRUCK" ? "Trucks" : b.type === "AUTO" ? "Autos" : "Cars",
+        href: getBrandUrl(brandType, b.slug),
+      };
+    }),
     ...d.news.map((n) => ({ id: n.id, group: "News", label: n.title, href: n.kind === "EXPERT_REVIEW" ? `/expert-reviews/${n.slug}` : n.kind === "VIDEO" ? `/videos/${n.slug}` : `/news/${n.slug}` })),
   ];
 }

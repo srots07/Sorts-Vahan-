@@ -11,7 +11,7 @@ import { slugify } from "@/lib/utils";
 const BrandSchema = z.object({
   id: z.string().optional(),
   name: z.string().trim().min(2, "Brand name required"),
-  type: z.enum(["CAR", "BIKE", "TRUCK", "BOTH"]),
+  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BOTH"]),
   country: z.string().trim().min(2).default("India"),
   about: z.string().trim().min(5).default("Automotive manufacturer."),
   logo: z.string().trim().optional(),
@@ -20,7 +20,7 @@ const BrandSchema = z.object({
 const BrandUpdateSchema = z.object({
   id: z.string().min(1),
   name: z.string().trim().min(2).optional(),
-  type: z.enum(["CAR", "BIKE", "TRUCK", "BOTH"]).optional(),
+  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BOTH"]).optional(),
   country: z.string().trim().min(2).optional(),
   about: z.string().trim().min(5).optional(),
   logo: imageRef.optional(),
@@ -32,6 +32,7 @@ function refreshBrands() {
   revalidatePath("/new-cars");
   revalidatePath("/new-bikes");
   revalidatePath("/new-trucks");
+  revalidatePath("/new-autos");
 }
 
 export async function POST(req: NextRequest) {
@@ -81,6 +82,7 @@ export async function PUT(req: NextRequest) {
     revalidatePath(`/${brand.slug}-cars`);
     revalidatePath(`/${brand.slug}-bikes`);
     revalidatePath(brand.slug.endsWith("-trucks") ? `/${brand.slug}` : `/${brand.slug}-trucks`);
+    revalidatePath(brand.slug.endsWith("-autos") ? `/${brand.slug}` : `/${brand.slug}-autos`);
     return NextResponse.json({ ok: true, brand });
   } catch (err) {
     return errorResponse(err);

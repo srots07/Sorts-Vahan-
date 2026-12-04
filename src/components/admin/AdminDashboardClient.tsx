@@ -93,7 +93,25 @@ const AD_PLACEMENTS = [
 /** "2026-11-30T10:00:00.000Z" → "2026-11-30" for <input type="date">. */
 const toDateInput = (iso: string) => iso.slice(0, 10);
 
-type TabId = "overview" | "cars" | "bikes" | "trucks" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
+type TabId = "overview" | "cars" | "bikes" | "trucks" | "autos" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
+
+interface AdminUsedListingRow {
+  id: string;
+  type: string;
+  brandName: string;
+  modelName: string;
+  bodyType: string;
+  year: number;
+  price: number;
+  kmDriven: number;
+  fuel: string;
+  city: string;
+  state: string;
+  sellerName: string;
+  sellerPhone: string;
+  status: string;
+  createdAt: string;
+}
 
 interface AdminProps {
   user: { name: string; role: string };
@@ -159,6 +177,7 @@ interface AdminProps {
     userName: string;
     ts: string;
   }>;
+  usedListings?: AdminUsedListingRow[];
 }
 
 export function AdminDashboardClient(props: AdminProps) {
@@ -169,7 +188,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const setMsg = (text: string) => setNotice(text ? { text, ok: true } : null);
   const setErr = (text: string) => setNotice({ text, ok: false });
   const onNotice = useCallback((text: string, ok: boolean) => setNotice({ text, ok }), []);
-  const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE" | "TRUCK">("CAR");
+  const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE" | "TRUCK" | "AUTO">("CAR");
   // Bumped on every open so the wizard remounts with fresh state (no data left over from the last model).
   const [wizardKey, setWizardKey] = useState(0);
 
@@ -180,10 +199,11 @@ export function AdminDashboardClient(props: AdminProps) {
     cars: can("vehicles.view") || can("vehicles.edit"),
     bikes: can("vehicles.view") || can("vehicles.edit"),
     trucks: can("vehicles.view") || can("vehicles.edit"),
+    autos: can("vehicles.view") || can("vehicles.edit"),
     brands: can("vehicles.view") || can("vehicles.edit"),
     content: can("content.manage"),
     ads: can("ads.manage"),
-    moderation: can("leads.manage") || can("content.manage") || can("vehicles.edit") || can("customer.privacy.manage"),
+    moderation: can("leads.manage") || can("content.manage") || can("vehicles.edit") || can("vehicles.publish") || can("customer.privacy.manage"),
     customers: can("customers.view"),
     dealers: can("dealers.manage"),
     inbox: can("customers.view") || can("dealers.manage") || can("ads.manage"),
@@ -194,6 +214,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const carModels = props.models.filter((m) => m.type === "CAR");
   const bikeModels = props.models.filter((m) => m.type === "BIKE");
   const truckModels = props.models.filter((m) => m.type === "TRUCK");
+  const autoModels = props.models.filter((m) => m.type === "AUTO");
   const carBrands = props.brands.filter((b) => b.type === "CAR" || b.type === "BOTH");
   const bikeBrands = props.brands.filter((b) => b.type === "BIKE" || b.type === "BOTH");
 
@@ -343,7 +364,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const [aLink, setALink] = useState("/offers");
   const [aImage, setAImage] = useState("/brand/hero-banner.jpg");
   const [aPlacement, setAPlacement] = useState("LISTING_INLINE");
-  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE">("ALL");
+  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK" | "AUTO">("ALL");
   const [aTargetCity, setATargetCity] = useState("all");
   const [aStart, setAStart] = useState("");
   const [aEnd, setAEnd] = useState("");
@@ -682,7 +703,7 @@ export function AdminDashboardClient(props: AdminProps) {
     if (data) router.refresh();
   };
 
-  const moderate = async (kind: "review" | "lead" | "specReport", id: string, status: string) => {
+  const moderate = async (kind: "review" | "lead" | "specReport" | "usedVehicle", id: string, status: string) => {
     let reason: string | undefined;
     if (kind === "review" && status === "REJECTED") {
       const r = window.prompt("Reason for rejecting this review (optional, saved with the review):", "");
@@ -695,12 +716,12 @@ export function AdminDashboardClient(props: AdminProps) {
       body: JSON.stringify({ kind, id, status, reason }),
     });
     if (data) {
-      setMsg(`${kind === "specReport" ? "Spec report" : kind === "lead" ? "Lead" : "Review"} marked ${status}.`);
+      setMsg(`${kind === "specReport" ? "Spec report" : kind === "lead" ? "Lead" : kind === "usedVehicle" ? "Used listing" : "Review"} marked ${status}.`);
       router.refresh();
     }
   };
 
-  const deleteModerationItem = async (kind: "review" | "lead" | "specReport", id: string) => {
+  const deleteModerationItem = async (kind: "review" | "lead" | "specReport" | "usedVehicle", id: string) => {
     const data = await safeFetch(`/api/admin/moderation?kind=${encodeURIComponent(kind)}&id=${encodeURIComponent(id)}`, { method: "DELETE" });
     if (data) {
       setMsg(`Deleted ${kind}.`);
@@ -794,6 +815,7 @@ export function AdminDashboardClient(props: AdminProps) {
             { id: "cars", label: `Cars (${carModels.length})`, icon: Car },
             { id: "bikes", label: `Bikes & Scooters (${bikeModels.length})`, icon: Bike },
             { id: "trucks", label: `Trucks (${truckModels.length})`, icon: Truck },
+            { id: "autos", label: `Autos (${autoModels.length})`, icon: Truck },
             { id: "brands", label: `Brands (${props.brands.length})`, icon: Building2 },
             { id: "content", label: `News & Reviews (${props.articles.length})`, icon: Newspaper },
             { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
@@ -875,11 +897,12 @@ export function AdminDashboardClient(props: AdminProps) {
         </div>
       )}
 
-      {/* Separate Cars Tab, Bikes Tab & Trucks Tab */}
-      {(tab === "cars" || tab === "bikes" || tab === "trucks") && (() => {
+      {/* Separate Cars Tab, Bikes Tab, Trucks Tab & Autos Tab */}
+      {(tab === "cars" || tab === "bikes" || tab === "trucks" || tab === "autos") && (() => {
         const isCar = tab === "cars";
         const isTruck = tab === "trucks";
-        const activeList = isCar ? carModels : isTruck ? truckModels : bikeModels;
+        const isAuto = tab === "autos";
+        const activeList = isCar ? carModels : isTruck ? truckModels : isAuto ? autoModels : bikeModels;
         const brandNames = Array.from(new Set(activeList.map((m) => m.brandName))).sort((a, b) => a.localeCompare(b));
         const visibleModels = activeList.filter((m) => {
           if (modelStatusFilter !== "ALL" && m.status !== modelStatusFilter) return false;
@@ -905,15 +928,19 @@ export function AdminDashboardClient(props: AdminProps) {
                   {isCar
                     ? "Cars Catalogue (Hatchbacks, SUVs, Sedans, EVs)"
                     : isTruck
-                      ? "Commercial Trucks Catalogue (Mini Trucks, Pickups, LCVs, Tippers)"
-                      : "Bikes & Scooters Catalogue (Motorcycles, Scooters, EVs)"}
+                      ? "Commercial Trucks Catalogue (Mini Trucks, Pickups, LCVs, Tippers, Trailers)"
+                      : isAuto
+                        ? "Auto & 3-Wheelers Catalogue (Passenger, Cargo, EV Autos)"
+                        : "Bikes & Scooters Catalogue (Motorcycles, Scooters, EVs)"}
                 </h2>
                 <p className="text-xs text-muted">
                   {isCar
                     ? "Manage car models with car-only brands, seating, boot space, NCAP safety, and variants."
                     : isTruck
                       ? "Manage commercial vehicles with truck brands, GVW, payload, wheelbase, and variants."
-                      : "Manage two-wheelers with bike-only brands, cc displacement, seat height, ABS, and variants."}
+                      : isAuto
+                        ? "Manage 3-wheelers with auto brands, battery kWh, range, payload, and variants."
+                        : "Manage two-wheelers with bike-only brands, cc displacement, seat height, ABS, and variants."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -929,15 +956,15 @@ export function AdminDashboardClient(props: AdminProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    setWizardInitialType(isCar ? "CAR" : isTruck ? "TRUCK" : "BIKE");
+                    setWizardInitialType(isCar ? "CAR" : isTruck ? "TRUCK" : isAuto ? "AUTO" : "BIKE");
                     setWizardEditId(null);
                     setWizardKey((k) => k + 1);
                     setWizardOpen(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : isTruck ? "bg-emerald-600 hover:bg-emerald-700" : "bg-coral hover:bg-coral-hover"
+                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : isTruck ? "bg-emerald-600 hover:bg-emerald-700" : isAuto ? "bg-amber-600 hover:bg-amber-700" : "bg-coral hover:bg-coral-hover"
                     }`}
                 >
-                  <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : isTruck ? "Truck" : "Bike / Scooter"}
+                  <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : isTruck ? "Truck" : isAuto ? "Auto (3-Wheel)" : "Bike / Scooter"}
                 </button>
               </div>
             </div>
@@ -1008,13 +1035,19 @@ export function AdminDashboardClient(props: AdminProps) {
             <div className="rounded-[14px] border border-border bg-surface p-6 space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display font-bold text-lg">
-                  {isCar ? `All Cars (${carModels.length})` : isTruck ? `All Trucks (${truckModels.length})` : `All Bikes & Scooters (${bikeModels.length})`}
+                  {isCar
+                    ? `All Cars (${carModels.length})`
+                    : isTruck
+                      ? `All Trucks (${truckModels.length})`
+                      : isAuto
+                        ? `All Autos & 3-Wheelers (${autoModels.length})`
+                        : `All Bikes & Scooters (${bikeModels.length})`}
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     value={modelSearch}
                     onChange={(e) => setModelSearch(e.target.value)}
-                    placeholder={`Search ${isCar ? "car" : isTruck ? "truck" : "bike"} or brand...`}
+                    placeholder={`Search ${isCar ? "car" : isTruck ? "truck" : isAuto ? "auto" : "bike"} or brand...`}
                     className="h-9 px-3 rounded-lg bg-surface-2 border border-border"
                   />
                   <select
@@ -1484,9 +1517,11 @@ export function AdminDashboardClient(props: AdminProps) {
                 ))}
               </select>
               <select value={aTargetType} onChange={(e) => setATargetType(e.target.value as typeof aTargetType)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="ALL">Cars + Bikes</option>
+                <option value="ALL">All Vehicles</option>
                 <option value="CAR">Cars Only</option>
                 <option value="BIKE">Bikes Only</option>
+                <option value="TRUCK">Trucks Only</option>
+                <option value="AUTO">Autos Only</option>
               </select>
               <select value={aTargetCity} onChange={(e) => setATargetCity(e.target.value)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
                 <option value="all">All Cities</option>
@@ -1656,6 +1691,69 @@ export function AdminDashboardClient(props: AdminProps) {
               </div>
             )}
           </div>
+
+          {can("vehicles.publish") && (
+            <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
+              <h2 className="font-display font-bold text-lg">Used Commercial &amp; Auto Listings ({props.usedListings?.length ?? 0})</h2>
+              {!props.usedListings?.length ? (
+                <p className="text-muted">No used truck or auto listings submitted yet.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left">
+                    <thead>
+                      <tr className="border-b border-border text-muted uppercase">
+                        <th className="py-2">Vehicle</th>
+                        <th className="py-2">Category</th>
+                        <th className="py-2">City / Seller</th>
+                        <th className="py-2">Price / Kms</th>
+                        <th className="py-2">Status</th>
+                        <th className="py-2 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/60">
+                      {props.usedListings.map((u) => (
+                        <tr key={u.id}>
+                          <td className="py-2.5 font-bold">
+                            {u.year} {u.brandName} {u.modelName}
+                            <div className="text-muted font-normal">{u.bodyType} · {u.fuel}</div>
+                          </td>
+                          <td className="py-2.5">{u.type}</td>
+                          <td className="py-2.5">
+                            {u.city}, {u.state}
+                            <div className="text-muted">{u.sellerName} ({u.sellerPhone})</div>
+                          </td>
+                          <td className="py-2.5">
+                            {formatINR(u.price)}
+                            <div className="text-muted">{u.kmDriven.toLocaleString("en-IN")} km</div>
+                          </td>
+                          <td className="py-2.5">
+                            <span className={`rounded-full px-2 py-0.5 font-bold ${u.status === "PUBLISHED" ? "bg-success/15 text-success" : "bg-surface-2 text-muted"}`}>
+                              {u.status}
+                            </span>
+                          </td>
+                          <td className="py-2.5 text-right space-x-2 whitespace-nowrap">
+                            {u.status !== "PUBLISHED" && (
+                              <button type="button" onClick={() => moderate("usedVehicle", u.id, "PUBLISHED")} className="text-success font-bold hover:underline">
+                                Publish
+                              </button>
+                            )}
+                            {u.status === "PUBLISHED" && (
+                              <button type="button" onClick={() => moderate("usedVehicle", u.id, "ARCHIVED")} className="text-warning font-bold hover:underline">
+                                Archive
+                              </button>
+                            )}
+                            <button type="button" onClick={() => deleteModerationItem("usedVehicle", u.id)} className="text-danger font-bold hover:underline">
+                              Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
 
           {canPrivacy && (
             <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
@@ -1919,9 +2017,11 @@ export function AdminDashboardClient(props: AdminProps) {
             </select>
             <div className="grid grid-cols-2 gap-2">
               <select value={editingAd.targetType} onChange={(e) => setEditingAd({ ...editingAd, targetType: e.target.value })} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="ALL">Cars + Bikes</option>
+                <option value="ALL">All Vehicles</option>
                 <option value="CAR">Cars only</option>
                 <option value="BIKE">Bikes only</option>
+                <option value="TRUCK">Trucks only</option>
+                <option value="AUTO">Autos only</option>
               </select>
               <select value={editingAd.targetCity} onChange={(e) => setEditingAd({ ...editingAd, targetCity: e.target.value })} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
                 <option value="all">All cities</option>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { LeadStatus, ReportStatus, ReviewStatus } from "@prisma/client";
+import { revalidatePath } from "next/cache";
+import type { LeadStatus, PublishStatus, ReportStatus, ReviewStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { revalidateCatalog } from "@/lib/catalog";
@@ -10,6 +11,7 @@ const KINDS = {
   review: { permission: "content.manage", statuses: ["PENDING", "APPROVED", "REJECTED"] },
   lead: { permission: "leads.manage", statuses: ["NEW", "SENT", "CONTACTED", "CLOSED"] },
   specReport: { permission: "vehicles.edit", statuses: ["OPEN", "RESOLVED", "DISMISSED"] },
+  usedVehicle: { permission: "vehicles.publish", statuses: ["DRAFT", "PUBLISHED", "ARCHIVED"] },
 } as const;
 
 type Kind = keyof typeof KINDS;
@@ -48,6 +50,17 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+    if (kind === "usedVehicle") {
+      const status = body.status as PublishStatus;
+      const updated = await prisma.usedVehicleListing.update({ where: { id: body.id }, data: { status } });
+      await prisma.auditLog.create({
+        data: { userId: session.userId, action: `USED_VEHICLE_${status}`, entity: "UsedVehicleListing", entityId: updated.id },
+      });
+      revalidatePath("/used-trucks");
+      revalidatePath("/used-autos");
+      return NextResponse.json({ ok: true });
+    }
+
     const status = body.status as ReportStatus;
     const updated = await prisma.specReport.update({ where: { id: body.id }, data: { status } });
     await prisma.auditLog.create({
@@ -71,6 +84,10 @@ export async function DELETE(req: NextRequest) {
     } else if (kind === "review") {
       await prisma.review.delete({ where: { id } });
       revalidateCatalog("reviews"); // an approved review disappears from the model page now
+    } else if (kind === "usedVehicle") {
+      await prisma.usedVehicleListing.delete({ where: { id } });
+      revalidatePath("/used-trucks");
+      revalidatePath("/used-autos");
     } else {
       await prisma.specReport.delete({ where: { id } });
     }

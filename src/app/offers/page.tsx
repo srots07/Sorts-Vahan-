@@ -16,7 +16,7 @@ export default async function OffersPage() {
           <Tag className="w-4 h-4" /> Festive &amp; Corporate Deals
         </span>
         <h1 className="font-display font-extrabold text-3xl sm:text-4xl mt-1">
-          Best Car &amp; Bike Offers in {currentCity.name}
+          Best Vehicle Offers in {currentCity.name}
         </h1>
         <p className="text-sm text-muted mt-1">
           Unlock dealer cash discounts, exchange bonuses, and zero-down-payment finance schemes.

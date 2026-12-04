@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 const CreateUsedSchema = z.object({
   type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]),
@@ -40,6 +41,10 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = getClientIp(req);
+    const rl = await checkRateLimit({ key: `used:ip:${ip}`, limit: 5, windowSec: 3600 });
+    if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
+
     const body = await req.json();
     const parsed = CreateUsedSchema.safeParse(body);
     if (!parsed.success) {

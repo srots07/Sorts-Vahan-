@@ -55,6 +55,7 @@ export default async function AdminPage() {
     dealers,
     dealerLeadCounts,
     launchAlerts,
+    usedListings,
   ] = await Promise.all([
     prisma.model.count({ where: { deletedAt: null } }),
     prisma.model.count({ where: { status: "UPCOMING", deletedAt: null } }),
@@ -124,19 +125,27 @@ export default async function AdminPage() {
           take: 200,
         })
       : none<never>(),
+    can("vehicles.publish") || can("vehicles.edit")
+      ? prisma.usedVehicleListing.findMany({
+          orderBy: { createdAt: "desc" },
+          take: 60,
+        })
+      : none<never>(),
   ]);
 
   // "Needs attention" counters on the overview (only for the queues this person can act on).
-  const [newLeads, openSpecReports, openMessages, pendingDeletions] = await Promise.all([
+  const [newLeads, openSpecReports, openMessages, pendingDeletions, pendingUsed] = await Promise.all([
     canLeads ? prisma.lead.count({ where: { status: "NEW" } }) : Promise.resolve(0),
     can("vehicles.edit") ? prisma.specReport.count({ where: { status: "OPEN" } }) : Promise.resolve(0),
     canCustomers || canDealers || canAds ? prisma.contactMessage.count({ where: { status: { not: "CLOSED" } } }) : Promise.resolve(0),
     can("customer.privacy.manage") ? prisma.privacyRequest.count({ where: { kind: "DELETE", status: "PENDING" } }) : Promise.resolve(0),
+    can("vehicles.publish") ? prisma.usedVehicleListing.count({ where: { status: "DRAFT" } }) : Promise.resolve(0),
   ]);
   const attention = [
     { label: "New leads", count: newLeads, tab: "moderation", show: canLeads },
     { label: "Reviews to approve", count: pendingReviews.length, tab: "moderation", show: canContent },
     { label: "Open spec reports", count: openSpecReports, tab: "moderation", show: can("vehicles.edit") },
+    { label: "Used vehicle drafts", count: pendingUsed, tab: "moderation", show: can("vehicles.publish") },
     { label: "Open messages", count: openMessages, tab: "inbox", show: canCustomers || canDealers || canAds },
     { label: "Pending account deletions", count: pendingDeletions, tab: "moderation", show: can("customer.privacy.manage") },
     { label: "Drafts not on the site", count: draftCount, tab: "cars", show: can("vehicles.publish") },
@@ -277,6 +286,23 @@ export default async function AdminPage() {
           createdAt: a.createdAt.toISOString(),
         };
       })}
+      usedListings={usedListings.map((u) => ({
+        id: u.id,
+        type: u.type,
+        brandName: u.brandName,
+        modelName: u.modelName,
+        bodyType: u.bodyType,
+        year: u.year,
+        price: u.price,
+        kmDriven: u.kmDriven,
+        fuel: u.fuel,
+        city: u.city,
+        state: u.state,
+        sellerName: u.sellerName,
+        sellerPhone: canPii ? u.sellerPhone : maskPhone(u.sellerPhone),
+        status: u.status,
+        createdAt: u.createdAt.toISOString(),
+      }))}
     />
   );
 }

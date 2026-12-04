@@ -4,10 +4,11 @@ import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from 
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, ChevronRight, Languages, LogIn, LogOut, MapPin, Menu, Moon, ShieldCheck, Sun, User, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Languages, LogIn, LogOut, MapPin, Menu, Moon, Search, ShieldCheck, Sun, User, X } from "lucide-react";
 import { t, type Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { useCityPicker } from "./shell/CityPicker";
+import { useCommandPalette } from "./shell/CommandPalette";
 import { setTheme } from "./shell/theme";
 
 type MenuItem = { href: string; key: string; soon?: boolean };
@@ -69,7 +70,7 @@ function Logo({ src }: { src: string | null }) {
         height={341}
         unoptimized
         priority
-        className="h-10 min-[360px]:h-11 sm:h-12 md:h-14 w-auto object-contain"
+        className="h-8 min-[360px]:h-10 sm:h-12 md:h-14 w-auto object-contain"
       />
     </span>
   ) : (
@@ -91,6 +92,7 @@ export function Header({
   const router = useRouter();
   const pathname = usePathname() || "/";
   const { city, openPicker } = useCityPicker();
+  const { openPalette } = useCommandPalette();
   const dark = useSyncExternalStore(themeSubscribe, isDarkNow, () => initialDark);
   const [sheet, setSheet] = useState(false);
   const [openMenu, setOpenMenu] = useState<"car" | "bike" | "trucks" | "auto" | null>(null);
@@ -214,7 +216,18 @@ export function Header({
           })}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-1.5 ml-auto shrink-0 min-w-0">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 ml-auto shrink-0 min-w-0">
+          <button
+            type="button"
+            onClick={openPalette}
+            className={iconBtn}
+            aria-label="Search cars, bikes, trucks and autos"
+            aria-keyshortcuts="Control+K Meta+K"
+            title="Search (Ctrl+K)"
+          >
+            <Search className="w-4 h-4 sm:w-5 sm:h-5" />
+          </button>
+
           <button
             type="button"
             onClick={() => setTheme(dark ? "light" : "dark")}

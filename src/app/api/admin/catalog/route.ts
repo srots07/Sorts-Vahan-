@@ -6,10 +6,24 @@ import { revalidateCatalog } from "@/lib/catalog";
 import { HttpError, errorResponse } from "@/lib/http-error";
 import { ensureFeatureCatalog } from "@/modules/catalog/feature-catalog";
 import { FullVehicleWizardSchema } from "@/modules/catalog/schemas";
+import { getBrandUrl } from "@/lib/utils";
 import { bustPricing } from "@/modules/pricing/server/admin";
 import { setAllIndiaExShowroom } from "@/modules/pricing/server/ex-showroom";
 
-const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/upcoming-cars", "/upcoming-bikes", "/electric", "/scooters", "/just-launched"];
+const LISTING_PATHS = [
+  "/",
+  "/new-cars",
+  "/new-bikes",
+  "/new-trucks",
+  "/new-autos",
+  "/upcoming-cars",
+  "/upcoming-bikes",
+  "/upcoming-trucks",
+  "/upcoming-autos",
+  "/electric",
+  "/scooters",
+  "/just-launched",
+];
 
 export async function GET(req: NextRequest) {
   try {
@@ -349,12 +363,7 @@ export async function POST(req: NextRequest) {
     bustPricing();
     revalidateCatalog("models");
     for (const p of LISTING_PATHS) revalidatePath(p);
-    const seg =
-      d.type === "CAR"
-        ? `/${brand.slug}-cars`
-        : d.type === "TRUCK"
-          ? (brand.slug.endsWith("-trucks") ? `/${brand.slug}` : `/${brand.slug}-trucks`)
-          : `/${brand.slug}-bikes`;
+    const seg = getBrandUrl(d.type, brand.slug);
     revalidatePath(seg);
     revalidatePath(`${seg}/${saved.slug}`);
     if (before && before.slug !== saved.slug) revalidatePath(`${seg}/${before.slug}`);

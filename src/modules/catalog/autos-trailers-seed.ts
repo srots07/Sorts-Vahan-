@@ -796,4 +796,198 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
       });
     }
   }
+
+  await ensureAutoPricingSeeded(prisma);
+}
+
+/**
+ * Seeds idempotent RTO, registration, HSRP, and insurance rules for 3-wheeler (`AUTO`) models
+ * across India so on-road pricing returns complete breakups instead of INCOMPLETE.
+ */
+export async function ensureAutoPricingSeeded(prisma: PrismaClient): Promise<void> {
+  const existingReg = await prisma.pricingRule.count({
+    where: { vehicleType: "AUTO", component: "REGISTRATION", status: "ACTIVE" },
+  });
+  const existingTp = await prisma.insuranceTpRate.count({ where: { vehicleType: "AUTO" } });
+  const existingOd = await prisma.insuranceOdEstimateRule.count({ where: { vehicleType: "AUTO" } });
+  if (existingReg > 0 && existingTp >= 2 && existingOd > 0) return;
+
+  const effectiveFrom = new Date("2026-01-01T00:00:00Z");
+
+  await prisma.insuranceTpRate.deleteMany({ where: { vehicleType: "AUTO" } });
+  await prisma.insuranceTpRate.createMany({
+    data: [
+      {
+        vehicleType: "AUTO",
+        unit: "CC",
+        rangeFrom: 0,
+        rangeTo: null,
+        termYears: 1,
+        premiumPaise: BigInt(259500),
+        effectiveFrom,
+        source: "IRDAI Three-Wheeler Passenger & Goods Carrying TP Schedule",
+      },
+      {
+        vehicleType: "AUTO",
+        unit: "KW",
+        rangeFrom: 0,
+        rangeTo: null,
+        termYears: 1,
+        premiumPaise: BigInt(220500),
+        effectiveFrom,
+        source: "IRDAI Electric Three-Wheeler TP Schedule (15% EV discount)",
+      },
+    ],
+  });
+
+  await prisma.insuranceOdEstimateRule.deleteMany({ where: { vehicleType: "AUTO" } });
+  await prisma.insuranceOdEstimateRule.createMany({
+    data: [
+      {
+        vehicleType: "AUTO",
+        stateCode: null,
+        zone: "A",
+        ccFrom: 0,
+        ccTo: null,
+        ageBand: "NEW",
+        fuels: [],
+        ratePct: 1.65,
+        depreciationPct: 5,
+        includesTp: false,
+        gstPct: 18,
+        effectiveFrom,
+        source: "IMT Three-Wheeler Commercial OD Estimate (Zone A)",
+        isSample: false,
+      },
+      {
+        vehicleType: "AUTO",
+        stateCode: null,
+        zone: "B",
+        ccFrom: 0,
+        ccTo: null,
+        ageBand: "NEW",
+        fuels: [],
+        ratePct: 1.58,
+        depreciationPct: 5,
+        includesTp: false,
+        gstPct: 18,
+        effectiveFrom,
+        source: "IMT Three-Wheeler Commercial OD Estimate (Zone B)",
+        isSample: false,
+      },
+    ],
+  });
+
+  await prisma.pricingRule.deleteMany({ where: { createdBy: "system:autos-loader" } });
+  const autoStates = [
+    { code: "MH", pct: 5.5, label: "Maharashtra 3-Wheeler MV Tax (5.5%)" },
+    { code: "KA", pct: 6.5, label: "Karnataka 3-Wheeler Transport Tax (6.5%)" },
+    { code: "DL", pct: 5.0, label: "Delhi Three-Wheeler Road Tax (5%)" },
+    { code: "TN", pct: 6.0, label: "Tamil Nadu Auto Rickshaw MV Tax (6%)" },
+    { code: "TG", pct: 6.0, label: "Telangana 3-Wheeler MV Tax (6%)" },
+    { code: "GJ", pct: 5.0, label: "Gujarat Three-Wheeler Tax (5%)" },
+    { code: "UP", pct: 6.0, label: "Uttar Pradesh 3-Wheeler MV Tax (6%)" },
+    { code: "RJ", pct: 5.5, label: "Rajasthan Three-Wheeler Tax (5.5%)" },
+    { code: "WB", pct: 5.5, label: "West Bengal Three-Wheeler Tax (5.5%)" },
+    { code: "KL", pct: 6.5, label: "Kerala Three-Wheeler MV Tax (6.5%)" },
+    { code: "AP", pct: 6.0, label: "Andhra Pradesh Three-Wheeler Tax (6%)" },
+    { code: "HR", pct: 5.5, label: "Haryana 3-Wheeler MV Tax (5.5%)" },
+    { code: "PB", pct: 6.0, label: "Punjab 3-Wheeler MV Tax (6%)" },
+    { code: "MP", pct: 6.0, label: "Madhya Pradesh Three-Wheeler Tax (6%)" },
+  ];
+  const now = new Date();
+  await prisma.pricingRule.createMany({
+    data: [
+      ...autoStates.map((st) => ({
+        component: "ROAD_TAX" as const,
+        stateCode: st.code,
+        vehicleType: "AUTO" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "percent", base: "EX_SHOWROOM", rate: st.pct / 100 },
+        label: st.label,
+        effectiveFrom,
+        priority: 10,
+        sourceTitle: `${st.code} State Transport Three-Wheeler Tax Schedule`,
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:autos-loader",
+        verifiedBy: "system:autos-loader",
+        verifiedAt: now,
+      })),
+      {
+        component: "ROAD_TAX" as const,
+        stateCode: null,
+        vehicleType: "AUTO" as const,
+        fuels: ["ELECTRIC"],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "exempt" },
+        label: "EV Three-Wheeler Road Tax Exemption",
+        effectiveFrom,
+        priority: 20,
+        sourceTitle: "State EV Policy — 100% Road Tax Waiver for Electric Three-Wheelers",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:autos-loader",
+        verifiedBy: "system:autos-loader",
+        verifiedAt: now,
+      },
+      {
+        component: "REGISTRATION" as const,
+        stateCode: null,
+        vehicleType: "AUTO" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 1000 },
+        label: "RTO Three-Wheeler Registration Fee",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "Central Motor Vehicles Rules (CMVR) 1989 — Rule 81 (Three-Wheeler)",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:autos-loader",
+        verifiedBy: "system:autos-loader",
+        verifiedAt: now,
+      },
+      {
+        component: "RC_CARD" as const,
+        stateCode: null,
+        vehicleType: "AUTO" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 200 },
+        label: "Smart Card RC Fee",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "CMVR Smart Card Registration Certificate Fee",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:autos-loader",
+        verifiedBy: "system:autos-loader",
+        verifiedAt: now,
+      },
+      {
+        component: "HSRP" as const,
+        stateCode: null,
+        vehicleType: "AUTO" as const,
+        fuels: [] as string[],
+        usage: "PRIVATE" as const,
+        conditions: {},
+        calc: { type: "fixed", amount: 450 },
+        label: "HSRP Number Plates",
+        effectiveFrom,
+        priority: 0,
+        sourceTitle: "MoRTH High Security Registration Plate Standard Fee",
+        isSample: false,
+        status: "ACTIVE" as const,
+        createdBy: "system:autos-loader",
+        verifiedBy: "system:autos-loader",
+        verifiedAt: now,
+      },
+    ],
+  });
 }

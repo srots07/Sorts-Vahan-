@@ -77,7 +77,14 @@ export default async function SegmentPage({
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-coral">{brand.country}</div>
             <h1 className="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">
-              {brand.name} {type === "CAR" ? "Cars" : type === "TRUCK" ? "Commercial Trucks" : "Bikes & Scooters"}
+              {brand.name}{" "}
+              {type === "CAR"
+                ? "Cars"
+                : type === "TRUCK"
+                  ? "Commercial Trucks"
+                  : type === "AUTO"
+                    ? "Autos & 3-Wheelers"
+                    : "Bikes & Scooters"}
             </h1>
             <p className="text-sm text-muted mt-1">{brand.about}</p>
           </div>

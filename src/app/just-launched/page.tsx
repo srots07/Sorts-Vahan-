@@ -13,8 +13,8 @@ export default async function JustLaunchedPage() {
 
   return (
     <ListingClient
-      title="Just Launched Cars & Bikes"
-      subtitle="The newest launches across India with live on-road pricing."
+      title="Just Launched Vehicles"
+      subtitle="The newest cars, bikes, commercial trucks, and 3-wheelers across India with live on-road pricing."
       items={sorted}
       brands={brands}
       mode="ALL"

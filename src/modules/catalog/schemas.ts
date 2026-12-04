@@ -101,7 +101,7 @@ export const ChassisSchema = z.object({
 export const FullVehicleWizardSchema = z
   .object({
     id: z.string().optional(),
-    type: z.enum(["CAR", "BIKE", "TRUCK"]),
+    type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]),
     brandId: z.string().min(1, "Brand is required"),
     name: z.string().min(1, "Model name is required"),
     slug: z.string().min(1, "Slug is required"),

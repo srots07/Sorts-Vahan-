@@ -164,8 +164,16 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
           </h2>
           <p className="text-xs text-muted mt-0.5">
             {items.length > 0
-              ? `Synced with your "+ Compare" selection. Add or remove ${items[0].type === "CAR" ? "cars" : "bikes/scooters"} below.`
-              : "Pick Cars or Bikes/Scooters below, or use + Compare on any vehicle card."}
+              ? `Synced with your "+ Compare" selection. Add or remove ${
+                  items[0].type === "CAR"
+                    ? "cars"
+                    : items[0].type === "TRUCK"
+                      ? "trucks"
+                      : items[0].type === "AUTO"
+                        ? "autos & 3-wheelers"
+                        : "bikes/scooters"
+                } below.`
+              : "Pick Cars, Bikes, Trucks or Autos below, or use + Compare on any vehicle card."}
           </p>
         </div>
 
@@ -264,7 +272,17 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
               selectedSlugs={selectedSlugs}
               vehicleType={lockedType}
               onSelect={handleAdd}
-              placeholder={`+ Add ${lockedType === "CAR" ? "car" : lockedType === "BIKE" ? "bike / scooter" : "car or bike"} (${items.length + 1}/4)`}
+              placeholder={`+ Add ${
+                lockedType === "CAR"
+                  ? "car"
+                  : lockedType === "BIKE"
+                    ? "bike / scooter"
+                    : lockedType === "TRUCK"
+                      ? "truck"
+                      : lockedType === "AUTO"
+                        ? "auto"
+                        : "vehicle"
+              } (${items.length + 1}/4)`}
             />
           </div>
         )}
@@ -273,8 +291,26 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-muted">
           {items.length < 2
-            ? `Add ${2 - items.length} more ${lockedType === "BIKE" ? "bike" : lockedType === "CAR" ? "car" : "vehicle"} to start comparing.`
-            : `Ready to compare ${items.length} ${items[0].type === "BIKE" ? "bikes" : "cars"} side-by-side.`}
+            ? `Add ${2 - items.length} more ${
+                lockedType === "BIKE"
+                  ? "bike"
+                  : lockedType === "CAR"
+                    ? "car"
+                    : lockedType === "TRUCK"
+                      ? "truck"
+                      : lockedType === "AUTO"
+                        ? "auto"
+                        : "vehicle"
+              } to start comparing.`
+            : `Ready to compare ${items.length} ${
+                items[0].type === "BIKE"
+                  ? "bikes"
+                  : items[0].type === "TRUCK"
+                    ? "trucks"
+                    : items[0].type === "AUTO"
+                      ? "autos"
+                      : "cars"
+              } side-by-side.`}
         </span>
         <button
           type="button"

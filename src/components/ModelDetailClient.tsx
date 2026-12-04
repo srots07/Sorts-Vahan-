@@ -15,6 +15,7 @@ import { type AdData } from "./AdSlot";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { useCompare } from "./CompareContext";
 import { SmartImage } from "@/components/SmartImage";
+import { getBrandUrl, getModelUrl } from "@/lib/utils";
 
 export function ModelDetailClient({
   model,
@@ -157,20 +158,24 @@ export function ModelDetailClient({
     }
   };
 
-  const modelBaseUrl =
+  const modelBaseUrl = getModelUrl(model.type, model.brandSlug, model.slug);
+  const categoryHref =
     model.type === "CAR"
-      ? `/${model.brandSlug}-cars/${model.slug}`
+      ? "/new-cars"
       : model.type === "TRUCK"
-        ? `/${model.brandSlug.endsWith("-trucks") ? model.brandSlug : `${model.brandSlug}-trucks`}/${model.slug}`
-        : `/${model.brandSlug}-bikes/${model.slug}`;
-  const categoryHref = model.type === "CAR" ? "/new-cars" : model.type === "TRUCK" ? "/new-trucks" : "/new-bikes";
-  const categoryLabel = model.type === "CAR" ? "New Cars" : model.type === "TRUCK" ? "New Trucks" : "New Bikes";
-  const brandHref =
+        ? "/new-trucks"
+        : model.type === "AUTO"
+          ? "/new-autos"
+          : "/new-bikes";
+  const categoryLabel =
     model.type === "CAR"
-      ? `/${model.brandSlug}-cars`
+      ? "New Cars"
       : model.type === "TRUCK"
-        ? `/${model.brandSlug.endsWith("-trucks") ? model.brandSlug : `${model.brandSlug}-trucks`}`
-        : `/${model.brandSlug}-bikes`;
+        ? "New Trucks"
+        : model.type === "AUTO"
+          ? "Auto (3-Wheel)"
+          : "New Bikes";
+  const brandHref = getBrandUrl(model.type, model.brandSlug);
 
   const effectiveVariantPrice = selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad;
 

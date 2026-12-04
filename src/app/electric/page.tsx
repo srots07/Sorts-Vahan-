@@ -16,8 +16,8 @@ export default async function ElectricHubPage() {
         <EvSavingsCalculator />
       </div>
       <ListingClient
-        title={`Electric Cars, Bikes & Scooters in ${currentCity.name}`}
-        subtitle="Zero-emission EVs with range, battery kWh, and state EV RTO subsidies."
+        title={`Electric Vehicles in ${currentCity.name}`}
+        subtitle="Zero-emission EV cars, bikes, scooters, commercial trucks, and EV 3-wheelers with range and state subsidies."
         items={items}
         brands={brands}
         mode="ALL"

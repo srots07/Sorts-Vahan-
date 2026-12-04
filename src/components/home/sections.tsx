@@ -5,7 +5,7 @@ import { getActiveBrands, getLiveArticles, type ArticleListItem, type CatalogMod
 import { getTargetedAd } from "@/lib/queries";
 import { getSetting, matchesRule, type BudgetGroup } from "@/lib/settings";
 import { t, type Locale } from "@/lib/i18n";
-import { formatCount } from "@/lib/utils";
+import { formatCount, getBrandUrl } from "@/lib/utils";
 import { SmartImage } from "@/components/SmartImage";
 import { Rail } from "./Rail";
 import { CardRail } from "./CardRail";
@@ -138,6 +138,7 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
     </div>
   );
   const truckModels = launched.filter((m) => m.type === "TRUCK");
+  const autoModels = launched.filter((m) => m.type === "AUTO");
   const truckPane = (
     <div className="space-y-8">
       {[
@@ -159,6 +160,26 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
         ))}
     </div>
   );
+  const autoPane = (
+    <div className="space-y-8">
+      {[
+        { label: "Passenger & Cargo Autos (Under ₹2.8 Lakh)", list: autoModels.filter((m) => (m.variants[0]?.exShowroomPrice ?? 0) <= 280_000) },
+        { label: "EV Auto Rickshaws & High-Payload Cargo (Above ₹2.8 Lakh)", list: autoModels.filter((m) => (m.variants[0]?.exShowroomPrice ?? 0) > 280_000) },
+      ]
+        .filter((g) => g.list.length > 0)
+        .map((g) => (
+          <div key={g.label} className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-display font-bold text-base sm:text-lg">{g.label}</h3>
+              <Link href="/new-autos" className="text-xs font-semibold text-accent hover:underline">
+                View all autos →
+              </Link>
+            </div>
+            <CardRail label={g.label} cards={g.list.map(card)} />
+          </div>
+        ))}
+    </div>
+  );
   return (
     <Panel labelledBy="budget-title">
       <Tabs
@@ -169,6 +190,7 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
           { id: "CAR", label: t(locale, "cars"), content: pane("CAR") },
           { id: "BIKE", label: t(locale, "bikes"), content: pane("BIKE") },
           { id: "TRUCK", label: t(locale, "trucks"), content: truckPane },
+          { id: "AUTO", label: t(locale, "autoThreeWheel"), content: autoPane },
         ]}
       />
     </Panel>
@@ -245,6 +267,8 @@ export async function FuelSection({ locale }: { locale: Locale }) {
     { id: "cng", label: "CNG", list: launched.filter((m) => m.type === "CAR" && has(m, "cng")) },
     { id: "ev-scooters", label: "Electric scooters", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && isScooter(m)) },
     { id: "ev-bikes", label: "Electric bikes", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && !isScooter(m)) },
+    { id: "ev-autos", label: "Electric autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "electric")) },
+    { id: "cng-autos", label: "CNG autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "cng")) },
   ].filter((g) => g.list.length > 0); // a fuel tab appears as soon as the catalogue has a model for it
 
   if (groups.length === 0) return null;
@@ -272,7 +296,7 @@ export async function FuelSection({ locale }: { locale: Locale }) {
 
 function comparePairs(catalog: CatalogModel[]) {
   const pairs: Array<[CatalogModel, CatalogModel]> = [];
-  for (const [type, want] of [["CAR", 4], ["BIKE", 2]] as const) {
+  for (const [type, want] of [["CAR", 3], ["BIKE", 2], ["TRUCK", 1], ["AUTO", 1]] as const) {
     const byBody = new Map<string, CatalogModel[]>();
     for (const m of catalog) {
       if (m.type !== type || m.status !== "LAUNCHED" || m.variants.length === 0) continue;
@@ -288,7 +312,7 @@ function comparePairs(catalog: CatalogModel[]) {
       .sort((a, b) => b[0].popularity + b[1].popularity - (a[0].popularity + a[1].popularity));
     pairs.push(...candidates.slice(0, want));
   }
-  return pairs.slice(0, 6);
+  return pairs.slice(0, 7);
 }
 
 export async function CompareSection({ locale }: { locale: Locale }) {
@@ -350,10 +374,10 @@ export async function CompareSection({ locale }: { locale: Locale }) {
 
 export async function BrandsSection({ locale }: { locale: Locale }) {
   const brands = await getActiveBrands();
-  const grid = (type: "CAR" | "BIKE" | "TRUCK") => {
+  const grid = (type: "CAR" | "BIKE" | "TRUCK" | "AUTO") => {
     const list = brands.filter((b) => b.type === type || b.type === "BOTH");
     const tile = (b: (typeof list)[number]) => {
-      const href = type === "CAR" ? `/${b.slug}-cars` : type === "TRUCK" ? (b.slug.endsWith("-trucks") ? `/${b.slug}` : `/${b.slug}-trucks`) : `/${b.slug}-bikes`;
+      const href = getBrandUrl(type, b.slug);
       return (
       <li key={b.id}>
         <Link href={href} className="group flex flex-col items-center gap-2 text-center">
@@ -393,6 +417,7 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
           { id: "CAR", label: t(locale, "cars"), content: grid("CAR") },
           { id: "BIKE", label: t(locale, "bikes"), content: grid("BIKE") },
           { id: "TRUCK", label: t(locale, "trucks"), content: grid("TRUCK") },
+          { id: "AUTO", label: t(locale, "autoThreeWheel"), content: grid("AUTO") },
         ]}
       />
     </Panel>
