@@ -13,6 +13,9 @@ const DEV_OTP_SECRET = "sorts-vahan-dev-otp-secret-change-in-production-00000";
 // 32-byte base64 dev key (only used outside production when ENCRYPTION_KEY is unset)
 const DEV_ENCRYPTION_KEY = "c29ydHMtdmFoYW4tZGV2LWVuY3J5cHRpb24ta2V5LTE=";
 
+const stripQuotes = (v: string) => v.trim().replace(/^(['"])(.*)\1$/, "$2").trim();
+const isValidPostgresUrl = (v: string) => /^(postgres(ql)?|prisma(\+postgres)?):\/\//i.test(v);
+
 const optional = z
   .string()
   .trim()
@@ -28,9 +31,13 @@ const secret = (name: string) =>
   );
 const postgresUrl = z
   .string()
-  .trim()
-  .min(1, "required")
-  .refine((v) => /^postgres(ql)?:\/\//.test(v), "must be a postgres:// URL");
+  .transform(stripQuotes)
+  .pipe(
+    z
+      .string()
+      .min(1, "required")
+      .refine(isValidPostgresUrl, "must be a postgres:// URL"),
+  );
 
 const EnvSchema = z
   .object({
@@ -132,14 +139,26 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
 function load(): Env {
   if (typeof window !== "undefined") throw new Error("src/lib/env.ts is server-only and was imported in the browser");
   if (process.env.SKIP_ENV_VALIDATION === "1" || process.env.NEXT_PHASE === "phase-production-build") {
-    // Build-time page data collection & lint/typecheck-only runs: fill safe placeholders only when unset.
+    // Build-time page data collection & lint/typecheck-only runs: preserve valid env values,
+    // and fall back to safe placeholders if unset or invalid during build phase.
     const placeholder = "postgresql://skip-env-validation@localhost/skip";
-    return EnvSchema.parse({
+    const dbUrl = stripQuotes(process.env.DATABASE_URL ?? "");
+    const directUrl = stripQuotes(process.env.DIRECT_URL ?? "");
+    const candidate: Record<string, string | undefined> = {
       ...process.env,
-      DATABASE_URL: process.env.DATABASE_URL?.trim() || placeholder,
-      DIRECT_URL: process.env.DIRECT_URL?.trim() || placeholder,
+      DATABASE_URL: isValidPostgresUrl(dbUrl) ? dbUrl : placeholder,
+      DIRECT_URL: isValidPostgresUrl(directUrl) ? directUrl : placeholder,
       AUTH_SECRET: process.env.AUTH_SECRET?.trim() || DEV_AUTH_SECRET,
       ENCRYPTION_KEY: process.env.ENCRYPTION_KEY?.trim() || DEV_ENCRYPTION_KEY,
+    };
+    const parsed = EnvSchema.safeParse(candidate);
+    if (parsed.success) return parsed.data;
+    return EnvSchema.parse({
+      NODE_ENV: process.env.NODE_ENV ?? "production",
+      DATABASE_URL: placeholder,
+      DIRECT_URL: placeholder,
+      AUTH_SECRET: DEV_AUTH_SECRET,
+      ENCRYPTION_KEY: DEV_ENCRYPTION_KEY,
     });
   }
   return parseEnv(process.env);

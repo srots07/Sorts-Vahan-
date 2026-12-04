@@ -8,6 +8,9 @@ const globalForPrisma = globalThis as unknown as {
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
+    ...(process.env.DATABASE_URL && env.DATABASE_URL !== process.env.DATABASE_URL
+      ? { datasourceUrl: env.DATABASE_URL }
+      : {}),
     log: env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 

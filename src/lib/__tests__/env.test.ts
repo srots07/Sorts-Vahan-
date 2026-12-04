@@ -36,6 +36,14 @@ describe("env", () => {
     expect(() => parseEnv({ ...base, AUTH_SECRET: "short" })).toThrow(/AUTH_SECRET.*32/);
   });
 
+  it("accepts quoted Postgres URLs and prisma+postgres URLs", () => {
+    const quoted = parseEnv({ DATABASE_URL: `"${DB}"`, DIRECT_URL: `'${DB}'` });
+    expect(quoted.DATABASE_URL).toBe(DB);
+    expect(quoted.DIRECT_URL).toBe(DB);
+    const accel = parseEnv({ ...base, DATABASE_URL: "prisma+postgres://accelerate.prisma-data.net/?api_key=test" });
+    expect(accel.DATABASE_URL).toMatch(/^prisma\+postgres:\/\//);
+  });
+
   it("requires AUTH_SECRET and ENCRYPTION_KEY in production", () => {
     expect(() => parseEnv({ ...base, NODE_ENV: "production" })).toThrow(/AUTH_SECRET: required in production/);
     const ENC = "c29ydHMtdmFoYW4tZGV2LWVuY3J5cHRpb24ta2V5LTE=";
