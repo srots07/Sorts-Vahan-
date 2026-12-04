@@ -6,6 +6,7 @@ import { BellRing, Check, Clock, X } from "lucide-react";
 import type { OnRoadBreakup } from "@/lib/onroad";
 import { formatINR } from "@/lib/utils";
 import { useCityPicker } from "@/components/shell/CityPicker";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 const LeadModal = dynamic(() => import("@/components/LeadModal").then((m) => m.LeadModal), { ssr: false });
 
@@ -102,11 +103,12 @@ export function BreakupButton({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
-  if (!breakup && !variantId) return <span className={`text-xs text-muted ${className}`}>Expected price</span>;
+  const { t } = useLocale();
+  if (!breakup && !variantId) return <span className={`text-xs text-muted ${className}`}>{t("expectedPrice")}</span>;
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={`text-xs font-semibold text-accent hover:underline underline-offset-4 ${className}`}>
-        View price breakup
+        {t("viewBreakup")}
       </button>
       {open && variantId ? (
         <PriceBreakdownSheet variantId={variantId} title={title} onClose={() => setOpen(false)} />

@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, Info, Scale, Star } from "lucide-react";
+import { Check, ChevronDown, Info, Scale, Share2, Star } from "lucide-react";
 import type { OnRoadBreakup } from "@/lib/onroad";
 import { calculateEmi } from "@/lib/emi";
 import { formatINR, formatPriceRange } from "@/lib/utils";
-import { CityLink } from "@/components/shell/CityPicker";
+import { CityLink, useCityPicker } from "@/components/shell/CityPicker";
+import { useLocale } from "@/components/shell/LocaleContext";
 import dynamic from "next/dynamic";
 import { BreakupSheet, LeadCta } from "@/components/home/widgets";
 import { RECENT_KEY } from "@/lib/recent";
@@ -14,22 +15,22 @@ import { MediaViewer } from "./MediaViewer";
 const PriceBreakdownSheet = dynamic(() => import("@/components/pricing/PriceBreakdown").then((m) => m.PriceBreakdownSheet), { ssr: false });
 
 const PRIMARY_TABS = [
-  { id: "overview", label: "Overview" },
-  { id: "studio", label: "Photos & Colours" },
-  { id: "variants", label: "Variants" },
-  { id: "offers", label: "Offers" },
-  { id: "expert", label: "Expert opinion" },
-  { id: "similar", label: "Similar" },
-  { id: "colours", label: "Colours" },
-  { id: "brochure", label: "Brochure" },
+  { id: "overview", key: "tabOverview" },
+  { id: "studio", key: "tabPhotosColours" },
+  { id: "variants", key: "tabVariants" },
+  { id: "offers", key: "tabOffers" },
+  { id: "expert", key: "tabExpert" },
+  { id: "similar", key: "tabSimilar" },
+  { id: "colours", key: "tabColours" },
+  { id: "brochure", key: "tabBrochure" },
 ];
 const MORE_TABS = [
-  { id: "price", label: "Price breakup" },
-  { id: "gallery", label: "Gallery" },
-  { id: "specs", label: "Specs & mileage" },
-  { id: "reviews", label: "User reviews" },
-  { id: "emi", label: "EMI calculator" },
-  { id: "faqs", label: "FAQs" },
+  { id: "price", key: "tabPriceBreakup" },
+  { id: "gallery", key: "tabGallery" },
+  { id: "specs", key: "tabSpecsMileage" },
+  { id: "reviews", key: "tabUserReviews" },
+  { id: "emi", key: "tabEmiCalculator" },
+  { id: "faqs", key: "tabFaqs" },
 ];
 const ALL_TAB_IDS = [...PRIMARY_TABS, ...MORE_TABS].map((t) => t.id);
 
@@ -101,14 +102,40 @@ export function ModelHeader({
   compare: { added: boolean; onAdd: () => void };
 }) {
   const fullName = `${model.brandName} ${model.name}`;
+  const { locale, t } = useLocale();
+  const { city } = useCityPicker();
   const [expanded, setExpanded] = useState(false);
   const [breakupOpen, setBreakupOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [quoteCopied, setQuoteCopied] = useState(false);
   const moreId = useId();
   const moreRef = useRef<HTMLDivElement>(null);
   const { active, setActive } = useScrollSpy(ALL_TAB_IDS);
   const month = offerMonth();
   const emi = priceMin ? calculateEmi(priceMin, Math.round(priceMin * EMI.downPct), EMI.rate, EMI.months).monthlyEmi : 0;
+
+  const shareQuote = async () => {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const priceText = priceMin > 0 ? formatPriceRange(priceMin, priceMax) : t("priceComingSoon");
+    const lines = [
+      `${fullName} (${city.name})`,
+      `${priceNote ? t("exShowroom") : t("onRoadIn") + " " + city.name}: ${priceText}`,
+      emi > 0 ? `${t("estimatedMonthlyEmi")}: ${formatINR(emi, false)}/${locale === "hi" ? "माह" : "mo"}` : "",
+      url,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    try {
+      await navigator.clipboard?.writeText(lines);
+      setQuoteCopied(true);
+      setTimeout(() => setQuoteCopied(false), 2000);
+    } catch {
+      /* ignore */
+    }
+    if (typeof window !== "undefined" && typeof navigator.share === "function") {
+      navigator.share({ title: fullName, text: lines, url }).catch(() => {});
+    }
+  };
 
   // Count the view once per session and remember it for "Recently viewed".
   useEffect(() => {
@@ -157,17 +184,17 @@ export function ModelHeader({
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
               <Star className="w-4 h-4 fill-warning text-warning shrink-0" aria-hidden="true" />
               <strong>{expertScore !== null ? (expertScore / 2).toFixed(1) : "—"}</strong>
-              <span className="text-muted">Expert rating</span>
+              <span className="text-muted">{t("expertRating")}</span>
             </span>
             <span className="hidden sm:block w-px bg-border" aria-hidden="true" />
             <span className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
               {userRating !== null ? (
                 <>
                   <strong>{userRating.toFixed(1)}</strong>
-                  <span className="text-muted">User rating ({userRatingCount})</span>
+                  <span className="text-muted">{t("userRating")} ({userRatingCount})</span>
                 </>
               ) : (
-                <span className="text-muted">No user ratings yet</span>
+                <span className="text-muted">{t("noUserRatingsYet")}</span>
               )}
               <span className="text-muted" aria-hidden="true">·</span>
               <a
@@ -178,7 +205,7 @@ export function ModelHeader({
                 }}
                 className="font-semibold text-accent"
               >
-                Rate &amp; win
+                {t("rateAndWin")}
               </a>
             </span>
           </div>
@@ -188,7 +215,15 @@ export function ModelHeader({
             aria-pressed={compare.added}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs sm:text-sm font-semibold ${compare.added ? "border-accent text-accent bg-accent-soft" : "border-border hover:border-accent"}`}
           >
-            <Scale className="w-4 h-4" aria-hidden="true" /> {compare.added ? "Added" : "Compare"}
+            <Scale className="w-4 h-4" aria-hidden="true" /> {compare.added ? t("added") : t("compare")}
+          </button>
+          <button
+            type="button"
+            onClick={() => void shareQuote()}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border hover:border-accent px-3.5 py-2 text-xs sm:text-sm font-semibold"
+          >
+            {quoteCopied ? <Check className="w-4 h-4 text-success" aria-hidden="true" /> : <Share2 className="w-4 h-4 text-accent" aria-hidden="true" />}
+            {quoteCopied ? t("quoteCopied") : t("shareWhatsapp")}
           </button>
         </div>
       </div>
@@ -197,22 +232,22 @@ export function ModelHeader({
       <nav aria-label={`${fullName} sections`} className="sticky top-16 md:top-[72px] z-30 -mx-4 px-4 md:mx-0 md:px-0 bg-background border-b border-border">
         <div className="flex items-center justify-between gap-1">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] min-w-0">
-            {PRIMARY_TABS.map((t) => (
+            {PRIMARY_TABS.map((tab) => (
               <a
-                key={t.id}
-                href={`#${t.id}`}
+                key={tab.id}
+                href={`#${tab.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   setMoreOpen(false);
-                  if (scrollToId(t.id)) setActive(t.id);
+                  if (scrollToId(tab.id)) setActive(tab.id);
                 }}
-                aria-current={active === t.id ? "location" : undefined}
+                aria-current={active === tab.id ? "location" : undefined}
                 className={`relative shrink-0 px-3 h-[52px] inline-flex items-center text-sm font-semibold whitespace-nowrap ${
-                  active === t.id ? "text-accent" : "text-muted hover:text-foreground"
+                  active === tab.id ? "text-accent" : "text-muted hover:text-foreground"
                 }`}
               >
-                {t.label}
-                {active === t.id && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-cyan" aria-hidden="true" />}
+                {t(tab.key)}
+                {active === tab.id && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-cyan" aria-hidden="true" />}
               </a>
             ))}
           </div>
@@ -225,24 +260,24 @@ export function ModelHeader({
               onClick={() => setMoreOpen((v) => !v)}
               className={`relative px-3 h-[52px] inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap ${moreActive ? "text-accent" : "text-muted hover:text-foreground"}`}
             >
-              More <ChevronDown className={`w-4 h-4 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              {t("more")} <ChevronDown className={`w-4 h-4 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               {moreActive && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-cyan" aria-hidden="true" />}
             </button>
 
             {moreOpen && (
               <ul id={moreId} className="absolute right-0 top-full mt-1 z-40 w-56 rounded-[18px] bg-surface border border-border shadow-2xl py-2">
-                {MORE_TABS.map((t) => (
-                  <li key={t.id}>
+                {MORE_TABS.map((tab) => (
+                  <li key={tab.id}>
                     <a
-                      href={`#${t.id}`}
+                      href={`#${tab.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         setMoreOpen(false);
-                        if (scrollToId(t.id)) setActive(t.id);
+                        if (scrollToId(tab.id)) setActive(tab.id);
                       }}
-                      className={`block px-4 py-2 text-sm ${active === t.id ? "text-accent font-semibold bg-accent-soft/40" : "hover:bg-surface-2"}`}
+                      className={`block px-4 py-2 text-sm ${active === tab.id ? "text-accent font-semibold bg-accent-soft/40" : "hover:bg-surface-2"}`}
                     >
-                      {t.label}
+                      {t(tab.key)}
                     </a>
                   </li>
                 ))}
@@ -263,7 +298,7 @@ export function ModelHeader({
             <h2 className="text-sm font-semibold text-muted">{model.name} price</h2>
             {priceComingSoon ? (
               <>
-                <div className="font-display font-extrabold text-2xl sm:text-3xl">On-road price coming soon</div>
+                <div className="font-display font-extrabold text-2xl sm:text-3xl">{t("priceComingSoon")}</div>
                 <p className="text-sm text-muted">We&apos;re confirming variants and prices. Ask for an offer and a dealer will share the current price.</p>
               </>
             ) : (
@@ -272,11 +307,11 @@ export function ModelHeader({
                 {priceNote && <p className="text-xs font-medium text-warning">{priceNote}</p>}
                 {(breakup || baseVariantId) && (
                   <button type="button" onClick={() => setBreakupOpen(true)} className="text-sm font-semibold text-accent hover:underline underline-offset-4">
-                    View price breakup
+                    {t("viewBreakup")}
                   </button>
                 )}
                 <p className="text-sm text-muted flex items-center gap-1">
-                  On-road price, <CityLink variant="pencil" />
+                  {t("showingOnRoad")} <CityLink variant="pencil" />
                 </p>
               </>
             )}
@@ -286,7 +321,7 @@ export function ModelHeader({
             <div className="rounded-[18px] bg-surface-2 border border-border p-4 space-y-3">
               <div className="flex items-center gap-1.5 text-sm">
                 <span>
-                  EMI <strong className="font-display text-lg tabular-nums">{formatINR(emi, false)}</strong> for 5 years
+                  EMI <strong className="font-display text-lg tabular-nums">{formatINR(emi, false)}</strong> / {locale === "hi" ? "माह (5 वर्ष)" : "for 5 years"}
                 </span>
                 <span className="relative group inline-flex">
                   <button type="button" aria-label="How EMI is calculated" className="text-muted hover:text-foreground">
@@ -306,10 +341,10 @@ export function ModelHeader({
                   }}
                   className="text-sm font-semibold text-accent"
                 >
-                  EMI calculator
+                  {t("emiCalculator")}
                 </a>
                 <LeadCta modelId={model.id} modelName={fullName} kind="LOAN" variants={variants} source="model-emi" className="h-10 px-4 rounded-full border border-accent text-accent text-sm font-semibold hover:bg-accent-soft">
-                  Get EMI offers
+                  {t("getBestOffer")}
                 </LeadCta>
               </div>
             </div>

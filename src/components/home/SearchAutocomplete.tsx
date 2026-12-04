@@ -4,6 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { formatINR, getBrandUrl, getModelUrl } from "@/lib/utils";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 type Suggestion = { id: string; label: string; meta: string; href: string };
 
@@ -13,6 +14,7 @@ type Suggestion = { id: string; label: string; meta: string; href: string };
  */
 export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "TRUCK" | "AUTO" }) {
   const router = useRouter();
+  const { locale } = useLocale();
   const listId = useId();
   const boxRef = useRef<HTMLDivElement>(null);
   const [q, setQ] = useState("");
@@ -152,21 +154,37 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
           }}
           placeholder={
             // Phones get a short hint so it isn't cut off; wider screens get the full one.
-            narrow
-              ? category === "CAR"
-                ? "Search e.g. Creta, Nexon"
-                : category === "TRUCK"
-                  ? "Search e.g. Tata Ace"
-                  : category === "AUTO"
-                    ? "Search e.g. Bajaj RE"
-                    : "Search e.g. Classic 350"
-              : category === "CAR"
-                ? "Type a vehicle, brand, model, or variant, e.g. Creta, Tata Nexon"
-                : category === "TRUCK"
-                  ? "Type a vehicle, brand, model, or variant, e.g. Tata Ace, Mahindra Bolero Pickup"
-                  : category === "AUTO"
-                    ? "Type an auto or brand, e.g. Bajaj RE, Mahindra Treo, Piaggio Ape"
-                    : "Type a vehicle, brand, model, or variant, e.g. Classic 350, Ather"
+            locale === "hi"
+              ? narrow
+                ? category === "CAR"
+                  ? "खोजें जैसे Creta, Nexon"
+                  : category === "TRUCK"
+                    ? "खोजें जैसे Tata Ace"
+                    : category === "AUTO"
+                      ? "खोजें जैसे Bajaj RE"
+                      : "खोजें जैसे Classic 350"
+                : category === "CAR"
+                  ? "कार, ब्रांड या मॉडल खोजें, जैसे Creta, Tata Nexon"
+                  : category === "TRUCK"
+                    ? "ट्रक, ब्रांड या मॉडल खोजें, जैसे Tata Ace, Bolero Pickup"
+                    : category === "AUTO"
+                      ? "ऑटो या ब्रांड खोजें, जैसे Bajaj RE, Mahindra Treo"
+                      : "बाइक, स्कूटर या ब्रांड खोजें, जैसे Classic 350, Ather"
+              : narrow
+                ? category === "CAR"
+                  ? "Search e.g. Creta, Nexon"
+                  : category === "TRUCK"
+                    ? "Search e.g. Tata Ace"
+                    : category === "AUTO"
+                      ? "Search e.g. Bajaj RE"
+                      : "Search e.g. Classic 350"
+                : category === "CAR"
+                  ? "Type a vehicle, brand, model, or variant, e.g. Creta, Tata Nexon"
+                  : category === "TRUCK"
+                    ? "Type a vehicle, brand, model, or variant, e.g. Tata Ace, Mahindra Bolero Pickup"
+                    : category === "AUTO"
+                      ? "Type an auto or brand, e.g. Bajaj RE, Mahindra Treo, Piaggio Ape"
+                      : "Type a vehicle, brand, model, or variant, e.g. Classic 350, Ather"
           }
           className="w-full h-12 sm:h-14 pl-4 sm:pl-5 pr-14 sm:pr-16 rounded-full bg-surface-2 border border-border text-base text-foreground placeholder:text-muted focus:border-accent outline-none"
         />

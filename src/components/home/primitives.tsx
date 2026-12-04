@@ -3,6 +3,7 @@ import { SmartImage } from "@/components/SmartImage";
 import { ModelThumb } from "@/components/ModelThumb";
 import { formatPriceRange } from "@/lib/utils";
 import type { HomeCard } from "@/lib/home-data";
+import { t, type Locale } from "@/lib/i18n";
 import { TiltCard } from "./TiltCard";
 
 /** Rounded 24px panel with 24px padding; sections fade up on scroll (CSS only). */
@@ -56,11 +57,13 @@ export function VehicleCard({
   footer,
   priority = false,
   badge,
+  locale = "en",
 }: {
   card: HomeCard;
   footer?: React.ReactNode;
   priority?: boolean;
   badge?: React.ReactNode;
+  locale?: Locale;
 }) {
   return (
     <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
@@ -73,9 +76,9 @@ export function VehicleCard({
           <div className="text-[11px] font-semibold text-muted">{card.brandName}</div>
           <div className="font-display font-bold text-base leading-tight truncate">{card.name}</div>
           <div className="mt-1 font-semibold text-sm tabular-nums">
-            {card.priceBasis === "NONE" ? "Price coming soon" : formatPriceRange(card.priceMin, card.priceMax)}
-            {card.priceBasis === "EXPECTED" && <span className="ml-1 text-[11px] font-medium text-muted">expected</span>}
-            {card.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">ex-showroom</span>}
+            {card.priceBasis === "NONE" ? t(locale, "priceComingSoon") : formatPriceRange(card.priceMin, card.priceMax)}
+            {card.priceBasis === "EXPECTED" && <span className="ml-1 text-[11px] font-medium text-muted">{t(locale, "expected")}</span>}
+            {card.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">{t(locale, "exShowroomLower")}</span>}
           </div>
           {card.priceNote && <div className="text-[11px] text-warning font-medium">{card.priceNote}</div>}
         </div>

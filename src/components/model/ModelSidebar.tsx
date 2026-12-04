@@ -7,6 +7,7 @@ import { AdSlot, type AdData } from "@/components/AdSlot";
 import { SmartImage } from "@/components/SmartImage";
 import { formatINR } from "@/lib/utils";
 import { safeHref } from "@/lib/validation";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 export function ModelSidebar({
   modelName,
@@ -32,6 +33,7 @@ export function ModelSidebar({
   onRequestBrochure: () => void;
 }) {
   const validBrochure = safeHref(brochureUrl);
+  const { t } = useLocale();
 
   return (
     <aside className="space-y-6">
@@ -40,9 +42,9 @@ export function ModelSidebar({
       {/* Dealers in City */}
       <div className="rounded-[14px] border border-border bg-surface p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-display font-bold text-base">Dealers in {currentCity.name}</h3>
+          <h3 className="font-display font-bold text-base">{t("dealersIn")} {currentCity.name}</h3>
           <Link href={`/dealers/${brandSlug}/${currentCity.slug}`} className="text-xs text-cobalt font-semibold">
-            View All
+            {t("viewAll")}
           </Link>
         </div>
         {dealers.length === 0 ? (
@@ -65,7 +67,7 @@ export function ModelSidebar({
 
       {/* Price in Other Cities */}
       <div className="rounded-[18px] border border-border bg-surface p-5 space-y-3">
-        <h3 className="font-display font-bold text-base">{modelName} price in other cities</h3>
+        <h3 className="font-display font-bold text-base">{modelName} {t("priceInOtherCities")}</h3>
         <table className="w-full text-xs">
           <thead>
             <tr className="text-left text-muted">

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Fuel, Gauge, Wrench, Zap } from "lucide-react";
 import { formatINR } from "@/lib/utils";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 const FUEL_RATES: Record<string, { price: number; unit: string; defaultEff: number }> = {
   petrol: { price: 103, unit: "₹/L", defaultEff: 18 },
@@ -31,6 +32,7 @@ export function TotalCostOfOwnership({
   batteryKwh?: number | null;
   reportedMileages?: number[];
 }) {
+  const { locale, t } = useLocale();
   const [dailyKm, setDailyKm] = useState(
     vehicleType === "TRUCK" ? 120 : vehicleType === "AUTO" ? 90 : vehicleType === "BIKE" ? 30 : 35
   );
@@ -98,18 +100,18 @@ export function TotalCostOfOwnership({
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-cobalt/10 text-cobalt px-2.5 py-0.5 text-[11px] font-bold uppercase">
             {isEv ? <Zap className="w-3 h-3" /> : <Fuel className="w-3 h-3" />}
-            5-Year True Ownership Cost
+            {t("fiveYearTcoBadge")}
           </span>
           <h2 className="font-display font-bold text-xl mt-1">
-            Total Cost of Owning {modelName}
+            {t("tcoTitle")} {modelName}
           </h2>
           <p className="text-xs text-muted">
-            Beyond the showroom sticker: see 5-year {isEv ? "charging" : "fuel"} and routine service costs at a glance.
+            {t("tcoSubtitlePrefix")} {isEv ? (locale === "hi" ? "चार्जिंग" : "charging") : (locale === "hi" ? "ईंधन" : "fuel")} {t("tcoSubtitleSuffix")}
           </p>
         </div>
 
         <div className="text-right">
-          <div className="text-[11px] uppercase font-bold text-muted">Running Cost</div>
+          <div className="text-[11px] uppercase font-bold text-muted">{t("runningCost")}</div>
           <div className="font-display font-extrabold text-2xl text-cobalt tabular-nums">
             ₹{calc.costPerKm.toFixed(2)}<span className="text-xs font-semibold text-muted">/km</span>
           </div>
@@ -119,8 +121,8 @@ export function TotalCostOfOwnership({
       {/* Daily distance slider */}
       <div className="rounded-xl bg-surface-2 p-4 space-y-2">
         <div className="flex items-center justify-between text-xs font-bold">
-          <span>Your Daily Driving / Riding</span>
-          <span className="text-cobalt tabular-nums">{dailyKm} km/day ({calc.fiveYearKm.toLocaleString("en-IN")} km in 5 yrs)</span>
+          <span>{t("dailyDriving")}</span>
+          <span className="text-cobalt tabular-nums">{dailyKm} km/{locale === "hi" ? "दिन" : "day"} ({calc.fiveYearKm.toLocaleString("en-IN")} km)</span>
         </div>
         <input
           type="range"

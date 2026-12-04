@@ -8,6 +8,9 @@ import { AdSlot, type AdData } from "./AdSlot";
 import { BodySilhouette } from "./BodySilhouette";
 import { SmartImage } from "./SmartImage";
 import { getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
+import { useLocale } from "@/components/shell/LocaleContext";
+import { translateBody, translateFuel } from "@/lib/i18n";
+import { calculateEmi } from "@/lib/emi";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
 import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
 import { matchesBodyAlias } from "@/lib/commercial-categories";
@@ -98,6 +101,7 @@ export function ListingClient({
   citySlug: string;
   initialMaxBudget?: number;
 }) {
+  const { locale, t } = useLocale();
   // Deep-link filters (home search card): ?brand=Tata&body=SUV&fuel=Electric&trans=Automatic&cc=110-160&budget=500000-1000000
   // budget is an ex-showroom range — the same rule the home search card uses to count results.
   const params = useSearchParams();
@@ -120,6 +124,7 @@ export function ListingClient({
   const [axleFilter, setAxleFilter] = useState("all");
   const [seatingFilter, setSeatingFilter] = useState("all");
   const [featureFilters, setFeatureFilters] = useState<string[]>([]);
+  const [maxMonthlyEmi, setMaxMonthlyEmi] = useState<number | null>(null);
   const sliderMin = mode === "BIKE" ? 75000 : mode === "AUTO" ? 100000 : mode === "TRUCK" ? 250000 : 500000;
   const sliderMax = mode === "BIKE" ? 1500000 : mode === "AUTO" ? 800000 : 8000000;
   const sliderStep = mode === "BIKE" || mode === "AUTO" ? 25000 : 100000;
@@ -177,6 +182,12 @@ export function ListingClient({
       }
       if (axleFilter !== "all" && item.axleConfig !== axleFilter) return false;
       if (seatingFilter !== "all" && String(item.seating || 0) !== seatingFilter) return false;
+      if (maxMonthlyEmi !== null) {
+        const price = item.onRoadMin > 0 ? item.onRoadMin : item.exMin;
+        if (!price || price <= 0) return false;
+        const emi = calculateEmi(price, Math.round(price * 0.2), 9.2, 60).monthlyEmi;
+        if (emi > maxMonthlyEmi) return false;
+      }
       return true;
     });
 
@@ -185,7 +196,7 @@ export function ListingClient({
     if (sortBy === "mileage") list = [...list].sort((a, b) => (b.mileage ?? b.rangeKm ?? 0) - (a.mileage ?? a.rangeKm ?? 0));
     if (sortBy === "newest") list = [...list].sort((a, b) => b.createdAtMs - a.createdAtMs);
     return list;
-  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, gvwFilter, payloadFilter, axleFilter, seatingFilter, maxBudget, exRange, sliderMax, sortBy]);
+  }, [items, brandFilter, bodyFilter, fuelFilter, transFilter, featureFilters, ccFilter, gvwFilter, payloadFilter, axleFilter, seatingFilter, maxMonthlyEmi, maxBudget, exRange, sliderMax, sortBy]);
 
   const visible = filtered.slice(0, visibleCount);
 
@@ -200,16 +211,24 @@ export function ListingClient({
     setPayloadFilter("all");
     setAxleFilter("all");
     setSeatingFilter("all");
+    setMaxMonthlyEmi(null);
     setMaxBudget(sliderMax);
     setExRange(null);
   };
 
+  const emiBuckets =
+    mode === "BIKE"
+      ? [2500, 5000, 8000, 12000]
+      : mode === "AUTO"
+        ? [5000, 7500, 10000, 15000]
+        : [10000, 18000, 30000, 50000];
+
   const FiltersPanel = (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="font-display font-bold text-base">Filters</h3>
+        <h3 className="font-display font-bold text-base">{t("filters")}</h3>
         <button type="button" onClick={resetFilters} className="text-xs font-semibold text-coral hover:underline">
-          Reset all
+          {t("resetAll")}
         </button>
       </div>
 
@@ -220,14 +239,14 @@ export function ListingClient({
           className="inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent-soft text-accent px-3 py-1.5 text-xs font-semibold"
           aria-label="Remove budget filter"
         >
-          Ex-showroom ₹{(exRange[0] / 100000).toFixed(1)}
+          {t("exShowroom")} ₹{(exRange[0] / 100000).toFixed(1)}
           {exRange[1] < Number.MAX_SAFE_INTEGER ? ` – ${(exRange[1] / 100000).toFixed(1)}` : "+"} Lakh <X className="w-3.5 h-3.5" />
         </button>
       )}
 
       <div>
         <label className="block text-xs font-bold uppercase text-muted mb-1.5">
-          Max on-road budget: {maxBudget >= sliderMax ? "Any" : `₹${(maxBudget / 100000).toFixed(1)} Lakh`}
+          {t("maxOnRoadBudget")}: {maxBudget >= sliderMax ? t("any") : `₹${(maxBudget / 100000).toFixed(1)} Lakh`}
         </label>
         <input
           type="range"
@@ -241,20 +260,49 @@ export function ListingClient({
       </div>
 
       <div>
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-xs font-bold uppercase text-muted">{t("maxMonthlyEmi")}</span>
+          {maxMonthlyEmi !== null && (
+            <button type="button" onClick={() => setMaxMonthlyEmi(null)} className="text-[11px] font-semibold text-accent hover:underline">
+              {t("any")}
+            </button>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {emiBuckets.map((cap) => {
+            const on = maxMonthlyEmi === cap;
+            return (
+              <button
+                key={cap}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setMaxMonthlyEmi(on ? null : cap)}
+                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                  on ? "bg-accent-soft text-accent border-accent" : "bg-surface-2 border-border hover:border-accent/50"
+                }`}
+              >
+                ≤ ₹{(cap / 1000).toFixed(cap % 1000 === 0 ? 0 : 1)}k/{locale === "hi" ? "माह" : "mo"}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-bold uppercase text-muted">
-            {mode === "BIKE" ? "Body Style" : "Body Type"}
+            {mode === "BIKE" ? t("bodyStyle") : t("bodyType")}
           </span>
           {bodyFilter !== "all" && (
             <button type="button" onClick={() => setBodyFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
-              All
+              {t("any")}
             </button>
           )}
         </div>
         <div className="grid grid-cols-2 gap-2">
           {bodyTypes.map((bt) => {
             const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
-            const meta = getBodyVisualMeta(bt);
+            const meta = getBodyVisualMeta(bt, locale);
             return (
               <button
                 key={bt}
@@ -270,7 +318,7 @@ export function ListingClient({
                   type={mode === "ALL" ? undefined : mode}
                   className={`w-11 h-6 ${active ? "text-accent" : "text-muted"}`}
                 />
-                <span className="text-[11px] font-bold leading-tight line-clamp-1">{bt}</span>
+                <span className="text-[11px] font-bold leading-tight line-clamp-1">{translateBody(locale, bt)}</span>
                 <span className="text-[10px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
               </button>
             );
@@ -280,17 +328,17 @@ export function ListingClient({
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase text-muted">Fuel</span>
+          <span className="text-xs font-bold uppercase text-muted">{t("fuel")}</span>
           {fuelFilter !== "all" && (
             <button type="button" onClick={() => setFuelFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
-              All
+              {t("any")}
             </button>
           )}
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           {fuels.map((f) => {
             const active = fuelFilter.toLowerCase() === f.toLowerCase();
-            const meta = getFuelVisualMeta(f);
+            const meta = getFuelVisualMeta(f, locale);
             return (
               <button
                 key={f}
@@ -304,7 +352,7 @@ export function ListingClient({
                 <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-extrabold border ${meta.accentClass}`}>
                   {meta.short}
                 </span>
-                <span className="text-[11px] font-semibold truncate">{f}</span>
+                <span className="text-[11px] font-semibold truncate">{translateFuel(locale, f)}</span>
               </button>
             );
           })}
@@ -313,10 +361,10 @@ export function ListingClient({
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase text-muted">Brand</span>
+          <span className="text-xs font-bold uppercase text-muted">{t("brandFilter")}</span>
           {brandFilter !== "all" && (
             <button type="button" onClick={() => setBrandFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
-              All
+              {t("any")}
             </button>
           )}
         </div>
@@ -501,7 +549,7 @@ export function ListingClient({
             onClick={() => setMobileFilters(true)}
             className="lg:hidden inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[10px] border border-border bg-surface text-xs font-semibold"
           >
-            <SlidersHorizontal className="w-4 h-4" /> Filters
+            <SlidersHorizontal className="w-4 h-4" /> {t("filters")}
           </button>
 
           <select
@@ -510,11 +558,11 @@ export function ListingClient({
             aria-label="Sort vehicles"
             className="h-10 px-3 rounded-[10px] bg-surface border border-border text-xs font-semibold"
           >
-            <option value="popularity">Sort: Popularity</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="mileage">Best Mileage / Range</option>
-            <option value="newest">Newest First</option>
+            <option value="popularity">{t("sortPopularity")}</option>
+            <option value="price-asc">{t("sortPriceAsc")}</option>
+            <option value="price-desc">{t("sortPriceDesc")}</option>
+            <option value="mileage">{t("sortMileage")}</option>
+            <option value="newest">{t("sortNewest")}</option>
           </select>
         </div>
       </div>
@@ -531,12 +579,12 @@ export function ListingClient({
               bodyFilter === "all" ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface hover:border-accent/50"
             }`}
           >
-            <span className="text-xs font-bold">All Styles</span>
-            <span className="text-[10px] text-muted">{items.length} models</span>
+            <span className="text-xs font-bold">{t("allStyles")}</span>
+            <span className="text-[10px] text-muted">{items.length} {t("modelsSuffix")}</span>
           </button>
           {bodyTypes.map((bt) => {
             const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
-            const meta = getBodyVisualMeta(bt);
+            const meta = getBodyVisualMeta(bt, locale);
             const count = items.filter((it) => matchesBodyAlias(it.bodyType, bt)).length;
             return (
               <button
@@ -554,7 +602,7 @@ export function ListingClient({
                   className={`w-12 h-7 shrink-0 ${active ? "text-accent" : "text-muted"}`}
                 />
                 <div>
-                  <div className="text-xs font-bold whitespace-nowrap">{bt} <span className="text-[10px] font-normal text-muted">({count})</span></div>
+                  <div className="text-xs font-bold whitespace-nowrap">{translateBody(locale, bt)} <span className="text-[10px] font-normal text-muted">({count})</span></div>
                   <div className="text-[10px] text-muted whitespace-nowrap">{meta.hint}</div>
                 </div>
               </button>
@@ -570,18 +618,18 @@ export function ListingClient({
 
         <div className="lg:col-span-3 space-y-5">
           <div aria-live="polite" className="text-xs font-semibold text-muted">
-            Showing {visible.length} of {filtered.length} models
+            {t("showingModels")} {visible.length} {t("ofModels")} {filtered.length} {t("modelsSuffix")}
           </div>
 
           {filtered.length === 0 ? (
             <div className="rounded-[14px] border border-border bg-surface p-12 text-center space-y-3">
-              <p className="font-display font-bold text-lg">No vehicles match your filters</p>
+              <p className="font-display font-bold text-lg">{t("noVehiclesMatch")}</p>
               <button
                 type="button"
                 onClick={resetFilters}
                 className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 text-xs font-semibold"
               >
-                Reset Filters
+                {t("resetFilters")}
               </button>
             </div>
           ) : (
@@ -610,7 +658,7 @@ export function ListingClient({
                 onClick={() => setVisibleCount((c) => c + 12)}
                 className="rounded-[10px] border border-border bg-surface hover:bg-surface-2 px-6 py-3 text-xs font-bold transition"
               >
-                Load More Models ({filtered.length - visibleCount} remaining)
+                {t("loadMoreModels")} ({filtered.length - visibleCount} {t("remaining")})
               </button>
             </div>
           )}
@@ -630,7 +678,7 @@ export function ListingClient({
               onClick={() => setMobileFilters(false)}
               className="w-full h-11 rounded-[10px] bg-cobalt text-white text-xs font-bold"
             >
-              Apply Filters ({filtered.length})
+              {t("applyFilters")} ({filtered.length})
             </button>
           </div>
         </div>

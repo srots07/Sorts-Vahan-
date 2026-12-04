@@ -244,8 +244,8 @@ export async function UpcomingSection({ locale }: { locale: Locale }) {
         label="Launches"
         headerSlot={<SectionTitle id="upcoming-title">{t(locale, "upcomingLaunched")}</SectionTitle>}
         items={[
-          { id: "upcoming", label: `Upcoming (${upcoming.length})`, content: <CardRail label="Upcoming" cards={upcoming} footer="upcoming" /> },
-          { id: "launched", label: `Just launched (${launched.length})`, content: <CardRail label="Just launched" cards={launched} footer="launched" /> },
+          { id: "upcoming", label: `${t(locale, "upcoming")} (${upcoming.length})`, content: <CardRail label="Upcoming" cards={upcoming} footer="upcoming" /> },
+          { id: "launched", label: `${t(locale, "justLaunched")} (${launched.length})`, content: <CardRail label="Just launched" cards={launched} footer="launched" /> },
         ]}
       />
     </Panel>
@@ -261,14 +261,15 @@ export async function FuelSection({ locale }: { locale: Locale }) {
   const launched = catalog.filter((m) => m.status === "LAUNCHED");
   const has = (m: CatalogModel, fuel: string) => m.fuels.some((f) => f.toLowerCase() === fuel);
   const isScooter = (m: CatalogModel) => /scooter/i.test(m.bodyType) || /scooter/i.test(m.segment);
+  const hi = locale === "hi";
   const groups = [
-    { id: "ev-cars", label: "Electric cars", list: launched.filter((m) => m.type === "CAR" && has(m, "electric")) },
-    { id: "hybrid", label: "Hybrid", list: launched.filter((m) => m.type === "CAR" && has(m, "hybrid")) },
-    { id: "cng", label: "CNG", list: launched.filter((m) => m.type === "CAR" && has(m, "cng")) },
-    { id: "ev-scooters", label: "Electric scooters", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && isScooter(m)) },
-    { id: "ev-bikes", label: "Electric bikes", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && !isScooter(m)) },
-    { id: "ev-autos", label: "Electric autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "electric")) },
-    { id: "cng-autos", label: "CNG autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "cng")) },
+    { id: "ev-cars", label: hi ? "इलेक्ट्रिक कारें" : "Electric cars", list: launched.filter((m) => m.type === "CAR" && has(m, "electric")) },
+    { id: "hybrid", label: hi ? "हाइब्रिड" : "Hybrid", list: launched.filter((m) => m.type === "CAR" && has(m, "hybrid")) },
+    { id: "cng", label: hi ? "सीएनजी" : "CNG", list: launched.filter((m) => m.type === "CAR" && has(m, "cng")) },
+    { id: "ev-scooters", label: hi ? "इलेक्ट्रिक स्कूटर" : "Electric scooters", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && isScooter(m)) },
+    { id: "ev-bikes", label: hi ? "इलेक्ट्रिक बाइक्स" : "Electric bikes", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && !isScooter(m)) },
+    { id: "ev-autos", label: hi ? "इलेक्ट्रिक ऑटो" : "Electric autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "electric")) },
+    { id: "cng-autos", label: hi ? "सीएनजी ऑटो" : "CNG autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "cng")) },
   ].filter((g) => g.list.length > 0); // a fuel tab appears as soon as the catalogue has a model for it
 
   if (groups.length === 0) return null;
@@ -348,7 +349,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
                   href={`/compare/${a.brand.slug}-${a.slug}-vs-${b.brand.slug}-${b.slug}`}
                   className="flex h-10 items-center justify-center rounded-full border border-border text-sm font-semibold hover:border-accent hover:text-accent"
                 >
-                  Compare now
+                  {t(locale, "compareNow")}
                 </Link>
               </div>
             </TiltCard>
@@ -359,8 +360,8 @@ export async function CompareSection({ locale }: { locale: Locale }) {
             <span className="h-14 w-14 rounded-full bg-accent-soft text-accent inline-flex items-center justify-center">
               <Scale className="w-6 h-6" aria-hidden="true" />
             </span>
-            <span className="font-display font-bold">Compare vehicles of your choice</span>
-            <span className="text-xs text-accent font-semibold">Start comparing →</span>
+            <span className="font-display font-bold">{t(locale, "compareVehiclesTitle")}</span>
+            <span className="text-xs text-accent font-semibold">{t(locale, "startComparing")}</span>
           </Link>
         </div>
       </Rail>
@@ -398,8 +399,8 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
         {rest.length > 0 && (
           <details className="group/more">
             <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-accent hover:text-accent [&::-webkit-details-marker]:hidden">
-              <span className="group-open/more:hidden">View more brands ({rest.length})</span>
-              <span className="hidden group-open/more:inline">Show fewer brands</span>
+              <span className="group-open/more:hidden">{t(locale, "viewMoreBrands")} ({rest.length})</span>
+              <span className="hidden group-open/more:inline">{t(locale, "showFewerBrands")}</span>
             </summary>
             <ul className="mt-4 grid grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">{rest.map(tile)}</ul>
           </details>
@@ -443,7 +444,7 @@ export async function OnRoadBanner({ locale }: { locale: Locale }) {
             {t(locale, "onRoadBanner")}
           </h2>
           <p className="text-sm text-white/80">
-            Prices include RTO, insurance and charges for your city. You&apos;re seeing prices for <strong className="text-white">{city.name}</strong>.
+            {t(locale, "onRoadBannerSub")} <strong className="text-white">{city.name}</strong>.
           </p>
         </div>
         <CityQuickPick />
@@ -507,7 +508,7 @@ export async function LatestUpdates({ locale }: { locale: Locale }) {
           ))}
         </Rail>
       ) : (
-        <EmptyRail>Nothing here yet.</EmptyRail>
+        <EmptyRail>{t(locale, "nothingHereYet")}</EmptyRail>
       ),
     };
   };
@@ -519,7 +520,7 @@ export async function LatestUpdates({ locale }: { locale: Locale }) {
         headerSlot={
           <SectionTitle id="updates-title">{t(locale, "latestUpdates")}</SectionTitle>
         }
-        items={[tab("NEWS", "News"), tab("EXPERT_REVIEW", "Expert reviews"), tab("VIDEO", "Videos")]}
+        items={[tab("NEWS", t(locale, "newsTab")), tab("EXPERT_REVIEW", t(locale, "expertReviewsTab")), tab("VIDEO", t(locale, "videosTab"))]}
       />
     </Panel>
   );

@@ -4,40 +4,44 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { Smartphone } from "lucide-react";
 import { getSetting } from "@/lib/settings";
-import type { Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { FooterLanguageSwitch } from "./FooterLanguageSwitch";
 import { CookieSettingsButton } from "./shell/CookieSettingsButton";
 
 const COLUMNS = [
   {
-    title: "Explore",
+    titleKey: "explore",
+    isLegal: false,
     links: [
-      { href: "/new-cars", label: "New cars" },
-      { href: "/new-bikes", label: "New bikes" },
-      { href: "/new-trucks", label: "New trucks" },
-      { href: "/scooters", label: "Scooters" },
-      { href: "/electric", label: "Electric" },
-      { href: "/upcoming-cars", label: "Upcoming cars" },
-      { href: "/compare", label: "Compare" },
+      { href: "/new-cars", key: "cars" },
+      { href: "/new-bikes", key: "bikes" },
+      { href: "/new-trucks", key: "trucks" },
+      { href: "/new-autos", key: "autoThreeWheel" },
+      { href: "/scooters", key: "scooters" },
+      { href: "/electric", key: "electricShort" },
+      { href: "/upcoming-cars", key: "upcomingCar" },
+      { href: "/compare", key: "compare" },
     ],
   },
   {
-    title: "Company",
+    titleKey: "company",
+    isLegal: false,
     links: [
-      { href: "/about", label: "About us" },
-      { href: "/advertise", label: "Advertise with us" },
-      { href: "/careers", label: "Careers" },
-      { href: "/contact", label: "Contact" },
-      { href: "/credits", label: "Credits & licences" },
+      { href: "/about", key: "aboutUs" },
+      { href: "/advertise", key: "advertiseWithUs" },
+      { href: "/careers", key: "careers" },
+      { href: "/contact", key: "contact" },
+      { href: "/credits", key: "creditsLicences" },
     ],
   },
   {
-    title: "Legal",
+    titleKey: "legal",
+    isLegal: true,
     links: [
-      { href: "/terms", label: "Terms of use" },
-      { href: "/privacy", label: "Privacy policy" },
-      { href: "/sitemap.xml", label: "Sitemap" },
+      { href: "/terms", key: "termsOfUse" },
+      { href: "/privacy", key: "privacyPolicy" },
+      { href: "/sitemap.xml", key: "sitemap" },
     ],
   },
 ];
@@ -51,16 +55,16 @@ const SOCIAL_LABELS: Record<string, string> = {
 };
 
 const FOOTER_SHOWCASE = [
-  { label: "Bikes", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png" },
-  { label: "Cars", href: "/new-cars", image: "/brand/vehicle-types/cars.png" },
-  { label: "Pickup", href: "/new-trucks/pickup", image: "/brand/vehicle-types/pickup.png" },
-  { label: "Mini Truck", href: "/new-trucks/mini-trucks", image: "/brand/vehicle-types/mini-truck.png" },
-  { label: "Trucks", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png" },
-  { label: "Tipper", href: "/new-trucks/tipper", image: "/brand/vehicle-types/tipper.png" },
-  { label: "Trailer", href: "/new-trucks/trailers", image: "/brand/vehicle-types/trailer.png" },
-  { label: "Auto Goods Carrier", href: "/new-autos/goods-carrier", image: "/brand/vehicle-types/auto-goods.png" },
-  { label: "Auto Rickshaw", href: "/new-autos/passenger", image: "/brand/vehicle-types/auto-rickshaw.png" },
-  { label: "EV Auto Rickshaw", href: "/new-autos/electric", image: "/brand/vehicle-types/ev-auto-rickshaw.png" },
+  { key: "bikes", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png" },
+  { key: "cars", href: "/new-cars", image: "/brand/vehicle-types/cars.png" },
+  { key: "pickup", href: "/new-trucks/pickup", image: "/brand/vehicle-types/pickup.png" },
+  { key: "miniTruckLabel", href: "/new-trucks/mini-trucks", image: "/brand/vehicle-types/mini-truck.png" },
+  { key: "trucks", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png" },
+  { key: "tipper", href: "/new-trucks/tipper", image: "/brand/vehicle-types/tipper.png" },
+  { key: "trailerLabel", href: "/new-trucks/trailers", image: "/brand/vehicle-types/trailer.png" },
+  { key: "threeWheelers", href: "/new-autos/goods-carrier", image: "/brand/vehicle-types/auto-goods.png" },
+  { key: "autoRickshaw", href: "/new-autos/passenger", image: "/brand/vehicle-types/auto-rickshaw.png" },
+  { key: "eRickshaw", href: "/new-autos/electric", image: "/brand/vehicle-types/ev-auto-rickshaw.png" },
 ] as const;
 
 export async function Footer({ locale }: { locale: Locale }) {
@@ -84,9 +88,11 @@ export async function Footer({ locale }: { locale: Locale }) {
           aria-hidden="true"
         />
         <div className="sv-road-track">
-          {[...FOOTER_SHOWCASE, ...FOOTER_SHOWCASE].map((v, idx) => (
+          {[...FOOTER_SHOWCASE, ...FOOTER_SHOWCASE].map((v, idx) => {
+            const label = t(locale, v.key);
+            return (
             <Link
-              key={`${v.label}-${idx}`}
+              key={`${v.key}-${idx}`}
               href={v.href}
               tabIndex={idx >= FOOTER_SHOWCASE.length ? -1 : undefined}
               aria-hidden={idx >= FOOTER_SHOWCASE.length ? true : undefined}
@@ -98,7 +104,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               >
                 <Image
                   src={v.image}
-                  alt={v.label}
+                  alt={label}
                   fill
                   unoptimized
                   sizes="128px"
@@ -106,10 +112,11 @@ export async function Footer({ locale }: { locale: Locale }) {
                 />
               </div>
               <span className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted group-hover:text-accent transition-colors">
-                {v.label}
+                {label}
               </span>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -123,7 +130,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <SortsVahanLogo />
           )}
           <p className="text-muted text-sm leading-relaxed max-w-sm">
-            Sorts Vahan helps you find the right car or bike with city-wise on-road prices, photo galleries, comparisons and expert reviews.
+            {t(locale, "footerTagline")}
           </p>
           {socialLinks.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label="Sorts Vahan on social media">
@@ -142,36 +149,39 @@ export async function Footer({ locale }: { locale: Locale }) {
                 <Smartphone className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span>
                   <span className="block font-semibold text-foreground">{label}</span>
-                  <span className="block text-[10px] text-muted">Coming soon</span>
+                  <span className="block text-[10px] text-muted">{t(locale, "soon")}</span>
                 </span>
               </span>
             ))}
           </div>
         </div>
 
-        {COLUMNS.map((col) => (
-          <nav key={col.title} aria-label={col.title} className="space-y-3">
-            <h2 className="font-bold text-xs uppercase tracking-wider text-muted">{col.title}</h2>
+        {COLUMNS.map((col) => {
+          const title = t(locale, col.titleKey);
+          return (
+          <nav key={col.titleKey} aria-label={title} className="space-y-3">
+            <h2 className="font-bold text-xs uppercase tracking-wider text-muted">{title}</h2>
             <ul className="space-y-2">
               {col.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-foreground/90 hover:text-accent">
-                    {l.label}
+                    {t(locale, l.key)}
                   </Link>
                 </li>
               ))}
-              {col.title === "Legal" && (
+              {col.isLegal && (
                 <li>
                   <CookieSettingsButton />
                 </li>
               )}
             </ul>
           </nav>
-        ))}
+          );
+        })}
       </div>
       <div className="border-t border-border">
         <div className="container-sv py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-          <span>© {new Date().getFullYear()} Sorts Vahan. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {t(locale, "brand")}. {t(locale, "allRightsReserved")}</span>
           <FooterLanguageSwitch locale={locale} />
         </div>
       </div>

@@ -1,16 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { Languages } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 export function FooterLanguageSwitch({ locale }: { locale: Locale }) {
-  const router = useRouter();
-  const set = async (next: Locale) => {
-    if (next === locale) return;
-    await fetch("/api/locale", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ locale: next }) });
-    router.refresh();
-  };
+  const { locale: ctxLocale, switchLocale } = useLocale();
+  const active = ctxLocale ?? locale;
   return (
     <div role="group" aria-label="Language" className="inline-flex items-center gap-1 rounded-full border border-border p-1">
       <Languages className="w-4 h-4 mx-1.5 text-accent" aria-hidden="true" />
@@ -18,9 +14,9 @@ export function FooterLanguageSwitch({ locale }: { locale: Locale }) {
         <button
           key={l}
           type="button"
-          onClick={() => set(l)}
-          aria-pressed={locale === l}
-          className={`rounded-full px-3 py-1 text-xs font-semibold ${locale === l ? "bg-accent-soft text-accent" : "hover:text-foreground"}`}
+          onClick={() => void switchLocale(l)}
+          aria-pressed={active === l}
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${active === l ? "bg-accent-soft text-accent" : "hover:text-foreground"}`}
         >
           {l === "en" ? "English" : "हिंदी"}
         </button>

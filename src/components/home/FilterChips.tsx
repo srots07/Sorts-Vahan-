@@ -6,6 +6,8 @@ import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, Truck, SlidersHorizontal
 import type { Facet } from "@/lib/home-data";
 import { BodySilhouette } from "@/components/BodySilhouette";
 import { getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
+import { useLocale } from "@/components/shell/LocaleContext";
+import { translateBody, translateFuel } from "@/lib/i18n";
 
 type Range = { label: string; min: number; max: number | null };
 
@@ -85,6 +87,7 @@ function listingUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO", s: Sel) {
 }
 
 export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; facets: Facet[]; initialBody?: string }) {
+  const { locale, t } = useLocale();
   const [sel, setSel] = useState<Sel>(() => (initialBody ? { body: initialBody } : {}));
   const [open, setOpen] = useState<ChipKey | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -130,26 +133,26 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
   const chips: Array<{ key: ChipKey; label: string; Icon: React.ComponentType<{ className?: string }> }> =
     type === "CAR"
       ? [
-          { key: "budget", label: "Budget", Icon: Wallet },
-          { key: "body", label: "Body Type", Icon: CarFront },
-          { key: "fuel", label: "Fuel Type", Icon: Fuel },
-          { key: "trans", label: "Transmission", Icon: Cog },
-          { key: "brand", label: "Brand", Icon: Tag },
+          { key: "budget", label: t("budget"), Icon: Wallet },
+          { key: "body", label: t("bodyType"), Icon: CarFront },
+          { key: "fuel", label: t("fuelType"), Icon: Fuel },
+          { key: "trans", label: t("transmission"), Icon: Cog },
+          { key: "brand", label: t("brandFilter"), Icon: Tag },
         ]
       : type === "TRUCK" || type === "AUTO"
         ? [
-            { key: "budget", label: "Budget", Icon: Wallet },
-            { key: "body", label: "Body Type", Icon: Truck },
-            { key: "fuel", label: "Fuel Type", Icon: Fuel },
-            { key: "trans", label: "Transmission", Icon: Cog },
-            { key: "brand", label: "Brand", Icon: Tag },
+            { key: "budget", label: t("budget"), Icon: Wallet },
+            { key: "body", label: t("bodyType"), Icon: Truck },
+            { key: "fuel", label: t("fuelType"), Icon: Fuel },
+            { key: "trans", label: t("transmission"), Icon: Cog },
+            { key: "brand", label: t("brandFilter"), Icon: Tag },
           ]
         : [
-            { key: "budget", label: "Budget", Icon: Wallet },
-            { key: "cc", label: "Engine (cc)", Icon: Gauge },
-            { key: "body", label: "Style", Icon: Bike },
-            { key: "fuel", label: "Fuel Type", Icon: Fuel },
-            { key: "brand", label: "Brand", Icon: Tag },
+            { key: "budget", label: t("budget"), Icon: Wallet },
+            { key: "cc", label: t("engineCc"), Icon: Gauge },
+            { key: "body", label: t("style"), Icon: Bike },
+            { key: "fuel", label: t("fuelType"), Icon: Fuel },
+            { key: "brand", label: t("brandFilter"), Icon: Tag },
           ];
 
   const valueLabel = (key: ChipKey) => {
@@ -188,7 +191,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
             href={listingUrl(type, sel)}
             className="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-accent-soft text-accent border border-accent/20 text-xs sm:text-sm font-bold hover:border-accent/50 transition"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" /> All Filters
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" /> {t("allFilters")}
           </Link>
         </li>
       </ul>
@@ -213,7 +216,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group">
               {options.body.map((o) => {
                 const on = sel.body === o.value;
-                const meta = getBodyVisualMeta(o.label);
+                const meta = getBodyVisualMeta(o.label, locale);
                 const optCount = facets.filter((f) => matches(f, { ...sel, body: o.value }, type)).length;
                 return (
                   <button
@@ -232,7 +235,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold truncate">{o.label}</span>
+                        <span className="text-xs font-bold truncate">{translateBody(locale, o.label)}</span>
                         <span className="text-[10px] font-semibold text-muted shrink-0">({optCount})</span>
                       </div>
                       <p className="text-[10px] text-muted truncate mt-0.5">{meta.hint}</p>
@@ -245,7 +248,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group">
               {options.fuel.map((o) => {
                 const on = sel.fuel === o.value;
-                const meta = getFuelVisualMeta(o.label);
+                const meta = getFuelVisualMeta(o.label, locale);
                 const optCount = facets.filter((f) => matches(f, { ...sel, fuel: o.value }, type)).length;
                 return (
                   <button
@@ -262,7 +265,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold truncate">{o.label}</span>
+                        <span className="text-xs font-bold truncate">{translateFuel(locale, o.label)}</span>
                         <span className="text-[10px] font-semibold text-muted shrink-0">({optCount})</span>
                       </div>
                       <p className="text-[10px] text-muted truncate mt-0.5">{meta.hint}</p>
@@ -294,14 +297,14 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
           )}
           <div className="mt-4 flex items-center justify-between gap-3">
             <button type="button" onClick={() => setValue(open, undefined)} className="text-sm font-semibold text-muted hover:text-foreground">
-              Clear
+              {t("clear")}
             </button>
             <Link
               href={listingUrl(type, sel)}
               aria-disabled={count === 0}
               className={`inline-flex h-11 items-center rounded-full px-5 text-sm font-bold text-white bg-cta ${count === 0 ? "opacity-50 pointer-events-none" : "hover:brightness-110"}`}
             >
-              Show {count} result{count === 1 ? "" : "s"}
+              {t("showResults")} {count} {count === 1 ? t("resultSingular") : t("resultPlural")}
             </Link>
           </div>
         </div>

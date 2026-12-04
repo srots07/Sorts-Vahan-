@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Calculator } from "lucide-react";
 import { calculateEmi } from "@/lib/emi";
 import { formatINR } from "@/lib/utils";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 export function EmiCalculatorWidget({
   vehiclePrice,
@@ -12,6 +13,7 @@ export function EmiCalculatorWidget({
   vehiclePrice: number;
   modelName: string;
 }) {
+  const { locale, t } = useLocale();
   const [downPayment, setDownPayment] = useState(Math.round(vehiclePrice * 0.2));
   const [rate, setRate] = useState(9.2);
   const [tenure, setTenure] = useState(60);
@@ -23,12 +25,12 @@ export function EmiCalculatorWidget({
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <Calculator className="w-5 h-5 text-cobalt" />
-          <h3 className="font-display font-bold text-xl">{modelName} EMI Calculator</h3>
+          <h3 className="font-display font-bold text-xl">{modelName} {t("emiCalculator")}</h3>
         </div>
         <div className="text-right">
-          <div className="text-xs text-muted">Estimated Monthly EMI</div>
+          <div className="text-xs text-muted">{t("estimatedMonthlyEmi")}</div>
           <div className="font-display font-extrabold text-2xl text-cobalt">
-            {formatINR(res.monthlyEmi, false)}<span className="text-xs font-normal text-muted">/mo</span>
+            {formatINR(res.monthlyEmi, false)}<span className="text-xs font-normal text-muted">/{locale === "hi" ? "माह" : "mo"}</span>
           </div>
         </div>
       </div>
@@ -36,7 +38,7 @@ export function EmiCalculatorWidget({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
         <div>
           <label className="font-semibold flex justify-between mb-1.5">
-            <span>Down Payment</span>
+            <span>{t("downPayment")}</span>
             <span className="text-cobalt font-bold">{formatINR(downPayment)}</span>
           </label>
           <input
@@ -52,7 +54,7 @@ export function EmiCalculatorWidget({
 
         <div>
           <label className="font-semibold flex justify-between mb-1.5">
-            <span>Interest Rate (p.a.)</span>
+            <span>{t("interestRatePa")}</span>
             <span className="text-cobalt font-bold">{rate}%</span>
           </label>
           <input
@@ -68,8 +70,8 @@ export function EmiCalculatorWidget({
 
         <div>
           <label className="font-semibold flex justify-between mb-1.5">
-            <span>Tenure</span>
-            <span className="text-cobalt font-bold">{tenure} months</span>
+            <span>{t("tenure")}</span>
+            <span className="text-cobalt font-bold">{tenure} {t("months")}</span>
           </label>
           <input
             type="range"
@@ -90,9 +92,9 @@ export function EmiCalculatorWidget({
           <div className="bg-coral h-full transition-all" style={{ width: `${res.interestPct}%` }} />
         </div>
         <div className="flex flex-wrap justify-between text-xs text-muted gap-2">
-          <span>Principal: <strong className="text-foreground">{formatINR(res.principal, false)}</strong> ({res.principalPct}%)</span>
-          <span>Total Interest: <strong className="text-coral">{formatINR(res.totalInterest, false)}</strong> ({res.interestPct}%)</span>
-          <span>Total Payable: <strong className="text-foreground">{formatINR(res.totalPayable, false)}</strong></span>
+          <span>{t("principal")}: <strong className="text-foreground">{formatINR(res.principal, false)}</strong> ({res.principalPct}%)</span>
+          <span>{t("totalInterest")}: <strong className="text-coral">{formatINR(res.totalInterest, false)}</strong> ({res.interestPct}%)</span>
+          <span>{t("totalPayable")}: <strong className="text-foreground">{formatINR(res.totalPayable, false)}</strong></span>
         </div>
       </div>
     </div>

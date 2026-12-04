@@ -8,6 +8,7 @@ import { ChevronDown, ChevronRight, Languages, LogIn, LogOut, MapPin, Menu, Moon
 import { t, type Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { useCityPicker } from "./shell/CityPicker";
+import { useLocale } from "./shell/LocaleContext";
 import { setTheme } from "./shell/theme";
 
 type MenuItem = { href: string; key: string; soon?: boolean };
@@ -91,6 +92,7 @@ export function Header({
   const router = useRouter();
   const pathname = usePathname() || "/";
   const { city, openPicker } = useCityPicker();
+  const { switchLocale } = useLocale();
   const dark = useSyncExternalStore(themeSubscribe, isDarkNow, () => initialDark);
   const [sheet, setSheet] = useState(false);
   const [openMenu, setOpenMenu] = useState<"car" | "bike" | "trucks" | "auto" | null>(null);
@@ -117,12 +119,7 @@ export function Header({
   }, [sheet]);
 
   const toggleLocale = async () => {
-    await fetch("/api/locale", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ locale: locale === "en" ? "hi" : "en" }),
-    });
-    router.refresh();
+    await switchLocale(locale === "en" ? "hi" : "en");
   };
 
   const handleLogout = async () => {
@@ -280,7 +277,7 @@ export function Header({
           <div role="dialog" aria-modal="true" aria-labelledby={sheetTitle} className="absolute inset-x-0 bottom-0 rounded-t-[24px] bg-surface border-t border-border p-5 pb-8 max-h-[85vh] overflow-y-auto">
             <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-border" aria-hidden="true" />
             <div className="flex items-center justify-between">
-              <h2 id={sheetTitle} className="font-display font-bold text-lg">Menu</h2>
+              <h2 id={sheetTitle} className="font-display font-bold text-lg">{t(locale, "menu")}</h2>
               <button onClick={() => setSheet(false)} className={iconBtn} aria-label="Close menu">
                 <X className="w-5 h-5" />
               </button>
@@ -410,7 +407,7 @@ export function Header({
                 onClick={() => setTheme(dark ? "light" : "dark")}
                 className="h-12 rounded-[14px] bg-surface-2 border border-border inline-flex items-center justify-center gap-2 text-sm font-semibold"
               >
-                {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />} {dark ? "Light mode" : "Dark mode"}
+                {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />} {dark ? t(locale, "lightMode") : t(locale, "darkMode")}
               </button>
               <button
                 type="button"

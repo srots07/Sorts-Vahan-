@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Scale, Star, Fuel, Gauge, Zap } from "lucide-react";
 import { formatINR, formatINRRange, getModelUrl } from "@/lib/utils";
 import { useCompare } from "./CompareContext";
+import { useLocale } from "./shell/LocaleContext";
+import { translateBody, translateFuel } from "@/lib/i18n";
 import { ModelThumb } from "@/components/ModelThumb";
 
 export interface VehicleCardProps {
@@ -36,6 +38,7 @@ export interface VehicleCardProps {
 
 export function VehicleCard(v: VehicleCardProps) {
   const { addItem, hasItem } = useCompare();
+  const { locale, t } = useLocale();
   const compared = hasItem(v.id);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -74,16 +77,16 @@ export function VehicleCard(v: VehicleCardProps) {
         />
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
           <span className="rounded-full bg-foreground/80 text-background px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-            {v.bodyType}
+            {translateBody(locale, v.bodyType)}
           </span>
           {v.status === "UPCOMING" && (
             <span className="rounded-full bg-coral text-white px-2.5 py-0.5 text-[10px] font-bold uppercase">
-              Upcoming
+              {t("upcoming")}
             </span>
           )}
           {v.isSample && (
             <span className="rounded-full bg-warning text-black px-2.5 py-0.5 text-[10px] font-bold uppercase" title="Sample data for demonstration, not a real listing">
-              Sample
+              {t("sample")}
             </span>
           )}
         </div>
@@ -109,18 +112,18 @@ export function VehicleCard(v: VehicleCardProps) {
           <div className="mt-2">
             {v.priceBasis === "NONE" || v.onRoadMin <= 0 ? (
               <>
-                <div className="text-base font-bold text-foreground">Price coming soon</div>
-                <div className="text-[11px] text-muted">We&apos;re confirming prices for {v.cityName}</div>
+                <div className="text-base font-bold text-foreground">{t("priceComingSoon")}</div>
+                <div className="text-[11px] text-muted">{t("confirmingPricesFor")} {v.cityName}</div>
               </>
             ) : (
               <>
                 <div className="text-base font-bold text-foreground">{formatINRRange(v.onRoadMin, v.onRoadMax)}</div>
                 <div className="text-[11px] text-muted">
                   {v.priceBasis === "EX_SHOWROOM"
-                    ? v.priceNote ?? "Ex-showroom price"
+                    ? v.priceNote ?? t("exShowroom")
                     : v.priceBasis === "EXPECTED"
-                      ? "Expected price"
-                      : <>On-Road in {v.cityName} · Ex-showroom {formatINR(v.exMin)}</>}
+                      ? t("expectedPrice")
+                      : <>{t("onRoadIn")} {v.cityName} · {t("exShowroom")} {formatINR(v.exMin)}</>}
                 </div>
               </>
             )}
@@ -130,7 +133,7 @@ export function VehicleCard(v: VehicleCardProps) {
             {v.fuel && (
               <span className="inline-flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1">
                 {v.fuel === "Electric" ? <Zap className="w-3 h-3 text-success" /> : <Fuel className="w-3 h-3 text-cobalt" />}
-                {v.fuel}
+                {translateFuel(locale, v.fuel)}
               </span>
             )}
             {v.powerBhp ? (
@@ -155,7 +158,7 @@ export function VehicleCard(v: VehicleCardProps) {
             href={href}
             className="flex-1 text-center rounded-[10px] bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold py-2.5 transition"
           >
-            View Details
+            {t("viewDetails")}
           </Link>
           <button
             type="button"
@@ -179,7 +182,7 @@ export function VehicleCard(v: VehicleCardProps) {
             aria-pressed={compared}
           >
             <Scale className="w-3.5 h-3.5" />
-            {compared ? "Added" : "Compare"}
+            {compared ? t("added") : t("compare")}
           </button>
         </div>
       </div>

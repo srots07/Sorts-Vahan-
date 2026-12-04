@@ -1,14 +1,18 @@
 import { getListingPageData } from "@/lib/listing-data";
+import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 import { EvSavingsCalculator } from "@/components/EvSavingsCalculator";
 
 export const revalidate = 60;
 
 export default async function ElectricHubPage() {
-  const { items, brands, inlineAd, currentCity } = await getListingPageData({
-    onlyElectric: true,
-    pagePath: "/electric",
-  });
+  const [{ items, brands, inlineAd, currentCity }, locale] = await Promise.all([
+    getListingPageData({
+      onlyElectric: true,
+      pagePath: "/electric",
+    }),
+    getSelectedLocale(),
+  ]);
 
   return (
     <div>
@@ -16,8 +20,12 @@ export default async function ElectricHubPage() {
         <EvSavingsCalculator />
       </div>
       <ListingClient
-        title={`Electric Vehicles in ${currentCity.name}`}
-        subtitle="Zero-emission EV cars, bikes, scooters, commercial trucks, and EV 3-wheelers with range and state subsidies."
+        title={locale === "hi" ? `${currentCity.name} में इलेक्ट्रिक वाहन (EV)` : `Electric Vehicles in ${currentCity.name}`}
+        subtitle={
+          locale === "hi"
+            ? "रेंज और राज्य सब्सिडी के साथ ज़ीरो-उत्सर्जन ईवी कारें, बाइक्स, स्कूटर, ट्रक और 3-व्हीलर।"
+            : "Zero-emission EV cars, bikes, scooters, commercial trucks, and EV 3-wheelers with range and state subsidies."
+        }
         items={items}
         brands={brands}
         mode="ALL"

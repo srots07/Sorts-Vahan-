@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Crosshair, Loader2, MapPin, Search, X } from "lucide-react";
+import { useLocale } from "./LocaleContext";
 
 export type PickerCity = { id: string; name: string; slug: string; state: string; stateCode?: string | null; isPopular: boolean };
 export type Registration = { stateCode: string; stateName: string; pin: string | null; rto: { code: string; name: string } | null };
@@ -95,6 +96,7 @@ function LocationDialog({
   onSave: (b: { city_slug: string; pin?: string | null; rto_code?: string | null }) => Promise<void>;
 }) {
   const titleId = useId();
+  const { t } = useLocale();
   const pinRef = useRef<HTMLInputElement>(null);
   const [states, setStates] = useState<StateRow[]>([]);
   const [stateCode, setStateCode] = useState(registration.stateCode);
@@ -210,7 +212,7 @@ function LocationDialog({
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-xl rounded-t-[24px] sm:rounded-[24px] bg-surface border border-border p-5 shadow-2xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between gap-3">
           <h2 id={titleId} className="font-display font-bold text-lg flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-accent" aria-hidden="true" /> Where will you register the vehicle?
+            <MapPin className="w-5 h-5 text-accent" aria-hidden="true" /> {t("whereRegister")}
           </h2>
           <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-2" aria-label="Close">
             <X className="w-5 h-5" />
@@ -222,7 +224,7 @@ function LocationDialog({
           {/* PIN lookup */}
           <div className="space-y-2">
             <label htmlFor={`${titleId}-pin`} className="text-xs font-bold uppercase tracking-wider text-muted">
-              PIN code
+              {t("pinCodeLabel")}
             </label>
             <div className="flex gap-3">
               <input
@@ -237,12 +239,12 @@ function LocationDialog({
                 className={field}
               />
               <button type="button" onClick={lookupPin} disabled={busy !== null} className="h-11 px-4 rounded-full bg-cta text-white text-sm font-semibold shrink-0 inline-flex items-center gap-1.5 disabled:opacity-60">
-                {busy === "pin" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />} Look up
+                {busy === "pin" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />} {t("lookUp")}
               </button>
             </div>
             {pinInfo && <p className="text-xs text-success font-medium">{pinInfo}</p>}
             <button type="button" onClick={suggestFromGeo} disabled={busy !== null} className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent disabled:opacity-60">
-              {busy === "geo" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Crosshair className="w-3.5 h-3.5" />} Suggest from my current location
+              {busy === "geo" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Crosshair className="w-3.5 h-3.5" />} {t("suggestGeo")}
             </button>
             {suggestion && <p className="text-xs text-muted">{suggestion}</p>}
           </div>
@@ -250,7 +252,7 @@ function LocationDialog({
           {/* State → city */}
           <div className="grid sm:grid-cols-2 gap-3">
             <label className="block">
-              <span className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">State</span>
+              <span className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">{t("stateLabel")}</span>
               <select
                 value={stateCode}
                 onChange={(e) => {
@@ -271,7 +273,7 @@ function LocationDialog({
               </select>
             </label>
             <label className="block">
-              <span className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">RTO (optional)</span>
+              <span className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">{t("rtoOptional")}</span>
               <select value={rtoCode ?? ""} onChange={(e) => setRtoCode(e.target.value || null)} className={field}>
                 <option value="">Not sure / any RTO in the state</option>
                 {rtos.map((r) => (
@@ -288,7 +290,7 @@ function LocationDialog({
           )}
 
           <div className="space-y-2">
-            <span className="block text-xs font-bold uppercase tracking-wider text-muted">City</span>
+            <span className="block text-xs font-bold uppercase tracking-wider text-muted">{t("cityLabel")}</span>
             <input value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} placeholder="Filter cities" aria-label="Filter cities" className={field} />
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto -m-1.5 p-1.5">
               {(filteredCities.length ? filteredCities : popular.map((p) => ({ id: p.id, name: p.name, slug: p.slug, is_popular: true }))).map((c) => (
@@ -320,7 +322,7 @@ function LocationDialog({
             ))}
           </div>
           <button type="button" onClick={save} disabled={busy !== null} className="h-11 px-6 rounded-full bg-cta text-white text-sm font-bold disabled:opacity-60 shrink-0">
-            {busy === "save" ? "Saving…" : "Save location"}
+            {busy === "save" ? t("saving") : t("saveLocation")}
           </button>
         </div>
       </div>

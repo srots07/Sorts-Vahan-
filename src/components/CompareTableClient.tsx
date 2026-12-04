@@ -8,6 +8,8 @@ import { formatINR, getModelUrl } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
 import { CompareAddSearch, type CompareCatalogOption } from "@/components/CompareModelPicker";
 import { useCompare } from "@/components/CompareContext";
+import { useLocale } from "@/components/shell/LocaleContext";
+import { translateFuel } from "@/lib/i18n";
 
 interface CompareVehicle {
   id: string;
@@ -38,6 +40,7 @@ export function CompareTableClient({
   catalogOptions?: CompareCatalogOption[];
 }) {
   const router = useRouter();
+  const { locale, t } = useLocale();
   const { setItemsList } = useCompare();
   const [diffOnly, setDiffOnly] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -140,39 +143,39 @@ export function CompareTableClient({
           {bestPriceVehicle && (
             <div className="rounded-[14px] border border-success/30 bg-success/5 p-4 space-y-1">
               <div className="text-[11px] font-bold uppercase text-success flex items-center gap-1">
-                <Trophy className="w-3.5 h-3.5" /> Best Value
+                <Trophy className="w-3.5 h-3.5" /> {t("bestValue")}
               </div>
               <div className="font-display font-bold text-sm">{bestPriceVehicle.brandName} {bestPriceVehicle.name}</div>
-              <div className="text-xs text-muted">Lowest price at {formatINR(effectivePrice(bestPriceVehicle))}</div>
+              <div className="text-xs text-muted">{formatINR(effectivePrice(bestPriceVehicle))}</div>
             </div>
           )}
           {bestPayloadVehicle && (
             <div className="rounded-[14px] border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1">
               <div className="text-[11px] font-bold uppercase text-emerald-500 flex items-center gap-1">
-                <Trophy className="w-3.5 h-3.5" /> Highest Payload
+                <Trophy className="w-3.5 h-3.5" /> {t("highestPayload")}
               </div>
               <div className="font-display font-bold text-sm">{bestPayloadVehicle.brandName} {bestPayloadVehicle.name}</div>
-              <div className="text-xs text-muted">{maxPayload.toLocaleString("en-IN")} kg load capacity</div>
+              <div className="text-xs text-muted">{maxPayload.toLocaleString("en-IN")} kg</div>
             </div>
           )}
           {bestEffVehicle && (
             <div className="rounded-[14px] border border-cobalt/30 bg-cobalt/5 p-4 space-y-1">
               <div className="text-[11px] font-bold uppercase text-cobalt flex items-center gap-1">
-                <Trophy className="w-3.5 h-3.5" /> Best Mileage / Range
+                <Trophy className="w-3.5 h-3.5" /> {t("bestMileageRange")}
               </div>
               <div className="font-display font-bold text-sm">{bestEffVehicle.brandName} {bestEffVehicle.name}</div>
               <div className="text-xs text-muted">
-                {bestEffVehicle.specs.rangeKm ? `${bestEffVehicle.specs.rangeKm} km range` : `${effValue(bestEffVehicle)} kmpl claimed`}
+                {bestEffVehicle.specs.rangeKm ? `${bestEffVehicle.specs.rangeKm} km` : `${effValue(bestEffVehicle)} kmpl`}
               </div>
             </div>
           )}
           {bestScoreVehicle && (
             <div className="rounded-[14px] border border-warning/40 bg-warning/10 p-4 space-y-1">
               <div className="text-[11px] font-bold uppercase text-warning flex items-center gap-1">
-                <Trophy className="w-3.5 h-3.5" /> Highest Expert Score
+                <Trophy className="w-3.5 h-3.5" /> {t("highestExpertScore")}
               </div>
               <div className="font-display font-bold text-sm">{bestScoreVehicle.brandName} {bestScoreVehicle.name}</div>
-              <div className="text-xs text-muted">{bestScoreVehicle.expertScore}/10 Sorts Vahan rating</div>
+              <div className="text-xs text-muted">{bestScoreVehicle.expertScore}/10</div>
             </div>
           )}
         </div>
@@ -187,7 +190,7 @@ export function CompareTableClient({
               onChange={(e) => setDiffOnly(e.target.checked)}
               className="accent-cobalt w-4 h-4"
             />
-            Highlight Differences Only
+            {t("highlightDifferencesOnly")}
           </label>
 
           {vehicles.length < 4 && catalogOptions.length > 0 && (
@@ -197,7 +200,7 @@ export function CompareTableClient({
                 selectedSlugs={currentSlugs}
                 vehicleType={vehicleType}
                 onSelect={handleAddVehicle}
-                placeholder={`+ Add ${vehicleType === "BIKE" ? "bike" : vehicleType === "TRUCK" ? "truck" : vehicleType === "AUTO" ? "auto" : "car"} (${vehicles.length}/4)`}
+                placeholder={`+ ${vehicleType === "BIKE" ? t("bikes") : vehicleType === "TRUCK" ? t("trucks") : vehicleType === "AUTO" ? t("autoThreeWheel") : t("cars")} (${vehicles.length}/4)`}
               />
             </div>
           )}
@@ -209,7 +212,7 @@ export function CompareTableClient({
           className="inline-flex items-center gap-1.5 rounded-[10px] border border-border bg-surface px-4 py-2 text-xs font-bold hover:bg-surface-2"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Share2 className="w-3.5 h-3.5" />}
-          {copied ? "Link Copied!" : "Share Comparison"}
+          {copied ? t("linkCopied") : t("shareComparison")}
         </button>
       </div>
 
@@ -217,7 +220,7 @@ export function CompareTableClient({
         <table className="w-full text-left text-xs min-w-[640px]">
           <thead className="sticky top-0 bg-surface border-b border-border">
             <tr>
-              <th className="p-4 w-44 text-muted uppercase">Specification</th>
+              <th className="p-4 w-44 text-muted uppercase">{t("specification")}</th>
               {vehicles.map((v) => (
                 <th key={v.id} className="p-4 align-top relative">
                   <button
@@ -252,19 +255,19 @@ export function CompareTableClient({
           </thead>
           <tbody className="divide-y divide-border/60">
             <tr>
-              <td className="p-3.5 font-semibold text-muted">Ex-Showroom</td>
+              <td className="p-3.5 font-semibold text-muted">{t("exShowroom")}</td>
               {vehicles.map((v) => (
                 <td key={v.id} className="p-3.5 font-semibold">{formatINR(v.exShowroomPrice)}</td>
               ))}
             </tr>
             <tr>
-              <td className="p-3.5 font-semibold text-muted">Fuel / Transmission</td>
+              <td className="p-3.5 font-semibold text-muted">{t("fuelTransmission")}</td>
               {vehicles.map((v) => (
-                <td key={v.id} className="p-3.5">{v.fuel} · {v.transmission}</td>
+                <td key={v.id} className="p-3.5">{translateFuel(locale, v.fuel)} · {v.transmission}</td>
               ))}
             </tr>
             <tr>
-              <td className="p-3.5 font-semibold text-muted">Expert Score</td>
+              <td className="p-3.5 font-semibold text-muted">{t("expertScoreLabel")}</td>
               {vehicles.map((v) => (
                 <td key={v.id} className="p-3.5 font-bold text-cobalt">{v.expertScore ? `${v.expertScore}/10` : "—"}</td>
               ))}

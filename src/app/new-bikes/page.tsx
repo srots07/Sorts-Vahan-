@@ -1,19 +1,27 @@
 import { getListingPageData } from "@/lib/listing-data";
+import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
 
 export default async function NewBikesPage() {
-  const { items, brands, inlineAd, currentCity } = await getListingPageData({
-    type: "BIKE",
-    status: "LAUNCHED",
-    pagePath: "/new-bikes",
-  });
+  const [{ items, brands, inlineAd, currentCity }, locale] = await Promise.all([
+    getListingPageData({
+      type: "BIKE",
+      status: "LAUNCHED",
+      pagePath: "/new-bikes",
+    }),
+    getSelectedLocale(),
+  ]);
 
   return (
     <ListingClient
-      title={`New Bikes & Scooters in ${currentCity.name}`}
-      subtitle={`Filter by displacement (cc), body style, mileage, and on-road price in ${currentCity.name}.`}
+      title={locale === "hi" ? `${currentCity.name} में नई बाइक्स और स्कूटर` : `New Bikes & Scooters in ${currentCity.name}`}
+      subtitle={
+        locale === "hi"
+          ? `${currentCity.name} में इंजन (cc), बॉडी स्टाइल, माइलेज और ऑन-रोड कीमत के अनुसार खोजें।`
+          : `Filter by displacement (cc), body style, mileage, and on-road price in ${currentCity.name}.`
+      }
       items={items}
       brands={brands}
       mode="BIKE"

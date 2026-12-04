@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Calculator, IndianRupee, TrendingUp } from "lucide-react";
 import { calculateEmi } from "@/lib/emi";
 import { formatINR } from "@/lib/utils";
+import { useLocale } from "@/components/shell/LocaleContext";
 
 const ENERGY_COST: Record<string, { price: number; fallbackEff: number }> = {
   diesel: { price: 90, fallbackEff: 9 },
@@ -31,6 +32,7 @@ export function CommercialRoiCalculator({
   batteryKwh?: number | null;
 }) {
   const isAuto = vehicleType === "AUTO";
+  const { locale, t } = useLocale();
   const [downPct, setDownPct] = useState(15);
   const [tenureMonths, setTenureMonths] = useState(isAuto ? 36 : 48);
   const [workingDays, setWorkingDays] = useState(25);
@@ -86,22 +88,22 @@ export function CommercialRoiCalculator({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 text-[11px] font-bold uppercase">
-            <TrendingUp className="w-3 h-3" /> Commercial Profit &amp; ROI Estimator
+            <TrendingUp className="w-3 h-3" /> {t("commercialRoiBadge")}
           </span>
           <h2 className="font-display font-bold text-xl mt-1">
-            Monthly Earnings vs EMI for {modelName}
+            {t("commercialRoiTitle")} {modelName}
           </h2>
           <p className="text-xs text-muted">
-            Adjust daily trips, distance and upkeep to estimate take-home monthly profit before buying.
+            {t("commercialRoiSub")}
           </p>
         </div>
 
         <div className="text-right">
-          <div className="text-[11px] uppercase font-bold text-muted">Est. Monthly Net Profit</div>
+          <div className="text-[11px] uppercase font-bold text-muted">{t("estMonthlyNetProfit")}</div>
           <div className={`font-display font-extrabold text-2xl tabular-nums ${stats.monthlyNetProfit >= 0 ? "text-success" : "text-danger"}`}>
             {stats.monthlyNetProfit >= 0 ? "" : "−"}
             {formatINR(Math.abs(stats.monthlyNetProfit))}
-            <span className="text-xs font-semibold text-muted">/mo</span>
+            <span className="text-xs font-semibold text-muted">/{locale === "hi" ? "माह" : "mo"}</span>
           </div>
         </div>
       </div>

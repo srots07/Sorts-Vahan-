@@ -4,6 +4,8 @@ import React, { useMemo, useState } from "react";
 import { Check, Columns3, Minus } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import type { OnRoadBreakup } from "@/lib/onroad";
+import { useLocale } from "@/components/shell/LocaleContext";
+import { translateFuel } from "@/lib/i18n";
 
 export interface ModelVariantItem {
   id: string;
@@ -49,6 +51,7 @@ export function ModelVariantsSection({
   onSelectVariant: (id: string) => void;
   cityName: string;
 }) {
+  const { locale, t } = useLocale();
   const [fuelFilter, setFuelFilter] = useState("ALL");
   const [transFilter, setTransFilter] = useState("ALL");
   const [compareMode, setCompareMode] = useState(false);
@@ -128,11 +131,13 @@ export function ModelVariantsSection({
     <section id="variants" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display font-bold text-xl">Variants &amp; Prices</h2>
+          <h2 className="font-display font-bold text-xl">{t("variantsAndPrices")}</h2>
           <p className="text-xs text-muted">
             {variants.length > 1
-              ? `Compare all ${variants.length} trims and pick one to inspect its on-road breakup.`
-              : `Full on-road pricing for ${brandName} ${modelName}.`}
+              ? locale === "hi"
+                ? `सभी ${variants.length} वेरिएंट्स की तुलना करें और ऑन-रोड कीमत देखें।`
+                : `Compare all ${variants.length} trims and pick one to inspect its on-road breakup.`
+              : `${t("onRoadIn")} ${cityName}`}
           </p>
         </div>
 
@@ -149,7 +154,7 @@ export function ModelVariantsSection({
               }`}
             >
               <Columns3 className="w-3.5 h-3.5" />
-              {compareMode ? "Price List" : "Compare Variants"}
+              {compareMode ? t("priceList") : t("compareVariants")}
             </button>
           )}
           <select
@@ -158,9 +163,9 @@ export function ModelVariantsSection({
             aria-label="Filter variants by fuel"
             className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border text-xs"
           >
-            <option value="ALL">All Fuels</option>
+            <option value="ALL">{t("allFuelTypes")}</option>
             {Array.from(new Set(variants.map((v) => v.fuel))).map((f) => (
-              <option key={f} value={f}>{f}</option>
+              <option key={f} value={f}>{translateFuel(locale, f)}</option>
             ))}
           </select>
           <select
@@ -169,9 +174,9 @@ export function ModelVariantsSection({
             aria-label="Filter variants by transmission"
             className="h-9 px-2.5 rounded-lg bg-surface-2 border border-border text-xs"
           >
-            <option value="ALL">All Transmissions</option>
-            {Array.from(new Set(variants.map((v) => v.transmission))).map((t) => (
-              <option key={t} value={t}>{t}</option>
+            <option value="ALL">{t("allTransmissions")}</option>
+            {Array.from(new Set(variants.map((v) => v.transmission))).map((tr) => (
+              <option key={tr} value={tr}>{tr}</option>
             ))}
           </select>
         </div>
@@ -181,7 +186,7 @@ export function ModelVariantsSection({
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="text-muted">
-              Showing {comparedVariants.length} {comparedVariants.length < filteredVariants.length ? `of ${filteredVariants.length} ` : ""}trims side-by-side
+              {t("showingModels")} {comparedVariants.length} {comparedVariants.length < filteredVariants.length ? `${t("ofModels")} ${filteredVariants.length} ` : ""}{t("tabVariants")}
             </span>
             <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
               <input
@@ -190,7 +195,7 @@ export function ModelVariantsSection({
                 onChange={(e) => setDiffOnly(e.target.checked)}
                 className="accent-cobalt w-4 h-4"
               />
-              Show Differences Only
+              {t("showDifferencesOnly")}
             </label>
           </div>
 
@@ -293,7 +298,7 @@ export function ModelVariantsSection({
                         }}
                         className="font-semibold text-accent hover:underline"
                       >
-                        {active ? "Selected" : "View breakup"}
+                        {active ? t("selected") : t("viewBreakupBtn")}
                       </button>
                     </td>
                   </tr>

@@ -12,6 +12,7 @@ import { getSession, isAdminRole } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { CityPickerProvider } from "@/components/shell/CityPicker";
 import { CommandPaletteProvider } from "@/components/shell/CommandPalette";
+import { LocaleProvider } from "@/components/shell/LocaleContext";
 import { THEME_COOKIE } from "@/components/shell/theme";
 import { PageEnhancers } from "@/components/shell/PageEnhancers";
 import { CookieConsent } from "@/components/shell/CookieConsent";
@@ -62,28 +63,30 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${archivo.variable} ${inter.variable}${dark ? " dark" : ""}`}>
       <body className="min-h-screen flex flex-col antialiased">
-        <CityPickerProvider
-          // Only popular cities + the current one ship with every page; the picker loads the rest by state.
-          cities={cities.filter((c) => c.isPopular || c.id === currentCity.id)}
-          current={currentCity}
-          registration={{ stateCode: registration.stateCode, stateName: registration.stateName, pin: registration.pin, rto: registration.rto }}
-        >
-          <CommandPaletteProvider>
-            <CompareProvider>
-              <Header
-                locale={locale}
-                user={session ? { name: session.name, role: session.role, isStaff: isAdminRole(session.role) } : null}
-                logoSrc={logoSrc()}
-                initialDark={dark}
-              />
-              <main className="flex-1 min-w-0 w-full">{children}</main>
-              <Footer locale={locale} />
-              <PageEnhancers />
-              <CookieConsent />
-              <GoogleAdsScripts />
-            </CompareProvider>
-          </CommandPaletteProvider>
-        </CityPickerProvider>
+        <LocaleProvider initialLocale={locale}>
+          <CityPickerProvider
+            // Only popular cities + the current one ship with every page; the picker loads the rest by state.
+            cities={cities.filter((c) => c.isPopular || c.id === currentCity.id)}
+            current={currentCity}
+            registration={{ stateCode: registration.stateCode, stateName: registration.stateName, pin: registration.pin, rto: registration.rto }}
+          >
+            <CommandPaletteProvider>
+              <CompareProvider>
+                <Header
+                  locale={locale}
+                  user={session ? { name: session.name, role: session.role, isStaff: isAdminRole(session.role) } : null}
+                  logoSrc={logoSrc()}
+                  initialDark={dark}
+                />
+                <main className="flex-1 min-w-0 w-full">{children}</main>
+                <Footer locale={locale} />
+                <PageEnhancers />
+                <CookieConsent />
+                <GoogleAdsScripts />
+              </CompareProvider>
+            </CommandPaletteProvider>
+          </CityPickerProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -17,6 +17,7 @@ import { type AdData } from "./AdSlot";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { useCompare } from "./CompareContext";
 import { SmartImage } from "@/components/SmartImage";
+import { useLocale } from "@/components/shell/LocaleContext";
 import { getBrandUrl, getModelUrl } from "@/lib/utils";
 
 export function ModelDetailClient({
@@ -71,6 +72,7 @@ export function ModelDetailClient({
   initialTab?: string;
   cityPrices: Array<{ id: string; name: string; slug: string; onRoadMin: number | null; exMin: number | null; note: string | null }>;
 }) {
+  const { t } = useLocale();
   const { addItem, hasItem } = useCompare();
   // Syncs across the price breakup, variants table, specs section, and EMI calculator.
   const [selectedVariantId, setSelectedVariantId] = useState(variants[0]?.id || "");
@@ -171,12 +173,12 @@ export function ModelDetailClient({
           : "/new-bikes";
   const categoryLabel =
     model.type === "CAR"
-      ? "New Cars"
+      ? t("cars")
       : model.type === "TRUCK"
-        ? "New Trucks"
+        ? t("trucks")
         : model.type === "AUTO"
-          ? "Auto (3-Wheel)"
-          : "New Bikes";
+          ? t("autoThreeWheel")
+          : t("bikes");
   const brandHref = getBrandUrl(model.type, model.brandSlug);
 
   const effectiveVariantPrice = selectedVariant?.onRoad.onRoadTotal ?? selectedVariant?.onRoad.exShowroom ?? minOnRoad;
@@ -185,7 +187,7 @@ export function ModelDetailClient({
     <div className="container-sv py-6 pb-28 lg:pb-6 space-y-6">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="text-xs text-muted flex flex-wrap items-center gap-1.5">
-        <Link href="/" className="hover:text-foreground">Home</Link>
+        <Link href="/" className="hover:text-foreground">{t("home")}</Link>
         <span>/</span>
         <Link href={categoryHref} className="hover:text-foreground">{categoryLabel}</Link>
         <span>/</span>
@@ -241,19 +243,19 @@ export function ModelDetailClient({
       {/* Offers + colours (anchors for the section tab bar) */}
       <div className="grid gap-6 md:grid-cols-2">
         <section id="offers" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-3">
-          <h2 className="font-display font-bold text-xl">Offers on the {model.name}</h2>
+          <h2 className="font-display font-bold text-xl">{t("offersOnThe")} {model.name}</h2>
           <p className="text-sm text-muted">
             Dealer discounts, exchange bonuses and finance schemes change every month. Share your number and partner dealers in{" "}
             <strong className="text-foreground">{currentCity.name}</strong> will send you their best current offer
             {dealers.length ? ` (${dealers.length} dealer${dealers.length > 1 ? "s" : ""} nearby)` : ""}.
           </p>
           <button type="button" onClick={() => setLeadKind("OFFER")} className="h-11 px-5 rounded-full bg-cta text-white text-sm font-bold">
-            Get best offer
+            {t("getBestOffer")}
           </button>
         </section>
 
         <section id="colours" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-3">
-          <h2 className="font-display font-bold text-xl">{model.name} colours</h2>
+          <h2 className="font-display font-bold text-xl">{model.name} {t("coloursTitle")}</h2>
           {colours.length ? (
             <ul className="flex flex-wrap gap-3">
               {colours.map((c) => (
@@ -310,9 +312,9 @@ export function ModelDetailClient({
           <section id="price" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-4">
             <div>
               <h2 className="font-display font-bold text-xl">
-                {model.name} on-road price in {currentCity.name}
+                {model.name} {t("onRoadPriceIn")} {currentCity.name}
               </h2>
-              <p className="text-xs text-muted">Road tax, registration and insurance for where you register — every line shows its source.</p>
+              <p className="text-xs text-muted">{t("roadTaxCaption")}</p>
             </div>
             {selectedVariant ? (
               <PriceBreakdown variantId={selectedVariant.id} onVariantChange={setSelectedVariantId} compact />
@@ -369,14 +371,14 @@ export function ModelDetailClient({
           <section id="specs" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h2 className="font-display font-bold text-xl">
-                Specifications &amp; Mileage {selectedVariant ? `(${selectedVariant.name})` : ""}
+                {t("specsAndMileage")} {selectedVariant ? `(${selectedVariant.name})` : ""}
               </h2>
               <button
                 type="button"
                 onClick={() => setReportOpen(!reportOpen)}
                 className="text-xs font-semibold text-muted hover:text-coral inline-flex items-center gap-1"
               >
-                <Flag className="w-3.5 h-3.5" /> Report incorrect spec
+                <Flag className="w-3.5 h-3.5" /> {t("reportIncorrectSpec")}
               </button>
             </div>
 
@@ -469,7 +471,7 @@ export function ModelDetailClient({
 
           {/* FAQs */}
           <section id="faqs" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-3">
-            <h2 className="font-display font-bold text-xl">Frequently Asked Questions</h2>
+            <h2 className="font-display font-bold text-xl">{t("faqsTitle")}</h2>
             {faqs.length === 0 ? (
               <p className="text-xs text-muted">FAQs for {model.name} will be added shortly.</p>
             ) : (
@@ -507,7 +509,7 @@ export function ModelDetailClient({
       {/* Similar Vehicles */}
       <section id="similar" className="scroll-mt-36 space-y-4 pt-6 border-t border-border">
         <h2 className="font-display font-extrabold text-2xl">
-          Similar {model.type === "CAR" ? "Cars" : model.type === "TRUCK" ? "Trucks" : "Bikes"}
+          {t("similarTitle")} {model.type === "CAR" ? t("cars") : model.type === "TRUCK" ? t("trucks") : model.type === "AUTO" ? t("autoThreeWheel") : t("bikes")}
         </h2>
         {similar.length === 0 ? (
           <p className="text-xs text-muted">Explore all models in {categoryLabel} to compare alternatives.</p>

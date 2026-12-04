@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Clock, Sparkles } from "lucide-react";
 import type { HomeCard } from "@/lib/home-data";
 import { CityLink, useCityPicker } from "@/components/shell/CityPicker";
+import { useLocale } from "@/components/shell/LocaleContext";
 import { SmartImage } from "@/components/SmartImage";
 import { ModelThumb } from "@/components/ModelThumb";
 import { formatPriceRange } from "@/lib/utils";
@@ -32,6 +33,7 @@ type Personal = { recent: Array<{ id: string; name: string; href: string; image:
 
 export function PersonalRails() {
   const { city } = useCityPicker();
+  const { t } = useLocale();
   const raw = useSyncExternalStore(subscribeRecent, readRecent, () => "[]");
   const [data, setData] = useState<Personal | null>(null);
 
@@ -59,7 +61,7 @@ export function PersonalRails() {
       {hasHistory && (data === null || data.recent.length > 0) && (
         <div className="space-y-2">
           <h3 className="flex items-center gap-2 text-sm font-bold text-muted">
-            <Clock className="w-4 h-4" aria-hidden="true" /> Recently viewed
+            <Clock className="w-4 h-4" aria-hidden="true" /> {t("recentlyViewed")}
           </h3>
           {data ? (
             <Rail label="Recently viewed" itemGap="gap-2">
@@ -84,7 +86,7 @@ export function PersonalRails() {
 
       {/* Recommended */}
       <div className="space-y-3">
-        <GroupTitle icon={<Sparkles className="w-4 h-4 text-accent" aria-hidden="true" />}>Recommended for you</GroupTitle>
+        <GroupTitle icon={<Sparkles className="w-4 h-4 text-accent" aria-hidden="true" />}>{t("recommended")}</GroupTitle>
         {data ? (
           <Rail label="Recommended for you">
             {data.recommended.map((c) => (
@@ -98,8 +100,8 @@ export function PersonalRails() {
                       <div className="text-[11px] font-semibold text-muted">{c.brandName}</div>
                       <div className="font-display font-bold text-base truncate">{c.name}</div>
                       <div className="mt-1 font-semibold text-sm tabular-nums">
-                        {c.priceBasis === "NONE" ? "Price coming soon" : formatPriceRange(c.priceMin, c.priceMax)}
-                        {c.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">ex-showroom</span>}
+                        {c.priceBasis === "NONE" ? t("priceComingSoon") : formatPriceRange(c.priceMin, c.priceMax)}
+                        {c.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">{t("exShowroomLower")}</span>}
                       </div>
                       {c.priceNote && <div className="text-[11px] text-warning font-medium">{c.priceNote}</div>}
                     </div>
@@ -115,7 +117,7 @@ export function PersonalRails() {
           <CardRailSkeleton title={false} />
         )}
         <p className="text-xs text-muted flex items-center gap-1">
-          Showing on-road price, <CityLink variant="pencil" />
+          {t("showingOnRoad")} <CityLink variant="pencil" />
         </p>
       </div>
     </div>

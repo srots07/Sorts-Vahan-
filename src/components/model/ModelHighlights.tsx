@@ -1,7 +1,11 @@
+"use client";
+
 import React from "react";
 import { Compass, Gauge, Layers, PackageCheck, ShieldCheck, Zap } from "lucide-react";
 import { BodySilhouette } from "@/components/BodySilhouette";
 import { getBodyVisualMeta } from "@/lib/visual-filters";
+import { useLocale } from "@/components/shell/LocaleContext";
+import { translateBody } from "@/lib/i18n";
 
 function num(v: unknown): number | null {
   const n = Number(v);
@@ -38,7 +42,8 @@ export function ModelHighlights({
   fuel: string;
   specs: Record<string, string | number | boolean>;
 }) {
-  const visual = getBodyVisualMeta(bodyType);
+  const { locale, t } = useLocale();
+  const visual = getBodyVisualMeta(bodyType, locale);
   const isCommercial = type === "TRUCK" || type === "AUTO";
   const isEv = fuel.toLowerCase().includes("electric");
 
@@ -89,7 +94,7 @@ export function ModelHighlights({
           </div>
           <div>
             <h2 className="font-display font-bold text-lg">
-              {bodyType} · Plain-English Highlights
+              {translateBody(locale, bodyType)} · {t("plainEnglishHighlights")}
             </h2>
             <p className="text-xs text-muted">{visual.hint}</p>
           </div>
