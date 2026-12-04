@@ -16,10 +16,14 @@ export const CAR_TRANSMISSIONS = [
 ] as const;
 
 export const BIKE_TRANSMISSIONS = [
-  { value: "Manual", label: "Manual — Geared Motorcycle" },
-  { value: "CVT", label: "CVT — Automatic Scooter" },
-  { value: "Automatic", label: "Automatic — AMT / DCT" },
-  { value: "Single-Speed", label: "Single-Speed — Electric Two-Wheeler" },
+  { value: "Manual 4-Speed", label: "Manual — 4-Speed" },
+  { value: "Manual 5-Speed", label: "Manual — 5-Speed" },
+  { value: "Manual 6-Speed", label: "Manual — 6-Speed" },
+  { value: "CVT", label: "CVT — Automatic" },
+  { value: "Semi-Automatic", label: "Semi-Automatic" },
+  { value: "AMT", label: "AMT — Automated Manual" },
+  { value: "DCT", label: "DCT — Dual Clutch" },
+  { value: "Single-Speed", label: "Single-Speed — Electric" },
 ] as const;
 
 const AUTOMATIC_TOKENS = new Set([
@@ -29,6 +33,7 @@ const AUTOMATIC_TOKENS = new Set([
   "CVT",
   "DCT",
   "DSG",
+  "Semi-Automatic",
   "e-CVT",
   "Single-Speed",
 ]);
@@ -57,7 +62,13 @@ export function normalizeTransmission(
     if (!low) return "Manual";
     if (low.includes("single-speed") || low.includes("single speed") || low.includes("ev")) return "Single-Speed";
     if (low.includes("cvt") || low.includes("variomatic")) return "CVT";
-    if (low.includes("amt") || low.includes("dct") || low.includes("automatic")) return "Automatic";
+    if (low.includes("semi-auto") || low.includes("semi auto")) return "Semi-Automatic";
+    if (low.includes("dct")) return "DCT";
+    if (low.includes("amt")) return "AMT";
+    if (low.includes("automatic")) return "Automatic";
+    if (low.includes("6-speed") || low.includes("6 speed")) return "Manual 6-Speed";
+    if (low.includes("5-speed") || low.includes("5 speed")) return "Manual 5-Speed";
+    if (low.includes("4-speed") || low.includes("4 speed")) return "Manual 4-Speed";
     return "Manual";
   }
 
@@ -86,7 +97,7 @@ export function matchesTransmissionFilter(modelTransmissions: string[], filterVa
     return modelTransmissions.some((t) => AUTOMATIC_TOKENS.has(t) || t.toLowerCase().includes("auto"));
   }
   if (filterValue === "Manual" || filterValue === "Manual (MT)") {
-    return modelTransmissions.some((t) => t === "Manual" || t === "Manual (MT)");
+    return modelTransmissions.some((t) => t === "Manual" || t === "Manual (MT)" || t.startsWith("Manual "));
   }
   return modelTransmissions.some((t) => t.toLowerCase() === filterValue.toLowerCase());
 }
