@@ -5,10 +5,24 @@ export const metadata = { title: "About us" };
 export default function AboutPage() {
   return (
     <InfoPage title="About Sorts Vahan">
-      <p>Sorts Vahan helps people in India choose their next car or bike with confidence.</p>
       <p>
-        We show <strong>city-wise on-road prices</strong> (ex-showroom, RTO, insurance and fees), full photo galleries in every colour, side-by-side
-        comparisons, expert reviews and the latest launches — all in one place.
+        <strong>Sorts Vahan — Smarter Choices, Better Rides</strong> helps buyers and fleet operators across India choose the right{" "}
+        <strong>Car, Bike, Commercial Truck, Pickup, Mini Truck, Tipper, Trailer, or 3-Wheeler Auto / EV Auto</strong> with confidence.
+      </p>
+      <p>
+        We provide transparent <strong>city-wise on-road prices</strong> (ex-showroom, RTO, insurance, permit, and fees), verified vehicle
+        specifications, side-by-side comparisons, Automobile News Live coverage, and direct dealer enquiries — all in one place.
+      </p>
+      <p>
+        <strong>Contact Email:</strong>{" "}
+        <a href="mailto:srotsadmin@gmail.com" className="text-accent font-semibold hover:underline">
+          srotsadmin@gmail.com
+        </a>
+        <br />
+        <strong>YouTube:</strong>{" "}
+        <a href="https://www.youtube.com/@sorts_vahan" target="_blank" rel="noopener noreferrer" className="text-accent font-semibold hover:underline">
+          youtube.com/@sorts_vahan
+        </a>
       </p>
     </InfoPage>
   );
