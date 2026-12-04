@@ -13,7 +13,14 @@ const DEV_OTP_SECRET = "sorts-vahan-dev-otp-secret-change-in-production-00000";
 // 32-byte base64 dev key (only used outside production when ENCRYPTION_KEY is unset)
 const DEV_ENCRYPTION_KEY = "c29ydHMtdmFoYW4tZGV2LWVuY3J5cHRpb24ta2V5LTE=";
 
-const stripQuotes = (v: string) => v.trim().replace(/^(['"])(.*)\1$/, "$2").trim();
+const cleanDbUrl = (v: string) => {
+  let s = v.trim();
+  // Handle accidental copy-paste of "DATABASE_URL=..." / "DIRECT_URL=..." into hosting env dashboards
+  s = s.replace(/^(DATABASE_URL|DIRECT_URL)\s*=\s*/i, "").trim();
+  // Handle Neon's default copy snippet: "psql 'postgresql://...'"
+  s = s.replace(/^psql\s+/i, "").trim();
+  return s.replace(/^(['"])(.*)\1$/, "$2").trim();
+};
 const isValidPostgresUrl = (v: string) => /^(postgres(ql)?|prisma(\+postgres)?):\/\//i.test(v);
 
 const optional = z
@@ -31,7 +38,7 @@ const secret = (name: string) =>
   );
 const postgresUrl = z
   .string()
-  .transform(stripQuotes)
+  .transform(cleanDbUrl)
   .pipe(
     z
       .string()
@@ -142,8 +149,8 @@ function load(): Env {
     // Build-time page data collection & lint/typecheck-only runs: preserve valid env values,
     // and fall back to safe placeholders if unset or invalid during build phase.
     const placeholder = "postgresql://skip-env-validation@localhost/skip";
-    const dbUrl = stripQuotes(process.env.DATABASE_URL ?? "");
-    const directUrl = stripQuotes(process.env.DIRECT_URL ?? "");
+    const dbUrl = cleanDbUrl(process.env.DATABASE_URL ?? "");
+    const directUrl = cleanDbUrl(process.env.DIRECT_URL ?? "");
     const candidate: Record<string, string | undefined> = {
       ...process.env,
       DATABASE_URL: isValidPostgresUrl(dbUrl) ? dbUrl : placeholder,

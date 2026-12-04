@@ -3,6 +3,8 @@ import { getActiveBrands, getCatalogModels, getLiveArticles } from "@/lib/catalo
 import { getModelUrl, getBrandUrl } from "@/lib/utils";
 import { env } from "@/lib/env";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = env.NEXT_PUBLIC_SITE_URL;
 

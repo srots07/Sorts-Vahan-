@@ -36,10 +36,13 @@ describe("env", () => {
     expect(() => parseEnv({ ...base, AUTH_SECRET: "short" })).toThrow(/AUTH_SECRET.*32/);
   });
 
-  it("accepts quoted Postgres URLs and prisma+postgres URLs", () => {
+  it("accepts quoted Postgres URLs, Neon psql snippets, and prisma+postgres URLs", () => {
     const quoted = parseEnv({ DATABASE_URL: `"${DB}"`, DIRECT_URL: `'${DB}'` });
     expect(quoted.DATABASE_URL).toBe(DB);
     expect(quoted.DIRECT_URL).toBe(DB);
+    const psqlSnippet = parseEnv({ DATABASE_URL: `psql '${DB}'`, DIRECT_URL: `DIRECT_URL="${DB}"` });
+    expect(psqlSnippet.DATABASE_URL).toBe(DB);
+    expect(psqlSnippet.DIRECT_URL).toBe(DB);
     const accel = parseEnv({ ...base, DATABASE_URL: "prisma+postgres://accelerate.prisma-data.net/?api_key=test" });
     expect(accel.DATABASE_URL).toMatch(/^prisma\+postgres:\/\//);
   });
