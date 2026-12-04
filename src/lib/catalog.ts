@@ -6,6 +6,7 @@ import { normalizeTransmission } from "./transmissions";
 import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
 import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
 import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
+import { ensureBikeBrandsSeeded } from "@/modules/catalog/bike-brands-seed";
 
 /**
  * Cached read layer.
@@ -84,11 +85,17 @@ export type BrandItem = {
 
 export const getActiveBrands = unstable_cache(
   async (): Promise<BrandItem[]> => {
-    const rows = await prisma.brand.findMany({
-      where: { isActive: true },
-      select: { id: true, name: true, slug: true, type: true, logo: true, country: true, about: true, updatedAt: true },
-      orderBy: { name: "asc" },
-    });
+    const queryBrands = () =>
+      prisma.brand.findMany({
+        where: { isActive: true },
+        select: { id: true, name: true, slug: true, type: true, logo: true, country: true, about: true, updatedAt: true },
+        orderBy: { name: "asc" },
+      });
+    let rows = await queryBrands();
+    if (rows.filter((b) => b.type === "BIKE").length < 50) {
+      await ensureBikeBrandsSeeded(prisma).catch((err) => console.error("[bike-brands-seed]", err));
+      rows = await queryBrands();
+    }
     return rows.map(({ updatedAt, ...b }) => ({ ...b, updatedAtMs: updatedAt.getTime() }));
   },
   ["brands-v2"],
