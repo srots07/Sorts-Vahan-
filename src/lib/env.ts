@@ -62,7 +62,7 @@ const EnvSchema = z
     GOOGLE_CLIENT_SECRET: optional,
 
     // Public site URL (sitemap, absolute links)
-    NEXT_PUBLIC_SITE_URL: z.string().trim().url().default("http://localhost:3000"),
+    NEXT_PUBLIC_SITE_URL: optionalUrl.transform((v) => v ?? "http://localhost:3000"),
 
     // Admin allowlist (comma-separated emails). When set, only these emails can access /admin & /api/admin/*.
     ADMIN_EMAILS: optional,
@@ -131,14 +131,15 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
 
 function load(): Env {
   if (typeof window !== "undefined") throw new Error("src/lib/env.ts is server-only and was imported in the browser");
-  if (process.env.SKIP_ENV_VALIDATION === "1") {
-    // Typecheck/lint-only runs: no validation, only safe placeholders.
+  if (process.env.SKIP_ENV_VALIDATION === "1" || process.env.NEXT_PHASE === "phase-production-build") {
+    // Build-time page data collection & lint/typecheck-only runs: fill safe placeholders only when unset.
     const placeholder = "postgresql://skip-env-validation@localhost/skip";
     return EnvSchema.parse({
       ...process.env,
-      DATABASE_URL: process.env.DATABASE_URL || placeholder,
-      DIRECT_URL: process.env.DIRECT_URL || placeholder,
-      AUTH_SECRET: process.env.AUTH_SECRET || "skip-env-validation-placeholder-secret-000000",
+      DATABASE_URL: process.env.DATABASE_URL?.trim() || placeholder,
+      DIRECT_URL: process.env.DIRECT_URL?.trim() || placeholder,
+      AUTH_SECRET: process.env.AUTH_SECRET?.trim() || DEV_AUTH_SECRET,
+      ENCRYPTION_KEY: process.env.ENCRYPTION_KEY?.trim() || DEV_ENCRYPTION_KEY,
     });
   }
   return parseEnv(process.env);

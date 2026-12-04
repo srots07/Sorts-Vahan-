@@ -16,7 +16,16 @@ describe("env", () => {
   });
 
   it("treats empty strings as unset (copied .env.example)", () => {
-    const e = parseEnv({ ...base, JOB_SECRET: "", SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "", SUPABASE_STORAGE_BUCKET: "", PINCODE_CSV_URL: "" });
+    const e = parseEnv({
+      ...base,
+      NEXT_PUBLIC_SITE_URL: "",
+      JOB_SECRET: "",
+      SUPABASE_URL: "",
+      SUPABASE_SERVICE_ROLE_KEY: "",
+      SUPABASE_STORAGE_BUCKET: "",
+      PINCODE_CSV_URL: "",
+    });
+    expect(e.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
     expect(e.JOB_SECRET).toBeUndefined();
     expect(e.supabaseStorageEnabled).toBe(false);
   });
