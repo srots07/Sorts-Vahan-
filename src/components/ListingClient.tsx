@@ -314,21 +314,33 @@ export function ListingClient({
           {bodyTypes.map((bt) => {
             const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
             const meta = getBodyVisualMeta(bt, locale);
+            const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
             return (
               <button
                 key={bt}
                 type="button"
                 aria-pressed={active}
                 onClick={() => setBodyFilter(active ? "all" : bt)}
-                className={`flex flex-col items-start gap-1 rounded-[12px] p-2.5 text-left border transition ${
-                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
+                className={`relative flex flex-col items-start gap-1 rounded-[12px] p-2.5 text-left border transition ${
+                  active
+                    ? "border-accent bg-accent-soft text-accent"
+                    : matchCount === 0
+                    ? "border-border/70 bg-surface-2/40 opacity-75 hover:opacity-100 hover:border-accent/50"
+                    : "border-border bg-surface-2/60 hover:border-accent/50"
                 }`}
               >
-                <BodySilhouette
-                  bodyType={bt}
-                  type={mode === "ALL" ? undefined : mode}
-                  className={`w-11 h-6 ${active ? "text-accent" : "text-muted"}`}
-                />
+                <div className="w-full flex items-center justify-between gap-1">
+                  <BodySilhouette
+                    bodyType={bt}
+                    type={mode === "ALL" ? undefined : mode}
+                    className={`w-11 h-6 ${active ? "text-accent" : "text-muted"}`}
+                  />
+                  {matchCount > 0 && (
+                    <span className="rounded-full bg-surface px-1.5 py-0.5 text-[10px] font-bold text-muted border border-border">
+                      {matchCount}
+                    </span>
+                  )}
+                </div>
                 <span className="text-[11px] font-bold leading-tight line-clamp-1">{translateBody(locale, bt)}</span>
                 <span className="text-[10px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
               </button>

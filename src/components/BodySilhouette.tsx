@@ -8,6 +8,10 @@ export type SilhouetteKind =
   | "bike"
   | "cruiser"
   | "sports"
+  | "adventure"
+  | "tourer"
+  | "cafe"
+  | "moped"
   | "scooter"
   | "pickup"
   | "mini-truck"
@@ -53,23 +57,20 @@ export function resolveSilhouetteKind(
   }
 
   // Two-wheelers
-  if (b.includes("scooter") || b.includes("moped") || b.includes("underbone")) return "scooter";
+  if (b.includes("moped") || b.includes("underbone") || b.includes("mini bike")) return "moped";
+  if (b.includes("scooter")) return "scooter";
+  if (b.includes("adventure") || b.includes("dual sport") || b.includes("enduro") || b.includes("motocross")) return "adventure";
+  if (b.includes("tourer")) return "tourer";
+  if (b.includes("cafe") || b.includes("scrambler") || b.includes("tracker")) return "cafe";
   if (b.includes("cruiser") || b.includes("classic") || b.includes("bobber") || b.includes("chopper")) return "cruiser";
-  if (b.includes("sports") || b.includes("superbike") || b.includes("faired") || b.includes("cafe")) return "sports";
+  if (b.includes("sports") || b.includes("superbike") || b.includes("faired")) return "sports";
   if (
     type === "BIKE" ||
     b.includes("bike") ||
     b.includes("commuter") ||
     b.includes("street") ||
     b.includes("naked") ||
-    b.includes("adventure") ||
-    b.includes("tourer") ||
-    b.includes("scrambler") ||
-    b.includes("roadster") ||
-    b.includes("dual sport") ||
-    b.includes("enduro") ||
-    b.includes("motocross") ||
-    b.includes("tracker")
+    b.includes("roadster")
   ) {
     return "bike";
   }
@@ -131,6 +132,71 @@ export function BodySilhouette({
         <circle cx="96" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
         <path
           d="M28 46l20-20 26-4 14-8h8M48 26l14 20h34M68 22l18 14"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "adventure") {
+    return (
+      <svg viewBox="0 0 128 64" fill="none" className={className} aria-hidden="true">
+        <circle cx="26" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
+        <circle cx="98" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
+        <path
+          d="M26 46l18-20h20l14-14 6-6m-6 6l16 8M44 26l14 20h34M84 22l14 24"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "tourer") {
+    return (
+      <svg viewBox="0 0 128 64" fill="none" className={className} aria-hidden="true">
+        <circle cx="28" cy="46" r="10" stroke="currentColor" strokeWidth="3.6" />
+        <circle cx="96" cy="46" r="10" stroke="currentColor" strokeWidth="3.6" />
+        <rect x="18" y="24" width="18" height="12" rx="3" stroke="currentColor" strokeWidth="3.2" />
+        <path
+          d="M36 30h30l14-14 8-8m-8 8l16 10v20H64l-14-16"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "cafe") {
+    return (
+      <svg viewBox="0 0 124 64" fill="none" className={className} aria-hidden="true">
+        <circle cx="28" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
+        <circle cx="94" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
+        <path
+          d="M26 30h36l18-4h10M46 30l12 16h36M80 26l14 20"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "moped") {
+    return (
+      <svg viewBox="0 0 120 64" fill="none" className={className} aria-hidden="true">
+        <circle cx="28" cy="47" r="9.5" stroke="currentColor" strokeWidth="3.6" />
+        <circle cx="92" cy="47" r="9.5" stroke="currentColor" strokeWidth="3.6" />
+        <path
+          d="M28 47l14-16h14l8 16h14l8-28h10"
           stroke="currentColor"
           strokeWidth="3.6"
           strokeLinecap="round"
