@@ -15,6 +15,7 @@ import { CommandPaletteProvider } from "@/components/shell/CommandPalette";
 import { THEME_COOKIE } from "@/components/shell/theme";
 import { PageEnhancers } from "@/components/shell/PageEnhancers";
 import { CookieConsent } from "@/components/shell/CookieConsent";
+import { GoogleAdsScripts } from "@/components/GoogleAdsScripts";
 import { getRegistrationLocation } from "@/modules/pricing/server/data";
 
 const archivo = Archivo({
@@ -79,6 +80,7 @@ export default async function RootLayout({
               <Footer locale={locale} />
               <PageEnhancers />
               <CookieConsent />
+              <GoogleAdsScripts />
             </CompareProvider>
           </CommandPaletteProvider>
         </CityPickerProvider>

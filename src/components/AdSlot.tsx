@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
 import { safeHref } from "@/lib/validation";
 import { hasCookieConsent } from "@/components/shell/CookieConsent";
+import { GoogleAdUnit } from "@/components/GoogleAdsScripts";
 
 export interface AdData {
   id: string;
@@ -49,7 +50,9 @@ export function AdSlot({
     return () => obs.disconnect();
   }, [ad, page, citySlug]);
 
-  if (!ad) return null;
+  if (!ad) {
+    return <GoogleAdUnit />;
+  }
 
   const handleClick = () => {
     if (!hasCookieConsent("advertising")) return;
