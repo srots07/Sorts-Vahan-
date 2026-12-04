@@ -16,9 +16,28 @@ export function getBodyVisualMeta(bodyType: string, locale: Locale = "en"): Visu
   if (b.includes("sedan")) return { hint: hi ? "बड़ा बूट स्पेस · हाईवे आराम" : "Long boot · highway comfort", image: "/brand/vehicle-types/cars.png" };
   if (b.includes("muv") || b.includes("mpv")) return { hint: hi ? "7–9 सीट · बड़े परिवार के लिए" : "7–9 seats · big family space", image: "/brand/vehicle-types/cars.png" };
 
+  if (b === "superbike") return { hint: hi ? "1000cc+ ट्रैक-लेवल स्पीड" : "Liter-class track performance", image: "/brand/vehicle-types/bikes.png" };
+  if (b === "maxi scooter") return { hint: hi ? "बड़ा और आरामदायक हाईवे स्कूटर" : "Large · highway-capable scooter", image: "/brand/vehicle-types/bikes.png" };
+  if (b === "sport scooter") return { hint: hi ? "स्पोर्टी स्टाइल · तेज़ पिकअप" : "Sporty styling · brisk pickup", image: "/brand/vehicle-types/bikes.png" };
+  if (b === "retro scooter") return { hint: hi ? "क्लासिक विंटेज स्कूटर लुक" : "Classic vintage scooter look", image: "/brand/vehicle-types/bikes.png" };
+  if (b === "electric scooter") return { hint: hi ? "बिना पेट्रोल · साइलेंट EV स्कूटर" : "Zero petrol · silent EV scooter", image: "/brand/vehicle-types/bikes.png" };
+  if (b === "electric motorcycle") return { hint: hi ? "इलेक्ट्रिक परफॉर्मेंस बाइक" : "Zero-emission EV motorcycle", image: "/brand/vehicle-types/bikes.png" };
   if (b.includes("scooter")) return { hint: hi ? "बिना गियर · आसान शहर की सवारी" : "Gearless · easy city ride", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("moped")) return { hint: hi ? "हल्का · कम खर्च रोज़ाना उपयोग" : "Lightweight · ultra-low running cost", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("underbone")) return { hint: hi ? "स्टेप-थ्रू फ्रेम · फुर्तीली सवारी" : "Step-through · agile urban ride", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("mini bike")) return { hint: hi ? "कॉम्पैक्ट और हल्की फन बाइक" : "Compact & nimble fun bike", image: "/brand/vehicle-types/bikes.png" };
   if (b.includes("commuter")) return { hint: hi ? "ज्यादा माइलेज · रोज़ ऑफिस" : "Max mileage · daily office", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("roadster") || b.includes("standard")) return { hint: hi ? "क्लासिक और बहुमुखी सवारी" : "Classic upright versatility", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("cafe racer")) return { hint: hi ? "रेट्रो रेसर स्टाइल · लो हैंडलबार" : "Retro café styling · sporty stance", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("scrambler")) return { hint: hi ? "रेट्रो लुक · हल्की ऑफ-रोडिंग" : "Retro style · light off-road", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("bobber")) return { hint: hi ? "सिंगल-सीट लो-स्लंग कस्टम" : "Low-slung solo custom stance", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("chopper")) return { hint: hi ? "लंबा फ्रंट फोर्क · कस्टम क्रूज़र" : "Extended fork · custom cruiser", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("flat tracker")) return { hint: hi ? "डर्ट ट्रैक प्रेरित फुर्तीली बाइक" : "Dirt-track inspired agility", image: "/brand/vehicle-types/bikes.png" };
   if (b.includes("cruiser")) return { hint: hi ? "आरामदायक हाईवे टूरिंग" : "Relaxed highway touring", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("tourer")) return { hint: hi ? "लंबी दूरी · लगेज और आराम" : "Long-distance touring comfort", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("dual sport")) return { hint: hi ? "सड़क और ऑफ-रोड दोनों के लिए" : "Street-legal trail & road", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("enduro")) return { hint: hi ? "कठिन ट्रेल और एंड्यूरेंस राइड" : "Rugged trail & endurance", image: "/brand/vehicle-types/bikes.png" };
+  if (b.includes("motocross")) return { hint: hi ? "ऑफ-रोड रेसिंग ट्रैक बाइक" : "Lightweight dirt-track racer", image: "/brand/vehicle-types/bikes.png" };
   if (b.includes("sports") || b.includes("street") || b.includes("naked")) return { hint: hi ? "तेज़ पिकअप · शानदार कंट्रोल" : "Quick pickup · sharp handling", image: "/brand/vehicle-types/bikes.png" };
   if (b.includes("adventure")) return { hint: hi ? "खराब सड़कें · लंबी यात्रा" : "Rough roads · long travel", image: "/brand/vehicle-types/bikes.png" };
 

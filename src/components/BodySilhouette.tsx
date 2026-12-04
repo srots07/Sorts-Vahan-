@@ -53,8 +53,8 @@ export function resolveSilhouetteKind(
   }
 
   // Two-wheelers
-  if (b.includes("scooter") || b.includes("moped")) return "scooter";
-  if (b.includes("cruiser") || b.includes("classic") || b.includes("bobber")) return "cruiser";
+  if (b.includes("scooter") || b.includes("moped") || b.includes("underbone")) return "scooter";
+  if (b.includes("cruiser") || b.includes("classic") || b.includes("bobber") || b.includes("chopper")) return "cruiser";
   if (b.includes("sports") || b.includes("superbike") || b.includes("faired") || b.includes("cafe")) return "sports";
   if (
     type === "BIKE" ||
@@ -64,7 +64,12 @@ export function resolveSilhouetteKind(
     b.includes("naked") ||
     b.includes("adventure") ||
     b.includes("tourer") ||
-    b.includes("scrambler")
+    b.includes("scrambler") ||
+    b.includes("roadster") ||
+    b.includes("dual sport") ||
+    b.includes("enduro") ||
+    b.includes("motocross") ||
+    b.includes("tracker")
   ) {
     return "bike";
   }

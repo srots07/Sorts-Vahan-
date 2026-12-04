@@ -169,8 +169,36 @@ export function matchesCommercialCategory(
   return true;
 }
 
+export const BIKE_BODY_STYLES = [
+  "Sports",
+  "Superbike",
+  "Cruiser",
+  "Street / Naked",
+  "Commuter",
+  "Standard / Roadster",
+  "Cafe Racer",
+  "Scrambler",
+  "Adventure",
+  "Dual Sport",
+  "Enduro",
+  "Motocross",
+  "Tourer",
+  "Bobber",
+  "Chopper",
+  "Flat Tracker",
+  "Scooter",
+  "Maxi Scooter",
+  "Sport Scooter",
+  "Retro Scooter",
+  "Electric Scooter",
+  "Moped",
+  "Underbone",
+  "Electric Motorcycle",
+  "Mini Bike",
+] as const;
+
 /** Normalize body query param aliases (e.g. "Pickup" matches "Pickup" or "Pickup Truck"). */
-export function matchesBodyAlias(modelBody: string, filterBody: string): boolean {
+export function matchesBodyAlias(modelBody: string, filterBody: string, fuels?: string[]): boolean {
   const m = modelBody.trim().toLowerCase();
   const f = filterBody.trim().toLowerCase();
   if (m === f) return true;
@@ -178,6 +206,12 @@ export function matchesBodyAlias(modelBody: string, filterBody: string): boolean
   if (f === "tipper" && m === "heavy duty tipper") return true;
   if ((f === "3 wheeler" || f === "auto goods carrier") && (m === "3 wheeler" || m === "auto goods carrier")) return true;
   if ((f === "e rickshaw" || f === "ev auto rickshaw") && (m === "e rickshaw" || m === "ev auto rickshaw")) return true;
+  if (f === "standard / roadster" && (m === "roadster" || m === "standard")) return true;
+  if (f === "street / naked" && (m === "street" || m === "naked" || m === "streetfighter")) return true;
+  if (f === "sports" && m === "sports bike") return true;
+  const isEv = (fuels ?? []).some((x) => x.toLowerCase().includes("electric"));
+  if (f === "electric scooter" && m.includes("scooter") && isEv) return true;
+  if (f === "electric motorcycle" && !m.includes("scooter") && isEv) return true;
   return false;
 }
 

@@ -13,7 +13,7 @@ import { translateBody, translateFuel } from "@/lib/i18n";
 import { calculateEmi } from "@/lib/emi";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
 import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
-import { matchesBodyAlias } from "@/lib/commercial-categories";
+import { BIKE_BODY_STYLES, matchesBodyAlias } from "@/lib/commercial-categories";
 
 export interface ListingItem extends VehicleCardProps {
   brandId: string;
@@ -133,7 +133,18 @@ export function ListingClient({
   const [visibleCount, setVisibleCount] = useState(12);
   const [mobileFilters, setMobileFilters] = useState(false);
 
-  const bodyTypes = useMemo(() => Array.from(new Set(items.map((i) => i.bodyType))).sort(), [items]);
+  const bodyTypes = useMemo(() => {
+    const fromItems = items.map((i) => i.bodyType);
+    if (mode === "BIKE") {
+      const merged = new Set<string>([...BIKE_BODY_STYLES]);
+      for (const bt of fromItems) {
+        if (bt.toLowerCase() === "roadster") continue;
+        merged.add(bt);
+      }
+      return Array.from(merged);
+    }
+    return Array.from(new Set(fromItems)).sort();
+  }, [items, mode]);
   const fuels = useMemo(() => Array.from(new Set(items.flatMap((i) => i.fuels))).sort(), [items]);
   const axleOptions = useMemo(() => Array.from(new Set(items.map((i) => i.axleConfig).filter((x): x is string => Boolean(x)))).sort(), [items]);
   const seatingOptions = useMemo(() => Array.from(new Set(items.map((i) => i.seating).filter((x): x is number => Boolean(x && x > 0)))).sort((a, b) => a - b), [items]);
@@ -145,7 +156,7 @@ export function ListingClient({
   const filtered = useMemo(() => {
     let list = items.filter((item) => {
       if (brandFilter !== "all" && item.brandId !== brandFilter) return false;
-      if (bodyFilter !== "all" && !matchesBodyAlias(item.bodyType, bodyFilter)) return false;
+      if (bodyFilter !== "all" && !matchesBodyAlias(item.bodyType, bodyFilter, item.fuels)) return false;
       if (fuelFilter !== "all" && !item.fuels.some((f) => f.toLowerCase() === fuelFilter.toLowerCase())) return false;
       if (transFilter !== "all") {
         const txList = item.transmissions?.length ? item.transmissions : [item.transmission];
@@ -299,7 +310,7 @@ export function ListingClient({
             </button>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className={`grid grid-cols-2 gap-2 ${bodyTypes.length > 6 ? "max-h-72 overflow-y-auto pr-1" : ""}`}>
           {bodyTypes.map((bt) => {
             const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
             const meta = getBodyVisualMeta(bt, locale);
