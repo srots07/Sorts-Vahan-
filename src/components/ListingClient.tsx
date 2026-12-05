@@ -602,50 +602,6 @@ export function ListingClient({
         </div>
       </div>
 
-      {bodyTypes.length > 1 && (
-        <div
-          aria-label="Visual body style filter"
-          className="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] pb-1"
-        >
-          <button
-            type="button"
-            onClick={() => setBodyFilter("all")}
-            className={`shrink-0 flex flex-col justify-center rounded-[14px] border px-4 py-2.5 text-left transition ${
-              bodyFilter === "all" ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface hover:border-accent/50"
-            }`}
-          >
-            <span className="text-xs font-bold">{t("allStyles")}</span>
-            <span className="text-[10px] text-muted">{items.length} {t("modelsSuffix")}</span>
-          </button>
-          {bodyTypes.map((bt) => {
-            const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
-            const meta = getBodyVisualMeta(bt, locale);
-            const count = items.filter((it) => matchesBodyAlias(it.bodyType, bt)).length;
-            return (
-              <button
-                key={bt}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setBodyFilter(active ? "all" : bt)}
-                className={`shrink-0 flex items-center gap-2.5 rounded-[14px] border px-3 py-2 text-left transition ${
-                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface hover:border-accent/50"
-                }`}
-              >
-                <BodySilhouette
-                  bodyType={bt}
-                  type={mode === "ALL" ? undefined : mode}
-                  className={`w-12 h-7 shrink-0 ${active ? "text-accent" : "text-muted"}`}
-                />
-                <div>
-                  <div className="text-xs font-bold whitespace-nowrap">{translateBody(locale, bt)} <span className="text-[10px] font-normal text-muted">({count})</span></div>
-                  <div className="text-[10px] text-muted whitespace-nowrap">{meta.hint}</div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <aside className="hidden lg:block rounded-[14px] border border-border bg-surface p-5 h-fit sticky top-28">
           {FiltersPanel}
