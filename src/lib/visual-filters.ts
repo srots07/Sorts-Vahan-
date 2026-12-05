@@ -57,6 +57,38 @@ export function getBodyVisualMeta(bodyType: string, locale: Locale = "en"): Visu
   return { hint: hi ? "हर तरह के उपयोग के लिए" : "Everyday versatility" };
 }
 
+export function getBikeStyleIcon(bodyType: string): string | null {
+  const b = bodyType.trim().toLowerCase();
+  if (b === "sports" || b === "sports bike") return "/brand/bike-styles/sports.png";
+  if (b === "superbike") return "/brand/bike-styles/superbike.png";
+  if (b === "cruiser") return "/brand/bike-styles/cruiser.png";
+  if (b.includes("street") || b.includes("naked")) return "/brand/bike-styles/naked.png";
+  if (b === "commuter") return "/brand/bike-styles/commuter.png";
+  if (b.includes("roadster") || b === "standard") return "/brand/bike-styles/roadster.png";
+  if (b === "cafe racer") return "/brand/bike-styles/cafe-racer.png";
+  if (b === "scrambler") return "/brand/bike-styles/scrambler.png";
+  if (b === "adventure") return "/brand/bike-styles/adventure.png";
+  if (b === "dual sport") return "/brand/bike-styles/dual-sport.png";
+  if (b === "enduro") return "/brand/bike-styles/enduro.png";
+  if (b === "motocross") return "/brand/bike-styles/motocross.png";
+  if (b === "tourer") return "/brand/bike-styles/tourer.png";
+  if (b === "bobber") return "/brand/bike-styles/bobber.png";
+  if (b === "chopper") return "/brand/bike-styles/chopper.png";
+  if (b === "flat tracker") return "/brand/bike-styles/flat-tracker.png";
+  if (b === "maxi scooter") return "/brand/bike-styles/maxi-scooter.png";
+  if (b === "sport scooter") return "/brand/bike-styles/maxi-scooter.png";
+  if (b === "retro scooter" || b === "retro / classic") return "/brand/bike-styles/retro-classic.png";
+  if (b === "electric scooter") return "/brand/bike-styles/electric-scooter.png";
+  if (b === "electric motorcycle") return "/brand/bike-styles/sports.png";
+  if (b === "scooter") return "/brand/bike-styles/scooter.png";
+  if (b === "moped") return "/brand/bike-styles/moped.png";
+  if (b === "underbone") return "/brand/bike-styles/underbone.png";
+  if (b === "cub motorcycle") return "/brand/bike-styles/cub.png";
+  if (b === "mini bike") return "/brand/bike-styles/mini-bike.png";
+  if (b === "utility motorcycle") return "/brand/bike-styles/utility.png";
+  return null;
+}
+
 export type FuelVisualMeta = {
   short: string;
   hint: string;

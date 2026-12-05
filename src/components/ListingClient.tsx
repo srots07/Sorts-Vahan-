@@ -7,7 +7,7 @@ import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
 import { BodySilhouette } from "./BodySilhouette";
 import { SmartImage } from "./SmartImage";
-import { getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
+import { getBikeStyleIcon, getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
 import { useLocale } from "@/components/shell/LocaleContext";
 import { translateBody, translateFuel } from "@/lib/i18n";
 import { calculateEmi } from "@/lib/emi";
@@ -310,10 +310,11 @@ export function ListingClient({
             </button>
           )}
         </div>
-        <div className={`grid grid-cols-2 gap-2 ${bodyTypes.length > 6 ? "max-h-72 overflow-y-auto pr-1" : ""}`}>
+        <div className={`grid grid-cols-2 gap-2 ${bodyTypes.length > 6 ? "max-h-80 overflow-y-auto pr-1" : ""}`}>
           {bodyTypes.map((bt) => {
             const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
             const meta = getBodyVisualMeta(bt, locale);
+            const bikeIcon = mode === "BIKE" ? getBikeStyleIcon(bt) : null;
             const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
             return (
               <button
@@ -321,28 +322,39 @@ export function ListingClient({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setBodyFilter(active ? "all" : bt)}
-                className={`relative flex flex-col items-start gap-1 rounded-[12px] p-2.5 text-left border transition ${
+                className={`relative flex flex-col items-center gap-1.5 rounded-[12px] p-2 text-center border transition ${
                   active
                     ? "border-accent bg-accent-soft text-accent"
                     : matchCount === 0
-                    ? "border-border/70 bg-surface-2/40 opacity-75 hover:opacity-100 hover:border-accent/50"
-                    : "border-border bg-surface-2/60 hover:border-accent/50"
+                    ? "border-border/70 bg-surface opacity-80 hover:opacity-100 hover:border-accent/50"
+                    : "border-border bg-surface hover:border-accent/50"
                 }`}
               >
-                <div className="w-full flex items-center justify-between gap-1">
-                  <BodySilhouette
-                    bodyType={bt}
-                    type={mode === "ALL" ? undefined : mode}
-                    className={`w-16 h-9 ${active ? "text-accent" : "text-foreground/80"}`}
-                  />
-                  {matchCount > 0 && (
-                    <span className="rounded-full bg-surface px-1.5 py-0.5 text-[10px] font-bold text-muted border border-border">
-                      {matchCount}
-                    </span>
+                {matchCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold text-muted border border-border">
+                    {matchCount}
+                  </span>
+                )}
+                <div className="w-full h-10 flex items-center justify-center pt-0.5">
+                  {bikeIcon ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={bikeIcon} alt="" className="h-8 w-auto max-w-full object-contain dark:invert" />
+                  ) : (
+                    <BodySilhouette
+                      bodyType={bt}
+                      type={mode === "ALL" ? undefined : mode}
+                      className={`w-14 h-8 ${active ? "text-accent" : "text-foreground/80"}`}
+                    />
                   )}
                 </div>
-                <span className="text-[11px] font-bold leading-tight line-clamp-1">{translateBody(locale, bt)}</span>
-                <span className="text-[10px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
+                <span
+                  className={`w-full rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-tight line-clamp-1 ${
+                    active ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-foreground dark:bg-white/10"
+                  }`}
+                >
+                  {translateBody(locale, bt)}
+                </span>
+                <span className="text-[9.5px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
               </button>
             );
           })}
