@@ -169,6 +169,20 @@ export function matchesCommercialCategory(
   return true;
 }
 
+export const CAR_BODY_STYLES = [
+  "SUV",
+  "Sedan",
+  "Hatchback",
+  "Compact SUV",
+  "Compact Sedan",
+  "MUV/MPV",
+  "Convertible",
+  "Coupe",
+  "Minivan/Van",
+  "Station Wagon",
+  "Pickup",
+] as const;
+
 export const BIKE_BODY_STYLES = [
   "Sports",
   "Superbike",
@@ -203,6 +217,10 @@ export function matchesBodyAlias(modelBody: string, filterBody: string, fuels?: 
   const f = filterBody.trim().toLowerCase();
   if (m === f) return true;
   if (f === "pickup" && m === "pickup truck") return true;
+  if (f === "muv/mpv" && (m === "mpv" || m === "muv" || m === "muv/mpv")) return true;
+  if (f === "minivan/van" && (m === "van" || m === "minivan" || m === "minivan/van")) return true;
+  if (f === "station wagon" && (m === "station wagon" || m === "shooting brake" || m === "estate")) return true;
+  if (f === "coupe" && (m === "coupe" || m === "suv coupe")) return true;
   if (f === "tipper" && m === "heavy duty tipper") return true;
   if ((f === "3 wheeler" || f === "auto goods carrier") && (m === "3 wheeler" || m === "auto goods carrier")) return true;
   if ((f === "e rickshaw" || f === "ev auto rickshaw") && (m === "e rickshaw" || m === "ev auto rickshaw")) return true;

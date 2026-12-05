@@ -7,13 +7,13 @@ import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
 import { BodySilhouette } from "./BodySilhouette";
 import { SmartImage } from "./SmartImage";
-import { getBikeStyleIcon, getBodyVisualMeta } from "@/lib/visual-filters";
+import { getBikeStyleIcon, getBodyVisualMeta, getCarStyleIcon } from "@/lib/visual-filters";
 import { useLocale } from "@/components/shell/LocaleContext";
 import { translateBody, translateFuel } from "@/lib/i18n";
 import { calculateEmi } from "@/lib/emi";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
 import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
-import { BIKE_BODY_STYLES, matchesBodyAlias } from "@/lib/commercial-categories";
+import { BIKE_BODY_STYLES, CAR_BODY_STYLES, matchesBodyAlias } from "@/lib/commercial-categories";
 
 export interface ListingItem extends VehicleCardProps {
   brandId: string;
@@ -159,6 +159,15 @@ export function ListingClient({
       }
       return Array.from(merged);
     }
+    if (mode === "CAR") {
+      const merged = new Set<string>([...CAR_BODY_STYLES]);
+      for (const bt of fromItems) {
+        if (![...merged].some((existing) => matchesBodyAlias(bt, existing))) {
+          merged.add(bt);
+        }
+      }
+      return Array.from(merged);
+    }
     return Array.from(new Set(fromItems)).sort();
   }, [items, mode]);
   const fuels = useMemo(() => Array.from(new Set(items.flatMap((i) => i.fuels))).sort(), [items]);
@@ -260,6 +269,7 @@ export function ListingClient({
         const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
         const meta = getBodyVisualMeta(bt, locale);
         const bikeIcon = mode === "BIKE" ? getBikeStyleIcon(bt) : null;
+        const carIcon = mode === "CAR" ? getCarStyleIcon(bt) : null;
         const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
         return (
           <button
@@ -284,6 +294,9 @@ export function ListingClient({
               {bikeIcon ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={bikeIcon} alt="" className="h-8 w-auto max-w-full object-contain dark:invert" />
+              ) : carIcon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={carIcon} alt="" className="h-8 w-auto max-w-full object-contain" />
               ) : (
                 <BodySilhouette
                   bodyType={bt}

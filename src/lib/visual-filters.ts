@@ -10,11 +10,16 @@ export type VisualBodyMeta = {
 export function getBodyVisualMeta(bodyType: string, locale: Locale = "en"): VisualBodyMeta {
   const hi = locale === "hi";
   const b = bodyType.trim().toLowerCase();
-  if (b.includes("compact suv")) return { hint: hi ? "शहर के लिए ऊँचाई · 5 सीट" : "Easy city height · 5 seats", image: "/brand/vehicle-types/cars.png" };
+  if (b.includes("compact suv") || b.includes("micro suv")) return { hint: hi ? "शहर के लिए ऊँचाई · 5 सीट" : "Easy city height · 5 seats", image: "/brand/vehicle-types/cars.png" };
   if (b.includes("suv")) return { hint: hi ? "ज्यादा ग्राउंड क्लीयरेंस · 5–7 सीट" : "High clearance · 5–7 seats", image: "/brand/vehicle-types/cars.png" };
   if (b.includes("hatch")) return { hint: hi ? "आसान पार्किंग · रोज़ाना उपयोग" : "Compact parking · daily run", image: "/brand/vehicle-types/cars.png" };
+  if (b.includes("compact sedan")) return { hint: hi ? "किफ़ायती सेडान · आसान शहर ड्राइव" : "Sub-4m boot · easy city drive", image: "/brand/vehicle-types/cars.png" };
   if (b.includes("sedan")) return { hint: hi ? "बड़ा बूट स्पेस · हाईवे आराम" : "Long boot · highway comfort", image: "/brand/vehicle-types/cars.png" };
   if (b.includes("muv") || b.includes("mpv")) return { hint: hi ? "7–9 सीट · बड़े परिवार के लिए" : "7–9 seats · big family space", image: "/brand/vehicle-types/cars.png" };
+  if (b.includes("minivan") || b === "van") return { hint: hi ? "स्लाइडिंग डोर · बड़ी केबिन स्पेस" : "Sliding doors · max cabin space", image: "/brand/vehicle-types/cars.png" };
+  if (b.includes("convertible")) return { hint: hi ? "ओपन-टॉप रूफ · स्पोर्टी ड्राइव" : "Open-top roof · lifestyle drive", image: "/brand/vehicle-types/cars.png" };
+  if (b.includes("coupe")) return { hint: hi ? "स्पोर्टी टू-डोर · स्लोपिंग रूफ" : "Sporty silhouette · sleek roofline", image: "/brand/vehicle-types/cars.png" };
+  if (b.includes("station wagon") || b.includes("shooting brake")) return { hint: hi ? "लंबे टूरिंग बूट के साथ एस्टेट" : "Extended roof · touring cargo", image: "/brand/vehicle-types/cars.png" };
 
   if (b === "superbike") return { hint: hi ? "1000cc+ ट्रैक-लेवल स्पीड" : "Liter-class track performance", image: "/brand/vehicle-types/bikes.png" };
   if (b === "maxi scooter") return { hint: hi ? "बड़ा और आरामदायक हाईवे स्कूटर" : "Large · highway-capable scooter", image: "/brand/vehicle-types/bikes.png" };
@@ -86,6 +91,21 @@ export function getBikeStyleIcon(bodyType: string): string | null {
   if (b === "cub motorcycle") return "/brand/bike-styles/cub.png";
   if (b === "mini bike") return "/brand/bike-styles/mini-bike.png";
   if (b === "utility motorcycle") return "/brand/bike-styles/utility.png";
+  return null;
+}
+
+export function getCarStyleIcon(bodyType: string): string | null {
+  const b = bodyType.trim().toLowerCase();
+  if (b === "compact sedan") return "/brand/car-styles/compact-sedan.png";
+  if (b.includes("sedan")) return "/brand/car-styles/sedan.png";
+  if (b.includes("hatch")) return "/brand/car-styles/hatchback.png";
+  if (b.includes("muv") || b.includes("mpv")) return "/brand/car-styles/muv-mpv.png";
+  if (b.includes("convertible") || b === "roadster") return "/brand/car-styles/convertible.png";
+  if (b.includes("coupe")) return "/brand/car-styles/coupe.png";
+  if (b.includes("minivan") || b === "van") return "/brand/car-styles/minivan-van.png";
+  if (b.includes("station wagon") || b.includes("shooting brake")) return "/brand/car-styles/station-wagon.png";
+  if (b.includes("pickup")) return "/brand/car-styles/pickup.png";
+  if (b.includes("suv") || b === "crossover") return "/brand/car-styles/suv.png";
   return null;
 }
 
