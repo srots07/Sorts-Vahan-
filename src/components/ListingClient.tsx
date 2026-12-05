@@ -7,7 +7,7 @@ import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
 import { BodySilhouette } from "./BodySilhouette";
 import { SmartImage } from "./SmartImage";
-import { getBikeStyleIcon, getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
+import { getBikeStyleIcon, getBodyVisualMeta } from "@/lib/visual-filters";
 import { useLocale } from "@/components/shell/LocaleContext";
 import { translateBody, translateFuel } from "@/lib/i18n";
 import { calculateEmi } from "@/lib/emi";
@@ -450,21 +450,17 @@ export function ListingClient({
         <div className="grid grid-cols-2 gap-1.5">
           {fuels.map((f) => {
             const active = fuelFilter.toLowerCase() === f.toLowerCase();
-            const meta = getFuelVisualMeta(f, locale);
             return (
               <button
                 key={f}
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFuelFilter(active ? "all" : f)}
-                className={`flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-left border transition ${
+                className={`flex items-center justify-center rounded-[10px] px-3 py-2 text-center border transition ${
                   active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
                 }`}
               >
-                <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-extrabold border ${meta.accentClass}`}>
-                  {meta.short}
-                </span>
-                <span className="text-[11px] font-semibold truncate">{translateFuel(locale, f)}</span>
+                <span className="text-xs font-semibold truncate">{translateFuel(locale, f)}</span>
               </button>
             );
           })}
