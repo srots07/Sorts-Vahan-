@@ -78,7 +78,7 @@ const BIKE_LOGOS_DIR = path.join(process.cwd(), "public", "brand-logos", "bikes"
  * Resolves a local logo file in `public/brand-logos/bikes/` by slug, normalized name,
  * or stripped slug suffix (e.g. `honda-bikes` -> `honda.png`).
  */
-export function resolveLocalBikeBrandLogo(slug: string, name?: string): string | null {
+export function resolveLocalBikeBrandLogo(slug: string, name?: string, withVersion = false): string | null {
   let files: string[];
   try {
     files = fs.readdirSync(BIKE_LOGOS_DIR);
@@ -110,7 +110,15 @@ export function resolveLocalBikeBrandLogo(slug: string, name?: string): string |
 
   for (const key of candidates) {
     const hit = byStem.get(key);
-    if (hit) return `/brand-logos/bikes/${hit}`;
+    if (hit) {
+      if (!withVersion) return `/brand-logos/bikes/${hit}`;
+      try {
+        const mtime = Math.floor(fs.statSync(path.join(BIKE_LOGOS_DIR, hit)).mtimeMs / 1000);
+        return `/brand-logos/bikes/${hit}?v=${mtime}`;
+      } catch {
+        return `/brand-logos/bikes/${hit}`;
+      }
+    }
   }
   return null;
 }

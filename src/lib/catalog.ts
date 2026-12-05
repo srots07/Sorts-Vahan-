@@ -98,7 +98,7 @@ export const getActiveBrands = unstable_cache(
     }
     return rows.map(({ updatedAt, ...b }) => ({
       ...b,
-      logo: (b.type === "BIKE" ? resolveLocalBikeBrandLogo(b.slug, b.name) : null) ?? b.logo,
+      logo: (b.type === "BIKE" ? resolveLocalBikeBrandLogo(b.slug, b.name, true) : null) ?? b.logo,
       updatedAtMs: updatedAt.getTime(),
     }));
   },
@@ -117,7 +117,7 @@ export const getBrandBySlug = unstable_cache(
     const { updatedAt, ...rest } = b;
     return {
       ...rest,
-      logo: (rest.type === "BIKE" ? resolveLocalBikeBrandLogo(rest.slug, rest.name) : null) ?? rest.logo,
+      logo: (rest.type === "BIKE" ? resolveLocalBikeBrandLogo(rest.slug, rest.name, true) : null) ?? rest.logo,
       updatedAtMs: updatedAt.getTime(),
     };
   },

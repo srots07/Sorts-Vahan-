@@ -9,8 +9,10 @@ const OPTIMIZED_HOSTS = new Set(["images.unsplash.com"]);
 const OPTIMIZED_HOST_SUFFIXES = [".supabase.co"];
 
 function canOptimize(src: string) {
-  // Next.js image optimizer rejects SVG (and some tiny PNGs behave better unoptimized as logos).
+  // Next.js image optimizer rejects SVG, and local brand logos are served directly
+  // so updated logo files with ?v= cache-busters bypass the 7-day optimizer cache.
   if (/\.svg(?:$|\?)/i.test(src)) return false;
+  if (src.startsWith("/brand-logos/")) return false;
   if (src.startsWith("/")) return true; // local raster files in public/
   try {
     const host = new URL(src).hostname;
