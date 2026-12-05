@@ -5,7 +5,7 @@ const brandBadge = (name: string, bg: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="24">${name.slice(0, 3).toUpperCase()}</text></svg>`,
   )}`;
 
-const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; color: string }> = [
+const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; color: string; logo?: string }> = [
   { name: "Royal Enfield", slug: "royal-enfield", country: "India", color: "#1F2937" },
   { name: "TVS", slug: "tvs", country: "India", color: "#1D4ED8" },
   { name: "Honda", slug: "honda-bikes", country: "Japan / India", color: "#DC2626" },
@@ -16,7 +16,7 @@ const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; colo
   { name: "Triumph", slug: "triumph", country: "UK / India", color: "#111827" },
   { name: "Suzuki", slug: "suzuki-bikes", country: "Japan / India", color: "#0369A1" },
   { name: "Kawasaki", slug: "kawasaki", country: "Japan", color: "#15803D" },
-  { name: "Ampere", slug: "ampere", country: "India", color: "#0F766E" },
+  { name: "Ampere", slug: "ampere", country: "India", color: "#0F766E", logo: "/brand-logos/ampere.png" },
   { name: "Aprilia", slug: "aprilia", country: "Italy", color: "#B91C1C" },
   { name: "Ather", slug: "ather", country: "India", color: "#0F172A" },
   { name: "BGauss", slug: "bgauss", country: "India", color: "#0284C7" },
@@ -84,17 +84,20 @@ export async function ensureBikeBrandsSeeded(prisma: PrismaClient): Promise<void
 async function runBikeBrandsSeed(prisma: PrismaClient): Promise<void> {
   const existing = await prisma.brand.findMany({
     where: { type: "BIKE" },
-    select: { slug: true, isActive: true },
+    select: { slug: true, isActive: true, logo: true },
   });
   const bySlug = new Map(existing.map((b) => [b.slug, b]));
 
   for (const b of ALL_BIKE_BRANDS) {
     const found = bySlug.get(b.slug);
     if (found) {
-      if (!found.isActive) {
+      const updates: { isActive?: boolean; logo?: string } = {};
+      if (!found.isActive) updates.isActive = true;
+      if (b.logo && found.logo !== b.logo) updates.logo = b.logo;
+      if (Object.keys(updates).length > 0) {
         await prisma.brand.update({
           where: { slug: b.slug },
-          data: { isActive: true },
+          data: updates,
         });
       }
       continue;
@@ -102,16 +105,17 @@ async function runBikeBrandsSeed(prisma: PrismaClient): Promise<void> {
 
     await prisma.brand.upsert({
       where: { slug: b.slug },
-      update: { isActive: true },
+      update: { isActive: true, ...(b.logo ? { logo: b.logo } : {}) },
       create: {
         name: b.name,
         slug: b.slug,
         type: "BIKE",
         country: b.country,
         about: `${b.name} two-wheelers, motorcycles, and scooters in India.`,
-        logo: brandBadge(b.name, b.color),
+        logo: b.logo ?? brandBadge(b.name, b.color),
         isActive: true,
       },
     });
   }
 }
+
