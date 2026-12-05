@@ -321,15 +321,30 @@ export function ListingClient({
             }`}
           >
             {b.logo ? (
-              <span className="w-10 h-7 rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center px-1 py-0.5">
-                <SmartImage logo src={b.logo} alt="" width={36} height={24} className="max-w-full max-h-full w-auto object-contain" />
+              <span
+                className={`rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center ${
+                  expanded ? "w-14 h-9 px-1.5 py-1" : "w-11 h-8 px-1 py-0.5"
+                }`}
+              >
+                <SmartImage
+                  logo
+                  src={b.logo}
+                  alt=""
+                  width={expanded ? 52 : 40}
+                  height={expanded ? 32 : 28}
+                  className="max-w-full max-h-full w-auto object-contain"
+                />
               </span>
             ) : (
-              <span className="w-7 h-7 rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted">
+              <span
+                className={`rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted ${
+                  expanded ? "w-14 h-9" : "w-11 h-8"
+                }`}
+              >
                 {b.name.slice(0, 2).toUpperCase()}
               </span>
             )}
-            <span className="text-[11px] font-semibold truncate">{b.name}</span>
+            <span className={`${expanded ? "text-xs" : "text-[11px]"} font-semibold truncate`}>{b.name}</span>
           </button>
         );
       })}
