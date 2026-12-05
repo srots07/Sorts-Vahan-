@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { AdSlot, type AdData } from "./AdSlot";
 import { BodySilhouette } from "./BodySilhouette";
@@ -131,7 +131,8 @@ export function ListingClient({
   const [maxBudget, setMaxBudget] = useState(initialMaxBudget ?? sliderMax);
   const [sortBy, setSortBy] = useState<"popularity" | "price-asc" | "price-desc" | "mileage" | "newest">("popularity");
   const [visibleCount, setVisibleCount] = useState(12);
-  const [mobileFilters, setMobileFilters] = useState(false);
+  const [activePopup, setActivePopup] = useState<"all" | "brand" | "body" | null>(null);
+  const selectedBrand = useMemo(() => brands.find((b) => b.id === brandFilter) ?? null, [brands, brandFilter]);
 
   const activeFilterCount =
     (brandFilter !== "all" ? 1 : 0) +
@@ -249,6 +250,92 @@ export function ListingClient({
         ? [5000, 7500, 10000, 15000]
         : [10000, 18000, 30000, 50000];
 
+  const renderBodyStyleGrid = (expanded: boolean) => (
+    <div
+      className={`grid gap-2 ${
+        expanded ? "grid-cols-2 sm:grid-cols-3" : `grid-cols-2 ${bodyTypes.length > 6 ? "max-h-80 overflow-y-auto pr-1" : ""}`
+      }`}
+    >
+      {bodyTypes.map((bt) => {
+        const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
+        const meta = getBodyVisualMeta(bt, locale);
+        const bikeIcon = mode === "BIKE" ? getBikeStyleIcon(bt) : null;
+        const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
+        return (
+          <button
+            key={bt}
+            type="button"
+            aria-pressed={active}
+            onClick={() => setBodyFilter(active ? "all" : bt)}
+            className={`relative flex flex-col items-center gap-1.5 rounded-[12px] p-2 text-center border transition ${
+              active
+                ? "border-accent bg-accent-soft text-accent"
+                : matchCount === 0
+                ? "border-border/70 bg-surface opacity-80 hover:opacity-100 hover:border-accent/50"
+                : "border-border bg-surface hover:border-accent/50"
+            }`}
+          >
+            {matchCount > 0 && (
+              <span className="absolute top-1.5 right-1.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold text-muted border border-border">
+                {matchCount}
+              </span>
+            )}
+            <div className="w-full h-10 flex items-center justify-center pt-0.5">
+              {bikeIcon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={bikeIcon} alt="" className="h-8 w-auto max-w-full object-contain dark:invert" />
+              ) : (
+                <BodySilhouette
+                  bodyType={bt}
+                  type={mode === "ALL" ? undefined : mode}
+                  className={`w-14 h-8 ${active ? "text-accent" : "text-foreground/80"}`}
+                />
+              )}
+            </div>
+            <span
+              className={`w-full rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-tight line-clamp-1 ${
+                active ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-foreground dark:bg-white/10"
+              }`}
+            >
+              {translateBody(locale, bt)}
+            </span>
+            <span className="text-[9.5px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const renderBrandGrid = (expanded: boolean) => (
+    <div className={`grid gap-1.5 ${expanded ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 max-h-56 overflow-y-auto pr-0.5"}`}>
+      {brands.map((b) => {
+        const active = brandFilter === b.id;
+        return (
+          <button
+            key={b.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => setBrandFilter(active ? "all" : b.id)}
+            className={`flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-left border transition ${
+              active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
+            }`}
+          >
+            {b.logo ? (
+              <span className="w-7 h-7 rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center p-1">
+                <SmartImage logo src={b.logo} alt="" width={24} height={24} className="max-h-full w-auto object-contain" />
+              </span>
+            ) : (
+              <span className="w-7 h-7 rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted">
+                {b.name.slice(0, 2).toUpperCase()}
+              </span>
+            )}
+            <span className="text-[11px] font-semibold truncate">{b.name}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   const FiltersPanel = (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
@@ -325,55 +412,7 @@ export function ListingClient({
             </button>
           )}
         </div>
-        <div className={`grid grid-cols-2 gap-2 ${bodyTypes.length > 6 ? "max-h-80 overflow-y-auto pr-1" : ""}`}>
-          {bodyTypes.map((bt) => {
-            const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
-            const meta = getBodyVisualMeta(bt, locale);
-            const bikeIcon = mode === "BIKE" ? getBikeStyleIcon(bt) : null;
-            const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
-            return (
-              <button
-                key={bt}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setBodyFilter(active ? "all" : bt)}
-                className={`relative flex flex-col items-center gap-1.5 rounded-[12px] p-2 text-center border transition ${
-                  active
-                    ? "border-accent bg-accent-soft text-accent"
-                    : matchCount === 0
-                    ? "border-border/70 bg-surface opacity-80 hover:opacity-100 hover:border-accent/50"
-                    : "border-border bg-surface hover:border-accent/50"
-                }`}
-              >
-                {matchCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold text-muted border border-border">
-                    {matchCount}
-                  </span>
-                )}
-                <div className="w-full h-10 flex items-center justify-center pt-0.5">
-                  {bikeIcon ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={bikeIcon} alt="" className="h-8 w-auto max-w-full object-contain dark:invert" />
-                  ) : (
-                    <BodySilhouette
-                      bodyType={bt}
-                      type={mode === "ALL" ? undefined : mode}
-                      className={`w-14 h-8 ${active ? "text-accent" : "text-foreground/80"}`}
-                    />
-                  )}
-                </div>
-                <span
-                  className={`w-full rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-tight line-clamp-1 ${
-                    active ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-foreground dark:bg-white/10"
-                  }`}
-                >
-                  {translateBody(locale, bt)}
-                </span>
-                <span className="text-[9.5px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
-              </button>
-            );
-          })}
-        </div>
+        {renderBodyStyleGrid(false)}
       </div>
 
       <div>
@@ -418,33 +457,7 @@ export function ListingClient({
             </button>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5">
-          {brands.map((b) => {
-            const active = brandFilter === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setBrandFilter(active ? "all" : b.id)}
-                className={`flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-left border transition ${
-                  active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
-                }`}
-              >
-                {b.logo ? (
-                  <span className="w-7 h-7 rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center p-1">
-                    <SmartImage logo src={b.logo} alt="" width={24} height={24} className="max-h-full w-auto object-contain" />
-                  </span>
-                ) : (
-                  <span className="w-7 h-7 rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted">
-                    {b.name.slice(0, 2).toUpperCase()}
-                  </span>
-                )}
-                <span className="text-[11px] font-semibold truncate">{b.name}</span>
-              </button>
-            );
-          })}
-        </div>
+        {renderBrandGrid(false)}
       </div>
 
       <div>
@@ -593,10 +606,42 @@ export function ListingClient({
           <p className="text-sm text-muted mt-1">{subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => setMobileFilters(true)}
+            onClick={() => setActivePopup("brand")}
+            className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[10px] border text-xs font-semibold transition ${
+              brandFilter !== "all"
+                ? "border-accent bg-accent-soft text-accent"
+                : "border-border bg-surface hover:border-accent/50"
+            }`}
+          >
+            <span>{selectedBrand ? selectedBrand.name : t("brandFilter")}</span>
+            <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActivePopup("body")}
+            className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[10px] border text-xs font-semibold transition ${
+              bodyFilter !== "all"
+                ? "border-accent bg-accent-soft text-accent"
+                : "border-border bg-surface hover:border-accent/50"
+            }`}
+          >
+            <span>
+              {bodyFilter !== "all"
+                ? translateBody(locale, bodyFilter)
+                : mode === "BIKE"
+                ? t("bodyStyle")
+                : t("bodyType")}
+            </span>
+            <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActivePopup("all")}
             className={`inline-flex items-center gap-2 h-10 px-4 rounded-[10px] border text-xs font-semibold transition ${
               activeFilterCount > 0
                 ? "border-accent bg-accent-soft text-accent"
@@ -675,33 +720,61 @@ export function ListingClient({
         )}
       </div>
 
-      {mobileFilters && (
+      {activePopup && (
         <div
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setMobileFilters(false);
+            if (e.target === e.currentTarget) setActivePopup(null);
           }}
         >
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={t("filters")}
-            className="w-full max-w-lg max-h-[88vh] bg-surface rounded-[18px] border border-border shadow-2xl flex flex-col overflow-hidden"
+            aria-label={
+              activePopup === "brand"
+                ? t("brandFilter")
+                : activePopup === "body"
+                ? mode === "BIKE"
+                  ? t("bodyStyle")
+                  : t("bodyType")
+                : t("filters")
+            }
+            className={`w-full ${
+              activePopup === "all" ? "max-w-lg" : "max-w-2xl"
+            } max-h-[88vh] bg-surface rounded-[18px] border border-border shadow-2xl flex flex-col overflow-hidden`}
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-accent" />
-                <h3 className="font-display font-bold text-base">{t("filters")}</h3>
+                <h3 className="font-display font-bold text-base">
+                  {activePopup === "brand"
+                    ? t("brandFilter")
+                    : activePopup === "body"
+                    ? mode === "BIKE"
+                      ? t("bodyStyle")
+                      : t("bodyType")
+                    : t("filters")}
+                </h3>
               </div>
               <div className="flex items-center gap-3">
-                {activeFilterCount > 0 && (
+                {activePopup === "brand" && brandFilter !== "all" && (
+                  <button type="button" onClick={() => setBrandFilter("all")} className="text-xs font-semibold text-coral hover:underline">
+                    {t("any")}
+                  </button>
+                )}
+                {activePopup === "body" && bodyFilter !== "all" && (
+                  <button type="button" onClick={() => setBodyFilter("all")} className="text-xs font-semibold text-coral hover:underline">
+                    {t("any")}
+                  </button>
+                )}
+                {activePopup === "all" && activeFilterCount > 0 && (
                   <button type="button" onClick={resetFilters} className="text-xs font-semibold text-coral hover:underline">
                     {t("resetAll")}
                   </button>
                 )}
                 <button
                   type="button"
-                  onClick={() => setMobileFilters(false)}
+                  onClick={() => setActivePopup(null)}
                   className="p-1.5 rounded-lg hover:bg-surface-2 transition"
                   aria-label="Close filters"
                 >
@@ -710,12 +783,16 @@ export function ListingClient({
               </div>
             </div>
             <div className="flex-1 overflow-y-auto p-5">
-              {FiltersPanel}
+              {activePopup === "brand"
+                ? renderBrandGrid(true)
+                : activePopup === "body"
+                ? renderBodyStyleGrid(true)
+                : FiltersPanel}
             </div>
             <div className="p-4 border-t border-border bg-surface flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setMobileFilters(false)}
+                onClick={() => setActivePopup(null)}
                 className="w-full h-11 rounded-[10px] bg-cobalt text-white text-xs font-bold hover:opacity-95 transition"
               >
                 {t("applyFilters")} ({filtered.length})
