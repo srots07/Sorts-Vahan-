@@ -97,7 +97,10 @@ export function matchesTransmissionFilter(modelTransmissions: string[], filterVa
     return modelTransmissions.some((t) => AUTOMATIC_TOKENS.has(t) || t.toLowerCase().includes("auto"));
   }
   if (filterValue === "Manual" || filterValue === "Manual (MT)") {
-    return modelTransmissions.some((t) => t === "Manual" || t === "Manual (MT)" || t.startsWith("Manual "));
+    // iMT is clutch-pedal manual; treat it as Manual for the simple listing filter.
+    return modelTransmissions.some(
+      (t) => t === "Manual" || t === "Manual (MT)" || t === "iMT" || t.startsWith("Manual "),
+    );
   }
   return modelTransmissions.some((t) => t.toLowerCase() === filterValue.toLowerCase());
 }

@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { getSession, isAdminRole, isTwoFaValid, REQUIRE_ADMIN_2FA } from "@/lib/auth";
+import { getSession, isTwoFaValid, REQUIRE_ADMIN_2FA } from "@/lib/auth";
+import { hasPermission } from "@/lib/rbac";
 import { CalculateError, CalculateSchema, calculateForRequest } from "@/modules/pricing/server/calculate";
 import { json, rateLimit, zodError } from "@/modules/pricing/server/http";
 
@@ -20,9 +21,13 @@ export async function POST(req: NextRequest) {
     if (parsed.data.save_to_account && !session) {
       return json({ error: "Log in to save this price to your account.", loginRequired: true }, 401);
     }
+    const canPriceDraft =
+      Boolean(session) &&
+      (!REQUIRE_ADMIN_2FA || isTwoFaValid(session)) &&
+      ((await hasPermission(session, "vehicles.view")) || (await hasPermission(session, "pricing.rule.view")));
     return json(
       await calculateForRequest(parsed.data, session?.userId ?? null, {
-        allowDraft: Boolean(session && isAdminRole(session.role) && (!REQUIRE_ADMIN_2FA || isTwoFaValid(session))),
+        allowDraft: canPriceDraft,
       }),
     );
   } catch (e) {

@@ -78,6 +78,7 @@ describe("card for a published model without variants", () => {
     baseFuel: null,
     baseTransmission: null,
     baseSpecs: {},
+    seating: null,
     ...over,
   });
   const city = { name: "Hyderabad", stateCode: "TG" };

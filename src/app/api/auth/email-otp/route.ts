@@ -119,6 +119,12 @@ export async function POST(req: NextRequest) {
 
 /** Magic link from the sign-in email. */
 export async function GET(req: NextRequest) {
+  const ip = getClientIp(req);
+  const ipLimit = await checkRateLimit({ key: `email-otp-get:ip:${ip}`, limit: 20, windowSec: 600 });
+  if (!ipLimit.ok) {
+    return NextResponse.redirect(new URL(`/login?error=${encodeURIComponent("Too many attempts. Try again later.")}`, req.url));
+  }
+
   const email = req.nextUrl.searchParams.get("email")?.trim().toLowerCase() ?? "";
   const code = req.nextUrl.searchParams.get("code")?.trim() ?? "";
 

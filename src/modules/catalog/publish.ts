@@ -87,7 +87,9 @@ export async function publishModels(
               ? `/${r.brand.slug}-cars`
               : r.type === "TRUCK"
                 ? (r.brand.slug.endsWith("-trucks") ? `/${r.brand.slug}` : `/${r.brand.slug}-trucks`)
-                : `/${r.brand.slug}-bikes`,
+                : r.type === "AUTO"
+                  ? `/${r.brand.slug}-autos`
+                  : `/${r.brand.slug}-bikes`,
           ),
       ),
     ],
@@ -95,4 +97,4 @@ export async function publishModels(
 }
 
 /** Public pages that list models; revalidated after a publish. */
-export const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/electric", "/scooters", "/upcoming-cars", "/upcoming-bikes", "/just-launched", "/search"];
+export const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/new-autos", "/electric", "/scooters", "/upcoming-cars", "/upcoming-bikes", "/upcoming-trucks", "/upcoming-autos", "/just-launched", "/search"];

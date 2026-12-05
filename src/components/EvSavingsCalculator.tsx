@@ -8,10 +8,13 @@ export function EvSavingsCalculator() {
   const [petrolPrice, setPetrolPrice] = useState(105);
   const [petrolMileage, setPetrolMileage] = useState(16);
   const [electricityRate, setElectricityRate] = useState(8);
+  const [evKmPerKwh, setEvKmPerKwh] = useState(7);
 
-  const monthlyKm = dailyKm * 30;
-  const petrolCost = Math.round((monthlyKm / petrolMileage) * petrolPrice);
-  const evCost = Math.round((monthlyKm / 7) * electricityRate); // ~7 km/kWh avg EV car
+  const monthlyKm = Math.max(0, dailyKm) * 30;
+  const safePetrolMileage = Math.max(1, petrolMileage);
+  const safeEvEfficiency = Math.max(0.5, evKmPerKwh);
+  const petrolCost = Math.round((monthlyKm / safePetrolMileage) * petrolPrice);
+  const evCost = Math.round((monthlyKm / safeEvEfficiency) * electricityRate);
   const monthlySavings = Math.max(0, petrolCost - evCost);
   const fiveYearSavings = monthlySavings * 60;
 
@@ -57,6 +60,18 @@ export function EvSavingsCalculator() {
             type="number"
             value={electricityRate}
             onChange={(e) => setElectricityRate(Number(e.target.value))}
+            className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border"
+          />
+        </div>
+        <div>
+          <label className="font-semibold block mb-1">EV Efficiency (km/kWh)</label>
+          <input
+            type="number"
+            min={0.5}
+            max={20}
+            step={0.1}
+            value={evKmPerKwh}
+            onChange={(e) => setEvKmPerKwh(Math.max(0.5, Number(e.target.value)))}
             className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border"
           />
         </div>

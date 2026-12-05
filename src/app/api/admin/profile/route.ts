@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole, isTwoFaValid, REQUIRE_ADMIN_2FA, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { getSession, isAdminRole, isAllowedAdminEmail, isTwoFaValid, REQUIRE_ADMIN_2FA, hashPassword, verifyPassword, signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
 import { checkRateLimit, rateLimitResponse, resetRateLimit } from "@/lib/rate-limit";
 import { encryptSecret, decryptSecret, generateRecoveryCodes, hashRecoveryCode } from "@/lib/crypto";
 import { getUserPermissions, ROLE_PERMISSION_DEFAULTS } from "@/lib/rbac";
@@ -11,7 +11,7 @@ import { buildTotp, checkSecondFactor } from "@/lib/totp";
 
 export async function GET() {
   const session = await getSession();
-  if (!session || !isAdminRole(session.role)) {
+  if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   if (REQUIRE_ADMIN_2FA && !isTwoFaValid(session)) {
@@ -74,7 +74,7 @@ export async function GET() {
 
 export async function PATCH(req: NextRequest) {
   const session = await getSession();
-  if (!session || !isAdminRole(session.role)) {
+  if (!session || !isAdminRole(session.role) || !isAllowedAdminEmail(session.email)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -117,7 +117,18 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Current password is incorrect" }, { status: 400 });
     }
     const nextHash = await hashPassword(newPassword);
-    await prisma.user.update({ where: { id: user.id }, data: { passwordHash: nextHash } });
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: user.id }, data: { passwordHash: nextHash } }),
+      // Keep this device; revoke every other open session (same as customer password change).
+      prisma.adminSession.updateMany({
+        where: {
+          userId: user.id,
+          revokedAt: null,
+          ...(session.tokenId ? { NOT: { tokenId: session.tokenId } } : {}),
+        },
+        data: { revokedAt: new Date() },
+      }),
+    ]);
     await recordAudit({ userId: session.userId, action: "CHANGE_PASSWORD", entity: "User", entityId: session.userId, req });
     return NextResponse.json({ ok: true });
   }
@@ -219,11 +230,15 @@ export async function PATCH(req: NextRequest) {
   if (action === "disable2fa") {
     // 2FA is mandatory for staff, so "disable" means "move to a new authenticator": it needs a current code
     // (or recovery code), wipes the old secret + recovery codes, and sends this session back to setup.
+    const disableAttemptsKey = `2fa:disable:${session.userId}`;
+    const disableAttempts = await checkRateLimit({ key: disableAttemptsKey, limit: 5, windowSec: 15 * 60 });
+    if (!disableAttempts.ok) return rateLimitResponse(disableAttempts.retryAfterSec, "Too many wrong codes. Try again later.");
     const user = await prisma.user.findUnique({ where: { id: session.userId } });
     if (!user) return NextResponse.json({ error: "Account not found" }, { status: 404 });
     if (!checkSecondFactor(user, String(body.code || "")).ok) {
       return NextResponse.json({ error: "Enter a current 6-digit authenticator code (or a recovery code) to reset 2FA." }, { status: 400 });
     }
+    await resetRateLimit(disableAttemptsKey);
     await prisma.user.update({
       where: { id: session.userId },
       data: { twoFaEnabled: false, totpSecretEncrypted: null, recoveryCodesHash: [] },
@@ -245,7 +260,9 @@ export async function PATCH(req: NextRequest) {
   if (action === "requestAccess") {
     const roleKey = String(body.roleKey || "").trim();
     const reason = String(body.reason || "").trim();
-    if (!ROLE_PERMISSION_DEFAULTS[roleKey]) return NextResponse.json({ error: "Choose a valid role." }, { status: 400 });
+    if (!ROLE_PERMISSION_DEFAULTS[roleKey] || roleKey === "SUPER_ADMIN") {
+      return NextResponse.json({ error: "Choose a valid role." }, { status: 400 });
+    }
     if (reason.length < 5) return NextResponse.json({ error: "Please give a short reason (at least 5 characters)." }, { status: 400 });
     const pending = await prisma.accessRequest.findFirst({ where: { userId: session.userId, status: "PENDING" } });
     if (pending) return NextResponse.json({ error: "You already have a pending access request." }, { status: 409 });

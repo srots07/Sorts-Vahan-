@@ -180,8 +180,8 @@ export async function PATCH(req: NextRequest) {
         },
         select: { id: true, role: true, status: true, designation: true, department: true, restrictedModules: true },
       });
-      // A suspended account must lose its open sessions right away, not when the cookie expires.
-      if (status === "SUSPENDED") {
+      // Suspended accounts and role changes must drop open sessions immediately (JWT role is no longer trusted alone).
+      if (status === "SUSPENDED" || (role && role !== prev.role)) {
         await prisma.adminSession.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } });
       }
       await recordAudit({

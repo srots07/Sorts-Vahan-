@@ -77,9 +77,11 @@ export function isOtpStubAllowed(nodeEnv = env.NODE_ENV, stubEnabled = env.OTP_S
   return nodeEnv !== "production" && stubEnabled === true;
 }
 
-export function isOtpConfigured(nodeEnv = env.NODE_ENV, resendKey = env.RESEND_API_KEY): boolean {
+/** True when lead forms should require phone OTP. Dev always; prod only with a real SMS provider (not console/resend). */
+export function isOtpConfigured(nodeEnv = env.NODE_ENV, provider = env.OTP_PROVIDER): boolean {
   if (nodeEnv !== "production") return true;
-  return Boolean(resendKey);
+  // "console" cannot deliver SMS; "resend" is email — neither unlocks phone verification in production.
+  return provider !== "console" && provider !== "resend";
 }
 
 export type VerifyResult = { ok: true; token: string } | { ok: false; error: string; status: number };

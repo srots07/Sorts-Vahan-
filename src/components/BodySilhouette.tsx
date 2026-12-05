@@ -70,10 +70,10 @@ export function resolveSilhouetteKind(
     return "auto-passenger";
   }
 
-  // Commercial Trucks
+  // Commercial Trucks (car pickups / wagons handled below when type === "CAR")
   if (b.includes("tipper") || b.includes("dumper")) return "tipper";
   if (b.includes("trailer") || b.includes("tractor")) return "trailer";
-  if (b.includes("pickup")) return "pickup";
+  if (type !== "CAR" && b.includes("pickup")) return "pickup";
   if (b.includes("mini truck") || /\bscv\b/.test(b) || /\bace\b/.test(b)) return "mini-truck";
   if (
     type === "TRUCK" ||
@@ -87,7 +87,11 @@ export function resolveSilhouetteKind(
   }
 
   // Cars
-  if (b.includes("sedan") || b.includes("coupe") || b.includes("convertible")) return "sedan";
+  if (b.includes("convertible")) return "sedan";
+  if (b.includes("coupe") || b.includes("suv coupe")) return "sedan";
+  if (b.includes("station wagon") || b.includes("shooting brake") || b.includes("estate")) return "muv";
+  if (type === "CAR" && b.includes("pickup")) return "pickup";
+  if (b.includes("sedan")) return "sedan";
   if (b.includes("muv") || b.includes("mpv") || b.includes("van")) return "muv";
   if (b.includes("suv") || b.includes("compact suv") || b.includes("crossover")) return "suv";
   return "hatchback";

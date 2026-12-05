@@ -104,7 +104,9 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const session = await requirePermission("ads.manage");
-    const { adId, status } = await req.json();
+    const body = await req.json().catch(() => ({}));
+    const adId = typeof body.adId === "string" ? body.adId.trim() : "";
+    const status = typeof body.status === "string" ? body.status : "";
     if (!adId || !["ACTIVE", "PAUSED", "ENDED"].includes(status)) {
       return NextResponse.json({ error: "adId and a valid status are required" }, { status: 400 });
     }

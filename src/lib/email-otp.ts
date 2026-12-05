@@ -37,6 +37,14 @@ export async function sendEmailOtp(
     return { ok: false, error: "Too many codes requested. Please wait a few minutes.", status: 429 };
   }
 
+  // Staff password reset must not go through email OTP (skips authenticator). Same generic OK to avoid enumeration.
+  if (purpose === "RESET_PASSWORD") {
+    const owner = await prisma.user.findUnique({ where: { email }, select: { role: true } });
+    if (owner && isAdminRole(owner.role)) {
+      return { ok: true };
+    }
+  }
+
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   // Only the newest code ever works: older open codes are cancelled (they still count toward the send limit).
   await prisma.emailOtpToken.updateMany({ where: { email, purpose, usedAt: null }, data: { usedAt: new Date() } });

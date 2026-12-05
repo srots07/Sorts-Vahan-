@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { hashPassword } from "@/lib/auth";
+import { hashPassword, isAdminRole } from "@/lib/auth";
 import { verifyEmailOtp } from "@/lib/email-otp";
 import { rateLimit } from "@/modules/pricing/server/http";
 
@@ -31,6 +31,13 @@ export async function POST(req: NextRequest) {
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
     return NextResponse.json({ error: "Account not found." }, { status: 404 });
+  }
+  // Staff must not reset via email OTP alone (that would skip authenticator step-up).
+  if (isAdminRole(user.role)) {
+    return NextResponse.json(
+      { error: "Staff accounts cannot reset password via email. Sign in and change it under Security, or ask a Super Admin." },
+      { status: 403 },
+    );
   }
 
   const passwordHash = await hashPassword(newPassword);

@@ -43,7 +43,7 @@ export function ModelHighlights({
   specs: Record<string, string | number | boolean>;
 }) {
   const { locale, t } = useLocale();
-  const visual = getBodyVisualMeta(bodyType, locale);
+  const visual = getBodyVisualMeta(bodyType, locale, type);
   const isCommercial = type === "TRUCK" || type === "AUTO";
   const isEv = fuel.toLowerCase().includes("electric");
 

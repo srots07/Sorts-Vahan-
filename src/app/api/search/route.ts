@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fuzzyScore } from "@/lib/search-fuzzy";
 import { getActiveBrands, getCatalogModels, getLiveArticles, type CatalogModel } from "@/lib/catalog";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "TRUCK" | "AUTO") {
   return models
@@ -21,6 +22,10 @@ function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "
 }
 
 export async function GET(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = await checkRateLimit({ key: `search:ip:${ip}`, limit: 60, windowSec: 60 });
+  if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
+
   const q = (req.nextUrl.searchParams.get("q") || "").trim().slice(0, 80);
   if (!q) {
     return NextResponse.json({ cars: [], bikes: [], trucks: [], autos: [], brands: [], news: [] });

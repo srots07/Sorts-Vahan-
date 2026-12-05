@@ -9,7 +9,10 @@ const Body = z.object({
   rto_code: z.string().regex(/^[A-Z]{2}\d{1,3}[A-Z]?$/),
   dealer_name: z.string().min(2).max(120),
   quote_date: z.coerce.date(),
-  lines: z.array(z.object({ label: z.string().min(1).max(80), amount_rupees: z.number() })).min(1).max(20),
+  lines: z
+    .array(z.object({ label: z.string().min(1).max(80), amount_rupees: z.number().nonnegative().max(50_000_000) }))
+    .min(1)
+    .max(20),
   notes: z.string().max(500).optional(),
 });
 

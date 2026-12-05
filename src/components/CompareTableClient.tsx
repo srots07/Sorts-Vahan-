@@ -109,11 +109,14 @@ export function CompareTableClient({
     ? allKeys.filter((k) => new Set(vehicles.map((v) => String(v.specs[k] ?? ""))).size > 1)
     : allKeys;
 
-  const copyShareLink = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
+  const copyShareLink = async () => {
+    if (typeof window === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Insecure context / denied permission — leave button state unchanged.
     }
   };
 

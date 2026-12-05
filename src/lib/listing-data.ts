@@ -39,8 +39,16 @@ export async function getListingPageData(opts: {
   );
 
   const modelBrandIds = new Set(models.map((m) => m.brandId));
+  // Brand filter shows every active brand for this vehicle type (logos included),
+  // not only brands that already have models in the current result set.
   const brands = allBrands
-    .filter((b) => (!effectiveType || b.type === effectiveType || b.type === "BOTH") && (!opts.category || modelBrandIds.has(b.id)))
+    .filter((b) => !effectiveType || b.type === effectiveType || b.type === "BOTH")
+    .sort((a, b) => {
+      const aLive = modelBrandIds.has(a.id) ? 0 : 1;
+      const bLive = modelBrandIds.has(b.id) ? 0 : 1;
+      if (aLive !== bLive) return aLive - bLive;
+      return a.name.localeCompare(b.name);
+    })
     .map((b) => ({ id: b.id, name: b.name, logo: b.logo }));
 
   const items: ListingItem[] = models.map((m) => ({
@@ -53,7 +61,7 @@ export async function getListingPageData(opts: {
     gvwKg: Number(m.baseSpecs.gvwKg) || 0,
     payloadKg: Number(m.baseSpecs.payloadKg) || 0,
     axleConfig: typeof m.baseSpecs.axleConfig === "string" ? m.baseSpecs.axleConfig : undefined,
-    seating: Number(m.baseSpecs.seating) || 0,
+    seating: m.seating ?? (Number(m.baseSpecs.seating) || 0),
     batteryKwh: Number(m.baseSpecs.batteryKwh) || 0,
     gcwKg: Number(m.baseSpecs.gcwKg) || 0,
     deckLengthFt: Number(m.baseSpecs.deckLengthFt) || 0,

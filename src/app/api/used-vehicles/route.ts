@@ -22,6 +22,10 @@ const CreateUsedSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = await checkRateLimit({ key: `used-get:ip:${ip}`, limit: 60, windowSec: 60 });
+  if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
+
   const type = req.nextUrl.searchParams.get("type");
   const city = req.nextUrl.searchParams.get("city");
   const validType = type && ["CAR", "BIKE", "TRUCK", "AUTO"].includes(type) ? (type as "CAR" | "BIKE" | "TRUCK" | "AUTO") : undefined;
@@ -34,9 +38,36 @@ export async function GET(req: NextRequest) {
     },
     orderBy: { createdAt: "desc" },
     take: 48,
+    // Public list: never expose raw seller phone / full contact PII.
+    select: {
+      id: true,
+      type: true,
+      brandName: true,
+      modelName: true,
+      bodyType: true,
+      year: true,
+      price: true,
+      kmDriven: true,
+      owners: true,
+      fuel: true,
+      transmission: true,
+      city: true,
+      state: true,
+      sellerName: true,
+      description: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+    },
   });
 
-  return NextResponse.json({ listings });
+  return NextResponse.json({
+    listings: listings.map((l) => ({
+      ...l,
+      sellerPhone: null as string | null,
+      contactAvailable: true,
+    })),
+  });
 }
 
 export async function POST(req: NextRequest) {

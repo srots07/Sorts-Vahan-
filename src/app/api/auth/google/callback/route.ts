@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
     picture?: string;
   };
 
-  if (!profile.email || profile.email_verified === false) {
+  if (!profile.email || profile.email_verified !== true) {
     return NextResponse.redirect(new URL("/login?error=Verified+Google+email+required", req.url));
   }
 

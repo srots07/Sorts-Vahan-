@@ -100,8 +100,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "This staff account is not allowed to sign in. Ask a Super Admin to add your email." }, { status: 403 });
   }
 
-  // TOTP 2FA or one-time recovery code verification when enabled
-  if (REQUIRE_ADMIN_2FA && user.twoFaEnabled && user.totpSecretEncrypted) {
+  // TOTP / recovery: when the user has 2FA enabled, always verify a code before stamping the session.
+  // REQUIRE_ADMIN_2FA only controls whether unset 2FA blocks staff; it must not fake-verify.
+  let twoFaChecked = false;
+  if (user.twoFaEnabled && user.totpSecretEncrypted) {
     if (!totpCode) {
       return NextResponse.json({ requires2fa: true });
     }
@@ -111,6 +113,7 @@ export async function POST(req: NextRequest) {
       const remaining = user.recoveryCodesHash.filter((_, idx) => idx !== check.recoveryIndex);
       await prisma.user.update({ where: { id: user.id }, data: { recoveryCodesHash: remaining } });
     }
+    twoFaChecked = true;
   }
 
   await resetRateLimit(failKey.key);
@@ -156,8 +159,8 @@ export async function POST(req: NextRequest) {
     name: user.name,
     role: user.role,
     tokenId,
-    twoFaVerified: user.twoFaEnabled,
-    ...(user.twoFaEnabled ? { twoFaVerifiedAt: Date.now() } : {}),
+    twoFaVerified: twoFaChecked,
+    ...(twoFaChecked ? { twoFaVerifiedAt: Date.now() } : {}),
   });
 
   const requires2faSetup = REQUIRE_ADMIN_2FA && isAdminRole(user.role) && !user.twoFaEnabled;

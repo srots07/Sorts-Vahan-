@@ -16,9 +16,10 @@ describe("normalizeTransmission", () => {
   });
 
   it("maps bike & scooter gearboxes cleanly", () => {
-    expect(normalizeTransmission("5-Speed Manual", "BIKE")).toBe("Manual");
+    expect(normalizeTransmission("5-Speed Manual", "BIKE")).toBe("Manual 5-Speed");
     expect(normalizeTransmission("CVT", "BIKE")).toBe("CVT");
     expect(normalizeTransmission("Single-Speed", "BIKE")).toBe("Single-Speed");
+    expect(normalizeTransmission("Manual", "BIKE")).toBe("Manual");
   });
 });
 
@@ -29,5 +30,15 @@ describe("matchesTransmissionFilter", () => {
     expect(matchesTransmissionFilter(["Manual (MT)", "AMT"], "All Automatics")).toBe(true);
     expect(matchesTransmissionFilter(["Manual (MT)"], "All Automatics")).toBe(false);
     expect(matchesTransmissionFilter(["Single-Speed"], "Single-Speed")).toBe(true);
+  });
+
+  it("supports simple Automatic / Manual listing filters", () => {
+    expect(matchesTransmissionFilter(["CVT", "Manual (MT)"], "Automatic")).toBe(true);
+    expect(matchesTransmissionFilter(["AMT"], "Automatic")).toBe(true);
+    expect(matchesTransmissionFilter(["Single-Speed"], "Automatic")).toBe(true);
+    expect(matchesTransmissionFilter(["Manual (MT)"], "Automatic")).toBe(false);
+    expect(matchesTransmissionFilter(["Manual (MT)"], "Manual")).toBe(true);
+    expect(matchesTransmissionFilter(["iMT"], "Manual")).toBe(true);
+    expect(matchesTransmissionFilter(["AMT"], "Manual")).toBe(false);
   });
 });

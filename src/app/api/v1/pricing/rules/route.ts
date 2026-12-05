@@ -1,12 +1,17 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { HttpError } from "@/lib/http-error";
+import { requirePermission } from "@/lib/rbac";
 import { json } from "@/modules/pricing/server/http";
 
 /** GET /api/v1/pricing/rules?state=AP&component=ROAD_TAX (admin) — every version, newest first. */
 export async function GET(req: NextRequest) {
-  const session = await getSession();
-  if (!session || !isAdminRole(session.role)) return json({ error: "Admins only" }, 403);
+  try {
+    await requirePermission("pricing.rule.view");
+  } catch (e) {
+    if (e instanceof HttpError) return json({ error: e.message }, e.status);
+    throw e;
+  }
   const state = req.nextUrl.searchParams.get("state");
   const component = req.nextUrl.searchParams.get("component");
   const rules = await prisma.pricingRule.findMany({

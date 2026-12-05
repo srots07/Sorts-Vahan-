@@ -6,11 +6,6 @@
  */
 import type { PrismaClient, BrandType, VehicleType } from "@prisma/client";
 
-const logoSvg = (text: string, bg: string) =>
-  `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80"><rect width="160" height="80" rx="14" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="22">${text}</text></svg>`,
-  )}`;
-
 const TRUCK_BRANDS: Array<{
   name: string;
   slug: string;
@@ -20,20 +15,12 @@ const TRUCK_BRANDS: Array<{
   logo: string;
 }> = [
   {
-    name: "Tata Motors Commercial",
+    name: "Tata",
     slug: "tata-trucks",
     type: "TRUCK",
     country: "India",
     about: "India's largest commercial vehicle manufacturer across SCV, LCV, ICV, and heavy-duty tippers.",
-    logo: logoSvg("TATA CV", "#1E3A8A"),
-  },
-  {
-    name: "Mahindra Commercial",
-    slug: "mahindra-trucks",
-    type: "TRUCK",
-    country: "India",
-    about: "Leading Indian pickup and small commercial vehicle maker including Bolero Pik-Up, Jeeto, and Veero.",
-    logo: logoSvg("MAHINDRA CV", "#DC2626"),
+    logo: "/brand-logos/trucks/tata.png", // shared with cars/tata.png
   },
   {
     name: "Ashok Leyland",
@@ -41,15 +28,55 @@ const TRUCK_BRANDS: Array<{
     type: "TRUCK",
     country: "India",
     about: "Flagship Hinduja Group commercial vehicle brand known for Dost LCVs and Ecomet haulage trucks.",
-    logo: logoSvg("ASHOK LEYLAND", "#0F766E"),
+    logo: "/brand-logos/trucks/ashok-leyland.png",
   },
   {
-    name: "Eicher Trucks",
+    name: "Eicher",
     slug: "eicher",
     type: "TRUCK",
     country: "India",
     about: "VE Commercial Vehicles brand delivering high fuel-efficiency Pro Series light and medium-duty trucks.",
-    logo: logoSvg("EICHER", "#B91C1C"),
+    logo: "/brand-logos/trucks/eicher.png",
+  },
+  {
+    name: "Mahindra",
+    slug: "mahindra-trucks",
+    type: "TRUCK",
+    country: "India",
+    about: "Leading Indian pickup and small commercial vehicle maker including Bolero Pik-Up, Jeeto, and Veero.",
+    logo: "/brand-logos/trucks/mahindra.png",
+  },
+  {
+    name: "Isuzu",
+    slug: "isuzu-trucks",
+    type: "TRUCK",
+    country: "Japan / India",
+    about: "D-Max pickup and S-CAB commercial range for rugged payload and lifestyle utility.",
+    logo: "/brand-logos/trucks/isuzu.png", // shared with cars/isuzu.png
+  },
+  {
+    name: "Force Motors",
+    slug: "force-motors-trucks",
+    type: "TRUCK",
+    country: "India",
+    about: "Trax, Traveller, and commercial pickup / LCV specialist from Force Motors.",
+    logo: "/brand-logos/trucks/force-motors.png", // shared with cars/force-motors.png
+  },
+  {
+    name: "Toyota",
+    slug: "toyota-trucks",
+    type: "TRUCK",
+    country: "Japan / India",
+    about: "Hilux and commercial utility pickups known for durability and resale.",
+    logo: "/brand-logos/trucks/toyota.png", // shared with cars/toyota.png
+  },
+  {
+    name: "Maruti Suzuki",
+    slug: "maruti-trucks",
+    type: "TRUCK",
+    country: "India",
+    about: "Last-mile mini truck specialist offering the petrol & S-CNG Super Carry across India.",
+    logo: "/brand-logos/trucks/maruti-suzuki.png", // shared with cars/maruti-suzuki.png
   },
   {
     name: "BharatBenz",
@@ -57,15 +84,7 @@ const TRUCK_BRANDS: Array<{
     type: "TRUCK",
     country: "India (Daimler)",
     about: "Daimler India Commercial Vehicles brand built for heavy-duty haulage, mining tippers, and fleet reliability.",
-    logo: logoSvg("BHARATBENZ", "#111827"),
-  },
-  {
-    name: "Maruti Suzuki Commercial",
-    slug: "maruti-trucks",
-    type: "TRUCK",
-    country: "India",
-    about: "Last-mile mini truck specialist offering the petrol & S-CNG Super Carry across India.",
-    logo: logoSvg("MARUTI CV", "#1D4ED8"),
+    logo: "/brand-logos/trucks/bharatbenz.png?v=2",
   },
 ];
 
@@ -541,7 +560,7 @@ const TRUCKS: TruckSpec[] = [
 let seedPromise: Promise<void> | null = null;
 
 /**
- * Ensures TRUCK enum values, 6 truck brands, 15 popular TrucksDekho models,
+ * Ensures TRUCK enum values, truck brands (with PNG logos), popular TrucksDekho models,
  * media, FAQs, and commercial vehicle RTO/insurance rules exist in the DB.
  * Idempotent and safe to call automatically if a fresh/production DB has 0 trucks.
  */
@@ -551,6 +570,33 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
     await prisma.$executeRawUnsafe(`ALTER TYPE "VehicleType" ADD VALUE IF NOT EXISTS 'TRUCK'`).catch(() => {});
     await prisma.$executeRawUnsafe(`ALTER TYPE "BrandType" ADD VALUE IF NOT EXISTS 'TRUCK'`).catch(() => {});
 
+    // Always sync truck brand rows + logos (even when models are already seeded).
+    const brandIdBySlug = new Map<string, string>();
+    for (const b of TRUCK_BRANDS) {
+      const row = await prisma.brand.upsert({
+        where: { slug: b.slug },
+        create: {
+          name: b.name,
+          slug: b.slug,
+          type: b.type,
+          country: b.country,
+          about: b.about,
+          logo: b.logo,
+          isActive: true,
+        },
+        update: {
+          name: b.name,
+          type: b.type,
+          country: b.country,
+          about: b.about,
+          logo: b.logo,
+          isActive: true,
+        },
+        select: { id: true, slug: true },
+      });
+      brandIdBySlug.set(row.slug, row.id);
+    }
+
     const existingCount = await prisma.model.count({ where: { type: "TRUCK" } }).catch(() => 0);
     const hasRegRule = (await prisma.pricingRule.count({ where: { vehicleType: "TRUCK", component: "REGISTRATION", status: "ACTIVE" } }).catch(() => 0)) > 0;
     const hasSvgMedia =
@@ -559,32 +605,6 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
       }).catch(() => 0)) > 0;
 
     if (existingCount >= TRUCKS.length && hasRegRule && !hasSvgMedia) return;
-
-    const brandIdBySlug = new Map<string, string>();
-  for (const b of TRUCK_BRANDS) {
-    const row = await prisma.brand.upsert({
-      where: { slug: b.slug },
-      create: {
-        name: b.name,
-        slug: b.slug,
-        type: b.type,
-        country: b.country,
-        about: b.about,
-        logo: b.logo,
-        isActive: true,
-      },
-      update: {
-        name: b.name,
-        type: b.type,
-        country: b.country,
-        about: b.about,
-        logo: b.logo,
-        isActive: true,
-      },
-      select: { id: true, slug: true },
-    });
-    brandIdBySlug.set(row.slug, row.id);
-  }
 
   let modelsUpserted = 0;
   let variantsUpserted = 0;

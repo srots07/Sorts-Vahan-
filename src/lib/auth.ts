@@ -23,7 +23,8 @@ export interface SessionPayload {
 }
 
 export function isAllowedAdminEmail(email?: string | null): boolean {
-  if (env.adminEmails.length === 0) return true;
+  // Production must set ADMIN_EMAILS; an empty list must not open every staff account.
+  if (env.adminEmails.length === 0) return env.NODE_ENV !== "production";
   if (!email) return false;
   return env.adminEmails.includes(email.trim().toLowerCase());
 }
@@ -32,8 +33,10 @@ export function isAllowedAdminEmail(email?: string | null): boolean {
  * A session's second factor counts for TWO_FA_MAX_AGE_MS after it was checked. Tokens without a timestamp (signed
  * before the limit existed) count as expired; the admin confirms a current code on /admin/setup-2fa and carries on.
  */
-/** Re-enable admin 2FA enforcement later by setting REQUIRE_ADMIN_2FA=true. */
-export const REQUIRE_ADMIN_2FA = process.env.REQUIRE_ADMIN_2FA === "true";
+/** Production defaults to on; set REQUIRE_ADMIN_2FA=false to opt out locally or in emergency. */
+export const REQUIRE_ADMIN_2FA =
+  process.env.REQUIRE_ADMIN_2FA === "true" ||
+  (process.env.NODE_ENV === "production" && process.env.REQUIRE_ADMIN_2FA !== "false");
 
 export function isTwoFaValid(session?: SessionPayload | null): boolean {
   if (!session?.twoFaVerified || typeof session.twoFaVerifiedAt !== "number") return false;
@@ -86,13 +89,23 @@ export async function getSession(): Promise<SessionPayload | null> {
 
   const dbSession = await prisma.adminSession.findUnique({
     where: { tokenId: payload.tokenId },
-    select: { revokedAt: true, expiresAt: true, user: { select: { status: true } } },
+    select: {
+      revokedAt: true,
+      expiresAt: true,
+      user: { select: { status: true, role: true, name: true, email: true } },
+    },
   });
   if (!dbSession || dbSession.revokedAt || dbSession.expiresAt < new Date() || dbSession.user.status === "SUSPENDED" || dbSession.user.status === "LOCKED") {
     return null;
   }
 
-  return payload;
+  // Prefer live DB role/identity over JWT claims so demotions take effect without waiting for cookie expiry.
+  return {
+    ...payload,
+    role: dbSession.user.role,
+    name: dbSession.user.name,
+    email: dbSession.user.email,
+  };
 }
 
 export const ADMIN_ROLES: UserRole[] = [

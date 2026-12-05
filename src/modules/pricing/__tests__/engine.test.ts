@@ -236,6 +236,16 @@ describe("engine", () => {
     expect(r.totalPaise).toBe(rupees(905_000 - 20_000));
   });
 
+  it("offers: pct is percent points (5 = 5% of ex-showroom)", () => {
+    const base = { validFrom: D("2026-01-01"), validTo: D("2026-12-31"), source: "Fixture", amountPaise: null, eligibility: {}, stackable: false };
+    const r = calculateOnRoad(
+      input({
+        offers: [{ ...base, id: "pct", type: "CASH", title: "5% cash", pct: 5 }],
+      }),
+    );
+    expect(r.discountsPaise).toBe(rupees(40_000)); // 5% of ₹8L fixture ex-showroom
+  });
+
   it("sample rules flag the result", () => {
     const rules = baseRules().map((r) => ({ ...r, isSample: true }));
     expect(calculateOnRoad(input({ rules })).usesSampleData).toBe(true);

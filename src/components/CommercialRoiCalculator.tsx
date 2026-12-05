@@ -69,7 +69,8 @@ export function CommercialRoiCalculator({
     const monthlyRevenue = dailyEarning * workingDays;
     const monthlyExpenses = emi + monthlyEnergy + monthlyUpkeep;
     const monthlyNetProfit = monthlyRevenue - monthlyExpenses;
-    const paybackMonths = monthlyNetProfit > 0 ? Math.max(1, Math.ceil(downPayment / monthlyNetProfit)) : null;
+    // Full on-road recovery (not just down payment) so "payback" matches buyer expectation.
+    const paybackMonths = monthlyNetProfit > 0 ? Math.max(1, Math.ceil(onRoadPrice / monthlyNetProfit)) : null;
 
     return {
       downPayment,
@@ -229,7 +230,7 @@ export function CommercialRoiCalculator({
         </div>
         <div className="rounded-xl border border-border p-3">
           <div className="text-muted font-semibold flex items-center gap-1">
-            <Calculator className="w-3.5 h-3.5 text-cobalt" /> Down-Payment Payback
+            <Calculator className="w-3.5 h-3.5 text-cobalt" /> On-Road Payback
           </div>
           <div className="font-display font-bold text-base mt-1 tabular-nums">
             {stats.paybackMonths ? `~${stats.paybackMonths} months` : "Adjust trips"}

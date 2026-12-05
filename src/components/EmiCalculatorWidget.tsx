@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Calculator } from "lucide-react";
 import { calculateEmi } from "@/lib/emi";
 import { formatINR } from "@/lib/utils";
@@ -18,7 +18,13 @@ export function EmiCalculatorWidget({
   const [rate, setRate] = useState(9.2);
   const [tenure, setTenure] = useState(60);
 
-  const res = calculateEmi(vehiclePrice, downPayment, rate, tenure);
+  useEffect(() => {
+    setDownPayment(Math.round(vehiclePrice * 0.2));
+  }, [vehiclePrice]);
+
+  const maxDown = Math.max(0, Math.round(vehiclePrice * 0.8));
+  const clampedDown = Math.min(Math.max(0, downPayment), maxDown);
+  const res = calculateEmi(vehiclePrice, clampedDown, rate, tenure);
 
   return (
     <div id="emi" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-5">
@@ -39,14 +45,14 @@ export function EmiCalculatorWidget({
         <div>
           <label className="font-semibold flex justify-between mb-1.5">
             <span>{t("downPayment")}</span>
-            <span className="text-cobalt font-bold">{formatINR(downPayment)}</span>
+            <span className="text-cobalt font-bold">{formatINR(clampedDown)}</span>
           </label>
           <input
             type="range"
             min={0}
-            max={Math.round(vehiclePrice * 0.8)}
+            max={maxDown}
             step={10000}
-            value={downPayment}
+            value={clampedDown}
             onChange={(e) => setDownPayment(Number(e.target.value))}
             className="w-full accent-cobalt"
           />

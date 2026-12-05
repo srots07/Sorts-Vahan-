@@ -28,8 +28,8 @@ export const CalculateSchema = z.object({
   apply_offers: z.boolean().default(true),
   offer_flags: z.object({ exchange: z.boolean().optional(), scrappage: z.boolean().optional() }).default({}),
   is_financed: z.boolean().default(false),
-  /** Store a price-history snapshot (default true). */
-  snapshot: z.boolean().default(true),
+  /** Store a price-history snapshot (opt-in; default off to avoid write amplification). */
+  snapshot: z.boolean().default(false),
   /** Signed-in customers: also save this quote to their account (Account → Price calculations). */
   save_to_account: z.boolean().default(false),
 });

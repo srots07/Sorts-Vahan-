@@ -63,7 +63,22 @@ export function quoteBreakup(ctx: PricingCtx, v: VariantForPricing, type: Vehicl
     rtoCode: stateCode === ctx.loc.stateCode ? ctx.loc.rto?.code ?? null : null,
     cityId: extras.cityId ?? (stateCode === ctx.loc.stateCode ? ctx.loc.city?.id ?? null : null),
     citySlug: extras.citySlug ?? (stateCode === ctx.loc.stateCode ? ctx.loc.city?.slug ?? null : null),
-  })!;
+  });
+  if (!r) {
+    return {
+      exShowroom: v.exShowroomPrice,
+      rto: 0,
+      insurance: 0,
+      tcs: 0,
+      otherFees: 0,
+      onRoadTotal: null,
+      rtoPct: 0,
+      insurancePct: 0,
+      status: "INCOMPLETE",
+      missing: ["EX_SHOWROOM"],
+      sample: false,
+    };
+  }
   const sum = (...cs: string[]) => r.lines.filter((l) => cs.includes(l.component)).reduce((a, l) => a + l.amountPaise, 0) / 100;
   const exShowroom = sum("EX_SHOWROOM");
   const rto = sum("ROAD_TAX", "CESS", "GREEN_TAX");

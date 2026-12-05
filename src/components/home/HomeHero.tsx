@@ -149,19 +149,21 @@ type VehicleCardOption = {
   body?: string;
   image: string;
   contain?: boolean;
+  /** Extra zoom for wide studio shots so they fill the tall tile without looking tiny. */
+  zoom?: number;
 };
 
 const VEHICLE_CARDS: Array<VehicleCardOption & { labelKey: string }> = [
-  { id: "bikes", label: "Bikes", labelKey: "bikes", category: "BIKE", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png", contain: true },
-  { id: "cars", label: "Cars", labelKey: "cars", category: "CAR", href: "/new-cars", image: "/brand/vehicle-types/cars.png", contain: true },
-  { id: "pickup", label: "Pickup", labelKey: "pickup", category: "TRUCK", href: "/new-trucks/pickup", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true },
-  { id: "mini-truck", label: "Mini Truck", labelKey: "miniTruckLabel", category: "TRUCK", href: "/new-trucks/mini-trucks", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true },
-  { id: "trucks", label: "Trucks", labelKey: "trucks", category: "TRUCK", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png", contain: true },
-  { id: "tipper", label: "Tipper", labelKey: "tipper", category: "TRUCK", href: "/new-trucks/tipper", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true },
-  { id: "trailer", label: "Trailer", labelKey: "trailerLabel", category: "TRUCK", href: "/new-trucks/trailers", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true },
-  { id: "three-wheeler", label: "Auto Goods Carrier", labelKey: "threeWheelers", category: "AUTO", href: "/new-autos/goods-carrier", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true },
-  { id: "auto-rickshaw", label: "Auto Rickshaw", labelKey: "autoRickshaw", category: "AUTO", href: "/new-autos/passenger", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true },
-  { id: "e-rickshaw", label: "EV Auto Rickshaw", labelKey: "eRickshaw", category: "AUTO", href: "/new-autos/electric", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true },
+  { id: "bikes", label: "Bikes", labelKey: "bikes", category: "BIKE", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png", contain: true, zoom: 1.08 },
+  { id: "cars", label: "Cars", labelKey: "cars", category: "CAR", href: "/new-cars", image: "/brand/vehicle-types/cars.png", contain: true, zoom: 1.12 },
+  { id: "pickup", label: "Pickup", labelKey: "pickup", category: "TRUCK", href: "/new-trucks/pickup", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true, zoom: 1.38 },
+  { id: "mini-truck", label: "Mini Truck", labelKey: "miniTruckLabel", category: "TRUCK", href: "/new-trucks/mini-trucks", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true, zoom: 1.28 },
+  { id: "trucks", label: "Trucks", labelKey: "trucks", category: "TRUCK", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png", contain: true, zoom: 1.48 },
+  { id: "tipper", label: "Tipper", labelKey: "tipper", category: "TRUCK", href: "/new-trucks/tipper", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true, zoom: 1.36 },
+  { id: "trailer", label: "Trailer", labelKey: "trailerLabel", category: "TRUCK", href: "/new-trucks/trailers", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true, zoom: 1.48 },
+  { id: "three-wheeler", label: "Auto Goods Carrier", labelKey: "threeWheelers", category: "AUTO", href: "/new-autos/goods-carrier", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true, zoom: 1.1 },
+  { id: "auto-rickshaw", label: "Auto Rickshaw", labelKey: "autoRickshaw", category: "AUTO", href: "/new-autos/passenger", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true, zoom: 1.1 },
+  { id: "e-rickshaw", label: "EV Auto Rickshaw", labelKey: "eRickshaw", category: "AUTO", href: "/new-autos/electric", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true, zoom: 1.1 },
 ];
 
 export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
@@ -214,16 +216,23 @@ export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlide
                     : "bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-border/60 hover:border-accent/50"
                 }`}
               >
-                <div className={`absolute inset-0 skew-x-[10deg] ${card.contain ? "px-2.5 pt-2 pb-7" : "scale-[1.18]"}`}>
-                  <Image
-                    src={card.image}
-                    alt={card.label}
-                    fill
-                    sizes="(max-width: 1024px) 120px, 140px"
-                    className={`transition-transform duration-300 group-hover:scale-105 ${
-                      card.contain ? "object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" : "object-cover"
-                    }`}
-                  />
+                <div className={`absolute inset-0 skew-x-[10deg] ${card.contain ? "px-1.5 pt-1.5 pb-7" : "scale-[1.18]"}`}>
+                  <div
+                    className="absolute inset-0 origin-center transition-transform duration-300 [transform:scale(var(--vt-zoom))] group-hover:[transform:scale(calc(var(--vt-zoom)*1.05))]"
+                    style={{ ["--vt-zoom" as string]: String(card.zoom ?? 1) }}
+                  >
+                    <Image
+                      src={card.image}
+                      alt={card.label}
+                      fill
+                      sizes="(max-width: 1024px) 120px, 140px"
+                      className={
+                        card.contain
+                          ? "object-contain object-center drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]"
+                          : "object-cover"
+                      }
+                    />
+                  </div>
                 </div>
                 <div
                   className={`absolute inset-0 ${

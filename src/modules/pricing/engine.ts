@@ -189,7 +189,8 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
         ineligibleOffers.push({ id: o.id, title: o.title, reason });
         continue;
       }
-      const amount = o.amountPaise ?? (o.pct ? Math.round(effectiveExShowroomPaise * o.pct) : 0);
+      // Admin UI stores pct as percent points (e.g. 5 = 5%), same as insurance rates.
+      const amount = o.amountPaise ?? (o.pct ? Math.round(effectiveExShowroomPaise * (o.pct / 100)) : 0);
       if (amount > 0) eligible.push({ o, amount });
     }
     const stackable = eligible.filter((x) => x.o.stackable);

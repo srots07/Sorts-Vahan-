@@ -5,9 +5,12 @@ import Link from "next/link";
 import { ChevronDown, Cog, Fuel, Gauge, Bike, CarFront, Truck, SlidersHorizontal, Tag, Wallet, X } from "lucide-react";
 import type { Facet } from "@/lib/home-data";
 import { BodySilhouette } from "@/components/BodySilhouette";
-import { getBodyVisualMeta, getFuelVisualMeta } from "@/lib/visual-filters";
+import { getBodyVisualMeta, getCarStyleIcon, getFuelVisualMeta } from "@/lib/visual-filters";
+import { matchesBodyAlias } from "@/lib/commercial-categories";
 import { useLocale } from "@/components/shell/LocaleContext";
 import { translateBody, translateFuel } from "@/lib/i18n";
+import { SmartImage } from "@/components/SmartImage";
+import { matchesTransmissionFilter } from "@/lib/transmissions";
 
 type Range = { label: string; min: number; max: number | null };
 
@@ -59,9 +62,9 @@ function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK" | "AUTO") {
     const r = BUDGETS[type][s.budget];
     if (f.p < r.min || (r.max !== null && f.p > r.max)) return false;
   }
-  if (s.body && f.b !== s.body && !(s.body === "Pickup" && f.b === "Pickup Truck") && !(s.body === "Tipper" && f.b === "Heavy Duty Tipper")) return false;
+  if (s.body && !matchesBodyAlias(f.b, s.body, f.f)) return false;
   if (s.fuel && !f.f.includes(s.fuel)) return false;
-  if (s.trans && !f.tr.includes(s.trans)) return false;
+  if (s.trans && !matchesTransmissionFilter(f.tr, s.trans)) return false;
   if (s.cc) {
     const b = CC_BUCKETS.find((x) => x.id === s.cc);
     if (b && !b.test(f.cc)) return false;
@@ -121,7 +124,13 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
       budget: BUDGETS[type].map((r, i) => ({ value: String(i), label: r.label })),
       body: uniq(typed.map((f) => f.b)).map((v) => ({ value: v, label: v })),
       fuel: uniq(typed.flatMap((f) => f.f)).map((v) => ({ value: v, label: v })),
-      trans: uniq(typed.flatMap((f) => f.tr)).map((v) => ({ value: v, label: v })),
+      trans:
+        type === "BIKE"
+          ? uniq(typed.flatMap((f) => f.tr)).map((v) => ({ value: v, label: v }))
+          : [
+              { value: "Automatic", label: "Automatic" },
+              { value: "Manual", label: "Manual" },
+            ],
       cc: CC_BUCKETS.map((b) => ({ value: b.id, label: b.label })),
       brand: uniq(typed.map((f) => f.br).filter(Boolean)).map((v) => ({ value: v, label: v })),
     }),
@@ -202,21 +211,27 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
           role="dialog"
           aria-label={chips.find((c) => c.key === open)?.label}
           className={`absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 max-w-full max-h-[70vh] overflow-y-auto rounded-[18px] bg-surface border border-border shadow-2xl p-4 ${
-            open === "body" || open === "fuel" ? "sm:w-[480px]" : "sm:w-[420px]"
+            open === "body" ? "sm:w-[560px]" : open === "fuel" ? "sm:w-[480px]" : "sm:w-[420px]"
           }`}
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-bold">{chips.find((c) => c.key === open)?.label}</span>
+            <div className="flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-accent" aria-hidden="true" />
+              <span className="text-sm font-bold text-cobalt dark:text-foreground">{chips.find((c) => c.key === open)?.label}</span>
+            </div>
             <button type="button" onClick={() => setOpen(null)} className="p-1.5 rounded-full hover:bg-surface-2" aria-label="Close">
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {open === "body" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="group">
               {options.body.map((o) => {
                 const on = sel.body === o.value;
-                const meta = getBodyVisualMeta(o.label, locale);
+                const meta = getBodyVisualMeta(o.label, locale, type);
+                const carIcon = type === "CAR" ? getCarStyleIcon(o.label) : null;
+                const truckIcon = type === "TRUCK" || type === "AUTO" ? meta.image ?? null : null;
+                const photoIcon = carIcon || truckIcon;
                 const optCount = facets.filter((f) => matches(f, { ...sel, body: o.value }, type)).length;
                 return (
                   <button
@@ -224,22 +239,34 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                     type="button"
                     aria-pressed={on}
                     onClick={() => setValue("body", on ? undefined : o.value)}
-                    className={`flex items-center gap-3 rounded-[14px] p-2.5 text-left border transition ${
-                      on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60 bg-surface-2/40"
+                    className={`relative flex flex-col items-center gap-1.5 rounded-[14px] px-2 pt-3 pb-2 text-center border transition ${
+                      on ? "border-accent bg-accent-soft ring-1 ring-accent/30" : "border-border hover:border-accent/60 bg-surface"
                     }`}
                   >
-                    <BodySilhouette
-                      bodyType={o.label}
-                      type={type}
-                      className={`w-12 h-7 shrink-0 ${on ? "text-accent" : "text-muted"}`}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold truncate">{translateBody(locale, o.label)}</span>
-                        <span className="text-[10px] font-semibold text-muted shrink-0">({optCount})</span>
-                      </div>
-                      <p className="text-[10px] text-muted truncate mt-0.5">{meta.hint}</p>
+                    {optCount > 0 && (
+                      <span className="absolute top-1.5 right-1.5 z-[1] inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-cobalt text-white text-[10px] font-bold shadow-sm">
+                        {optCount}
+                      </span>
+                    )}
+                    <div className="w-full h-12 sm:h-14 flex items-center justify-center">
+                      {photoIcon ? (
+                        <SmartImage src={photoIcon} alt="" width={120} height={56} className="h-12 sm:h-14 w-auto max-w-full object-contain" />
+                      ) : (
+                        <BodySilhouette
+                          bodyType={o.label}
+                          type={type}
+                          className={`w-16 h-9 ${on ? "text-accent" : "text-foreground/80"}`}
+                        />
+                      )}
                     </div>
+                    <span
+                      className={`w-full rounded-md px-1.5 py-1 text-[11px] font-bold leading-tight line-clamp-1 ${
+                        on ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-cobalt dark:bg-white/10 dark:text-foreground"
+                      }`}
+                    >
+                      {translateBody(locale, o.label)}
+                    </span>
+                    <p className="text-[9.5px] text-muted leading-tight line-clamp-1 min-h-[1.1em]">{meta.hint}</p>
                   </button>
                 );
               })}
@@ -295,16 +322,24 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
               })}
             </div>
           )}
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <button type="button" onClick={() => setValue(open, undefined)} className="text-sm font-semibold text-muted hover:text-foreground">
-              {t("clear")}
-            </button>
+          <div className={`mt-4 flex items-center gap-3 ${open === "body" ? "" : "justify-between"}`}>
+            {open !== "body" && (
+              <button type="button" onClick={() => setValue(open, undefined)} className="text-sm font-semibold text-muted hover:text-foreground">
+                {t("clear")}
+              </button>
+            )}
             <Link
               href={listingUrl(type, sel)}
               aria-disabled={count === 0}
-              className={`inline-flex h-11 items-center rounded-full px-5 text-sm font-bold text-white bg-cta ${count === 0 ? "opacity-50 pointer-events-none" : "hover:brightness-110"}`}
+              className={`inline-flex h-11 items-center justify-center px-5 text-sm font-bold text-white hover:brightness-110 ${
+                open === "body"
+                  ? "w-full rounded-[10px] bg-cobalt"
+                  : "rounded-full bg-cta"
+              } ${count === 0 ? "opacity-50 pointer-events-none" : ""}`}
             >
-              {t("showResults")} {count} {count === 1 ? t("resultSingular") : t("resultPlural")}
+              {open === "body"
+                ? `${t("applyFilters")} (${count})`
+                : `${t("showResults")} ${count} ${count === 1 ? t("resultSingular") : t("resultPlural")}`}
             </Link>
           </div>
         </div>

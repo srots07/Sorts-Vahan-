@@ -31,16 +31,23 @@ export default async function CompareSlugsPage({
     const ex = m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0;
     const fuel = m.baseFuel || "Petrol";
     const base = m.variants[0];
+    const vSpecs = (base?.specs ?? m.baseSpecs ?? {}) as Record<string, unknown>;
     const onRoad = base
-      ? quoteBreakup(rules, base, m.type, currentCity.stateCode ?? rules.loc.stateCode, {
-          modelId: m.id,
-          cc: Number(m.baseSpecs.engineCc) || null,
-          kw: Number(m.baseSpecs.motorKw) || null,
-          seating: Number(m.baseSpecs.seating) || null,
-          bodyType: m.bodyType,
-          gstRatePct: Number(m.baseSpecs.gstRatePct) || null,
-          cityId: currentCity.id,
-        })
+      ? quoteBreakup(
+          rules,
+          { id: base.id, exShowroomPrice: base.exShowroomPrice, fuel: base.fuel, specs: vSpecs },
+          m.type,
+          currentCity.stateCode ?? rules.loc.stateCode,
+          {
+            modelId: m.id,
+            cc: Number(vSpecs.engineCc) || null,
+            kw: Number(vSpecs.motorKw) || null,
+            seating: Number(vSpecs.seating) || null,
+            bodyType: m.bodyType,
+            gstRatePct: Number(vSpecs.gstRatePct) || null,
+            cityId: currentCity.id,
+          },
+        )
       : null;
     return {
       id: m.id,

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
@@ -12,7 +12,7 @@ import { useLocale } from "@/components/shell/LocaleContext";
 import { translateBody, translateFuel } from "@/lib/i18n";
 import { calculateEmi } from "@/lib/emi";
 import { passesBudget, sortByPrice } from "@/lib/listing-filters";
-import { BIKE_TRANSMISSIONS, CAR_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
+import { BIKE_TRANSMISSIONS, matchesTransmissionFilter } from "@/lib/transmissions";
 import { BIKE_BODY_STYLES, CAR_BODY_STYLES, matchesBodyAlias } from "@/lib/commercial-categories";
 
 export interface ListingItem extends VehicleCardProps {
@@ -80,6 +80,16 @@ const PAYLOAD_BANDS = [
   { id: "5000+", label: "5T+" },
 ];
 
+const CAR_SEATING_OPTIONS = [
+  { id: "5", label: "5 Seater" },
+  { id: "6", label: "6 Seater" },
+  { id: "7", label: "7 Seater" },
+  { id: "8", label: "8 Seater" },
+] as const;
+
+/** Fixed fuel chips for pickup / commercial truck listings. */
+const TRUCK_FUEL_OPTIONS = ["Electric", "Petrol", "Diesel", "CNG"] as const;
+
 export function ListingClient({
   title,
   subtitle,
@@ -122,7 +132,7 @@ export function ListingClient({
   const [gvwFilter, setGvwFilter] = useState("all");
   const [payloadFilter, setPayloadFilter] = useState("all");
   const [axleFilter, setAxleFilter] = useState("all");
-  const [seatingFilter, setSeatingFilter] = useState("all");
+  const [seatingFilter, setSeatingFilter] = useState(() => params.get("seating") || "all");
   const [featureFilters, setFeatureFilters] = useState<string[]>([]);
   const [maxMonthlyEmi, setMaxMonthlyEmi] = useState<number | null>(null);
   const sliderMin = mode === "BIKE" ? 75000 : mode === "AUTO" ? 100000 : mode === "TRUCK" ? 250000 : 500000;
@@ -132,6 +142,14 @@ export function ListingClient({
   const [sortBy, setSortBy] = useState<"popularity" | "price-asc" | "price-desc" | "mileage" | "newest">("popularity");
   const [visibleCount, setVisibleCount] = useState(12);
   const [activePopup, setActivePopup] = useState<"all" | "brand" | "body" | null>(null);
+  useEffect(() => {
+    if (!activePopup) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActivePopup(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [activePopup]);
   const selectedBrand = useMemo(() => brands.find((b) => b.id === brandFilter) ?? null, [brands, brandFilter]);
 
   const activeFilterCount =
@@ -170,7 +188,10 @@ export function ListingClient({
     }
     return Array.from(new Set(fromItems)).sort();
   }, [items, mode]);
-  const fuels = useMemo(() => Array.from(new Set(items.flatMap((i) => i.fuels))).sort(), [items]);
+  const fuels = useMemo(() => {
+    if (mode === "TRUCK") return [...TRUCK_FUEL_OPTIONS];
+    return Array.from(new Set(items.flatMap((i) => i.fuels))).sort();
+  }, [items, mode]);
   const axleOptions = useMemo(() => Array.from(new Set(items.map((i) => i.axleConfig).filter((x): x is string => Boolean(x)))).sort(), [items]);
   const seatingOptions = useMemo(() => Array.from(new Set(items.map((i) => i.seating).filter((x): x is number => Boolean(x && x > 0)))).sort((a, b) => a - b), [items]);
   const featureOptions = mode === "BIKE" ? BIKE_FEATURE_FILTERS : CAR_FEATURE_FILTERS;
@@ -261,15 +282,17 @@ export function ListingClient({
 
   const renderBodyStyleGrid = (expanded: boolean) => (
     <div
-      className={`grid gap-2 ${
+      className={`grid gap-2.5 ${
         expanded ? "grid-cols-2 sm:grid-cols-3" : `grid-cols-2 ${bodyTypes.length > 6 ? "max-h-80 overflow-y-auto pr-1" : ""}`
       }`}
     >
       {bodyTypes.map((bt) => {
         const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
-        const meta = getBodyVisualMeta(bt, locale);
+        const meta = getBodyVisualMeta(bt, locale, mode);
         const bikeIcon = mode === "BIKE" ? getBikeStyleIcon(bt) : null;
         const carIcon = mode === "CAR" ? getCarStyleIcon(bt) : null;
+        const truckIcon = mode === "TRUCK" || mode === "AUTO" ? meta.image ?? null : null;
+        const photoIcon = carIcon || truckIcon;
         const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
         return (
           <button
@@ -277,42 +300,42 @@ export function ListingClient({
             type="button"
             aria-pressed={active}
             onClick={() => setBodyFilter(active ? "all" : bt)}
-            className={`relative flex flex-col items-center gap-1.5 rounded-[12px] p-2 text-center border transition ${
+            className={`relative flex flex-col items-center gap-1.5 rounded-[14px] px-2 pt-3 pb-2 text-center border transition ${
               active
-                ? "border-accent bg-accent-soft text-accent"
+                ? "border-accent bg-accent-soft ring-1 ring-accent/30"
                 : matchCount === 0
                 ? "border-border/70 bg-surface opacity-80 hover:opacity-100 hover:border-accent/50"
                 : "border-border bg-surface hover:border-accent/50"
             }`}
           >
             {matchCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold text-muted border border-border">
+              <span className="absolute top-1.5 right-1.5 z-[1] inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-cobalt text-white text-[10px] font-bold shadow-sm">
                 {matchCount}
               </span>
             )}
-            <div className="w-full h-10 flex items-center justify-center pt-0.5">
+            <div className={`w-full flex items-center justify-center ${expanded ? "h-14 sm:h-16" : "h-11"}`}>
               {bikeIcon ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={bikeIcon} alt="" className="h-8 w-auto max-w-full object-contain dark:invert" />
-              ) : carIcon ? (
+                <img src={bikeIcon} alt="" className={`${expanded ? "h-12 sm:h-14" : "h-9"} w-auto max-w-full object-contain dark:invert`} />
+              ) : photoIcon ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={carIcon} alt="" className="h-8 w-auto max-w-full object-contain" />
+                <img src={photoIcon} alt="" className={`${expanded ? "h-12 sm:h-14" : "h-9"} w-auto max-w-full object-contain`} />
               ) : (
                 <BodySilhouette
                   bodyType={bt}
                   type={mode === "ALL" ? undefined : mode}
-                  className={`w-14 h-8 ${active ? "text-accent" : "text-foreground/80"}`}
+                  className={`${expanded ? "w-20 h-10" : "w-14 h-8"} ${active ? "text-accent" : "text-foreground/80"}`}
                 />
               )}
             </div>
             <span
-              className={`w-full rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-tight line-clamp-1 ${
-                active ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-foreground dark:bg-white/10"
+              className={`w-full rounded-md px-1.5 py-1 text-[11px] font-bold leading-tight line-clamp-1 ${
+                active ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-cobalt dark:bg-white/10 dark:text-foreground"
               }`}
             >
               {translateBody(locale, bt)}
             </span>
-            <span className="text-[9.5px] text-muted leading-tight line-clamp-1">{meta.hint}</span>
+            <span className="text-[9.5px] text-muted leading-tight line-clamp-1 min-h-[1.1em]">{meta.hint}</span>
           </button>
         );
       })}
@@ -324,7 +347,7 @@ export function ListingClient({
       className={`grid ${
         expanded
           ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
-          : "grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5"
+          : "grid-cols-1 gap-2 max-h-72 overflow-y-auto pr-0.5"
       }`}
     >
       {brands.map((b) => {
@@ -342,30 +365,22 @@ export function ListingClient({
             }`}
           >
             {b.logo ? (
-              <span
-                className={`rounded-lg bg-white border border-border/60 shrink-0 flex items-center justify-center overflow-hidden ${
-                  expanded ? "w-24 h-12 px-2 py-1.5" : "w-14 h-9 px-1 py-0.5"
-                }`}
-              >
+              <span className="w-[3cm] h-[2cm] px-1.5 py-1 rounded-lg bg-white border border-border/60 shrink-0 flex items-center justify-center overflow-hidden">
                 <SmartImage
                   logo
                   src={b.logo}
                   alt=""
-                  width={expanded ? 88 : 48}
-                  height={expanded ? 40 : 30}
+                  width={113}
+                  height={76}
                   className="max-w-full max-h-full w-auto h-auto object-contain"
                 />
               </span>
             ) : (
-              <span
-                className={`rounded-lg bg-surface border border-border shrink-0 flex items-center justify-center text-xs font-extrabold text-muted ${
-                  expanded ? "w-24 h-12" : "w-14 h-9"
-                }`}
-              >
+              <span className="w-[3cm] h-[2cm] rounded-lg bg-surface border border-border shrink-0 flex items-center justify-center text-sm font-extrabold text-muted">
                 {b.name.slice(0, 2).toUpperCase()}
               </span>
             )}
-            <span className={`${expanded ? "text-sm" : "text-[11px]"} font-semibold truncate`}>{b.name}</span>
+            <span className={`${expanded ? "text-sm" : "text-xs"} font-semibold truncate`}>{b.name}</span>
           </button>
         );
       })}
@@ -506,14 +521,41 @@ export function ListingClient({
             ))
           ) : (
             <>
-              <option value="All Automatics">All Automatics (AMT / AT / CVT / DCT / EV)</option>
-              {CAR_TRANSMISSIONS.map((t) => (
-                <option key={t.value} value={t.value}>{t.label}</option>
-              ))}
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
             </>
           )}
         </select>
       </div>
+
+      {(mode === "CAR" || mode === "ALL") && (
+        <div>
+          <label className="block text-xs font-bold uppercase text-muted mb-1.5">{t("seatingCapacity")}</label>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSeatingFilter("all")}
+              className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                seatingFilter === "all" ? "bg-accent text-white border-accent" : "bg-surface-2 border-border"
+              }`}
+            >
+              Any
+            </button>
+            {CAR_SEATING_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setSeatingFilter(seatingFilter === opt.id ? "all" : opt.id)}
+                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                  seatingFilter === opt.id ? "bg-accent text-white border-accent" : "bg-surface-2 border-border hover:border-accent/50"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {mode === "TRUCK" || mode === "AUTO" ? (
         <div className="space-y-4">

@@ -29,10 +29,13 @@ export async function POST(req: NextRequest) {
     where: { id: b.vehicle_variant_id },
     include: {
       transmissionRef: { select: { powertrain: { select: { engineCc: true, motorKw: true } } } },
-      model: { select: { type: true, bodyType: true } },
+      model: { select: { type: true, bodyType: true, status: true, deletedAt: true } },
     },
   });
-  if (!variant) return json({ error: "Variant not found" }, 404);
+  // Do not quote unpublished / deleted catalogue via the public insurance API.
+  if (!variant || variant.model.deletedAt || variant.model.status === "DRAFT") {
+    return json({ error: "Variant not found" }, 404);
+  }
   const ds = await getPricingDataset();
   const ex = resolveExShowroom(ds, variant.id, b.state_code, new Date(), variant.exShowroomPrice);
   if (!ex) return json({ error: "No ex-showroom price" }, 404);

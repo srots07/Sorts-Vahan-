@@ -7,6 +7,7 @@ import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
 import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
 import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
 import { ensureBikeBrandsSeeded, resolveLocalBikeBrandLogo } from "@/modules/catalog/bike-brands-seed";
+import { ensureCarBrandsSeeded, resolveLocalCarBrandLogo } from "@/modules/catalog/car-brands-seed";
 
 /**
  * Cached read layer.
@@ -92,17 +93,26 @@ export const getActiveBrands = unstable_cache(
         orderBy: { name: "asc" },
       });
     let rows = await queryBrands();
-    if (rows.filter((b) => b.type === "BIKE").length < 50) {
+    const bikeCount = rows.filter((b) => b.type === "BIKE").length;
+    // Keep car logos/activation in sync with public/brand-logos/cars (once per process).
+    await ensureCarBrandsSeeded(prisma).catch((err) => console.error("[car-brands-seed]", err));
+    rows = await queryBrands();
+    if (bikeCount < 50) {
       await ensureBikeBrandsSeeded(prisma).catch((err) => console.error("[bike-brands-seed]", err));
       rows = await queryBrands();
     }
     return rows.map(({ updatedAt, ...b }) => ({
       ...b,
-      logo: (b.type === "BIKE" ? resolveLocalBikeBrandLogo(b.slug, b.name, true) : null) ?? b.logo,
+      logo:
+        (b.type === "BIKE"
+          ? resolveLocalBikeBrandLogo(b.slug, b.name, true)
+          : b.type === "CAR" || b.type === "BOTH"
+            ? resolveLocalCarBrandLogo(b.slug, b.name, true)
+            : null) ?? b.logo,
       updatedAtMs: updatedAt.getTime(),
     }));
   },
-  ["brands-v2"],
+  ["brands-v7"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -117,11 +127,16 @@ export const getBrandBySlug = unstable_cache(
     const { updatedAt, ...rest } = b;
     return {
       ...rest,
-      logo: (rest.type === "BIKE" ? resolveLocalBikeBrandLogo(rest.slug, rest.name, true) : null) ?? rest.logo,
+      logo:
+        (rest.type === "BIKE"
+          ? resolveLocalBikeBrandLogo(rest.slug, rest.name, true)
+          : rest.type === "CAR" || rest.type === "BOTH"
+            ? resolveLocalCarBrandLogo(rest.slug, rest.name, true)
+            : null) ?? rest.logo,
       updatedAtMs: updatedAt.getTime(),
     };
   },
-  ["brand-by-slug-v1"],
+  ["brand-by-slug-v2"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -166,6 +181,8 @@ export type CatalogModel = {
   baseFuel: string | null;
   baseTransmission: string | null;
   baseSpecs: Record<string, string | number | boolean>;
+  /** Seat count from the model row (preferred) or variant specs. */
+  seating: number | null;
 };
 
 /** Public catalogue excludes drafts: they are admin work in progress (e.g. imported, not yet published). */
@@ -200,6 +217,7 @@ export const getCatalogModels = unstable_cache(
           createdAt: true,
           updatedAt: true,
           dataSource: true,
+          seating: true,
           brand: { select: { name: true, slug: true, logo: true } },
           media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
           variants: {
@@ -291,10 +309,13 @@ export const getCatalogModels = unstable_cache(
         baseFuel: base?.fuel ?? null,
         baseTransmission: normalizedTx[0] ?? base?.transmission ?? null,
         baseSpecs: ((base?.specs ?? {}) as Record<string, string | number | boolean>) || {},
+        seating:
+          m.seating ??
+          (Number(((base?.specs ?? {}) as Record<string, unknown>).seating) || null),
       };
     });
   },
-  ["catalog-models-v10"], // v10: real truck photos + complete TRUCK pricing rules
+  ["catalog-models-v11"], // v11: model.seating for listing capacity filter
   { tags: [CACHE_TAGS.models, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 

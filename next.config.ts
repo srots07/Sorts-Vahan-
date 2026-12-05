@@ -18,8 +18,15 @@ const nextConfig: NextConfig = {
   images: {
     // Resized + AVIF/WebP for known hosts. Other hosts are rendered with
     // `unoptimized` by <SmartImage> (keep this list in sync with it).
+    // Next 16 defaults localPatterns to "any path, empty search only" — that
+    // blocks ?v= cache-busters on /brand and /brand-logos, so allow those.
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 7,
+    localPatterns: [
+      { pathname: "/brand/**" }, // omit search → any ?v= allowed
+      { pathname: "/brand-logos/**" },
+      { pathname: "/**", search: "" }, // all other local assets, no query string
+    ],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "*.supabase.co" },
