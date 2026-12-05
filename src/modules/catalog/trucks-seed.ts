@@ -4,7 +4,71 @@
  *
  *   npx tsx --env-file=.env scripts/load-trucks-data.ts
  */
+import fs from "fs";
+import path from "path";
 import type { PrismaClient, BrandType, VehicleType } from "@prisma/client";
+
+const TRUCK_LOGOS_DIR = path.join(process.cwd(), "public", "brand-logos", "trucks");
+
+/** Slug → filename stem under public/brand-logos/trucks/ */
+const TRUCK_LOGO_STEM: Record<string, string> = {
+  "tata-trucks": "tata",
+  "ashok-leyland": "ashok-leyland",
+  eicher: "eicher",
+  "mahindra-trucks": "mahindra",
+  "isuzu-trucks": "isuzu",
+  "force-motors-trucks": "force-motors",
+  "toyota-trucks": "toyota",
+  "maruti-trucks": "maruti-suzuki",
+  bharatbenz: "bharatbenz",
+};
+
+/**
+ * Resolves a local truck logo PNG by brand slug (and optional display name).
+ * Prefer this over DB `logo` so SVG placeholders never reach the All brands grid.
+ */
+export function resolveLocalTruckBrandLogo(slug: string, name?: string, withVersion = false): string | null {
+  let files: string[];
+  try {
+    files = fs.readdirSync(TRUCK_LOGOS_DIR);
+  } catch {
+    return null;
+  }
+
+  const byStem = new Map<string, string>();
+  for (const f of files) {
+    if (!f.toLowerCase().endsWith(".png")) continue;
+    byStem.set(path.basename(f, ".png").toLowerCase(), f);
+  }
+
+  const candidates = [
+    TRUCK_LOGO_STEM[slug.toLowerCase()],
+    slug.toLowerCase(),
+    slug.toLowerCase().replace(/-trucks?$/, ""),
+  ].filter(Boolean) as string[];
+
+  if (name) {
+    const norm = name
+      .toLowerCase()
+      .replace(/\b(commercial|trucks?|motors)\b/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (norm) candidates.push(norm);
+  }
+
+  for (const key of candidates) {
+    const hit = byStem.get(key);
+    if (!hit) continue;
+    if (!withVersion) return `/brand-logos/trucks/${hit}`;
+    try {
+      const mtime = Math.floor(fs.statSync(path.join(TRUCK_LOGOS_DIR, hit)).mtimeMs / 1000);
+      return `/brand-logos/trucks/${hit}?v=${mtime}`;
+    } catch {
+      return `/brand-logos/trucks/${hit}`;
+    }
+  }
+  return null;
+}
 
 const TRUCK_BRANDS: Array<{
   name: string;

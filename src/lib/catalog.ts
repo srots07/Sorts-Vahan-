@@ -3,7 +3,7 @@ import type { AdPlacement, ArticleKind, ModelStatus, VehicleType } from "@prisma
 import { prisma } from "./prisma";
 import { packListedFuels } from "@/modules/catalog/pack-meta";
 import { normalizeTransmission } from "./transmissions";
-import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
+import { ensureTrucksSeeded, resolveLocalTruckBrandLogo } from "@/modules/catalog/trucks-seed";
 import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
 import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
 import { ensureBikeBrandsSeeded, resolveLocalBikeBrandLogo } from "@/modules/catalog/bike-brands-seed";
@@ -94,11 +94,16 @@ export const getActiveBrands = unstable_cache(
       });
     let rows = await queryBrands();
     const bikeCount = rows.filter((b) => b.type === "BIKE").length;
+    const truckHasSvg = rows.some((b) => b.type === "TRUCK" && b.logo.startsWith("data:image/svg"));
     // Keep car logos/activation in sync with public/brand-logos/cars (once per process).
     await ensureCarBrandsSeeded(prisma).catch((err) => console.error("[car-brands-seed]", err));
+    // Always refresh truck brand logo URLs (replaces old SVG placeholders in DB).
+    await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
     rows = await queryBrands();
     if (bikeCount < 50) {
       await ensureBikeBrandsSeeded(prisma).catch((err) => console.error("[bike-brands-seed]", err));
+      rows = await queryBrands();
+    } else if (truckHasSvg) {
       rows = await queryBrands();
     }
     return rows.map(({ updatedAt, ...b }) => ({
@@ -106,13 +111,15 @@ export const getActiveBrands = unstable_cache(
       logo:
         (b.type === "BIKE"
           ? resolveLocalBikeBrandLogo(b.slug, b.name, true)
-          : b.type === "CAR" || b.type === "BOTH"
-            ? resolveLocalCarBrandLogo(b.slug, b.name, true)
-            : null) ?? b.logo,
+          : b.type === "TRUCK"
+            ? resolveLocalTruckBrandLogo(b.slug, b.name, true)
+            : b.type === "CAR" || b.type === "BOTH"
+              ? resolveLocalCarBrandLogo(b.slug, b.name, true)
+              : null) ?? b.logo,
       updatedAtMs: updatedAt.getTime(),
     }));
   },
-  ["brands-v7"],
+  ["brands-v8"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -130,13 +137,15 @@ export const getBrandBySlug = unstable_cache(
       logo:
         (rest.type === "BIKE"
           ? resolveLocalBikeBrandLogo(rest.slug, rest.name, true)
-          : rest.type === "CAR" || rest.type === "BOTH"
-            ? resolveLocalCarBrandLogo(rest.slug, rest.name, true)
-            : null) ?? rest.logo,
+          : rest.type === "TRUCK"
+            ? resolveLocalTruckBrandLogo(rest.slug, rest.name, true)
+            : rest.type === "CAR" || rest.type === "BOTH"
+              ? resolveLocalCarBrandLogo(rest.slug, rest.name, true)
+              : null) ?? rest.logo,
       updatedAtMs: updatedAt.getTime(),
     };
   },
-  ["brand-by-slug-v2"],
+  ["brand-by-slug-v3"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
