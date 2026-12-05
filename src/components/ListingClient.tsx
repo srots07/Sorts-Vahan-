@@ -321,8 +321,8 @@ export function ListingClient({
             }`}
           >
             {b.logo ? (
-              <span className="w-7 h-7 rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center p-1">
-                <SmartImage logo src={b.logo} alt="" width={24} height={24} className="max-h-full w-auto object-contain" />
+              <span className="w-10 h-7 rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center px-1 py-0.5">
+                <SmartImage logo src={b.logo} alt="" width={36} height={24} className="max-w-full max-h-full w-auto object-contain" />
               </span>
             ) : (
               <span className="w-7 h-7 rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted">
