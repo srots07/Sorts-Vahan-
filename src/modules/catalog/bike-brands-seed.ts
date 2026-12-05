@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { PrismaClient } from "@prisma/client";
 
 const brandBadge = (name: string, bg: string) =>
@@ -16,7 +18,7 @@ const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; colo
   { name: "Triumph", slug: "triumph", country: "UK / India", color: "#111827" },
   { name: "Suzuki", slug: "suzuki-bikes", country: "Japan / India", color: "#0369A1" },
   { name: "Kawasaki", slug: "kawasaki", country: "Japan", color: "#15803D" },
-  { name: "Ampere", slug: "ampere", country: "India", color: "#0F766E", logo: "/brand-logos/ampere.png" },
+  { name: "Ampere", slug: "ampere", country: "India", color: "#0F766E" },
   { name: "Aprilia", slug: "aprilia", country: "Italy", color: "#B91C1C" },
   { name: "Ather", slug: "ather", country: "India", color: "#0F172A" },
   { name: "BGauss", slug: "bgauss", country: "India", color: "#0284C7" },
@@ -70,6 +72,49 @@ const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; colo
   { name: "VinFast", slug: "vinfast-bikes", country: "Vietnam", color: "#1D4ED8" },
 ];
 
+const BIKE_LOGOS_DIR = path.join(process.cwd(), "public", "brand-logos", "bikes");
+
+/**
+ * Resolves a local logo file in `public/brand-logos/bikes/` by slug, normalized name,
+ * or stripped slug suffix (e.g. `honda-bikes` -> `honda.png`).
+ */
+export function resolveLocalBikeBrandLogo(slug: string, name?: string): string | null {
+  let files: string[];
+  try {
+    files = fs.readdirSync(BIKE_LOGOS_DIR);
+  } catch {
+    return null;
+  }
+
+  const extPriority = [".png", ".webp", ".svg", ".jpg", ".jpeg"];
+  const byStem = new Map<string, string>();
+  for (const f of files) {
+    const ext = path.extname(f).toLowerCase();
+    if (!extPriority.includes(ext)) continue;
+    const stem = path.basename(f, ext).toLowerCase();
+    const prev = byStem.get(stem);
+    if (!prev || extPriority.indexOf(ext) < extPriority.indexOf(path.extname(prev).toLowerCase())) {
+      byStem.set(stem, f);
+    }
+  }
+
+  const candidates = [slug.toLowerCase()];
+  if (name) {
+    const norm = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (norm) candidates.push(norm);
+  }
+  const stripped = slug
+    .toLowerCase()
+    .replace(/-(bikes|motorrad|motorcycle|electric|energy|hero|bykes)$/, "");
+  if (stripped && stripped !== slug.toLowerCase()) candidates.push(stripped);
+
+  for (const key of candidates) {
+    const hit = byStem.get(key);
+    if (hit) return `/brand-logos/bikes/${hit}`;
+  }
+  return null;
+}
+
 let bikeBrandSeedPromise: Promise<void> | null = null;
 
 export async function ensureBikeBrandsSeeded(prisma: PrismaClient): Promise<void> {
@@ -89,11 +134,12 @@ async function runBikeBrandsSeed(prisma: PrismaClient): Promise<void> {
   const bySlug = new Map(existing.map((b) => [b.slug, b]));
 
   for (const b of ALL_BIKE_BRANDS) {
+    const localLogo = resolveLocalBikeBrandLogo(b.slug, b.name) ?? b.logo;
     const found = bySlug.get(b.slug);
     if (found) {
       const updates: { isActive?: boolean; logo?: string } = {};
       if (!found.isActive) updates.isActive = true;
-      if (b.logo && found.logo !== b.logo) updates.logo = b.logo;
+      if (localLogo && found.logo !== localLogo) updates.logo = localLogo;
       if (Object.keys(updates).length > 0) {
         await prisma.brand.update({
           where: { slug: b.slug },
@@ -105,14 +151,14 @@ async function runBikeBrandsSeed(prisma: PrismaClient): Promise<void> {
 
     await prisma.brand.upsert({
       where: { slug: b.slug },
-      update: { isActive: true, ...(b.logo ? { logo: b.logo } : {}) },
+      update: { isActive: true, ...(localLogo ? { logo: localLogo } : {}) },
       create: {
         name: b.name,
         slug: b.slug,
         type: "BIKE",
         country: b.country,
         about: `${b.name} two-wheelers, motorcycles, and scooters in India.`,
-        logo: b.logo ?? brandBadge(b.name, b.color),
+        logo: localLogo ?? brandBadge(b.name, b.color),
         isActive: true,
       },
     });

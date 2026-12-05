@@ -6,7 +6,7 @@ import { normalizeTransmission } from "./transmissions";
 import { ensureTrucksSeeded } from "@/modules/catalog/trucks-seed";
 import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
 import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
-import { ensureBikeBrandsSeeded } from "@/modules/catalog/bike-brands-seed";
+import { ensureBikeBrandsSeeded, resolveLocalBikeBrandLogo } from "@/modules/catalog/bike-brands-seed";
 
 /**
  * Cached read layer.
@@ -96,7 +96,11 @@ export const getActiveBrands = unstable_cache(
       await ensureBikeBrandsSeeded(prisma).catch((err) => console.error("[bike-brands-seed]", err));
       rows = await queryBrands();
     }
-    return rows.map(({ updatedAt, ...b }) => ({ ...b, updatedAtMs: updatedAt.getTime() }));
+    return rows.map(({ updatedAt, ...b }) => ({
+      ...b,
+      logo: (b.type === "BIKE" ? resolveLocalBikeBrandLogo(b.slug, b.name) : null) ?? b.logo,
+      updatedAtMs: updatedAt.getTime(),
+    }));
   },
   ["brands-v2"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
@@ -111,7 +115,11 @@ export const getBrandBySlug = unstable_cache(
     });
     if (!b) return null;
     const { updatedAt, ...rest } = b;
-    return { ...rest, updatedAtMs: updatedAt.getTime() };
+    return {
+      ...rest,
+      logo: (rest.type === "BIKE" ? resolveLocalBikeBrandLogo(rest.slug, rest.name) : null) ?? rest.logo,
+      updatedAtMs: updatedAt.getTime(),
+    };
   },
   ["brand-by-slug-v1"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
