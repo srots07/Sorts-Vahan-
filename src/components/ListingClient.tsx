@@ -322,23 +322,23 @@ export function ListingClient({
           >
             {b.logo ? (
               <span
-                className={`rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center ${
-                  expanded ? "w-14 h-9 px-1.5 py-1" : "w-11 h-8 px-1 py-0.5"
+                className={`rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center overflow-hidden ${
+                  expanded ? "w-16 h-10 px-1.5 py-1" : "w-12 h-8 px-1 py-0.5"
                 }`}
               >
                 <SmartImage
                   logo
                   src={b.logo}
                   alt=""
-                  width={expanded ? 52 : 40}
-                  height={expanded ? 32 : 28}
-                  className="max-w-full max-h-full w-auto object-contain"
+                  width={expanded ? 58 : 42}
+                  height={expanded ? 34 : 26}
+                  className="max-w-full max-h-full w-auto h-auto object-contain"
                 />
               </span>
             ) : (
               <span
                 className={`rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted ${
-                  expanded ? "w-14 h-9" : "w-11 h-8"
+                  expanded ? "w-16 h-10" : "w-12 h-8"
                 }`}
               >
                 {b.name.slice(0, 2).toUpperCase()}
