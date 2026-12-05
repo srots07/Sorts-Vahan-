@@ -307,7 +307,13 @@ export function ListingClient({
   );
 
   const renderBrandGrid = (expanded: boolean) => (
-    <div className={`grid gap-1.5 ${expanded ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 max-h-56 overflow-y-auto pr-0.5"}`}>
+    <div
+      className={`grid ${
+        expanded
+          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          : "grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5"
+      }`}
+    >
       {brands.map((b) => {
         const active = brandFilter === b.id;
         return (
@@ -316,35 +322,37 @@ export function ListingClient({
             type="button"
             aria-pressed={active}
             onClick={() => setBrandFilter(active ? "all" : b.id)}
-            className={`flex items-center gap-2 rounded-[10px] px-2 py-1.5 text-left border transition ${
+            className={`flex items-center rounded-[12px] text-left border transition ${
+              expanded ? "gap-3 px-3 py-2.5" : "gap-2 px-2 py-1.5"
+            } ${
               active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
             }`}
           >
             {b.logo ? (
               <span
-                className={`rounded-md bg-white border border-border/60 shrink-0 flex items-center justify-center overflow-hidden ${
-                  expanded ? "w-16 h-10 px-1.5 py-1" : "w-12 h-8 px-1 py-0.5"
+                className={`rounded-lg bg-white border border-border/60 shrink-0 flex items-center justify-center overflow-hidden ${
+                  expanded ? "w-24 h-12 px-2 py-1.5" : "w-14 h-9 px-1 py-0.5"
                 }`}
               >
                 <SmartImage
                   logo
                   src={b.logo}
                   alt=""
-                  width={expanded ? 58 : 42}
-                  height={expanded ? 34 : 26}
+                  width={expanded ? 88 : 48}
+                  height={expanded ? 40 : 30}
                   className="max-w-full max-h-full w-auto h-auto object-contain"
                 />
               </span>
             ) : (
               <span
-                className={`rounded-md bg-surface border border-border shrink-0 flex items-center justify-center text-[10px] font-extrabold text-muted ${
-                  expanded ? "w-16 h-10" : "w-12 h-8"
+                className={`rounded-lg bg-surface border border-border shrink-0 flex items-center justify-center text-xs font-extrabold text-muted ${
+                  expanded ? "w-24 h-12" : "w-14 h-9"
                 }`}
               >
                 {b.name.slice(0, 2).toUpperCase()}
               </span>
             )}
-            <span className={`${expanded ? "text-xs" : "text-[11px]"} font-semibold truncate`}>{b.name}</span>
+            <span className={`${expanded ? "text-sm" : "text-[11px]"} font-semibold truncate`}>{b.name}</span>
           </button>
         );
       })}
@@ -755,7 +763,7 @@ export function ListingClient({
                 : t("filters")
             }
             className={`w-full ${
-              activePopup === "all" ? "max-w-lg" : "max-w-2xl"
+              activePopup === "all" ? "max-w-lg" : activePopup === "brand" ? "max-w-4xl" : "max-w-2xl"
             } max-h-[88vh] bg-surface rounded-[18px] border border-border shadow-2xl flex flex-col overflow-hidden`}
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
