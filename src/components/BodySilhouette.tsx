@@ -35,6 +35,28 @@ export function resolveSilhouetteKind(
 ): SilhouetteKind {
   const b = (bodyType ?? "").toLowerCase();
 
+  // Two-wheelers (checked first when type === "BIKE" so substrings like "ace" in "Cafe Racer" never match trucks)
+  if (type === "BIKE" || (!type && (b.includes("scooter") || b.includes("moped") || b.includes("bike") || b.includes("racer") || b.includes("cruiser") || b.includes("chopper") || b.includes("bobber") || b.includes("scrambler") || b.includes("adventure") || b.includes("tourer") || b.includes("enduro") || b.includes("motocross") || b.includes("commuter") || b.includes("roadster")))) {
+    if (b.includes("moped") || b.includes("underbone") || b.includes("mini bike")) return "moped";
+    if (b.includes("maxi scooter")) return "maxi-scooter";
+    if (b.includes("retro scooter")) return "retro-scooter";
+    if (b.includes("electric scooter") || b.includes("sport scooter")) return "ev-scooter";
+    if (b.includes("scooter")) return "scooter";
+    if (b.includes("electric motorcycle")) return "ev-bike";
+    if (b.includes("dual sport") || b.includes("enduro") || b.includes("motocross")) return "dirt";
+    if (b.includes("adventure")) return "adventure";
+    if (b.includes("tourer")) return "tourer";
+    if (b.includes("cafe") || b.includes("scrambler") || b.includes("tracker")) return "cafe";
+    if (b.includes("chopper")) return "chopper";
+    if (b.includes("bobber")) return "bobber";
+    if (b.includes("cruiser") || b.includes("classic")) return "cruiser";
+    if (b.includes("sports") || b.includes("superbike") || b.includes("faired")) return "sports";
+    if (b.includes("street") || b.includes("naked")) return "naked";
+    if (type === "BIKE" || b.includes("bike") || b.includes("commuter") || b.includes("roadster") || b.includes("standard")) {
+      return "bike";
+    }
+  }
+
   // Autos / 3-wheelers
   if (
     b.includes("goods carrier") ||
@@ -52,42 +74,16 @@ export function resolveSilhouetteKind(
   if (b.includes("tipper") || b.includes("dumper")) return "tipper";
   if (b.includes("trailer") || b.includes("tractor")) return "trailer";
   if (b.includes("pickup")) return "pickup";
-  if (b.includes("mini truck") || b.includes("scv") || b.includes("ace")) return "mini-truck";
+  if (b.includes("mini truck") || /\bscv\b/.test(b) || /\bace\b/.test(b)) return "mini-truck";
   if (
     type === "TRUCK" ||
     b.includes("truck") ||
-    b.includes("lcv") ||
-    b.includes("icv") ||
-    b.includes("hcv") ||
+    /\blcv\b/.test(b) ||
+    /\bicv\b/.test(b) ||
+    /\bhcv\b/.test(b) ||
     b.includes("haulage")
   ) {
     return "truck";
-  }
-
-  // Two-wheelers
-  if (b.includes("moped") || b.includes("underbone") || b.includes("mini bike")) return "moped";
-  if (b.includes("maxi scooter")) return "maxi-scooter";
-  if (b.includes("retro scooter")) return "retro-scooter";
-  if (b.includes("electric scooter") || b.includes("sport scooter")) return "ev-scooter";
-  if (b.includes("scooter")) return "scooter";
-  if (b.includes("electric motorcycle")) return "ev-bike";
-  if (b.includes("dual sport") || b.includes("enduro") || b.includes("motocross")) return "dirt";
-  if (b.includes("adventure")) return "adventure";
-  if (b.includes("tourer")) return "tourer";
-  if (b.includes("cafe") || b.includes("scrambler") || b.includes("tracker")) return "cafe";
-  if (b.includes("chopper")) return "chopper";
-  if (b.includes("bobber")) return "bobber";
-  if (b.includes("cruiser") || b.includes("classic")) return "cruiser";
-  if (b.includes("sports") || b.includes("superbike") || b.includes("faired")) return "sports";
-  if (b.includes("street") || b.includes("naked")) return "naked";
-  if (
-    type === "BIKE" ||
-    b.includes("bike") ||
-    b.includes("commuter") ||
-    b.includes("roadster") ||
-    b.includes("standard")
-  ) {
-    return "bike";
   }
 
   // Cars
