@@ -333,7 +333,7 @@ export function ListingClient({
                   <BodySilhouette
                     bodyType={bt}
                     type={mode === "ALL" ? undefined : mode}
-                    className={`w-11 h-6 ${active ? "text-accent" : "text-muted"}`}
+                    className={`w-16 h-9 ${active ? "text-accent" : "text-foreground/80"}`}
                   />
                   {matchCount > 0 && (
                     <span className="rounded-full bg-surface px-1.5 py-0.5 text-[10px] font-bold text-muted border border-border">

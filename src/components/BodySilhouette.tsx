@@ -6,13 +6,21 @@ export type SilhouetteKind =
   | "suv"
   | "muv"
   | "bike"
+  | "naked"
   | "cruiser"
+  | "bobber"
+  | "chopper"
   | "sports"
   | "adventure"
+  | "dirt"
   | "tourer"
   | "cafe"
   | "moped"
   | "scooter"
+  | "maxi-scooter"
+  | "retro-scooter"
+  | "ev-scooter"
+  | "ev-bike"
   | "pickup"
   | "mini-truck"
   | "truck"
@@ -58,19 +66,26 @@ export function resolveSilhouetteKind(
 
   // Two-wheelers
   if (b.includes("moped") || b.includes("underbone") || b.includes("mini bike")) return "moped";
+  if (b.includes("maxi scooter")) return "maxi-scooter";
+  if (b.includes("retro scooter")) return "retro-scooter";
+  if (b.includes("electric scooter") || b.includes("sport scooter")) return "ev-scooter";
   if (b.includes("scooter")) return "scooter";
-  if (b.includes("adventure") || b.includes("dual sport") || b.includes("enduro") || b.includes("motocross")) return "adventure";
+  if (b.includes("electric motorcycle")) return "ev-bike";
+  if (b.includes("dual sport") || b.includes("enduro") || b.includes("motocross")) return "dirt";
+  if (b.includes("adventure")) return "adventure";
   if (b.includes("tourer")) return "tourer";
   if (b.includes("cafe") || b.includes("scrambler") || b.includes("tracker")) return "cafe";
-  if (b.includes("cruiser") || b.includes("classic") || b.includes("bobber") || b.includes("chopper")) return "cruiser";
+  if (b.includes("chopper")) return "chopper";
+  if (b.includes("bobber")) return "bobber";
+  if (b.includes("cruiser") || b.includes("classic")) return "cruiser";
   if (b.includes("sports") || b.includes("superbike") || b.includes("faired")) return "sports";
+  if (b.includes("street") || b.includes("naked")) return "naked";
   if (
     type === "BIKE" ||
     b.includes("bike") ||
     b.includes("commuter") ||
-    b.includes("street") ||
-    b.includes("naked") ||
-    b.includes("roadster")
+    b.includes("roadster") ||
+    b.includes("standard")
   ) {
     return "bike";
   }
@@ -93,11 +108,83 @@ export function BodySilhouette({
 }) {
   const kind = resolveSilhouetteKind(bodyType, type);
 
+  if (kind === "maxi-scooter") {
+    return (
+      <svg viewBox="0 0 132 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 35a11.5 11.5 0 1 0 0 23 11.5 11.5 0 0 0 0-23Zm0 5.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12ZM103 35a11.5 11.5 0 1 0 0 23 11.5 11.5 0 0 0 0-23Zm0 5.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z" />
+        <path d="M12 31c4-7 13-11 24-10l12 2c5 1 10-1 14-5h11c5 0 9 7 10 15h8l-5-18 8-9 4 3-5 6c10 4 17 12 20 22h-11c-2-5-7-8-12-8s-10 3-12 8H42c-2-5-7-8-13-8-5 0-9 2-12 5l-5-3Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "retro-scooter") {
+    return (
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 37a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm0 5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM99 37a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm0 5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" />
+        <path d="M15 36c2-10 12-16 25-15 8 1 15 4 21 10h19l-4-16c-1-4 2-7 6-7h9v4h-7l4 13c11 3 18 10 19 19H94c-2-5-6-8-11-8-6 0-10 3-12 8H41c-2-5-6-8-11-8-5 0-9 2-12 5l-3-5Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "ev-scooter") {
+    return (
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM99 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" />
+        <path d="M14 28l18-5h28l11 14h11l-7-21 11-5 3 4-7 4 6 12c10 2 17 7 19 14H95c-2-5-6-8-11-8s-9 3-11 8H42c-2-5-6-8-11-8s-9 3-11 8h-5c0-6 1-12-1-17Z" />
+      </svg>
+    );
+  }
+
   if (kind === "scooter") {
     return (
       <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
         <path fillRule="evenodd" d="M27 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM99 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" />
         <path d="M16 34c2-8 10-12 22-12h22c4 0 8 8 10 16h12l-6-22c-1-3 1-6 5-7h10l2 4h-8l5 16c9 2 14 7 16 14h-13c-2-5-6-8-11-8s-9 3-11 8H42c-2-5-6-8-11-8-6 0-11 3-13 8h-5c0-3 1-6 3-9Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "chopper") {
+    return (
+      <svg viewBox="0 0 132 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M26 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM106 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" />
+        <path d="M14 42l12-6 18 4c5 1 9-3 12-7 4-5 11-7 18-5l12-18 6 2-9 17 24 17-4 3-20-14-12 16H44c-2-7-8-11-16-11-4 0-8 1-11 4l-3-2Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "bobber") {
+    return (
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM100 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z" />
+        <path d="M20 34c6-2 13 0 18 4h11c5-6 13-10 22-9l12 2 6-10 6 2-4 9 11 16-5 2-9-12-10 14H45c-3-7-9-11-17-11l-8-7Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "dirt") {
+    return (
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M26 34a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12ZM101 34a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z" />
+        <path d="M12 20l18 2 18 3c6-5 14-7 23-5l12-6 7-5 3 3-6 7 20 6-6 3 4 14-5 1-6-14-12 14H45c-3-6-9-10-16-10-5 0-9 1-12 4l-5-17Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "ev-bike") {
+    return (
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM100 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z" />
+        <path d="M12 29l17-4 17 5c5-6 13-9 22-8 7 1 13 4 17 8l9-10 7-1 1 4-5 3 12 16-5 2-9-12-10 15H46c-3-7-9-11-17-11-4 0-8 1-11 3l-6-10Z" />
+      </svg>
+    );
+  }
+
+  if (kind === "naked") {
+    return (
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM100 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z" />
+        <path d="M11 26l16-3 15 6c5-5 13-8 22-7 7 1 13 4 16 9l9-11 7 1-3 6 12 16-5 2-9-13-11 16H46c-3-7-9-11-17-11-4 0-8 1-11 3l-7-14Z" />
       </svg>
     );
   }
