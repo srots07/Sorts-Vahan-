@@ -133,6 +133,21 @@ export function ListingClient({
   const [visibleCount, setVisibleCount] = useState(12);
   const [mobileFilters, setMobileFilters] = useState(false);
 
+  const activeFilterCount =
+    (brandFilter !== "all" ? 1 : 0) +
+    (bodyFilter !== "all" ? 1 : 0) +
+    (fuelFilter !== "all" ? 1 : 0) +
+    (transFilter !== "all" ? 1 : 0) +
+    (ccFilter !== "all" ? 1 : 0) +
+    (gvwFilter !== "all" ? 1 : 0) +
+    (payloadFilter !== "all" ? 1 : 0) +
+    (axleFilter !== "all" ? 1 : 0) +
+    (seatingFilter !== "all" ? 1 : 0) +
+    featureFilters.length +
+    (maxMonthlyEmi !== null ? 1 : 0) +
+    (maxBudget < sliderMax ? 1 : 0) +
+    (exRange ? 1 : 0);
+
   const bodyTypes = useMemo(() => {
     const fromItems = items.map((i) => i.bodyType);
     if (mode === "BIKE") {
@@ -582,9 +597,19 @@ export function ListingClient({
           <button
             type="button"
             onClick={() => setMobileFilters(true)}
-            className="lg:hidden inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[10px] border border-border bg-surface text-xs font-semibold"
+            className={`inline-flex items-center gap-2 h-10 px-4 rounded-[10px] border text-xs font-semibold transition ${
+              activeFilterCount > 0
+                ? "border-accent bg-accent-soft text-accent"
+                : "border-border bg-surface hover:border-accent/50"
+            }`}
           >
-            <SlidersHorizontal className="w-4 h-4" /> {t("filters")}
+            <SlidersHorizontal className="w-4 h-4" />
+            <span>{t("filters")}</span>
+            {activeFilterCount > 0 && (
+              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-bold">
+                {activeFilterCount}
+              </span>
+            )}
           </button>
 
           <select
@@ -602,75 +627,100 @@ export function ListingClient({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <aside className="hidden lg:block rounded-[14px] border border-border bg-surface p-5 h-fit sticky top-28">
-          {FiltersPanel}
-        </aside>
-
-        <div className="lg:col-span-3 space-y-5">
-          <div aria-live="polite" className="text-xs font-semibold text-muted">
-            {t("showingModels")} {visible.length} {t("ofModels")} {filtered.length} {t("modelsSuffix")}
-          </div>
-
-          {filtered.length === 0 ? (
-            <div className="rounded-[14px] border border-border bg-surface p-12 text-center space-y-3">
-              <p className="font-display font-bold text-lg">{t("noVehiclesMatch")}</p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 text-xs font-semibold"
-              >
-                {t("resetFilters")}
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              {visible.map((item, idx) => (
-                <React.Fragment key={item.id}>
-                  <VehicleCard {...item} />
-                  {inlineAd && (idx + 1) % 8 === 0 && (
-                    <div className="sm:col-span-2 xl:col-span-3">
-                      <AdSlot ad={inlineAd} page={pagePath} citySlug={citySlug} />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          )}
-
-          {inlineAd && visible.length > 0 && visible.length < 8 && (
-            <AdSlot ad={inlineAd} page={pagePath} citySlug={citySlug} />
-          )}
-
-          {visibleCount < filtered.length && (
-            <div className="text-center pt-4">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + 12)}
-                className="rounded-[10px] border border-border bg-surface hover:bg-surface-2 px-6 py-3 text-xs font-bold transition"
-              >
-                {t("loadMoreModels")} ({filtered.length - visibleCount} {t("remaining")})
-              </button>
-            </div>
-          )}
+      <div className="space-y-5">
+        <div aria-live="polite" className="text-xs font-semibold text-muted">
+          {t("showingModels")} {visible.length} {t("ofModels")} {filtered.length} {t("modelsSuffix")}
         </div>
+
+        {filtered.length === 0 ? (
+          <div className="rounded-[14px] border border-border bg-surface p-12 text-center space-y-3">
+            <p className="font-display font-bold text-lg">{t("noVehiclesMatch")}</p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 text-xs font-semibold"
+            >
+              {t("resetFilters")}
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {visible.map((item, idx) => (
+              <React.Fragment key={item.id}>
+                <VehicleCard {...item} />
+                {inlineAd && (idx + 1) % 8 === 0 && (
+                  <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
+                    <AdSlot ad={inlineAd} page={pagePath} citySlug={citySlug} />
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+
+        {inlineAd && visible.length > 0 && visible.length < 8 && (
+          <AdSlot ad={inlineAd} page={pagePath} citySlug={citySlug} />
+        )}
+
+        {visibleCount < filtered.length && (
+          <div className="text-center pt-4">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + 12)}
+              className="rounded-[10px] border border-border bg-surface hover:bg-surface-2 px-6 py-3 text-xs font-bold transition"
+            >
+              {t("loadMoreModels")} ({filtered.length - visibleCount} {t("remaining")})
+            </button>
+          </div>
+        )}
       </div>
 
       {mobileFilters && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex justify-end lg:hidden">
-          <div className="w-80 bg-surface h-full p-5 overflow-y-auto space-y-4">
-            <div className="flex justify-end">
-              <button onClick={() => setMobileFilters(false)} className="p-2" aria-label="Close filters">
-                <X className="w-5 h-5" />
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileFilters(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("filters")}
+            className="w-full max-w-lg max-h-[88vh] bg-surface rounded-[18px] border border-border shadow-2xl flex flex-col overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 text-accent" />
+                <h3 className="font-display font-bold text-base">{t("filters")}</h3>
+              </div>
+              <div className="flex items-center gap-3">
+                {activeFilterCount > 0 && (
+                  <button type="button" onClick={resetFilters} className="text-xs font-semibold text-coral hover:underline">
+                    {t("resetAll")}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setMobileFilters(false)}
+                  className="p-1.5 rounded-lg hover:bg-surface-2 transition"
+                  aria-label="Close filters"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-y-auto p-5">
+              {FiltersPanel}
+            </div>
+            <div className="p-4 border-t border-border bg-surface flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMobileFilters(false)}
+                className="w-full h-11 rounded-[10px] bg-cobalt text-white text-xs font-bold hover:opacity-95 transition"
+              >
+                {t("applyFilters")} ({filtered.length})
               </button>
             </div>
-            {FiltersPanel}
-            <button
-              onClick={() => setMobileFilters(false)}
-              className="w-full h-11 rounded-[10px] bg-cobalt text-white text-xs font-bold"
-            >
-              {t("applyFilters")} ({filtered.length})
-            </button>
           </div>
         </div>
       )}
