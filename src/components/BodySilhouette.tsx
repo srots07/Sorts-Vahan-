@@ -95,129 +95,72 @@ export function BodySilhouette({
 
   if (kind === "scooter") {
     return (
-      <svg viewBox="0 0 120 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="48" r="9.5" stroke="currentColor" strokeWidth="3.8" />
-        <circle cx="90" cy="48" r="9.5" stroke="currentColor" strokeWidth="3.8" />
-        <path
-          d="M28 48h16l10-16h20l6-14h11M46 32c-10 0-16 6-18 16M74 32l16 16"
-          stroke="currentColor"
-          strokeWidth="3.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM99 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" />
+        <path d="M16 34c2-8 10-12 22-12h22c4 0 8 8 10 16h12l-6-22c-1-3 1-6 5-7h10l2 4h-8l5 16c9 2 14 7 16 14h-13c-2-5-6-8-11-8s-9 3-11 8H42c-2-5-6-8-11-8-6 0-11 3-13 8h-5c0-3 1-6 3-9Z" />
       </svg>
     );
   }
 
   if (kind === "cruiser") {
     return (
-      <svg viewBox="0 0 128 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <circle cx="98" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <path
-          d="M28 46l18-12h20l14-14h10M46 34l12 12h36M42 26h14"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM101 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" />
+        <path d="M14 40c5-7 13-11 22-9l12 3c5 1 10-2 13-6 4-5 11-8 18-7l7-9 7 2-5 9 15 17-5 2-12-13c-4 11-11 17-22 17H45c-2-6-8-10-15-10-5 0-9 2-12 5l-4-1Z" />
       </svg>
     );
   }
 
   if (kind === "sports") {
     return (
-      <svg viewBox="0 0 128 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <circle cx="96" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <path
-          d="M28 46l20-20 26-4 14-8h8M48 26l14 20h34M68 22l18 14"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM100 32a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z" />
+        <path d="M9 32l4 3 10-5c7-3 14-1 20 3l4 3h13c8 0 15 4 19 10l9-12c5-6 12-10 21-10 3 0 6-2 6-5 0-5-7-11-17-15l-8-3-6 6 10 3c4 2 7 5 7 7-7 0-14 2-20 5-5-3-12-5-19-4-7 1-13 5-18 8-7 1-14-2-21-7l-9-4 5 7-10 3v5Zm30 16h34l10-16c-5-2-11-2-17 0l-12 5-15 11Z" />
       </svg>
     );
   }
 
   if (kind === "adventure") {
     return (
-      <svg viewBox="0 0 128 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="26" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <circle cx="98" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <path
-          d="M26 46l18-20h20l14-14 6-6m-6 6l16 8M44 26l14 20h34M84 22l14 24"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M26 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM100 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" />
+        <path d="M12 24l12-2 15 4c6 2 13 1 18-3 5-4 12-5 19-3l8-11 7-4 2 3-5 6 16 10-8 2 6 12-5 2-9-15-9 17H45c-3-7-10-11-18-11-4 0-8 1-11 3l-4-10Z" />
       </svg>
     );
   }
 
   if (kind === "tourer") {
     return (
-      <svg viewBox="0 0 128 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="46" r="10" stroke="currentColor" strokeWidth="3.6" />
-        <circle cx="96" cy="46" r="10" stroke="currentColor" strokeWidth="3.6" />
-        <rect x="18" y="24" width="18" height="12" rx="3" stroke="currentColor" strokeWidth="3.2" />
-        <path
-          d="M36 30h30l14-14 8-8m-8 8l16 10v20H64l-14-16"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 34a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 5.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM100 34a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 5.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" />
+        <path d="M14 23h22v14H14V23Zm24 3c6 2 13 1 19-3 6-4 14-5 21-2l8-11 8-4 2 3-5 6c11 4 17 11 19 20h-11l-7-10-10 17H45c-3-6-9-10-16-10v-6h9Z" />
       </svg>
     );
   }
 
   if (kind === "cafe") {
     return (
-      <svg viewBox="0 0 124 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <circle cx="94" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.6" />
-        <path
-          d="M26 30h36l18-4h10M46 30l12 16h36M80 26l14 20"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM100 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" />
+        <path d="M16 26c4-3 10-3 15 0h25c5-4 12-6 20-5l10 2 5-4 4 2-3 6 10 14-5 2-9-12-10 14H46c-3-7-9-11-17-11l-13-8Z" />
       </svg>
     );
   }
 
   if (kind === "moped") {
     return (
-      <svg viewBox="0 0 120 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="47" r="9.5" stroke="currentColor" strokeWidth="3.6" />
-        <circle cx="92" cy="47" r="9.5" stroke="currentColor" strokeWidth="3.6" />
-        <path
-          d="M28 47l14-16h14l8 16h14l8-28h10"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M28 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM99 36a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" />
+        <path d="M18 30h24l8 12h20l11-26h10l2 4h-8l-5 12 19 10-4 3-16-8-7 10H44c-2-6-7-10-14-10l-12-7Z" />
       </svg>
     );
   }
 
   if (kind === "bike") {
     return (
-      <svg viewBox="0 0 120 64" fill="none" className={className} aria-hidden="true">
-        <circle cx="28" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.8" />
-        <circle cx="92" cy="46" r="10.5" stroke="currentColor" strokeWidth="3.8" />
-        <path
-          d="M28 46l22-18h22l12-12h10M50 28l14 18h28"
-          stroke="currentColor"
-          strokeWidth="3.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <svg viewBox="0 0 128 64" fill="currentColor" className={className} aria-hidden="true">
+        <path fillRule="evenodd" d="M27 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM100 33a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 6a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" />
+        <path d="M13 28l16-3 18 3c5-5 13-7 21-6 6 1 11 3 14 7l6-11 7-2 1 4-5 3 11 17-5 2-9-13-11 16H46c-3-7-9-11-17-11-4 0-8 1-11 3l-5-9Z" />
       </svg>
     );
   }
