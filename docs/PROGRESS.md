@@ -136,5 +136,18 @@
 - `npm run check:services` (`scripts/check-services.mjs`) tests settings, Neon (including whether `ENCRYPTION_KEY` decrypts the admin 2FA secrets), Upstash, Supabase (including a real signed-upload round trip), Resend and the domain. Guide: `docs/DEPLOY.md`.
 - Finding: recovery codes are HMAC-hashed with `AUTH_SECRET`, so production must keep the current `AUTH_SECRET` and `ENCRYPTION_KEY`.
 
+## 2026-12-06 — Review fixes
+
+- Lint: fixed the `react-hooks/set-state-in-effect` error in `EmiCalculatorWidget`; the parent already remounts it by variant key, so the reset effect was unnecessary.
+- CI: added `.github/workflows/ci.yml` (lint, typecheck, unit tests, and a production build against a throwaway Postgres). The schema-drift check stays in `db-check.yml`.
+- `/api/views` is now rate-limited per IP and deduplicated per IP + model (one count per 30 minutes), closing the unauthenticated write/spam path. Google OAuth start/callback are rate-limited too.
+- Rate limiting is unified: `src/modules/pricing/server/http.ts` now delegates to the shared Upstash/Postgres limiter in `src/lib/rate-limit.ts`.
+- XLSX import (`/api/admin/catalog/import`) rejects files over 10 MB and sheets over 5,000 rows. `xlsx` is now SheetJS's patched 0.20.3 build (pinned tarball; the npm registry copy is frozen at 0.18.5). After the dependency refresh, `npm audit --omit=dev` is down to 4 high — all from Prisma's tooling (`effect`/`deepmerge-ts`), which needs a breaking Prisma 7 upgrade.
+- `npm audit fix` (non-breaking) also cleared the `cross-spawn` critical advisory in the dev tree.
+- Security headers: added HSTS; `script-src` no longer allows `'unsafe-eval'` in production (dev keeps it for HMR). `'unsafe-inline'` stays because Next injects inline bootstrap scripts without a nonce.
+- `npm run build` now refuses to run when `.env`/the environment points at a `PROTECTED_DATABASE_ENDPOINTS` target, so a local build cannot migrate production.
+- `vitest.config.mts` removes the ESM/CJS warning; `engines.node` documented; `test:e2e:admin-2fa` script added; DEPLOY route count corrected to 66.
+- Closed the 2026-11-29 open item about `/api/admin/*` not checking 2FA: `src/proxy.ts` already enforces `isTwoFaValid` for those paths.
+
 ## Next — Part B: free-first vehicle data integration
 Not started. Waiting for review of Part A.

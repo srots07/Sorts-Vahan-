@@ -154,5 +154,5 @@ npm run test:e2e:publish [baseUrl]
 - Fixtures are scoped so they can't affect real pricing: a unique body type with `body_types` rule conditions at priority 917, a 7777 cc engine for the insurance rates, and RTO codes `MH999`/`TG999`/`AP999` linked as non-default.
 - They sign in as two fixed service accounts, `e2e-maker@e2e.invalid` and `e2e-checker@e2e.invalid` (ADMIN). Each run sets a random password and a fresh TOTP secret, assigns the ADMIN RBAC role, and signs in with a real 2FA code; the password is scrambled again at the end. The accounts are kept because audit-log rows reference them. The suites run under `tsx` (`node --import tsx`) so the harness can reuse the app's TOTP-secret encryption, and they need seeded roles (`npm run rbac:seed`).
 - Reference data is required: India Post PIN codes and cities (`npm run import:pincodes`).
-- Unit tests run with `SKIP_ENV_VALIDATION=1` (set in `vitest.config.ts`); `env.test.ts` tests the validation itself.
+- Unit tests run with `SKIP_ENV_VALIDATION=1` (set in `vitest.config.mts`); `env.test.ts` tests the validation itself.
 

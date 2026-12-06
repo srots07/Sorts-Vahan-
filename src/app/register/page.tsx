@@ -202,7 +202,10 @@ export default function RegisterPage() {
 
         <button
           type="button"
-          onClick={() => window.location.assign("/api/auth/google")}
+          onClick={() => {
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- /api/auth/google is an API route (OAuth redirect), not a page
+            window.location.href = "/api/auth/google";
+          }}
           className="flex items-center justify-center gap-2.5 w-full h-11 rounded-[10px] border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
         >
           <GoogleIcon />

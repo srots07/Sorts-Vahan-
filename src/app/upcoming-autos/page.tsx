@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function UpcomingAutosPage() {
-  const { items, brands, inlineAd, currentCity } = await getListingPageData({
+  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
     type: "AUTO",
     status: "UPCOMING",
     pagePath: "/upcoming-autos",
@@ -23,7 +23,9 @@ export default async function UpcomingAutosPage() {
       items={items}
       brands={brands}
       mode="AUTO"
+      topAd={topAd}
       inlineAd={inlineAd}
+      bottomAd={bottomAd}
       pagePath="/upcoming-autos"
       citySlug={currentCity.slug}
     />

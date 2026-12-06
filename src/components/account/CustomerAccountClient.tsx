@@ -667,7 +667,10 @@ export function CustomerAccountClient({
                 </div>
                 <button
                   type="button"
-                  onClick={() => window.location.assign("/api/account/privacy?download=1")}
+                  onClick={() => {
+                    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- /api/account/privacy is an API route that downloads a file, not a page
+                    window.location.href = "/api/account/privacy?download=1";
+                  }}
                   className="inline-flex items-center gap-1.5 px-4 h-9 rounded-lg bg-cobalt text-white text-xs font-semibold"
                 >
                   <Download className="w-3.5 h-3.5" />

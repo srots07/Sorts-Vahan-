@@ -1,0 +1,67 @@
+name: CI
+
+# Code-quality gate for every pull request and for pushes to the long-lived branches.
+# The full `npm run ci` pipeline (which also runs e2e against a seeded database) stays a
+# deliberate local/runbook step; this workflow covers the checks that must never regress.
+
+on:
+  pull_request:
+  push:
+    branches: [main, integration/all]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18 # same major version as Neon production
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: build
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d build"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Throwaway database inside this job's container. `npm run build` applies migrations there.
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/build
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/build
+      # Build-only placeholders; never real secrets.
+      AUTH_SECRET: ci-build-only-auth-secret-not-used-in-production-000
+      ENCRYPTION_KEY: c29ydHMtdmFoYW4tZGV2LWVuY3J5cHRpb24ta2V5LTE=
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build

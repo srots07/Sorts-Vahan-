@@ -19,7 +19,10 @@ export default async function ModelTabPage({
     similar,
     cities,
     currentCity,
+    topAd,
     sidebarAd,
+    midAd,
+    bottomAd,
     cityPrices,
   } = await loadModelPage(segment, modelSlug, citySlug);
 
@@ -58,7 +61,10 @@ export default async function ModelTabPage({
       similar={similar}
       cities={cities}
       currentCity={currentCity}
+      topAd={topAd}
       sidebarAd={sidebarAd}
+      midAd={midAd}
+      bottomAd={bottomAd}
       cityPrices={cityPrices}
       initialTab={tab}
     />

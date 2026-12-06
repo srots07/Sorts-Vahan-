@@ -96,7 +96,9 @@ export function ListingClient({
   items,
   brands,
   mode,
+  topAd = null,
   inlineAd,
+  bottomAd = null,
   pagePath,
   citySlug,
   initialMaxBudget,
@@ -106,7 +108,9 @@ export function ListingClient({
   items: ListingItem[];
   brands: Array<{ id: string; name: string; logo?: string | null }>;
   mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL";
+  topAd?: AdData | null;
   inlineAd: AdData | null;
+  bottomAd?: AdData | null;
   pagePath: string;
   citySlug: string;
   initialMaxBudget?: number;
@@ -746,6 +750,8 @@ export function ListingClient({
         </div>
       </div>
 
+      {topAd && <AdSlot ad={topAd} page={pagePath} citySlug={citySlug} variant="banner" />}
+
       <div className="space-y-5">
         <div aria-live="polite" className="text-xs font-semibold text-muted">
           {t("showingModels")} {visible.length} {t("ofModels")} {filtered.length} {t("modelsSuffix")}
@@ -793,6 +799,8 @@ export function ListingClient({
           </div>
         )}
       </div>
+
+      {bottomAd && <AdSlot ad={bottomAd} page={pagePath} citySlug={citySlug} variant="banner" />}
 
       {activePopup && (
         <div

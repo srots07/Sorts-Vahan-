@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRight, Newspaper, PlayCircle, Scale, TrendingUp, Zap } from "lucide-react";
 import { getHomeContext, getTrendingModels, type HomeCard } from "@/lib/home-data";
 import { getActiveBrands, getLiveArticles, type ArticleListItem, type CatalogModel } from "@/lib/catalog";
+import type { AdPlacement } from "@prisma/client";
 import { getTargetedAd } from "@/lib/queries";
 import { getSetting, matchesRule, type BudgetGroup } from "@/lib/settings";
 import { t, type Locale } from "@/lib/i18n";
 import { formatCount, getBrandUrl } from "@/lib/utils";
+import { AdSlot } from "@/components/AdSlot";
 import { SmartImage } from "@/components/SmartImage";
 import { Rail } from "./Rail";
 import { CardRail } from "./CardRail";
@@ -15,6 +17,18 @@ import { GroupTitle, Panel, SectionTitle, ThumbPill } from "./primitives";
 import { PersonalRails } from "./PersonalRails";
 import { SponsoredPill } from "./SponsoredPill";
 import { CityQuickPick } from "./CityQuickPick";
+
+/** Full-width sponsored banner for the home feed. */
+export async function HomeAdBanner({
+  placement,
+}: {
+  placement: Extract<AdPlacement, "HOME_BANNER_TOP" | "HOME_BANNER_MID" | "HOME_BANNER_BOTTOM">;
+}) {
+  const { city } = await getHomeContext();
+  const ad = await getTargetedAd(placement, { citySlug: city.slug });
+  if (!ad) return null;
+  return <AdSlot ad={ad} page="/" citySlug={city.slug} variant="banner" />;
+}
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma migrate deploy && next build",
+    "build": "node scripts/db/guard-build.mjs && prisma migrate deploy && next build",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
@@ -26,7 +26,11 @@
     "seed:pricing": "tsx --env-file=.env prisma/seed-pricing.ts",
     "test:e2e:pricing": "node --import tsx --env-file=.env scripts/e2e/pricing.e2e.mjs",
     "test:e2e:media": "node --import tsx --env-file=.env scripts/e2e/media.e2e.mjs",
-    "test:e2e:publish": "node --import tsx --env-file=.env scripts/e2e/publish.e2e.mjs"
+    "test:e2e:publish": "node --import tsx --env-file=.env scripts/e2e/publish.e2e.mjs",
+    "test:e2e:admin-2fa": "node --import tsx --env-file=.env scripts/e2e/admin-2fa.e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -42,7 +46,7 @@
     "react-dom": "19.3.0",
     "tailwind-merge": "^3.7.1",
     "tsx": "^4.23.15",
-    "xlsx": "^0.18.5",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -60,4 +64,3 @@
     "vitest": "^5.1.2"
   }
 }
-

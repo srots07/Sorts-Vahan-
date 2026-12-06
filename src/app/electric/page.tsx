@@ -7,7 +7,7 @@ import { EvSubsidyChecker } from "@/components/EvSubsidyChecker";
 export const revalidate = 60;
 
 export default async function ElectricHubPage() {
-  const [{ items, brands, inlineAd, currentCity }, locale] = await Promise.all([
+  const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([
     getListingPageData({
       onlyElectric: true,
       pagePath: "/electric",
@@ -31,7 +31,9 @@ export default async function ElectricHubPage() {
         items={items}
         brands={brands}
         mode="ALL"
-        inlineAd={inlineAd}
+        topAd={topAd}
+      inlineAd={inlineAd}
+      bottomAd={bottomAd}
         pagePath="/electric"
         citySlug={currentCity.slug}
       />

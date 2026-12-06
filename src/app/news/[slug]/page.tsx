@@ -64,7 +64,10 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   if (!article) notFound();
 
   const video = videoEmbed(article.videoUrl);
-  const inlineAd = await getTargetedAd("NEWS_INLINE", { citySlug: currentCity.slug });
+  const [inlineAd, sidebarAd] = await Promise.all([
+    getTargetedAd("NEWS_INLINE", { citySlug: currentCity.slug }),
+    getTargetedAd("NEWS_SIDEBAR", { citySlug: currentCity.slug }),
+  ]);
   const latestSidebar = allArticles.filter((a) => a.slug !== slug).slice(0, 6);
 
   const jsonLd = {
@@ -142,11 +145,12 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
           <ArticleBody body={article.bodyMDX} />
 
-          {inlineAd && <AdSlot ad={inlineAd} page={`/news/${slug}`} citySlug={currentCity.slug} />}
+          {inlineAd && <AdSlot ad={inlineAd} page={`/news/${slug}`} citySlug={currentCity.slug} variant="banner" />}
         </div>
 
         {/* Right Sticky Newsroom Sidebar */}
         <aside className="space-y-6 lg:sticky lg:top-24">
+          {sidebarAd && <AdSlot ad={sidebarAd} page={`/news/${slug}`} citySlug={currentCity.slug} />}
           <div className="rounded-[18px] border border-border bg-surface p-5 space-y-3">
             <h2 className="font-display font-bold text-base">Latest Automobile News</h2>
             <ul className="divide-y divide-border">

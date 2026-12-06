@@ -30,7 +30,7 @@ export default async function TruckCategoryPage({ params }: { params: Promise<{ 
   const cat = COMMERCIAL_CATEGORIES[category as CommercialCategorySlug];
   if (!cat || !TRUCK_SLUGS.includes(cat.slug)) notFound();
 
-  const { items, brands, inlineAd, currentCity } = await getListingPageData({
+  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
     type: "TRUCK",
     status: "LAUNCHED",
     category: cat,
@@ -44,7 +44,9 @@ export default async function TruckCategoryPage({ params }: { params: Promise<{ 
       items={items}
       brands={brands}
       mode="TRUCK"
+      topAd={topAd}
       inlineAd={inlineAd}
+      bottomAd={bottomAd}
       pagePath={cat.href}
       citySlug={currentCity.slug}
     />

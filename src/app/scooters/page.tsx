@@ -5,7 +5,7 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export default async function ScootersPage() {
-  const [{ items, brands, inlineAd, currentCity }, locale] = await Promise.all([
+  const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([
     getListingPageData({
       type: "BIKE",
       onlyScooters: true,
@@ -25,7 +25,9 @@ export default async function ScootersPage() {
       items={items}
       brands={brands}
       mode="BIKE"
+      topAd={topAd}
       inlineAd={inlineAd}
+      bottomAd={bottomAd}
       pagePath="/scooters"
       citySlug={currentCity.slug}
     />

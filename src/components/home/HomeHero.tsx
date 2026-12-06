@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import type { Facet } from "@/lib/home-data";
 import type { HeroSlideView } from "@/lib/hero-slides";
 import { CityLink } from "@/components/shell/CityPicker";
 import { useLocale } from "@/components/shell/LocaleContext";
@@ -166,7 +165,7 @@ const VEHICLE_CARDS: Array<VehicleCardOption & { labelKey: string }> = [
   { id: "e-rickshaw", label: "EV Auto Rickshaw", labelKey: "eRickshaw", category: "AUTO", href: "/new-autos/electric", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true, zoom: 1.1 },
 ];
 
-export function HomeHero({ slides, facets: _facets, title }: { slides: HeroSlideView[]; facets: Facet[]; title: string }) {
+export function HomeHero({ slides, title }: { slides: HeroSlideView[]; title: string }) {
   const { t } = useLocale();
   const [selectedId, setSelectedId] = useState<string>("cars");
   const selected = VEHICLE_CARDS.find((c) => c.id === selectedId) ?? VEHICLE_CARDS[0];

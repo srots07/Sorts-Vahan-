@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ShieldAlert, CheckCircle2, Copy } from "lucide-react";
 
@@ -41,7 +42,7 @@ export default function Mandatory2faSetupPage() {
         }
       })
       .catch(() => setError("Failed to initialize 2FA setup"));
-  }, []);
+  }, [router]);
 
   const verify = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,7 +121,7 @@ export default function Mandatory2faSetupPage() {
           <form onSubmit={verify} className="space-y-4 text-xs">
             {qrUrl && (
               <div className="p-4 rounded-xl bg-surface-2 flex flex-col items-center gap-3">
-                <img src={qrUrl} alt="2FA QR Code" className="w-40 h-40 bg-white p-2 rounded-lg" />
+                <Image src={qrUrl} alt="2FA QR Code" width={160} height={160} unoptimized className="w-40 h-40 bg-white p-2 rounded-lg" />
                 <div className="font-mono text-[11px] break-all text-center">Manual key: {manualKey}</div>
               </div>
             )}

@@ -1,8 +1,12 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { env } from "@/lib/env";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function GET(req: NextRequest) {
+  const ipLimit = await checkRateLimit({ key: `google-start:ip:${getClientIp(req)}`, limit: 30, windowSec: 60 });
+  if (!ipLimit.ok) return rateLimitResponse(ipLimit.retryAfterSec);
+
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     return NextResponse.redirect(
       new URL("/login?error=Google+Sign-In+is+not+configured+yet", req.url),

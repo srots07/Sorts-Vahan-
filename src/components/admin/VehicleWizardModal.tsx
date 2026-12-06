@@ -184,7 +184,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   // Reset defaults when opening for new Car or Bike
   useEffect(() => {
     if (!open || editModelId) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- TODO: remount the wizard with a `key` instead of resetting state on open
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- seed defaults from initialType on mount; the parent remounts via key when the wizard opens
     setType(initialType);
     const matching = brands.filter((b) => b.type === initialType || b.type === "BOTH");
     setBrandId(matching[0]?.id || "");
@@ -239,7 +239,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   // Keep brandId valid if user switches type manually inside wizard
   useEffect(() => {
     if (typeBrands.length > 0 && !typeBrands.some((b) => b.id === brandId)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- TODO: remount the wizard with a `key` instead of resetting state on open
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keep the selected brand valid when the vehicle type changes
       setBrandId(typeBrands[0].id);
     }
   }, [type, typeBrands, brandId]);
@@ -247,7 +247,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   // Load FeatureCatalog + existing model if editing
   useEffect(() => {
     if (!open) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- TODO: remount the wizard with a `key` instead of resetting state on open
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initialise step/error on mount; model data loads asynchronously below
     setStep(0);
     setError("");
     const url = editModelId ? `/api/admin/catalog?id=${encodeURIComponent(editModelId)}` : "/api/admin/catalog";

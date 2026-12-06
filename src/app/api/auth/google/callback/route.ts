@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { env } from "@/lib/env";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { assignUserRoleIfExists, createCustomerSession, passwordlessBlocked, STAFF_PASSWORDLESS_MESSAGE } from "@/lib/email-otp";
 
 export async function GET(req: NextRequest) {
+  const ipLimit = await checkRateLimit({ key: `google-callback:ip:${getClientIp(req)}`, limit: 60, windowSec: 60 });
+  if (!ipLimit.ok) return rateLimitResponse(ipLimit.retryAfterSec);
+
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     return NextResponse.redirect(new URL("/login?error=Google+Sign-In+not+configured", req.url));
   }

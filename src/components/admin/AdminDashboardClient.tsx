@@ -31,6 +31,7 @@ import {
   Inbox,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
+import { LIVE_AD_PLACEMENTS } from "@/lib/ad-placements";
 import { VehicleWizardModal } from "./VehicleWizardModal";
 import { AdminAccountPanel } from "./AdminAccountPanel";
 import { AdminCustomersPanel, type AdminLaunchAlert } from "./AdminCustomersPanel";
@@ -81,14 +82,8 @@ interface AdRow {
   clicks: number;
 }
 
-/** Ad placements that a page actually renders (HOME_HERO is the hero slider: manage it under Hero & site settings). */
-const AD_PLACEMENTS = [
-  { id: "LISTING_INLINE", label: "Listing pages (inline)" },
-  { id: "HOME_RAIL", label: "Home page rail" },
-  { id: "MODEL_SIDEBAR", label: "Model page sidebar" },
-  { id: "NEWS_INLINE", label: "News article (inline)" },
-  { id: "SEARCH_TOP", label: "Search results (top)" },
-];
+/** Live placements rendered on the site (HOME_HERO creatives use Hero & site settings). */
+const AD_PLACEMENTS = [...LIVE_AD_PLACEMENTS];
 
 /** "2026-11-30T10:00:00.000Z" → "2026-11-30" for <input type="date">. */
 const toDateInput = (iso: string) => iso.slice(0, 10);

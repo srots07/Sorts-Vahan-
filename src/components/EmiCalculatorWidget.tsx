@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Calculator } from "lucide-react";
 import { calculateEmi } from "@/lib/emi";
 import { formatINR } from "@/lib/utils";
@@ -14,13 +14,11 @@ export function EmiCalculatorWidget({
   modelName: string;
 }) {
   const { locale, t } = useLocale();
+  // The parent remounts this widget (keyed by variant id) when the price changes, so the
+  // initial 20% down payment is enough; no effect-based state reset is needed.
   const [downPayment, setDownPayment] = useState(Math.round(vehiclePrice * 0.2));
   const [rate, setRate] = useState(9.2);
   const [tenure, setTenure] = useState(60);
-
-  useEffect(() => {
-    setDownPayment(Math.round(vehiclePrice * 0.2));
-  }, [vehiclePrice]);
 
   const maxDown = Math.max(0, Math.round(vehiclePrice * 0.8));
   const clampedDown = Math.min(Math.max(0, downPayment), maxDown);

@@ -4,7 +4,7 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export default async function UpcomingBikesPage() {
-  const { items, brands, inlineAd, currentCity } = await getListingPageData({
+  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
     type: "BIKE",
     status: "UPCOMING",
     pagePath: "/upcoming-bikes",
@@ -17,7 +17,9 @@ export default async function UpcomingBikesPage() {
       items={items}
       brands={brands}
       mode="BIKE"
+      topAd={topAd}
       inlineAd={inlineAd}
+      bottomAd={bottomAd}
       pagePath="/upcoming-bikes"
       citySlug={currentCity.slug}
     />

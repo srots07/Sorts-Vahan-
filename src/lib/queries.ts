@@ -2,6 +2,7 @@ import { cache } from "react";
 import { getSelectedCitySlug } from "./city";
 import type { OnRoadBreakup } from "./onroad";
 import { getActiveAds, getCities, type CachedAd, type CatalogModel } from "./catalog";
+import { getDemoAd } from "./demo-ads";
 import { getPricingDataset, getRegistrationLocation, quoteWithDataset, resolveExShowroom } from "@/modules/pricing/server/data";
 import { STATES } from "@/modules/pricing/location-data";
 import type { AdPlacement, VehicleType } from "@prisma/client";
@@ -174,7 +175,8 @@ export async function getTargetedAd(
     }
     return ad;
   }
-  return null;
+  // Keep labelled sample creatives visible until a real ACTIVE campaign is set.
+  return getDemoAd(placement);
 }
 
 /** Shared card mapping used by home, listings, and "similar models". */

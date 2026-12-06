@@ -5,7 +5,7 @@ admin, jobs) are one Next.js project and deploy together to Vercel.
 
 | Part | Service | Region |
 |---|---|---|
-| Website + backend (65 API routes, admin, jobs) | Vercel Pro | functions in Singapore (`sin1`, set in `vercel.json`) |
+| Website + backend (66 API routes, admin, jobs) | Vercel Pro | functions in Singapore (`sin1`, set in `vercel.json`) |
 | Database | Neon (branch `production`) | Singapore |
 | Uploaded images / videos | Supabase Storage | Tokyo (ap-northeast-1) |
 | Rate limits + shared cache | Upstash Redis | AWS ap-southeast-1 (Singapore) |
@@ -89,6 +89,10 @@ Fix every FAIL line; WARN lines are advice.
 
 Schema changes later: deploy migrations to production on purpose first (`npm run db:deploy` with production's
 `DIRECT_URL` in that shell only, see `docs/DATABASE.md`), then deploy the code.
+
+`npm run build` runs `prisma migrate deploy` before `next build`, so it starts with
+`scripts/db/guard-build.mjs`: locally it refuses to run when `.env` (or the shell) points at an endpoint listed in
+`PROTECTED_DATABASE_ENDPOINTS`. Vercel does not set that variable, so the production build is unaffected.
 
 ## 5. After the first deploy, test
 

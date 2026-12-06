@@ -287,7 +287,6 @@ export function PriceBreakdown({
           .filter((l) => l.component === "RTO_TAX" || l.component === "CESS_OR_SURCHARGE" || l.component === "TCS")
           .reduce((s, l) => s + Math.max(0, l.amount_paise), 0);
         const ins = data.lines.find((l) => l.component === "INSURANCE")?.amount_paise ?? 0;
-        const other = Math.max(0, total - ex - rto - ins);
         const pEx = Math.round((ex / total) * 100);
         const pRto = Math.round((rto / total) * 100);
         const pIns = Math.round((ins / total) * 100);

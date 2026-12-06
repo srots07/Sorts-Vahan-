@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://pagead2.googlesyndication.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://adservice.google.com",
+  // Next.js injects inline bootstrap scripts, so 'unsafe-inline' is required without a nonce.
+  // 'unsafe-eval' is only needed by the dev server / HMR; production does not get it.
+  `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"} https://accounts.google.com https://pagead2.googlesyndication.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://adservice.google.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com https://images.unsplash.com https://ui-avatars.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.google.com",
   "media-src 'self' blob: https://*.supabase.co",
@@ -15,6 +19,7 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   images: {
     // Resized + AVIF/WebP for known hosts. Other hosts are rendered with
     // `unoptimized` by <SmartImage> (keep this list in sync with it).
@@ -38,6 +43,7 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           { key: "Content-Security-Policy", value: CSP },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

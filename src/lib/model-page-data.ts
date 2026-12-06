@@ -33,11 +33,13 @@ export const loadModelPage = cache(async (segment: string, modelSlug: string, ci
   const currentCity =
     (cityOverrideSlug ? cities.find((c) => c.slug === cityOverrideSlug) : null) ?? cookieCity;
 
-  const sidebarAd = await getTargetedAd("MODEL_SIDEBAR", {
-    type: model.type,
-    citySlug: currentCity.slug,
-    brandId: model.brandId,
-  });
+  const adCtx = { type: model.type, citySlug: currentCity.slug, brandId: model.brandId };
+  const [topAd, sidebarAd, midAd, bottomAd] = await Promise.all([
+    getTargetedAd("MODEL_TOP", adCtx),
+    getTargetedAd("MODEL_SIDEBAR", adCtx),
+    getTargetedAd("MODEL_MID", adCtx),
+    getTargetedAd("MODEL_BOTTOM", adCtx),
+  ]);
 
   const dealers = allDealers.filter((d) => d.brandId === model.brandId && d.cityId === currentCity.id);
   const relatedArticles = articles.filter((a) => a.modelIds.includes(model.id)).slice(0, 4);
@@ -111,6 +113,9 @@ export const loadModelPage = cache(async (segment: string, modelSlug: string, ci
     similar,
     cities: cities.filter((c) => c.isPopular || c.id === currentCity.id),
     currentCity,
+    topAd,
     sidebarAd,
+    midAd,
+    bottomAd,
   };
 });

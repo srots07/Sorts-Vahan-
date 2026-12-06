@@ -27,7 +27,10 @@ export default async function SearchPage({
     const userId = session.userId;
     after(() => recordRecentSearch(userId, query).catch(() => {}));
   }
-  const topAd = await getTargetedAd("SEARCH_TOP", { citySlug: currentCity.slug });
+  const [topAd, midAd] = await Promise.all([
+    getTargetedAd("SEARCH_TOP", { citySlug: currentCity.slug }),
+    getTargetedAd("SEARCH_MID", { citySlug: currentCity.slug }),
+  ]);
   const articles = liveArticles.slice(0, 30);
 
   const matchedModels = query
@@ -53,7 +56,7 @@ export default async function SearchPage({
         Search results for &ldquo;{query}&rdquo;
       </h1>
 
-      {topAd && <AdSlot ad={topAd} page="/search" citySlug={currentCity.slug} />}
+      {topAd && <AdSlot ad={topAd} page="/search" citySlug={currentCity.slug} variant="banner" />}
 
       {matchedModels.length === 0 && matchedArticles.length === 0 ? (
         <p className="text-muted text-sm">No matching cars, bikes, or news found. Try another keyword like &ldquo;Nexon&rdquo; or &ldquo;Classic 350&rdquo;.</p>
@@ -94,6 +97,8 @@ export default async function SearchPage({
               </div>
             </div>
           )}
+
+          {midAd && <AdSlot ad={midAd} page="/search" citySlug={currentCity.slug} variant="banner" />}
 
           {matchedArticles.length > 0 && (
             <div className="space-y-3">

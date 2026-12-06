@@ -6,7 +6,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CompareProvider } from "@/components/CompareContext";
-import { getCitiesAndCurrent } from "@/lib/queries";
+import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
 import { getSelectedLocale } from "@/lib/city";
 import { getSession, isAdminRole } from "@/lib/auth";
 import { cookies } from "next/headers";
@@ -17,6 +17,7 @@ import { THEME_COOKIE } from "@/components/shell/theme";
 import { PageEnhancers } from "@/components/shell/PageEnhancers";
 import { CookieConsent } from "@/components/shell/CookieConsent";
 import { GoogleAdsScripts } from "@/components/GoogleAdsScripts";
+import { SiteChromeAds } from "@/components/SiteChromeAds";
 import { getRegistrationLocation } from "@/modules/pricing/server/data";
 
 const archivo = Archivo({
@@ -57,6 +58,10 @@ export default async function RootLayout({
     cookies(),
     getRegistrationLocation(),
   ]);
+  const [headerAd, footerAd] = await Promise.all([
+    getTargetedAd("HEADER_BANNER", { citySlug: currentCity.slug }),
+    getTargetedAd("FOOTER_BANNER", { citySlug: currentCity.slug }),
+  ]);
   // Dark first: only an explicit "light" cookie switches it off (rendered server-side, so no flash).
   const dark = cookieStore.get(THEME_COOKIE)?.value !== "light";
 
@@ -78,7 +83,9 @@ export default async function RootLayout({
                   logoSrc={logoSrc()}
                   initialDark={dark}
                 />
+                <SiteChromeAds slot="header" ad={headerAd} citySlug={currentCity.slug} />
                 <main className="flex-1 min-w-0 w-full">{children}</main>
+                <SiteChromeAds slot="footer" ad={footerAd} citySlug={currentCity.slug} />
                 <Footer locale={locale} />
                 <PageEnhancers />
                 <CookieConsent />

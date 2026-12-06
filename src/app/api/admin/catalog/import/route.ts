@@ -10,6 +10,15 @@ import { slugify } from "@/lib/utils";
 import { bustPricing } from "@/modules/pricing/server/admin";
 import { setAllIndiaExShowroom, setExShowroomPrice } from "@/modules/pricing/server/ex-showroom";
 
+/**
+ * The XLSX parser buffers and expands the whole workbook in memory, so cap the upload
+ * and the number of rows before parsing. We pin SheetJS's patched 0.20.x build (the npm
+ * registry copy is frozen at 0.18.5 with known prototype-pollution/ReDoS advisories).
+ */
+const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
+const MAX_IMPORT_ROWS = 5000;
+
+
 /** GET: Download multi-sheet Excel template for bulk vehicle import */
 export async function GET() {
   try {
@@ -154,6 +163,15 @@ export async function POST(req: NextRequest) {
     if (!file) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
     }
+    if (file.size <= 0) {
+      return NextResponse.json({ error: "The uploaded file is empty" }, { status: 400 });
+    }
+    if (file.size > MAX_IMPORT_BYTES) {
+      return NextResponse.json(
+        { error: `File is too large. The maximum import size is ${MAX_IMPORT_BYTES / (1024 * 1024)} MB.` },
+        { status: 413 },
+      );
+    }
 
     const buf = Buffer.from(await file.arrayBuffer());
     const wb = XLSX.read(buf);
@@ -164,6 +182,21 @@ export async function POST(req: NextRequest) {
     const coloursSheet = wb.Sheets["Colours"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["Colours"]) : [];
     const imagesSheet = wb.Sheets["Images"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["Images"]) : [];
     const cityPricingSheet = wb.Sheets["CityPricing"] ? XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["CityPricing"]) : [];
+
+    const rowCount = Math.max(
+      vehiclesSheet.length,
+      variantsSheet.length,
+      specsSheet.length,
+      coloursSheet.length,
+      imagesSheet.length,
+      cityPricingSheet.length,
+    );
+    if (rowCount > MAX_IMPORT_ROWS) {
+      return NextResponse.json(
+        { error: `Too many rows. The maximum is ${MAX_IMPORT_ROWS} rows per sheet.` },
+        { status: 413 },
+      );
+    }
 
     const errors: Array<{ sheet: string; row: number; message: string }> = [];
     const [brands, states] = await Promise.all([prisma.brand.findMany(), prisma.state.findMany({ select: { code: true } })]);

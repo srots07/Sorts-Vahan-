@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import type { z } from "zod";
 import { env } from "@/lib/env";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 /* ------------------------------------------------------------------ */
 /* Cache + rate-limit stores: in-memory by default, Upstash Redis REST  */
@@ -89,11 +90,19 @@ export function clientIp(req: NextRequest) {
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
 }
 
-/** Fixed-window limiter. Returns a 429 response when over the limit, else null. */
+/**
+ * Fixed-window limiter. Returns a 429 response when over the limit, else null.
+ * Delegates to the shared limiter in `src/lib/rate-limit.ts` (Upstash Redis, then Postgres),
+ * so there is one counting implementation for the whole app.
+ */
 export async function rateLimit(req: NextRequest, bucket: string, limit: number, windowSec = 60): Promise<NextResponse | null> {
   try {
-    const n = await kv().incr(`rl:${bucket}:${clientIp(req)}:${Math.floor(Date.now() / (windowSec * 1000))}`, windowSec);
-    if (n > limit) return json({ error: "Too many requests. Please slow down." }, 429, { "Retry-After": String(windowSec) });
+    const r = await checkRateLimit({ key: `route:${bucket}:${clientIp(req)}`, limit, windowSec });
+    if (!r.ok) {
+      return json({ error: "Too many requests. Please slow down." }, 429, {
+        "Retry-After": String(Math.max(1, Math.ceil(r.retryAfterSec))),
+      });
+    }
   } catch {
     /* limiter unavailable → fail open */
   }

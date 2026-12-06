@@ -6,7 +6,9 @@ import { revalidateCatalog } from "@/lib/catalog";
 import { errorResponse } from "@/lib/http-error";
 import { imageRef, linkRef } from "@/lib/validation";
 
-const PLACEMENTS = ["HOME_HERO", "HOME_RAIL", "LISTING_INLINE", "MODEL_SIDEBAR", "NEWS_INLINE", "SEARCH_TOP"] as const;
+import { ALL_AD_PLACEMENT_IDS } from "@/lib/ad-placements";
+
+const PLACEMENTS = ALL_AD_PLACEMENT_IDS;
 const DAY = 86_400_000;
 
 const dateInput = z

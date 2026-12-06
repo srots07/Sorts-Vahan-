@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import type { AccountStatus, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { hashPassword, ADMIN_ROLES, type SessionPayload } from "@/lib/auth";
+import { hashPassword, type SessionPayload } from "@/lib/auth";
 import { ensureRbacSeeded, requirePermission, CUSTOMER_ROLE, MASTER_PERMISSIONS } from "@/lib/rbac";
 import { recordAudit } from "@/lib/audit";
 import { checkSecondFactor } from "@/lib/totp";

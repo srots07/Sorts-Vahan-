@@ -4,7 +4,7 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export default async function JustLaunchedPage() {
-  const { items, brands, inlineAd, currentCity } = await getListingPageData({
+  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
     status: "LAUNCHED",
     pagePath: "/just-launched",
   });
@@ -18,7 +18,9 @@ export default async function JustLaunchedPage() {
       items={sorted}
       brands={brands}
       mode="ALL"
+      topAd={topAd}
       inlineAd={inlineAd}
+      bottomAd={bottomAd}
       pagePath="/just-launched"
       citySlug={currentCity.slug}
     />

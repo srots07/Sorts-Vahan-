@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getLiveArticles } from "@/lib/catalog";
+import { getCitiesAndCurrent } from "@/lib/queries";
 import { PlayCircle, Clock, Eye } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
+import { PageAdBanner } from "@/components/PageAdBanner";
 import type { Metadata } from "next";
 
 export const revalidate = 60;

@@ -21,7 +21,12 @@ export async function getListingPageData(opts: {
     getActiveBrands(),
   ]);
   const effectiveType = opts.category?.type ?? opts.type;
-  const inlineAd = await getTargetedAd("LISTING_INLINE", { type: effectiveType, citySlug: currentCity.slug });
+  const adCtx = { type: effectiveType, citySlug: currentCity.slug };
+  const [topAd, inlineAd, bottomAd] = await Promise.all([
+    getTargetedAd("LISTING_TOP", adCtx),
+    getTargetedAd("LISTING_INLINE", adCtx),
+    getTargetedAd("LISTING_BOTTOM", adCtx),
+  ]);
 
   const models = allModels.filter(
     (m) =>
@@ -39,7 +44,7 @@ export async function getListingPageData(opts: {
   );
 
   const modelBrandIds = new Set(models.map((m) => m.brandId));
-  // Brand filter shows every active brand for this vehicle type (logos included),
+  // Brand filter shows every active brand for this vehicle type,
   // not only brands that already have models in the current result set.
   const brands = allBrands
     .filter((b) => !effectiveType || b.type === effectiveType || b.type === "BOTH")
@@ -71,5 +76,5 @@ export async function getListingPageData(opts: {
     priced: m.variants.length > 0,
   }));
 
-  return { items, brands, inlineAd, currentCity };
+  return { items, brands, topAd, inlineAd, bottomAd, currentCity };
 }

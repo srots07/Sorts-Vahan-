@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Shield, KeyRound, Smartphone, Laptop, LogOut, Users, CheckCircle, XCircle, Plus } from "lucide-react";
 
@@ -395,7 +396,7 @@ export function AdminAccountPanel({ canManageUsers }: { canManageUsers: boolean 
                   </button>
                   {qrUrl && (
                     <div className="p-3 rounded-xl bg-surface-2 space-y-2">
-                      <img src={qrUrl} alt="2FA QR Code" className="w-36 h-36 bg-white p-2 rounded-lg" />
+                      <Image src={qrUrl} alt="2FA QR Code" width={144} height={144} unoptimized className="w-36 h-36 bg-white p-2 rounded-lg" />
                       <div className="font-mono text-[10px] break-all">Key: {manualKey}</div>
                       <div className="flex gap-2">
                         <input value={totpCode} onChange={(e) => setTotpCode(e.target.value)} placeholder="6-digit code" className="h-9 px-3 rounded bg-surface border border-border" />
