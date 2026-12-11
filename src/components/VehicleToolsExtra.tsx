@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { MapPin, ShieldCheck, Wrench } from "lucide-react";
+import { ExternalLink, MapPin, ShieldCheck, Wrench } from "lucide-react";
+import type { ChargingStation } from "@/lib/charging-stations";
 import { formatINR } from "@/lib/utils";
 
 export function ChargingStationClient({ enabled = true }: { enabled?: boolean }) {
@@ -10,6 +11,8 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
   const [message, setMessage] = useState("");
   const [latitude, setLatitude] = useState<number | null>(null);
   const [longitude, setLongitude] = useState<number | null>(null);
+  const [stations, setStations] = useState<ChargingStation[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const locate = () => {
     if (!navigator.geolocation) {
@@ -21,8 +24,11 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
       (pos) => {
         setLatitude(pos.coords.latitude);
         setLongitude(pos.coords.longitude);
+        setPin("");
         setLoading(false);
-        setMessage("Location selected. Live station-provider integration is required to return verified nearby stations.");
+        setStations([]);
+        setHasSearched(false);
+        setMessage("Location selected. Search to find mapped charging stations nearby.");
       },
       () => {
         setLoading(false);
@@ -32,31 +38,87 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
     );
   };
 
+  const findStations = async () => {
+    setLoading(true);
+    setMessage("");
+    setStations([]);
+    setHasSearched(false);
+    const params = new URLSearchParams();
+    if (latitude !== null && longitude !== null) {
+      params.set("lat", String(latitude));
+      params.set("lng", String(longitude));
+    } else {
+      params.set("pin", pin);
+    }
+    try {
+      const response = await fetch(`/api/v1/charging-stations?${params.toString()}`);
+      const data = await response.json() as { error?: string; stations?: ChargingStation[] };
+      if (!response.ok) throw new Error(data.error || "Charging-station search failed.");
+      setStations(data.stations ?? []);
+      setHasSearched(true);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Charging-station search failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       {!enabled && <div className="rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">Preview mode: station search is disabled until a verified provider and data source are enabled.</div>}
       <section className="rounded-[18px] border border-border bg-surface p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
           <label className="text-xs font-semibold">PIN code
-            <input disabled={!enabled} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" placeholder="Enter 6-digit PIN" className="mt-1 h-11 w-full rounded-[12px] border border-border bg-surface-2 px-3 text-sm disabled:opacity-60" />
+            <input disabled={!enabled} value={pin} onChange={(e) => {
+              setPin(e.target.value.replace(/\D/g, "").slice(0, 6));
+              setLatitude(null);
+              setLongitude(null);
+              setStations([]);
+              setHasSearched(false);
+              setMessage("");
+            }} inputMode="numeric" placeholder="Enter 6-digit PIN" className="mt-1 h-11 w-full rounded-[12px] border border-border bg-surface-2 px-3 text-sm disabled:opacity-60" />
           </label>
           <button type="button" onClick={locate} disabled={!enabled || loading} className="h-11 rounded-full border border-border px-5 text-sm font-semibold disabled:opacity-50">
             {loading ? "Locating…" : "Use my location"}
           </button>
-          <button type="button" className="h-11 rounded-full bg-cta px-5 text-sm font-bold text-white" disabled={!enabled || (!pin && !latitude)}>
-            Find stations
+          <button type="button" onClick={findStations} className="h-11 rounded-full bg-cta px-5 text-sm font-bold text-white disabled:opacity-50" disabled={!enabled || loading || ((latitude === null || longitude === null) && pin.length !== 6)}>
+            {loading ? "Searching…" : "Find stations"}
           </button>
         </div>
         {message && <p className="mt-3 text-xs text-muted">{message}</p>}
-        {(latitude !== null || pin) && (
+        {hasSearched && stations.length === 0 && (
           <div className="mt-4 rounded-[12px] border border-dashed border-border p-6 text-center">
             <MapPin className="mx-auto h-5 w-5 text-muted" />
-            <p className="mt-2 text-sm font-semibold">No live provider connected</p>
-            <p className="mt-1 text-xs text-muted">
-              {latitude !== null ? `Coordinates selected: ${latitude.toFixed(4)}, ${longitude?.toFixed(4)}` : `PIN selected: ${pin}`}
-            </p>
+            <p className="mt-2 text-sm font-semibold">No mapped charging stations found within 25 km.</p>
+            <p className="mt-1 text-xs text-muted">This area may have chargers that are not listed in OpenStreetMap.</p>
           </div>
         )}
+        {stations.length > 0 && (
+          <div className="mt-5 space-y-3">
+            {stations.map((station) => (
+              <article key={station.id} className="rounded-[14px] border border-border bg-surface-2 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-semibold">{station.name}</h2>
+                    <p className="mt-1 text-xs text-muted">
+                      {station.distanceKm.toFixed(1)} km away
+                      {station.operator ? ` · ${station.operator}` : ""}
+                    </p>
+                  </div>
+                  <a href={station.mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-cobalt">
+                    Open map <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+                {(station.address || station.connectors.length > 0 || station.power) && (
+                  <p className="mt-2 text-xs text-muted">
+                    {[station.address, station.connectors.length ? station.connectors.join(", ") : null, station.power].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+        {hasSearched && <p className="mt-3 text-[11px] text-muted">Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap contributors</a> (ODbL). Community-mapped; verify station availability before travelling.</p>}
       </section>
     </div>
   );
