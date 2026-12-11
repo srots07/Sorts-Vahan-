@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
@@ -18,6 +20,22 @@ export default async function ElectricHubPage() {
   return (
     <div>
       <div className="mx-auto max-w-7xl px-4 pt-8 space-y-6">
+        <section className="flex flex-col gap-4 rounded-[14px] border border-cobalt/30 bg-cobalt/5 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-cobalt" aria-hidden="true" />
+            <div>
+              <h2 className="font-display font-bold text-lg">Looking for an EV charging station?</h2>
+              <p className="mt-1 text-sm text-muted">Open the charging-station finder and search by PIN code or your location.</p>
+            </div>
+          </div>
+          <Link
+            href="/charging-stations"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-cobalt px-5 text-sm font-bold text-white transition hover:bg-cobalt-hover"
+          >
+            <MapPin className="h-4 w-4" aria-hidden="true" />
+            Find nearby stations
+          </Link>
+        </section>
         <EvSubsidyChecker />
         <EvSavingsCalculator />
       </div>
