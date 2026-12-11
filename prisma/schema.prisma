@@ -126,6 +126,11 @@ enum AdEventKind {
   CLICK
 }
 
+enum UsedListingSellerType {
+  INDIVIDUAL
+  DEALER
+}
+
 enum LeadKind {
   OFFER
   TEST_DRIVE
@@ -1344,6 +1349,8 @@ model AdminAuditLog {
 model UsedVehicleListing {
   id           String        @id @default(cuid())
   type         VehicleType
+  sellerType   UsedListingSellerType @default(INDIVIDUAL)
+  sellerVerified Boolean     @default(false)
   brandName    String
   modelName    String
   bodyType     String

@@ -45,6 +45,12 @@ export const SocialSettingsSchema = z.object({
 });
 export type SocialSettings = z.infer<typeof SocialSettingsSchema>;
 
+export const FeatureFlagsSchema = z.object({
+  usedMarketplace: z.boolean(),
+  usedPublicUploads: z.boolean(),
+});
+export type FeatureFlags = z.infer<typeof FeatureFlagsSchema>;
+
 const SUB_COMPACT_SUV = ["Compact SUV", "Micro SUV"];
 
 export const DEFAULT_SETTINGS = {
@@ -104,11 +110,16 @@ export const DEFAULT_SETTINGS = {
     ],
   } satisfies BudgetSettings,
   social: { instagram: null, youtube: null, x: null, facebook: null, linkedin: null } satisfies SocialSettings,
+  features: {
+    usedMarketplace: false,
+    usedPublicUploads: false,
+  } satisfies FeatureFlags,
 };
 
 export const SETTING_SCHEMAS = {
   budgets: BudgetSettingsSchema,
   social: SocialSettingsSchema,
+  features: FeatureFlagsSchema,
 } as const;
 export type SettingKey = keyof typeof SETTING_SCHEMAS;
 export type SettingValue<K extends SettingKey> = z.infer<(typeof SETTING_SCHEMAS)[K]>;

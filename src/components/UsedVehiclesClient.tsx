@@ -21,6 +21,13 @@ export type UsedListingView = {
   description: string | null;
 };
 
+const SAMPLE_LISTINGS: UsedListingView[] = [
+  { id: "sample-car", type: "CAR", brandName: "Sample", modelName: "Family SUV (Example)", bodyType: "SUV", year: 2023, price: 1450000, kmDriven: 18000, owners: 1, fuel: "Petrol", transmission: "Automatic", city: "New Delhi", state: "Delhi", description: "Example listing — not available for purchase." },
+  { id: "sample-bike", type: "BIKE", brandName: "Sample", modelName: "Premium Commuter", bodyType: "Motorcycle", year: 2024, price: 145000, kmDriven: 8200, owners: 1, fuel: "Petrol", transmission: "Manual", city: "Pune", state: "Maharashtra", description: "Example listing — not available for purchase." },
+  { id: "sample-truck", type: "TRUCK", brandName: "Sample", modelName: "Light Commercial Truck", bodyType: "Mini Truck", year: 2022, price: 780000, kmDriven: 62000, owners: 1, fuel: "Diesel", transmission: "Manual", city: "Ahmedabad", state: "Gujarat", description: "Example listing — not available for purchase." },
+  { id: "sample-auto", type: "AUTO", brandName: "Sample", modelName: "Electric Passenger 3-Wheeler", bodyType: "Auto Rickshaw", year: 2024, price: 260000, kmDriven: 11000, owners: 1, fuel: "Electric", transmission: "Automatic", city: "Bengaluru", state: "Karnataka", description: "Example listing — not available for purchase." },
+];
+
 export function UsedVehiclesClient({
   title,
   subtitle,
@@ -28,13 +35,17 @@ export function UsedVehiclesClient({
   initialListings,
   defaultCity,
   defaultState,
+  publicUploads = false,
+  marketplaceEnabled = false,
 }: {
   title: string;
   subtitle: string;
-  vehicleType: "TRUCK" | "AUTO";
+  vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
   initialListings: UsedListingView[];
   defaultCity: string;
   defaultState: string;
+  publicUploads?: boolean;
+  marketplaceEnabled?: boolean;
 }) {
   const [cityFilter, setCityFilter] = useState("all");
   const [fuelFilter, setFuelFilter] = useState("all");
@@ -43,14 +54,15 @@ export function UsedVehiclesClient({
   const [message, setMessage] = useState<string | null>(null);
 
   const [form, setForm] = useState({
+    sellerType: "INDIVIDUAL" as "INDIVIDUAL" | "DEALER",
     brandName: "",
     modelName: "",
-    bodyType: vehicleType === "AUTO" ? "Auto Rickshaw" : "Mini Truck",
+    bodyType: vehicleType === "CAR" ? "Hatchback" : vehicleType === "BIKE" ? "Motorcycle" : vehicleType === "AUTO" ? "Auto Rickshaw" : "Mini Truck",
     year: 2022,
     price: vehicleType === "AUTO" ? 165000 : 650000,
     kmDriven: 28000,
     owners: 1,
-    fuel: vehicleType === "AUTO" ? "CNG" : "Diesel",
+    fuel: vehicleType === "AUTO" ? "CNG" : vehicleType === "BIKE" ? "Petrol" : vehicleType === "CAR" ? "Petrol" : "Diesel",
     city: defaultCity,
     state: defaultState,
     sellerName: "",
@@ -58,17 +70,27 @@ export function UsedVehiclesClient({
     description: "",
   });
 
-  const cities = useMemo(() => Array.from(new Set(initialListings.map((l) => l.city))).sort(), [initialListings]);
-  const fuels = useMemo(() => Array.from(new Set(initialListings.map((l) => l.fuel))).sort(), [initialListings]);
+  const displayedListings = useMemo(
+    () =>
+      marketplaceEnabled
+        ? initialListings
+        : initialListings.length > 0
+          ? initialListings
+          : SAMPLE_LISTINGS.filter((listing) => listing.type === vehicleType),
+    [initialListings, marketplaceEnabled, vehicleType]
+  );
+
+  const cities = useMemo(() => Array.from(new Set(displayedListings.map((l) => l.city))).sort(), [displayedListings]);
+  const fuels = useMemo(() => Array.from(new Set(displayedListings.map((l) => l.fuel))).sort(), [displayedListings]);
 
   const filtered = useMemo(
     () =>
-      initialListings.filter(
+      displayedListings.filter(
         (l) =>
           (cityFilter === "all" || l.city === cityFilter) &&
           (fuelFilter === "all" || l.fuel.toLowerCase() === fuelFilter.toLowerCase())
       ),
-    [initialListings, cityFilter, fuelFilter]
+    [displayedListings, cityFilter, fuelFilter]
   );
 
   const submitListing = async (e: React.FormEvent) => {
@@ -97,18 +119,36 @@ export function UsedVehiclesClient({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
+      {!marketplaceEnabled && (
+        <div className="rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
+          Preview mode: the used-vehicle UI is enabled for review, but live listings and public submissions are disabled.
+          Cards below are clearly marked sample data.
+        </div>
+      )}
+      <div className="rounded-[14px] border border-border bg-surface p-4 text-sm text-muted">
+        <strong className="text-foreground">Who can list a used vehicle?</strong>{" "}
+        Individual owners and showroom/dealer businesses can submit a listing when public submissions are enabled.
+        Selecting dealer identifies the seller type only; it does not verify the business. New listings remain in DRAFT
+        until staff review them.
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
         <div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl">{title}</h1>
           <p className="text-sm text-muted mt-1">{subtitle}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpenPost(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-cta text-white px-5 py-2.5 text-sm font-bold hover:brightness-110 shrink-0"
-        >
-          <Plus className="w-4 h-4" /> Sell Used {vehicleType === "AUTO" ? "Auto" : "Truck"}
-        </button>
+        {publicUploads ? (
+          <button
+            type="button"
+            onClick={() => setOpenPost(true)}
+            className="inline-flex items-center gap-2 rounded-full bg-cta text-white px-5 py-2.5 text-sm font-bold hover:brightness-110 shrink-0"
+          >
+            <Plus className="w-4 h-4" /> Sell Used Vehicle
+          </button>
+        ) : (
+          <span className="inline-flex items-center rounded-full border border-border bg-surface-2 px-4 py-2 text-xs font-bold text-muted">
+            Public listing uploads coming soon
+          </span>
+        )}
       </div>
 
       {message && (
@@ -160,6 +200,11 @@ export function UsedVehiclesClient({
               <div>
                 <div className="text-xs font-semibold text-muted">{item.brandName}</div>
                 <h2 className="font-display font-bold text-lg">{item.modelName}</h2>
+                {!marketplaceEnabled && (
+                  <span className="mt-1 inline-flex rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">
+                    Sample listing
+                  </span>
+                )}
               </div>
               <div className="font-display font-extrabold text-xl text-accent">{formatINR(item.price)}</div>
               <div className="grid grid-cols-3 gap-2 text-xs text-muted border-t border-border pt-3">
@@ -180,12 +225,25 @@ export function UsedVehiclesClient({
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onMouseDown={(e) => e.target === e.currentTarget && setOpenPost(false)}>
           <form onSubmit={submitListing} className="w-full max-w-lg rounded-[20px] bg-surface border border-border p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="font-display font-bold text-xl">List Used {vehicleType === "AUTO" ? "Auto (3-Wheeler)" : "Commercial Vehicle"}</h2>
+              <h2 className="font-display font-bold text-xl">
+                List Used {vehicleType === "AUTO" ? "Auto (3-Wheeler)" : vehicleType === "TRUCK" ? "Truck" : vehicleType === "BIKE" ? "Bike" : "Car"}
+              </h2>
               <button type="button" onClick={() => setOpenPost(false)} className="p-1.5 rounded-full hover:bg-surface-2">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <label className="sm:col-span-2 flex items-center gap-3 rounded-[10px] bg-surface-2 border border-border px-3 py-2">
+                <span className="text-xs font-semibold">Seller type</span>
+                <select
+                  value={form.sellerType}
+                  onChange={(e) => setForm({ ...form, sellerType: e.target.value as "INDIVIDUAL" | "DEALER" })}
+                  className="h-8 flex-1 rounded-[8px] bg-surface border border-border px-2"
+                >
+                  <option value="INDIVIDUAL">Individual seller / owner</option>
+                  <option value="DEALER">Showroom / dealer business</option>
+                </select>
+              </label>
               <input required placeholder="Brand (e.g. Tata / Bajaj)" value={form.brandName} onChange={(e) => setForm({ ...form, brandName: e.target.value })} className="h-10 px-3 rounded-[10px] bg-surface-2 border border-border" />
               <input required placeholder="Model (e.g. Ace Gold / RE)" value={form.modelName} onChange={(e) => setForm({ ...form, modelName: e.target.value })} className="h-10 px-3 rounded-[10px] bg-surface-2 border border-border" />
               <input required type="number" placeholder="Year" value={form.year} onChange={(e) => setForm({ ...form, year: Number(e.target.value) })} className="h-10 px-3 rounded-[10px] bg-surface-2 border border-border" />

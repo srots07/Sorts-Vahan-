@@ -15,13 +15,13 @@ type MenuItem = { href: string; key: string; soon?: boolean };
 
 const CAR_LINKS: readonly MenuItem[] = [
   { href: "/new-cars", key: "newCar" },
-  { href: "#used-cars", key: "usedCar", soon: true },
+  { href: "/used-cars", key: "usedCar" },
   { href: "/upcoming-cars", key: "upcomingCar" },
 ];
 
 const BIKE_LINKS: readonly MenuItem[] = [
   { href: "/new-bikes", key: "newBike" },
-  { href: "#used-bikes", key: "usedBike", soon: true },
+  { href: "/used-bikes", key: "usedBike" },
   { href: "/upcoming-bikes", key: "upcomingBike" },
 ];
 
@@ -31,7 +31,7 @@ const TRUCK_LINKS: readonly MenuItem[] = [
   { href: "/new-trucks", key: "newTrucks" },
   { href: "/new-trucks/tipper", key: "tipper" },
   { href: "/new-trucks/trailers", key: "trailers" },
-  { href: "/used-trucks", key: "usedHeavyVehicle", soon: true },
+  { href: "/used-trucks", key: "usedHeavyVehicle" },
   { href: "/upcoming-trucks", key: "upcomingHeavyVehicle" },
 ];
 
@@ -39,7 +39,7 @@ const AUTO_LINKS: readonly MenuItem[] = [
   { href: "/new-autos/goods-carrier", key: "threeWheelers" },
   { href: "/new-autos/passenger", key: "autoRickshaw" },
   { href: "/new-autos/electric", key: "eRickshaw" },
-  { href: "/used-autos", key: "usedAuto", soon: true },
+  { href: "/used-autos", key: "usedAuto" },
   { href: "/upcoming-autos", key: "upcomingAuto" },
 ];
 

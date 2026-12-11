@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
+import { getSetting } from "@/lib/settings";
 
 const CreateUsedSchema = z.object({
   type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]),
+  sellerType: z.enum(["INDIVIDUAL", "DEALER"]).default("INDIVIDUAL"),
   brandName: z.string().trim().min(2).max(60),
   modelName: z.string().trim().min(2).max(80),
   bodyType: z.string().trim().min(2).max(50),
@@ -22,6 +24,10 @@ const CreateUsedSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  const features = await getSetting("features");
+  if (!features.usedMarketplace) {
+    return NextResponse.json({ listings: [] });
+  }
   const ip = getClientIp(req);
   const rl = await checkRateLimit({ key: `used-get:ip:${ip}`, limit: 60, windowSec: 60 });
   if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
@@ -72,6 +78,10 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const features = await getSetting("features");
+    if (!features.usedMarketplace || !features.usedPublicUploads) {
+      return NextResponse.json({ error: "Used-vehicle submissions are not open yet." }, { status: 403 });
+    }
     const ip = getClientIp(req);
     const rl = await checkRateLimit({ key: `used:ip:${ip}`, limit: 5, windowSec: 3600 });
     if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);

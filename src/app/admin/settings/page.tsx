@@ -22,10 +22,11 @@ export default async function AdminSettingsPage() {
   const canSettings = permissions.has("settings.manage");
   if (!canHero && !canSettings) redirect("/admin");
 
-  const [slides, budgets, social] = await Promise.all([
+  const [slides, budgets, social, features] = await Promise.all([
     canHero ? prisma.heroSlide.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }] }) : Promise.resolve([]),
     getSetting("budgets"),
     getSetting("social"),
+    getSetting("features"),
   ]);
   // eslint-disable-next-line react-hooks/purity -- request-time page; "now" decides Live / Scheduled labels
   const now = Date.now();
@@ -58,7 +59,7 @@ export default async function AdminSettingsPage() {
           }))}
         />
       )}
-      {canSettings && <AdminSettings budgets={budgets} social={social} />}
+      {canSettings && <AdminSettings budgets={budgets} social={social} features={features} />}
     </div>
   );
 }

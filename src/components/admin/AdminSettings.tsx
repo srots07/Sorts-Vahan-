@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import type { BudgetSettings, SocialSettings } from "@/lib/settings";
+import type { BudgetSettings, FeatureFlags, SocialSettings } from "@/lib/settings";
 
 type Status = { kind: "idle" | "saving" | "ok" | "error"; msg?: string };
 
@@ -27,14 +27,61 @@ function StatusLine({ s }: { s: Status }) {
 const box = "rounded-[18px] border border-border bg-surface p-5 space-y-4";
 const input = "w-full h-10 px-3 rounded-[12px] bg-surface-2 border border-border text-sm";
 
-export function AdminSettings({ budgets, social }: { budgets: BudgetSettings; social: SocialSettings }) {
+export function AdminSettings({
+  budgets,
+  social,
+  features,
+}: {
+  budgets: BudgetSettings;
+  social: SocialSettings;
+  features: FeatureFlags;
+}) {
   const [so, setSo] = useState(social);
   const [ss, setSs] = useState<Status>({ kind: "idle" });
+  const [flags, setFlags] = useState(features);
+  const [fs, setFs] = useState<Status>({ kind: "idle" });
   const [bText, setBText] = useState(JSON.stringify(budgets, null, 2));
   const [bs, setBs] = useState<Status>({ kind: "idle" });
 
   return (
     <div className="space-y-6">
+      <section className={box} aria-labelledby="set-features">
+        <h3 id="set-features" className="font-display font-bold text-lg">Used-vehicle launch controls</h3>
+        <p className="text-xs text-muted">
+          Control the used-vehicle marketplace and public listing submissions. Submitted listings stay unpublished
+          until an administrator reviews them.
+        </p>
+        <div className="grid gap-3">
+          {([
+            ["usedMarketplace", "Enable used-vehicle marketplace"],
+            ["usedPublicUploads", "Allow public used-vehicle submissions"],
+          ] as Array<[keyof FeatureFlags, string]>).map(([key, label]) => (
+            <label key={key} className="flex items-center justify-between gap-3 rounded-[12px] border border-border bg-surface-2 px-3 py-3 text-sm">
+              <span className="font-semibold">{label}</span>
+              <input
+                type="checkbox"
+                checked={flags[key]}
+                onChange={(e) => setFlags((current) => ({ ...current, [key]: e.target.checked }))}
+                className="h-4 w-4 accent-cobalt"
+              />
+            </label>
+          ))}
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            className="h-10 px-5 rounded-full bg-cta text-white text-sm font-semibold"
+            onClick={async () => {
+              setFs({ kind: "saving" });
+              setFs(await save("features", flags));
+            }}
+          >
+            Save launch controls
+          </button>
+          <StatusLine s={fs} />
+        </div>
+      </section>
+
       {/* Social */}
       <section className={box} aria-labelledby="set-social">
         <h3 id="set-social" className="font-display font-bold text-lg">Social links (footer)</h3>

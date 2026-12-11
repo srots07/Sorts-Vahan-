@@ -58,6 +58,8 @@ export async function PATCH(req: NextRequest) {
       });
       revalidatePath("/used-trucks");
       revalidatePath("/used-autos");
+      revalidatePath("/used-cars");
+      revalidatePath("/used-bikes");
       return NextResponse.json({ ok: true });
     }
 
@@ -88,6 +90,8 @@ export async function DELETE(req: NextRequest) {
       await prisma.usedVehicleListing.delete({ where: { id } });
       revalidatePath("/used-trucks");
       revalidatePath("/used-autos");
+      revalidatePath("/used-cars");
+      revalidatePath("/used-bikes");
     } else {
       await prisma.specReport.delete({ where: { id } });
     }
