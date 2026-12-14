@@ -2,7 +2,8 @@
  * Idempotent seed loader for Trailers, additional Tippers, Auto Rickshaws,
  * Auto Goods Carriers, EV Auto Rickshaws, and Upcoming Commercial/Auto models.
  */
-import type { PrismaClient, BrandType, VehicleType, ModelStatus } from "@prisma/client";
+import type { PrismaClient, VehicleType, ModelStatus } from "@prisma/client";
+import { addBrandType } from "./brand-types";
 
 const logoSvg = (text: string, bg: string) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -12,7 +13,7 @@ const logoSvg = (text: string, bg: string) =>
 const AUTO_BRANDS: Array<{
   name: string;
   slug: string;
-  type: BrandType;
+  type: VehicleType;
   country: string;
   about: string;
   logo: string;
@@ -695,7 +696,7 @@ export async function ensureAutosAndTrailersSeeded(prisma: PrismaClient): Promis
 async function runSeed(prisma: PrismaClient): Promise<void> {
   const brandBySlug = new Map<string, string>();
   const existingBrands = await prisma.brand.findMany({
-    where: { type: { in: ["TRUCK", "AUTO", "BOTH"] } },
+    where: { types: { hasSome: ["TRUCK", "AUTO"] } },
     select: { id: true, slug: true },
   });
   for (const b of existingBrands) brandBySlug.set(b.slug, b.id);
@@ -704,11 +705,11 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
     if (!brandBySlug.has(b.slug)) {
       const created = await prisma.brand.upsert({
         where: { slug: b.slug },
-        update: { name: b.name, type: b.type, isActive: true },
+        update: { name: b.name, isActive: true },
         create: {
           name: b.name,
           slug: b.slug,
-          type: b.type,
+          types: [b.type],
           country: b.country,
           about: b.about,
           logo: b.logo,
@@ -717,6 +718,7 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
       });
       brandBySlug.set(b.slug, created.id);
     }
+    await addBrandType(prisma, b.slug, b.type);
   }
 
   for (const m of COMMERCIAL_SEED_MODELS) {

@@ -7,7 +7,7 @@ async function main() {
   // Reset in-process seed latch by importing a fresh run via direct brand sync path.
   await ensureTrucksSeeded(prisma);
   const trucks = await prisma.brand.findMany({
-    where: { type: "TRUCK", isActive: true },
+    where: { types: { has: "TRUCK" }, isActive: true },
     select: { name: true, slug: true, logo: true },
     orderBy: { name: "asc" },
   });

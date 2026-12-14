@@ -133,7 +133,7 @@ interface AdminProps {
   };
   models: ModelRow[];
   articles: ArticleRow[];
-  brands: Array<{ id: string; name: string; type: string; logo?: string }>;
+  brands: Array<{ id: string; name: string; types: string[]; logo?: string }>;
   cities: Array<{ id: string; name: string; slug: string }>;
   ads: AdRow[];
   leads: Array<{
@@ -210,8 +210,8 @@ export function AdminDashboardClient(props: AdminProps) {
   const bikeModels = props.models.filter((m) => m.type === "BIKE");
   const truckModels = props.models.filter((m) => m.type === "TRUCK");
   const autoModels = props.models.filter((m) => m.type === "AUTO");
-  const carBrands = props.brands.filter((b) => b.type === "CAR" || b.type === "BOTH");
-  const bikeBrands = props.brands.filter((b) => b.type === "BIKE" || b.type === "BOTH");
+  const carBrands = props.brands.filter((b) => b.types.includes("CAR"));
+  const bikeBrands = props.brands.filter((b) => b.types.includes("BIKE"));
 
   // Brand Add & Bulk Select State
   const [newCarBrand, setNewCarBrand] = useState({ name: "", country: "India", about: "", logo: "" });
@@ -729,7 +729,7 @@ export function AdminDashboardClient(props: AdminProps) {
     const data = await safeFetch("/api/admin/brands", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, type: brandType }),
+      body: JSON.stringify({ ...form, types: [brandType] }),
     });
     if (data) {
       setMsg(`Added ${brandType === "CAR" ? "Car" : "Bike"} brand "${form.name}"!`);

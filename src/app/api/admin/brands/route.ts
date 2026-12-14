@@ -8,10 +8,15 @@ import { errorResponse } from "@/lib/http-error";
 import { imageRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 
+const BrandTypes = z
+  .array(z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]))
+  .min(1, "Pick at least one vehicle type")
+  .transform((t) => [...new Set(t)]);
+
 const BrandSchema = z.object({
   id: z.string().optional(),
   name: z.string().trim().min(2, "Brand name required"),
-  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BOTH"]),
+  types: BrandTypes,
   country: z.string().trim().min(2).default("India"),
   about: z.string().trim().min(5).default("Automotive manufacturer."),
   logo: z.string().trim().optional(),
@@ -20,7 +25,7 @@ const BrandSchema = z.object({
 const BrandUpdateSchema = z.object({
   id: z.string().min(1),
   name: z.string().trim().min(2).optional(),
-  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BOTH"]).optional(),
+  types: BrandTypes.optional(),
   country: z.string().trim().min(2).optional(),
   about: z.string().trim().min(5).optional(),
   logo: imageRef.optional(),
@@ -48,14 +53,14 @@ export async function POST(req: NextRequest) {
     }
     const logo =
       d.logo ||
-      `https://ui-avatars.com/api/?name=${encodeURIComponent(d.name)}&background=${d.type === "BIKE" ? "5A12D4" : "1B3FC4"}&color=fff&bold=true&size=128`;
+      `https://ui-avatars.com/api/?name=${encodeURIComponent(d.name)}&background=${d.types[0] === "BIKE" ? "5A12D4" : "1B3FC4"}&color=fff&bold=true&size=128`;
 
     const brand = await prisma.brand.create({
-      data: { name: d.name, slug: slugify(d.name), type: d.type, country: d.country, about: d.about, logo },
+      data: { name: d.name, slug: slugify(d.name), types: d.types, country: d.country, about: d.about, logo },
     });
 
     await prisma.auditLog.create({
-      data: { userId: session.userId, action: "CREATE", entity: "Brand", entityId: brand.id, diff: { name: brand.name, type: brand.type } },
+      data: { userId: session.userId, action: "CREATE", entity: "Brand", entityId: brand.id, diff: { name: brand.name, types: brand.types } },
     });
 
     refreshBrands();

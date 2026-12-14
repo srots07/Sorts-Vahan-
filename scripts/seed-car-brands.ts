@@ -5,12 +5,12 @@ const prisma = new PrismaClient();
 
 async function main() {
   const before = await prisma.brand.count({
-    where: { type: { in: ["CAR", "BOTH"] }, isActive: true },
+    where: { types: { has: "CAR" }, isActive: true },
   });
   console.log("active car brands before:", before);
   await ensureCarBrandsSeeded(prisma);
   const after = await prisma.brand.findMany({
-    where: { type: { in: ["CAR", "BOTH"] }, isActive: true },
+    where: { types: { has: "CAR" }, isActive: true },
     select: { name: true, slug: true, logo: true },
     orderBy: { name: "asc" },
   });

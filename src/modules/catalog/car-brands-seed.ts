@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { addBrandType } from "./brand-types";
 import type { PrismaClient } from "@prisma/client";
 
 const brandBadge = (name: string, bg: string) =>
@@ -114,8 +115,8 @@ export async function ensureCarBrandsSeeded(prisma: PrismaClient): Promise<void>
 
 async function runCarBrandsSeed(prisma: PrismaClient): Promise<void> {
   const existing = await prisma.brand.findMany({
-    where: { type: { in: ["CAR", "BOTH"] } },
-    select: { slug: true, isActive: true, logo: true, type: true },
+    where: { types: { has: "CAR" } },
+    select: { slug: true, isActive: true, logo: true },
   });
   const bySlug = new Map(existing.map((b) => [b.slug, b]));
 
@@ -141,12 +142,14 @@ async function runCarBrandsSeed(prisma: PrismaClient): Promise<void> {
       create: {
         name: b.name,
         slug: b.slug,
-        type: "CAR",
+        types: ["CAR"],
         country: b.country,
         about: `${b.name} passenger cars and SUVs in India.`,
         logo: localLogo ?? brandBadge(b.name, b.color),
         isActive: true,
       },
     });
+    // The slug may already belong to a brand of another type (e.g. a truck maker): add CAR to it.
+    await addBrandType(prisma, b.slug, "CAR");
   }
 }

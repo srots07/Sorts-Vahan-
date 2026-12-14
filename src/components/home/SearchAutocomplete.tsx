@@ -51,7 +51,7 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
           ...allModels.filter((m) => m.type === category),
           ...allModels.filter((m) => m.type !== category),
         ];
-        const brands = (d.brands ?? []) as Array<{ id: string; name: string; slug: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BOTH" }>;
+        const brands = (d.brands ?? []) as Array<{ id: string; name: string; slug: string; types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO"> }>;
         const typeLabel = (t: "CAR" | "BIKE" | "TRUCK" | "AUTO") =>
           t === "CAR" ? "Car" : t === "BIKE" ? "Bike" : t === "TRUCK" ? "Truck" : "Auto";
         setItems(
@@ -66,7 +66,7 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
               id: b.id,
               label: b.name,
               meta: "Brand",
-              href: getBrandUrl(b.type === "BOTH" ? category : b.type, b.slug),
+              href: getBrandUrl(b.types.includes(category) ? category : (b.types[0] ?? category), b.slug),
             })),
           ].slice(0, 8)
         );

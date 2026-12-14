@@ -61,7 +61,7 @@ async function main() {
   const prisma = new PrismaClient();
   try {
     const [dbBrands, dbModels, dbStates, dbRules] = await Promise.all([
-      prisma.brand.findMany({ select: { id: true, slug: true, type: true, logo: true } }),
+      prisma.brand.findMany({ select: { id: true, slug: true, types: true, logo: true } }),
       prisma.model.findMany({ select: { id: true, slug: true, name: true, isSample: true, deletedAt: true, dataSource: true, brand: { select: { slug: true } } } }),
       prisma.state.findMany({ select: { code: true, name: true } }),
       prisma.pricingRule.findMany({ select: { component: true, stateCode: true, vehicleType: true, fuels: true, sourceTitle: true } }),

@@ -4,6 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useId, useMem
 import { useRouter } from "next/navigation";
 import { ArrowRight, Bike, Car, Truck, CornerDownLeft, Newspaper, Search, Tag, X, Zap } from "lucide-react";
 import { formatINR, getBrandUrl, getModelUrl } from "@/lib/utils";
+import { primaryBrandType } from "@/modules/catalog/brand-types";
 
 /**
  * ⌘K / Ctrl+K command palette with grouped results.
@@ -17,7 +18,7 @@ type SearchResponse = {
   bikes: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   trucks?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   autos?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
-  brands: Array<{ id: string; name: string; slug: string; type: string }>;
+  brands: Array<{ id: string; name: string; slug: string; types: string[] }>;
   news: Array<{ id: string; title: string; slug: string; kind: string }>;
 };
 
@@ -53,12 +54,12 @@ async function searchCatalogue(q: string, signal: AbortSignal): Promise<Item[]> 
     ...(d.trucks ?? []).map((t) => ({ id: t.id, group: "Trucks", label: t.name, meta: t.price ? `From ${formatINR(t.price)}` : undefined, href: getModelUrl("TRUCK", t.brandSlug, t.slug) })),
     ...(d.autos ?? []).map((a) => ({ id: a.id, group: "Autos", label: a.name, meta: a.price ? `From ${formatINR(a.price)}` : undefined, href: getModelUrl("AUTO", a.brandSlug, a.slug) })),
     ...d.brands.map((b) => {
-      const brandType = b.type === "BIKE" ? "BIKE" : b.type === "TRUCK" ? "TRUCK" : b.type === "AUTO" ? "AUTO" : "CAR";
+      const brandType = primaryBrandType(b);
       return {
         id: b.id,
         group: "Brands",
         label: b.name,
-        meta: b.type === "BIKE" ? "Bikes" : b.type === "TRUCK" ? "Trucks" : b.type === "AUTO" ? "Autos" : "Cars",
+        meta: brandType === "BIKE" ? "Bikes" : brandType === "TRUCK" ? "Trucks" : brandType === "AUTO" ? "Autos" : "Cars",
         href: getBrandUrl(brandType, b.slug),
       };
     }),

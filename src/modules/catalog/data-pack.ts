@@ -39,12 +39,12 @@ export const BRAND_ALIASES: Record<string, string> = {
   "bike:hero-motocorp": "hero",
 };
 
-export type DbBrand = { id: string; slug: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BOTH"; logo: string };
+export type DbBrand = { id: string; slug: string; types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO">; logo: string };
 
 export type BrandPlan =
   | { action: "update-logo"; packKey: string; slug: string; logo: string }
   | { action: "keep"; packKey: string; slug: string; reason: string }
-  | { action: "create"; packKey: string; data: { name: string; slug: string; type: "CAR" | "BIKE"; logo: string; country: string; about: string; isActive: boolean } };
+  | { action: "create"; packKey: string; data: { name: string; slug: string; types: Array<"CAR" | "BIKE">; logo: string; country: string; about: string; isActive: boolean } };
 
 export const isPlaceholderLogo = (b: PackBrand) => /placeholder/i.test(b.logo_source);
 const avatar = (name: string, type: "car" | "bike") =>
@@ -63,7 +63,7 @@ export function planBrands(pack: PackBrand[], db: DbBrand[], publicLogo: (b: Pac
     let slug = BRAND_ALIASES[packKey] ?? b.brand_slug;
     // Same slug already used by a brand of the other kind: follow the DB's "<slug>-bikes" convention.
     const clash = bySlug.get(slug);
-    if (clash && clash.type !== type && clash.type !== "BOTH") slug = `${b.brand_slug}-${b.type === "car" ? "cars" : "bikes"}`;
+    if (clash && !clash.types.includes(type)) slug = `${b.brand_slug}-${b.type === "car" ? "cars" : "bikes"}`;
     const logo = isPlaceholderLogo(b) ? null : publicLogo(b);
     const existing = bySlug.get(slug);
     if (existing) {
@@ -74,7 +74,7 @@ export function planBrands(pack: PackBrand[], db: DbBrand[], publicLogo: (b: Pac
     return {
       action: "create",
       packKey,
-      data: { name: b.brand, slug, type, logo: logo ?? avatar(b.brand, b.type), country: b.origin, about: "", isActive: false },
+      data: { name: b.brand, slug, types: [type], logo: logo ?? avatar(b.brand, b.type), country: b.origin, about: "", isActive: false },
     };
   });
 }

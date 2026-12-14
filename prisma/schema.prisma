@@ -15,14 +15,6 @@ enum VehicleType {
   AUTO
 }
 
-enum BrandType {
-  CAR
-  BIKE
-  TRUCK
-  AUTO
-  BOTH
-}
-
 enum ModelStatus {
   DRAFT
   RUMOURED
@@ -181,7 +173,8 @@ model Brand {
   id        String    @id @default(cuid())
   name      String
   slug      String    @unique
-  type      BrandType
+  /// Vehicle types this brand sells (e.g. Mahindra: CAR + TRUCK + AUTO). Never empty.
+  types     VehicleType[]
   logo      String
   country   String
   about     String
@@ -191,6 +184,8 @@ model Brand {
 
   models  Model[]
   dealers Dealer[]
+
+  @@index([types], type: Gin)
 }
 
 model Model {

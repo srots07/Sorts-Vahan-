@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getActiveBrands, getCatalogModels, getLiveArticles } from "@/lib/catalog";
 import { getModelUrl, getBrandUrl } from "@/lib/utils";
 import { env } from "@/lib/env";
+import { brandSells, VEHICLE_TYPES } from "@/modules/catalog/brand-types";
 
 export const dynamic = "force-dynamic";
 
@@ -44,11 +45,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
   }));
 
-  // Only brands with at least one public model (empty brand pages are thin content), both segments for BOTH brands.
+  // Only brands with at least one public model (empty brand pages are thin content), one route per type the brand sells.
   const liveBrandTypes = new Set(models.map((m) => `${m.brand.slug}:${m.type}`));
   const brandRoutes = brands.flatMap((b) =>
-    (["CAR", "BIKE", "TRUCK", "AUTO"] as const)
-      .filter((t) => (b.type === "BOTH" || b.type === t) && liveBrandTypes.has(`${b.slug}:${t}`))
+    VEHICLE_TYPES
+      .filter((t) => brandSells(b, t) && liveBrandTypes.has(`${b.slug}:${t}`))
       .map((t) => ({ url: `${baseUrl}${getBrandUrl(t, b.slug)}`, lastModified: new Date(b.updatedAtMs) })),
   );
 

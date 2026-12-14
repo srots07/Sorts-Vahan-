@@ -203,7 +203,7 @@ export default async function AdminPage() {
         coverUrl: a.coverUrl,
         publishAt: a.publishAt.toISOString(),
       }))}
-      brands={brands.map((b) => ({ id: b.id, name: b.name, type: b.type, logo: b.logo }))}
+      brands={brands.map((b) => ({ id: b.id, name: b.name, types: b.types, logo: b.logo }))}
       cities={cities.map((c) => ({ id: c.id, name: c.name, slug: c.slug }))}
       ads={ads.map((a) => {
         const t = (a.targeting ?? {}) as { type?: string; citySlugs?: string[] };

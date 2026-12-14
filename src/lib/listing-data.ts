@@ -3,6 +3,7 @@ import { getActiveBrands, getCatalogModels } from "./catalog";
 import { matchesCommercialCategory, type CommercialCategoryConfig } from "./commercial-categories";
 import type { ListingItem } from "@/components/ListingClient";
 import type { ModelStatus, VehicleType } from "@prisma/client";
+import { brandSells } from "@/modules/catalog/brand-types";
 
 export async function getListingPageData(opts: {
   type?: VehicleType;
@@ -47,7 +48,7 @@ export async function getListingPageData(opts: {
   // Brand filter shows every active brand for this vehicle type,
   // not only brands that already have models in the current result set.
   const brands = allBrands
-    .filter((b) => !effectiveType || b.type === effectiveType || b.type === "BOTH")
+    .filter((b) => !effectiveType || brandSells(b, effectiveType))
     .sort((a, b) => {
       const aLive = modelBrandIds.has(a.id) ? 0 : 1;
       const bLive = modelBrandIds.has(b.id) ? 0 : 1;

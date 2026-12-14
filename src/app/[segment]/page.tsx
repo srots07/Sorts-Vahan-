@@ -3,6 +3,7 @@ import { getBrandBySlug } from "@/lib/catalog";
 import { getListingPageData } from "@/lib/listing-data";
 import { ListingClient } from "@/components/ListingClient";
 import { SmartImage } from "@/components/SmartImage";
+import { brandSells } from "@/modules/catalog/brand-types";
 
 export const revalidate = 60;
 
@@ -52,7 +53,7 @@ export default async function SegmentPage({
 
   const strippedSlug = segment.replace(/-(cars|bikes|trucks|autos)$/, "");
   const type = isCar ? "CAR" : isTruck ? "TRUCK" : isAuto ? "AUTO" : "BIKE";
-  const fits = (b: { type: string } | null) => Boolean(b && (b.type === type || b.type === "BOTH"));
+  const fits = (b: { types: string[] } | null) => brandSells(b, type);
 
   // Some brands' own slug already ends in -bikes (e.g. "honda-bikes" = Honda Two-Wheelers, separate from the
   // "honda" car brand). /honda-bikes must show that brand, not Honda cars with zero bikes.

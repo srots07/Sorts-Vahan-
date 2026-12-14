@@ -20,7 +20,7 @@ interface WizardProps {
   open: boolean;
   initialType?: "CAR" | "BIKE" | "TRUCK" | "AUTO";
   editModelId?: string | null;
-  brands: Array<{ id: string; name: string; type: string }>;
+  brands: Array<{ id: string; name: string; types: string[] }>;
   onClose: () => void;
   onSaved: (message: string) => void;
 }
@@ -53,7 +53,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
   // Step 1: Basics
   const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK" | "AUTO">(initialType);
   const typeBrands = useMemo(
-    () => brands.filter((b) => b.type === type || b.type === "BOTH"),
+    () => brands.filter((b) => b.types.includes(type)),
     [brands, type]
   );
   const [brandId, setBrandId] = useState("");
@@ -186,7 +186,7 @@ export function VehicleWizardModal({ open, initialType = "CAR", editModelId, bra
     if (!open || editModelId) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- seed defaults from initialType on mount; the parent remounts via key when the wizard opens
     setType(initialType);
-    const matching = brands.filter((b) => b.type === initialType || b.type === "BOTH");
+    const matching = brands.filter((b) => b.types.includes(initialType));
     setBrandId(matching[0]?.id || "");
     if (initialType === "BIKE") {
       setBodyType("Cruiser");

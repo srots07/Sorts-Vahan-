@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
       id: b.id,
       name: b.name,
       slug: b.slug,
-      type: b.type,
+      types: b.types,
       logo: b.logo,
       score: fuzzyScore(q, b.name),
     }))

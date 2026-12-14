@@ -390,7 +390,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
 export async function BrandsSection({ locale }: { locale: Locale }) {
   const brands = await getActiveBrands();
   const grid = (type: "CAR" | "BIKE" | "TRUCK" | "AUTO") => {
-    const list = brands.filter((b) => b.type === type || b.type === "BOTH");
+    const list = brands.filter((b) => b.types.includes(type));
     const tile = (b: (typeof list)[number]) => {
       const href = getBrandUrl(type, b.slug);
       return (

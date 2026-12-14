@@ -6,7 +6,8 @@
  */
 import fs from "fs";
 import path from "path";
-import type { PrismaClient, BrandType, VehicleType } from "@prisma/client";
+import type { PrismaClient, VehicleType } from "@prisma/client";
+import { addBrandType } from "./brand-types";
 
 const TRUCK_LOGOS_DIR = path.join(process.cwd(), "public", "brand-logos", "trucks");
 
@@ -73,7 +74,7 @@ export function resolveLocalTruckBrandLogo(slug: string, name?: string, withVers
 const TRUCK_BRANDS: Array<{
   name: string;
   slug: string;
-  type: BrandType;
+  type: VehicleType;
   country: string;
   about: string;
   logo: string;
@@ -632,7 +633,6 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
   if (seedPromise) return seedPromise;
   seedPromise = (async () => {
     await prisma.$executeRawUnsafe(`ALTER TYPE "VehicleType" ADD VALUE IF NOT EXISTS 'TRUCK'`).catch(() => {});
-    await prisma.$executeRawUnsafe(`ALTER TYPE "BrandType" ADD VALUE IF NOT EXISTS 'TRUCK'`).catch(() => {});
 
     // Always sync truck brand rows + logos (even when models are already seeded).
     const brandIdBySlug = new Map<string, string>();
@@ -642,7 +642,7 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
         create: {
           name: b.name,
           slug: b.slug,
-          type: b.type,
+          types: [b.type],
           country: b.country,
           about: b.about,
           logo: b.logo,
@@ -650,7 +650,6 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
         },
         update: {
           name: b.name,
-          type: b.type,
           country: b.country,
           about: b.about,
           logo: b.logo,
@@ -659,6 +658,7 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
         select: { id: true, slug: true },
       });
       brandIdBySlug.set(row.slug, row.id);
+      await addBrandType(prisma, b.slug, b.type);
     }
 
     const existingCount = await prisma.model.count({ where: { type: "TRUCK" } }).catch(() => 0);

@@ -8,6 +8,7 @@ import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules
 import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
 import { ensureBikeBrandsSeeded, resolveLocalBikeBrandLogo } from "@/modules/catalog/bike-brands-seed";
 import { ensureCarBrandsSeeded, resolveLocalCarBrandLogo } from "@/modules/catalog/car-brands-seed";
+import { primaryBrandType } from "@/modules/catalog/brand-types";
 
 /**
  * Cached read layer.
@@ -73,11 +74,25 @@ export const getCachedOnRoadRules = unstable_cache(
 
 // ---------- Brands ----------
 
+/** Local logo file for the brand's primary type (car logos win for multi-type brands, as before), else the stored one. */
+function resolveBrandLogo(b: { slug: string; name: string; logo: string; types: string[] }): string {
+  const t = b.types.includes("CAR") ? "CAR" : primaryBrandType(b);
+  const local =
+    t === "BIKE"
+      ? resolveLocalBikeBrandLogo(b.slug, b.name, true)
+      : t === "TRUCK"
+        ? resolveLocalTruckBrandLogo(b.slug, b.name, true)
+        : t === "CAR"
+          ? resolveLocalCarBrandLogo(b.slug, b.name, true)
+          : null;
+  return local ?? b.logo;
+}
+
 export type BrandItem = {
   id: string;
   name: string;
   slug: string;
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BOTH";
+  types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO">;
   logo: string;
   country: string;
   about: string;
@@ -89,12 +104,12 @@ export const getActiveBrands = unstable_cache(
     const queryBrands = () =>
       prisma.brand.findMany({
         where: { isActive: true },
-        select: { id: true, name: true, slug: true, type: true, logo: true, country: true, about: true, updatedAt: true },
+        select: { id: true, name: true, slug: true, types: true, logo: true, country: true, about: true, updatedAt: true },
         orderBy: { name: "asc" },
       });
     let rows = await queryBrands();
-    const bikeCount = rows.filter((b) => b.type === "BIKE").length;
-    const truckHasSvg = rows.some((b) => b.type === "TRUCK" && b.logo.startsWith("data:image/svg"));
+    const bikeCount = rows.filter((b) => b.types.includes("BIKE")).length;
+    const truckHasSvg = rows.some((b) => b.types.includes("TRUCK") && b.logo.startsWith("data:image/svg"));
     // Keep car logos/activation in sync with public/brand-logos/cars (once per process).
     await ensureCarBrandsSeeded(prisma).catch((err) => console.error("[car-brands-seed]", err));
     // Always refresh truck brand logo URLs (replaces old SVG placeholders in DB).
@@ -109,17 +124,11 @@ export const getActiveBrands = unstable_cache(
     return rows.map(({ updatedAt, ...b }) => ({
       ...b,
       logo:
-        (b.type === "BIKE"
-          ? resolveLocalBikeBrandLogo(b.slug, b.name, true)
-          : b.type === "TRUCK"
-            ? resolveLocalTruckBrandLogo(b.slug, b.name, true)
-            : b.type === "CAR" || b.type === "BOTH"
-              ? resolveLocalCarBrandLogo(b.slug, b.name, true)
-              : null) ?? b.logo,
+        resolveBrandLogo(b),
       updatedAtMs: updatedAt.getTime(),
     }));
   },
-  ["brands-v8"],
+  ["brands-v9"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 
@@ -128,24 +137,18 @@ export const getBrandBySlug = unstable_cache(
   async (slug: string): Promise<BrandItem | null> => {
     const b = await prisma.brand.findUnique({
       where: { slug },
-      select: { id: true, name: true, slug: true, type: true, logo: true, country: true, about: true, updatedAt: true },
+      select: { id: true, name: true, slug: true, types: true, logo: true, country: true, about: true, updatedAt: true },
     });
     if (!b) return null;
     const { updatedAt, ...rest } = b;
     return {
       ...rest,
       logo:
-        (rest.type === "BIKE"
-          ? resolveLocalBikeBrandLogo(rest.slug, rest.name, true)
-          : rest.type === "TRUCK"
-            ? resolveLocalTruckBrandLogo(rest.slug, rest.name, true)
-            : rest.type === "CAR" || rest.type === "BOTH"
-              ? resolveLocalCarBrandLogo(rest.slug, rest.name, true)
-              : null) ?? rest.logo,
+        resolveBrandLogo(rest),
       updatedAtMs: updatedAt.getTime(),
     };
   },
-  ["brand-by-slug-v3"],
+  ["brand-by-slug-v4"],
   { tags: [CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 

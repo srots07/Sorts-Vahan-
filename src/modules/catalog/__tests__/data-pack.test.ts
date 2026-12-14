@@ -36,11 +36,11 @@ const pm = (type: "car" | "bike", brand: string, model: string, model_slug: stri
   expected_launch,
 });
 const db: DbBrand[] = [
-  { id: "1", slug: "tata", type: "CAR", logo: "https://ui-avatars.com/api/?name=Tata" },
-  { id: "2", slug: "honda", type: "CAR", logo: "https://ui-avatars.com/api/?name=Honda" },
-  { id: "3", slug: "honda-bikes", type: "BIKE", logo: "https://ui-avatars.com/api/?name=Honda%20Two-Wheelers" },
-  { id: "4", slug: "hero", type: "BIKE", logo: "https://ui-avatars.com/api/?name=Hero" },
-  { id: "5", slug: "bajaj", type: "BIKE", logo: "https://ui-avatars.com/api/?name=Bajaj" },
+  { id: "1", slug: "tata", types: ["CAR"], logo: "https://ui-avatars.com/api/?name=Tata" },
+  { id: "2", slug: "honda", types: ["CAR"], logo: "https://ui-avatars.com/api/?name=Honda" },
+  { id: "3", slug: "honda-bikes", types: ["BIKE"], logo: "https://ui-avatars.com/api/?name=Honda%20Two-Wheelers" },
+  { id: "4", slug: "hero", types: ["BIKE"], logo: "https://ui-avatars.com/api/?name=Hero" },
+  { id: "5", slug: "bajaj", types: ["BIKE"], logo: "https://ui-avatars.com/api/?name=Bajaj" },
 ];
 const logo = (b: PackBrand) => `/brand-logos/${b.type}s/${b.brand_slug}.${b.type === "car" ? "png" : "svg"}`;
 
@@ -74,12 +74,12 @@ describe("planBrands", () => {
     expect(by("car:audi")).toEqual({
       action: "create",
       packKey: "car:audi",
-      data: { name: "Audi", slug: "audi", type: "CAR", logo: "/brand-logos/cars/audi.png", country: "India", about: "", isActive: false },
+      data: { name: "Audi", slug: "audi", types: ["CAR"], logo: "/brand-logos/cars/audi.png", country: "India", about: "", isActive: false },
     });
   });
   it("gives a slug used by a brand of the other kind the -bikes / -cars suffix", () => {
     const [p] = planBrands([pb("bike", "Tata", "tata")], db, logo);
-    expect(p).toMatchObject({ action: "create", data: { slug: "tata-bikes", type: "BIKE" } });
+    expect(p).toMatchObject({ action: "create", data: { slug: "tata-bikes", types: ["BIKE"] } });
   });
 });
 
