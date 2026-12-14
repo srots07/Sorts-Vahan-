@@ -75,8 +75,10 @@ export function getBodyVisualMeta(
   if (b.includes("mini truck") || b.includes("scv")) return { hint: hi ? "संकीर्ण गलियां · लास्ट-माइल डिलीवरी" : "Narrow lanes · last-mile delivery", image: bodyTypeImage("mini-truck.png") };
   if (b.includes("tipper")) return { hint: hi ? "रेत, पत्थर और खनन डंप" : "Sand, stone & mining dump", image: bodyTypeImage("tipper.png") };
   if (b.includes("trailer")) return { hint: hi ? "भारी कंटेनर और लॉन्ग-हॉल" : "Heavy container & long-haul", image: bodyTypeImage("trailer.png") };
-  if (b.includes("icv") || b.includes("medium")) return { hint: hi ? "5–16 टन इंटर-सिटी माल ढुलाई" : "5T–16T inter-city cargo", image: bodyTypeImage("trucks.png") };
-  if (b.includes("hcv") || b.includes("heavy") || b.includes("truck") || b.includes("lcv")) {
+  if (b === "commercial truck" || b.includes("icv") || b.includes("lcv") || b.includes("medium")) {
+    return { hint: hi ? "LCV और ICV · 3.5–16 टन माल ढुलाई" : "LCV & ICV · 3.5T–16T cargo", image: bodyTypeImage("trucks.png") };
+  }
+  if (b.includes("hcv") || b.includes("heavy") || b.includes("truck")) {
     return { hint: hi ? "कमर्शियल माल ढुलाई" : "Commercial cargo haulage", image: bodyTypeImage("trucks.png") };
   }
 

@@ -40,7 +40,7 @@ const STEPS = [
 
 const CAR_BODIES = ["Hatchback", "Sedan", "Compact SUV", "SUV", "MUV", "Coupe", "Pickup", "Convertible"];
 const BIKE_BODIES = ["Commuter", "Street", "Sports", "Super Bike", "Cruiser", "Cafe Racer", "Scrambler", "Adventure", "Tourer", "Scooter", "Maxi-Scooter", "Moped"];
-const TRUCK_BODIES = ["Mini Truck", "Pickup", "Pickup Truck", "Light Commercial (LCV)", "Intermediate Commercial (ICV)", "Medium Duty Truck", "Tipper", "Heavy Duty Tipper", "Trailer", "Tractor Trailer"];
+const TRUCK_BODIES = ["Mini Truck", "Pickup Truck", "Commercial Truck", "Tipper", "Trailer", "Tractor Trailer"];
 const AUTO_BODIES = ["Auto Rickshaw", "Auto Goods Carrier", "EV Auto Rickshaw", "3 Wheeler", "E Rickshaw"];
 
 export function VehicleWizardModal({ open, initialType = "CAR", editModelId, brands, onClose, onSaved }: WizardProps) {

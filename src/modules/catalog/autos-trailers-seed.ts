@@ -598,7 +598,7 @@ const COMMERCIAL_SEED_MODELS: CommercialSeedModel[] = [
     type: "TRUCK",
     name: "Boss 1920 Electric",
     slug: "boss-1920-electric",
-    bodyType: "Medium Duty Truck",
+    bodyType: "Commercial Truck",
     segment: "Electric ICV Truck",
     status: "UPCOMING",
     launchDate: "2027-04-10",
