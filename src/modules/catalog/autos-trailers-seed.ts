@@ -60,7 +60,7 @@ const AUTO_BRANDS: Array<{
   },
   {
     name: "Euler Motors",
-    slug: "euler-autos",
+    slug: "euler-motors", // one brand for Euler autos + trucks (AUTO is added via addBrandType)
     type: "AUTO",
     country: "India",
     about: "Indian electric commercial vehicle OEM building high-payload liquid-cooled EV three-wheelers.",
@@ -529,7 +529,7 @@ const COMMERCIAL_SEED_MODELS: CommercialSeedModel[] = [
     ],
   },
   {
-    brandSlug: "euler-autos",
+    brandSlug: "euler-motors",
     type: "AUTO",
     name: "HiLoad EV",
     slug: "euler-hiload-ev",

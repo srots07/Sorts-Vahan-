@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.co" },
     ],
   },
+  async redirects() {
+    return [
+      // Merged duplicate brands: the auto brand "euler-autos" became AUTO on "euler-motors".
+      { source: "/euler-autos", destination: "/euler-motors-autos", permanent: true },
+      { source: "/euler-autos/:model", destination: "/euler-motors-autos/:model", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

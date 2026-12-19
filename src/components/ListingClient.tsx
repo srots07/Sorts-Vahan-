@@ -90,12 +90,28 @@ const CAR_SEATING_OPTIONS = [
 /** Fixed fuel chips for pickup / commercial truck listings. */
 const TRUCK_FUEL_OPTIONS = ["Electric", "Petrol", "Diesel", "CNG"] as const;
 
+type VehicleKind = "CAR" | "BIKE" | "TRUCK" | "AUTO";
+const KIND_LABEL: Record<VehicleKind, { en: string; hi: string }> = {
+  CAR: { en: "Car", hi: "कार" },
+  BIKE: { en: "Bike", hi: "बाइक" },
+  AUTO: { en: "Auto", hi: "ऑटो" },
+  TRUCK: { en: "Truck", hi: "ट्रक" },
+};
+/** Body types sold as EVs in India, shown on the electric page even before a model of that body exists. */
+const EV_BODY_TYPES: Record<VehicleKind, string[]> = {
+  CAR: ["Hatchback", "Compact SUV", "SUV", "Sedan", "MUV/MPV", "Coupe"],
+  BIKE: ["Scooter", "Maxi Scooter", "Moped", "Commuter", "Street / Naked", "Sports"],
+  AUTO: ["EV Auto Rickshaw", "E Rickshaw", "Auto Goods Carrier"],
+  TRUCK: ["Mini Truck", "Pickup Truck", "Commercial Truck"],
+};
+
 export function ListingClient({
   title,
   subtitle,
-  items,
-  brands,
-  mode,
+  items: allItems,
+  brands: allBrands,
+  mode: baseMode,
+  typeTabs,
   topAd = null,
   inlineAd,
   bottomAd = null,
@@ -108,6 +124,8 @@ export function ListingClient({
   items: ListingItem[];
   brands: Array<{ id: string; name: string; logo?: string | null }>;
   mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL";
+  /** Electric page: vehicle-type tabs; body types and brands follow the chosen type, and only brands with listed models show. */
+  typeTabs?: VehicleKind[];
   topAd?: AdData | null;
   inlineAd: AdData | null;
   bottomAd?: AdData | null;
@@ -119,6 +137,27 @@ export function ListingClient({
   // Deep-link filters (home search card): ?brand=Tata&body=SUV&fuel=Electric&trans=Automatic&cc=110-160&budget=500000-1000000
   // budget is an ex-showroom range — the same rule the home search card uses to count results.
   const params = useSearchParams();
+  const [typeFilter, setTypeFilter] = useState<VehicleKind | "all">(() => {
+    const t = params.get("type")?.toUpperCase() as VehicleKind | undefined;
+    return t && typeTabs?.includes(t) ? t : "all";
+  });
+  // With tabs, a chosen type behaves exactly like that type's own listing page.
+  const mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL" = typeTabs && typeFilter !== "all" ? typeFilter : baseMode;
+  const items = useMemo(
+    () => (typeTabs && typeFilter !== "all" ? allItems.filter((i) => i.type === typeFilter) : allItems),
+    [allItems, typeFilter, typeTabs]
+  );
+  const brands = useMemo(() => {
+    if (!typeTabs) return allBrands;
+    const n = new Map<string, number>();
+    for (const i of items) n.set(i.brandId, (n.get(i.brandId) ?? 0) + 1);
+    return allBrands.filter((b) => n.has(b.id)).map((b) => ({ ...b, count: n.get(b.id) }));
+  }, [allBrands, items, typeTabs]);
+  const typeCounts = useMemo(() => {
+    const c: Partial<Record<VehicleKind, number>> = {};
+    for (const i of allItems) c[i.type] = (c[i.type] ?? 0) + 1;
+    return c;
+  }, [allItems]);
   const [brandFilter, setBrandFilter] = useState(() => {
     const b = params.get("brand");
     if (!b) return "all";
@@ -171,7 +210,21 @@ export function ListingClient({
     (maxBudget < sliderMax ? 1 : 0) +
     (exRange ? 1 : 0);
 
+  /** Electric page: every EV body type per vehicle type (merged with what is listed), grouped under "All". */
+  const bodyGroups = useMemo((): Array<{ kind: VehicleKind; list: string[] }> | null => {
+    if (!typeTabs) return null;
+    const kinds = typeFilter === "all" ? typeTabs : [typeFilter];
+    return kinds.map((kind) => {
+      const list = [...EV_BODY_TYPES[kind]];
+      for (const i of allItems) {
+        if (i.type === kind && !list.some((b) => matchesBodyAlias(i.bodyType, b, i.fuels))) list.push(i.bodyType);
+      }
+      return { kind, list };
+    });
+  }, [allItems, typeFilter, typeTabs]);
+
   const bodyTypes = useMemo(() => {
+    if (bodyGroups) return bodyGroups.flatMap((g) => g.list);
     const fromItems = items.map((i) => i.bodyType);
     if (mode === "BIKE") {
       const merged = new Set<string>([...BIKE_BODY_STYLES]);
@@ -191,7 +244,7 @@ export function ListingClient({
       return Array.from(merged);
     }
     return Array.from(new Set(fromItems)).sort();
-  }, [items, mode]);
+  }, [items, mode, bodyGroups]);
   const fuels = useMemo(() => {
     if (mode === "TRUCK") return [...TRUCK_FUEL_OPTIONS];
     return Array.from(new Set(items.flatMap((i) => i.fuels))).sort();
@@ -277,6 +330,14 @@ export function ListingClient({
     setExRange(null);
   };
 
+  /** Switch vehicle tab: filters that belong to another vehicle type no longer apply. */
+  const selectType = (t: VehicleKind | "all") => {
+    setTypeFilter(t);
+    resetFilters();
+    setMaxBudget(t === "BIKE" ? 1500000 : t === "AUTO" ? 800000 : 8000000);
+    setVisibleCount(12);
+  };
+
   const emiBuckets =
     mode === "BIKE"
       ? [2500, 5000, 8000, 12000]
@@ -284,26 +345,48 @@ export function ListingClient({
         ? [5000, 7500, 10000, 15000]
         : [10000, 18000, 30000, 50000];
 
-  const renderBodyStyleGrid = (expanded: boolean) => (
+  const renderBodyStyleGrid = (expanded: boolean) =>
+    bodyGroups && bodyGroups.length > 1 ? (
+      <div className={`space-y-4 ${expanded ? "" : "max-h-96 overflow-y-auto pr-1"}`}>
+        {bodyGroups.map((g) => (
+          <div key={g.kind}>
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-muted">
+              {locale === "hi" ? KIND_LABEL[g.kind].hi : KIND_LABEL[g.kind].en} · {typeCounts[g.kind] ?? 0}
+            </div>
+            {renderBodyCards(g.list, g.kind, expanded, false)}
+          </div>
+        ))}
+      </div>
+    ) : (
+      renderBodyCards(bodyTypes, mode, expanded, !expanded && bodyTypes.length > 6)
+    );
+
+  const renderBodyCards = (list: string[], kind: typeof mode, expanded: boolean, scroll: boolean) => (
     <div
       className={`grid gap-2.5 ${
-        expanded ? "grid-cols-2 sm:grid-cols-3" : `grid-cols-2 ${bodyTypes.length > 6 ? "max-h-80 overflow-y-auto pr-1" : ""}`
+        expanded ? "grid-cols-2 sm:grid-cols-3" : `grid-cols-2 ${scroll ? "max-h-80 overflow-y-auto pr-1" : ""}`
       }`}
     >
-      {bodyTypes.map((bt) => {
+      {list.map((bt) => {
         const active = bodyFilter !== "all" && matchesBodyAlias(bt, bodyFilter);
-        const meta = getBodyVisualMeta(bt, locale, mode);
-        const bikeIcon = mode === "BIKE" ? getBikeStyleIcon(bt) : null;
-        const carIcon = mode === "CAR" ? getCarStyleIcon(bt) : null;
-        const truckIcon = mode === "TRUCK" || mode === "AUTO" ? meta.image ?? null : null;
+        const meta = getBodyVisualMeta(bt, locale, kind);
+        const bikeIcon = kind === "BIKE" ? getBikeStyleIcon(bt) : null;
+        const carIcon = kind === "CAR" ? getCarStyleIcon(bt) : null;
+        const truckIcon = kind === "TRUCK" || kind === "AUTO" ? meta.image ?? null : null;
         const photoIcon = carIcon || truckIcon;
-        const matchCount = items.filter((i) => matchesBodyAlias(i.bodyType, bt, i.fuels)).length;
+        const matchCount = (kind === "ALL" ? items : allItems.filter((i) => i.type === kind)).filter((i) =>
+          matchesBodyAlias(i.bodyType, bt, i.fuels)
+        ).length;
         return (
           <button
-            key={bt}
+            key={`${kind}-${bt}`}
             type="button"
             aria-pressed={active}
-            onClick={() => setBodyFilter(active ? "all" : bt)}
+            onClick={() => {
+              // Picking a body type under "All" opens that vehicle's tab, so its other filters apply too.
+              if (typeTabs && kind !== "ALL" && typeFilter !== kind && !active) selectType(kind);
+              setBodyFilter(active ? "all" : bt);
+            }}
             className={`relative flex flex-col items-center gap-1.5 rounded-[14px] px-2 pt-3 pb-2 text-center border transition ${
               active
                 ? "border-accent bg-accent-soft ring-1 ring-accent/30"
@@ -327,7 +410,7 @@ export function ListingClient({
               ) : (
                 <BodySilhouette
                   bodyType={bt}
-                  type={mode === "ALL" ? undefined : mode}
+                  type={kind === "ALL" ? undefined : kind}
                   className={`${expanded ? "w-20 h-10" : "w-14 h-8"} ${active ? "text-accent" : "text-foreground/80"}`}
                 />
               )}
@@ -385,6 +468,9 @@ export function ListingClient({
               </span>
             )}
             <span className={`${expanded ? "text-sm" : "text-xs"} font-semibold truncate`}>{b.name}</span>
+            {"count" in b && typeof b.count === "number" && (
+              <span className="ml-auto shrink-0 rounded-full bg-cobalt/10 px-2 py-0.5 text-[10px] font-bold text-cobalt">{b.count}</span>
+            )}
           </button>
         );
       })}
@@ -749,6 +835,31 @@ export function ListingClient({
           </select>
         </div>
       </div>
+
+      {typeTabs && (
+        <div role="tablist" aria-label="Vehicle type" className="flex flex-wrap gap-2">
+          {(["all", ...typeTabs] as const).map((k) => {
+            const on = typeFilter === k;
+            const n = k === "all" ? allItems.length : (typeCounts[k] ?? 0);
+            const label = k === "all" ? (locale === "hi" ? "सभी" : "All") : locale === "hi" ? KIND_LABEL[k].hi : KIND_LABEL[k].en;
+            return (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => selectType(k)}
+                className={`inline-flex items-center gap-2 h-10 px-5 rounded-full border text-sm font-bold transition ${
+                  on ? "border-cobalt bg-cobalt text-white" : "border-border bg-surface hover:border-cobalt/50"
+                }`}
+              >
+                {label}
+                <span className={`rounded-full px-2 py-0.5 text-[11px] ${on ? "bg-white/20" : "bg-surface-2 text-muted"}`}>{n}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {topAd && <AdSlot ad={topAd} page={pagePath} citySlug={citySlug} variant="banner" />}
 

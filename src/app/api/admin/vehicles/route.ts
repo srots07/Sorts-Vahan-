@@ -10,6 +10,7 @@ import { imageRef } from "@/lib/validation";
 import { getBrandUrl, slugify } from "@/lib/utils";
 import { bustPricing } from "@/modules/pricing/server/admin";
 import { setAllIndiaExShowroom } from "@/modules/pricing/server/ex-showroom";
+import { pruneDiscontinuedModel } from "@/modules/catalog/discontinue";
 
 const MODEL_STATUSES = ["DRAFT", "RUMOURED", "UPCOMING", "LAUNCHED", "DISCONTINUED", "ARCHIVED"] as const;
 
@@ -241,6 +242,11 @@ export async function PUT(req: NextRequest) {
       },
       include: { brand: { select: { slug: true } } },
     });
+
+    // A discontinued model keeps one photo and its variants (last price + specs); the rest is removed.
+    if (statusChange && model.status === "DISCONTINUED") {
+      await prisma.$transaction((tx) => pruneDiscontinuedModel(tx, model.id));
+    }
 
     let priceChanged = false;
     if (typeof exShowroomPrice === "number" && exShowroomPrice > 0) {

@@ -112,6 +112,12 @@ export function ModelDetailClient({
     }
   }, [initialTab]);
 
+  const discontinued = model.status === "DISCONTINUED";
+  const lastPrices = variants.map((v) => v.exShowroomPrice).filter((p) => p > 0);
+  const lastPriceMin = lastPrices.length ? Math.min(...lastPrices) : 0;
+  const lastPriceMax = lastPrices.length ? Math.max(...lastPrices) : 0;
+  const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
   const selectedVariant = variants.find((v) => v.id === selectedVariantId) ?? variants[0];
   const onRoadComplete = variants.length > 0 && variants.every((v) => v.onRoad.onRoadTotal !== null);
   const minOnRoad = variants.length
@@ -249,7 +255,30 @@ export function ModelDetailClient({
         specs={baseSpecs}
       />
 
+      {discontinued && (
+        <section
+          id="discontinued"
+          className="rounded-[24px] border border-danger/40 bg-danger/10 p-6 space-y-2"
+          aria-label="Discontinued"
+        >
+          <div className="text-xs font-bold uppercase tracking-wide text-danger">Discontinued</div>
+          <p className="text-sm font-semibold">
+            The {model.brandName} {model.name} has been discontinued and is no longer sold new in India.
+          </p>
+          {lastPriceMin > 0 && (
+            <p className="text-sm text-muted">
+              Last ex-showroom price:{" "}
+              <strong className="text-foreground">
+                {inr(lastPriceMin)}
+                {lastPriceMax > lastPriceMin ? ` – ${inr(lastPriceMax)}` : ""}
+              </strong>
+            </p>
+          )}
+        </section>
+      )}
+
       {/* Offers + colours (anchors for the section tab bar) */}
+      {!discontinued && (
       <div className="grid gap-6 md:grid-cols-2">
         <section id="offers" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-3">
           <h2 className="font-display font-bold text-xl">{t("offersOnThe")} {model.name}</h2>
@@ -283,6 +312,7 @@ export function ModelDetailClient({
           )}
         </section>
       </div>
+      )}
 
       {/* Main Content + Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -317,7 +347,8 @@ export function ModelDetailClient({
             </div>
           )}
 
-          {/* On-Road Price Breakup */}
+          {/* On-Road Price Breakup (not shown for discontinued models: they can't be bought new) */}
+          {!discontinued && (
           <section id="price" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-4">
             <div>
               <h2 className="font-display font-bold text-xl">
@@ -331,6 +362,7 @@ export function ModelDetailClient({
               <p className="text-xs text-muted">On-road price breakup will be available once variant pricing is published.</p>
             )}
           </section>
+          )}
 
           <ModelVariantsSection
             brandName={model.brandName}
@@ -343,7 +375,8 @@ export function ModelDetailClient({
 
           {midAd && <AdSlot ad={midAd} page={modelBaseUrl} citySlug={currentCity.slug} variant="banner" />}
 
-          {/* Image Gallery by Category */}
+          {/* Image Gallery by Category (a discontinued model keeps only its one hero photo) */}
+          {!discontinued && (
           <section id="gallery" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display font-bold text-xl">Images by Category</h2>
@@ -377,6 +410,7 @@ export function ModelDetailClient({
               </div>
             )}
           </section>
+          )}
 
           {/* Specs & Mileage */}
           <section id="specs" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
