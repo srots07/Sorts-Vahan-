@@ -1,0 +1,125 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxtcs5n3001fgam0oqkbgi7y",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Atlas White with Titanium Black Roof",
+   "hex": "#F5F5F2",
+   "hex2": "#14161A",
+   "oemCode": "SAW/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs5pm001hgam0nnxrd9vw",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Ocean Blue with Titanium Black Roof",
+   "hex": "#26537C",
+   "hex2": "#14161A",
+   "oemCode": "UU9/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4xr000vgam0m0qw3t9l",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Atlas White",
+   "hex": "#F5F5F2",
+   "hex2": null,
+   "oemCode": "SAW",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs50c000xgam06rarlm3x",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Abyss Black Pearl",
+   "hex": "#14161A",
+   "hex2": null,
+   "oemCode": "A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs52w000zgam0wf1lxi6u",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Fiery Red",
+   "hex": "#B52026",
+   "hex2": null,
+   "oemCode": "PR2",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs55f0011gam0ixre7thr",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Starry Night",
+   "hex": "#1C2A45",
+   "hex2": null,
+   "oemCode": "UB7",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs57x0013gam0ueayrmtm",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Ocean Blue",
+   "hex": "#26537C",
+   "hex2": null,
+   "oemCode": "UU9",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs5ag0015gam0f55pa0ty",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Titan Grey",
+   "hex": "#595E65",
+   "hex2": null,
+   "oemCode": "R4G",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs5cy0017gam0nofmri11",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Golden Bronze",
+   "hex": "#8A6D46",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs5fi0019gam0d7c1qd0z",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Ocean Blue Matte",
+   "hex": "#2E577C",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs5i1001bgam0h881l590",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Robust Emerald Matte",
+   "hex": "#284B41",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs5kk001dgam0l5ai7nto",
+   "modelId": "cmx3d3bzb002wgav0jikh6mqg",
+   "name": "Titanium Black Matte",
+   "hex": "#1E2024",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

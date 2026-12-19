@@ -1,0 +1,18 @@
+{ "brand": "Tata", "slug": "curvv", "dir": "C:/Users/<you>/Downloads/missing thing/New folder (7)",
+  "photos": [
+    { "file": "front-left-quarter-view-1213195630_930x620.avif", "kind": "OVERVIEW", "alt": "front left three-quarter" },
+    { "file": "front-view-1812691738_930x620.avif", "kind": "EXTERIOR", "alt": "front view" },
+    { "file": "rear-left-three-quarter-view-1280982419_930x620.avif", "kind": "EXTERIOR", "alt": "rear left three-quarter" },
+    { "file": "top-view-892723104_930x620.avif", "kind": "EXTERIOR", "alt": "top view" },
+    { "file": "sunroof-outside-view-1057726901_930x620.avif", "kind": "EXTERIOR", "alt": "panoramic sunroof from outside" },
+    { "file": "color-img-1789994086-52609620.avif", "kind": "EXTERIOR", "alt": "Nitro Crimson", "colour": "Nitro Crimson" },
+    { "file": "color-img-1789994106-1666694359.avif", "kind": "EXTERIOR", "alt": "Royal Blue", "colour": "Royal Blue" },
+    { "file": "color-img-1789994124-2112703728.avif", "kind": "EXTERIOR", "alt": "Pristine White", "colour": "Pristine White" },
+    { "file": "color-img-1789994064-1326926902.avif", "kind": "EXTERIOR", "alt": "Carbon Black", "colour": "Carbon Black", "newColourHex": "#0D0D0B" },
+    { "file": "color-img-1789994142-1754999226.avif", "kind": "EXTERIOR", "alt": "grey with black roof" },
+    { "file": "dashboard-1605817431_930x620.avif", "kind": "DASHBOARD", "alt": "dashboard" },
+    { "file": "steering-wheel-371763234_930x620.avif", "kind": "INTERIOR", "alt": "steering wheel" },
+    { "file": "seat-adjustment-controls-470108744_930x620.avif", "kind": "SEATS", "alt": "front seat adjustment" },
+    { "file": "rear-seats-941171880_930x620.avif", "kind": "SEATS", "alt": "rear seats" },
+    { "file": "front-speaker-1342764587_930x620.avif", "kind": "INTERIOR", "alt": "speaker layout" }
+  ] }

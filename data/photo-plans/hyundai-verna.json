@@ -1,0 +1,17 @@
+{ "brand": "Hyundai", "slug": "verna", "dir": "C:/Users/<you>/Downloads/missing thing/New folder (4)",
+  "photos": [
+    { "file": "front-view-118.avif", "kind": "OVERVIEW", "alt": "front view" },
+    { "file": "exterior-image-165.avif", "kind": "EXTERIOR", "alt": "front lights at night" },
+    { "file": "rear-view-119.avif", "kind": "EXTERIOR", "alt": "rear view" },
+    { "file": "229_atlas-white_fffff.avif", "kind": "EXTERIOR", "alt": "Atlas White", "colour": "Atlas White" },
+    { "file": "226_altas-white-dual-tone_08080c.avif", "kind": "EXTERIOR", "alt": "Atlas White with Abyss Black Roof", "colour": "Atlas White with Abyss Black Roof" },
+    { "file": "221_starry-night_2e425c.avif", "kind": "EXTERIOR", "alt": "Starry Night", "colour": "Starry Night" },
+    { "file": "229_titan-grey_2a2a2a.avif", "kind": "EXTERIOR", "alt": "Titan Grey", "colour": "Titan Grey" },
+    { "file": "225_abyss-black_08080c.avif", "kind": "EXTERIOR", "alt": "Abyss Black", "colour": "Abyss Black", "newColourHex": "#08080C" },
+    { "file": "228_fiery-red_750104.avif", "kind": "EXTERIOR", "alt": "Fiery Red", "colour": "Fiery Red", "newColourHex": "#B01E23" },
+    { "file": "Amazon-Grey_7d7f7c.avif", "kind": "EXTERIOR", "alt": "Amazon Grey", "colour": "Amazon Grey", "newColourHex": "#7D7F7C" },
+    { "file": "interior-image-209.avif", "kind": "DASHBOARD", "alt": "dashboard" },
+    { "file": "door-view-of-driver-seat-51.avif", "kind": "SEATS", "alt": "front seats" },
+    { "file": "rear-seats-52.avif", "kind": "SEATS", "alt": "rear seats" },
+    { "file": "airbags-94.avif", "kind": "INTERIOR", "alt": "airbags" }
+  ] }

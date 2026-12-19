@@ -1,0 +1,108 @@
+{
+ "media": [
+  {
+   "id": "cmxswkt4f01whgakon6uypqul",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/6cdb7aaf-97ed-4762-8031-399959b45423-grand-i10-nios.jpg",
+   "alt": "Hyundai Grand i10 Nios interior",
+   "order": 1,
+   "createdAt": "2026-12-18T11:26:38.704Z"
+  },
+  {
+   "id": "cmxswktj501wtgako4wkpq55v",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8f59f8fd-8613-4616-8468-65a0dafd23e0-grand-i10-nios.jpg",
+   "alt": "Hyundai Grand i10 Nios interior",
+   "order": 2,
+   "createdAt": "2026-12-18T11:26:39.233Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxtcs6sf002bgam0p2kkd00r",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Atlas White",
+   "hex": "#F5F5F2",
+   "hex2": null,
+   "oemCode": "SAW",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs6uz002dgam0nijwe2zc",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Titan Grey",
+   "hex": "#595E65",
+   "hex2": null,
+   "oemCode": "R4G",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs6xx002fgam0bwvvmkaa",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Typhoon Silver",
+   "hex": "#B9BEC2",
+   "hex2": null,
+   "oemCode": "T2X",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs70l002hgam0y0751y8r",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Fiery Red",
+   "hex": "#B52026",
+   "hex2": null,
+   "oemCode": "PR2",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs73b002jgam0o8kems78",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Teal Blue",
+   "hex": "#2B6678",
+   "hex2": null,
+   "oemCode": "UU3",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs76f002lgam0aa3bt9wg",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Spark Green",
+   "hex": "#769F4E",
+   "hex2": null,
+   "oemCode": "YC5",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs79k002ngam04z6tn78l",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Atlas White with Abyss Black Roof",
+   "hex": "#F5F5F2",
+   "hex2": "#14161A",
+   "oemCode": "SAW/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs7c7002pgam0l70rx3jk",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Spark Green with Abyss Black Roof",
+   "hex": "#769F4E",
+   "hex2": "#14161A",
+   "oemCode": "YC5/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

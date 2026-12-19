@@ -1,0 +1,57 @@
+{
+ "media": [
+  {
+   "id": "cmx4w4v5v00j3tp2os25r9v1d",
+   "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8d1e8eb6-783b-4270-be87-3812145d82a8-creta.jpg",
+   "alt": "Creta (CC BY-SA 4.0, Wikimedia Commons)",
+   "order": -1,
+   "createdAt": "2026-12-01T16:07:46.532Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmx4z8rz500bmtp107pq8vrjh",
+   "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+   "name": "Atlas White",
+   "hex": "#F8FAFC",
+   "hex2": null,
+   "oemCode": "SAW",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmx4z8rz500bntp10gr3jz1zn",
+   "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+   "name": "Abyss Black Pearl",
+   "hex": "#0F172A",
+   "hex2": null,
+   "oemCode": "A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmx4z8rz600botp10yj9agu4q",
+   "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+   "name": "Robust Emerald Pearl",
+   "hex": "#065F46",
+   "hex2": null,
+   "oemCode": "R8N",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmx4z8rz600bptp106odwkznr",
+   "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+   "name": "Atlas White with Abyss Black Roof",
+   "hex": "#F8FAFC",
+   "hex2": "#0F172A",
+   "oemCode": "SAW/A2B",
+   "imageUrl": null,
+   "priceDelta": 15000
+  }
+ ]
+}
