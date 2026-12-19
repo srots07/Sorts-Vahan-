@@ -1,0 +1,57 @@
+[
+  {
+    "id": "cmx3d3bzg0079gav0glhfz21x",
+    "slug": "ec40",
+    "name": "EC40",
+    "brandId": "cmx3d3bjy000ngav01f0uubvv",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzf0075gav0zjetay7e",
+    "slug": "xc60",
+    "name": "XC60",
+    "brandId": "cmx3d3bjy000ngav01f0uubvv",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Mild Hybrid",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzf0077gav01wgq993g",
+    "slug": "ex30",
+    "name": "EX30",
+    "brandId": "cmx3d3bjy000ngav01f0uubvv",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzf0076gav02vx0vvtr",
+    "slug": "xc90",
+    "name": "XC90",
+    "brandId": "cmx3d3bjy000ngav01f0uubvv",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Mild Hybrid",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzi009ggav02nz3eyhw",
+    "slug": "ex90",
+    "name": "EX90",
+    "brandId": "cmx3d3bjy000ngav01f0uubvv",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as UPCOMING (2027); fuel Electric",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  }
+]

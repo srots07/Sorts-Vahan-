@@ -1,0 +1,360 @@
+{
+ "source": "Autocar India variant/colour pages, fetched 2026-12-19",
+ "variants": [
+  {
+   "id": "cmxswcmyz01r3gafooj0ds468",
+   "brand": "Land Rover",
+   "set": {
+    "engineCc": 1997,
+    "mileageArai": 8.3,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/defender/110-x-dynamic-hse-p300-20-petrol"
+   },
+   "_why": "Defender / 110 X-Dynamic HSE P300 <- Land Rover Defender 110 X Dynamic HSE P300 2.0 Petrol (match 5)"
+  },
+  {
+   "id": "cmxswct5701vcgafo5jw7y9bt",
+   "brand": "Land Rover",
+   "set": {
+    "mileageArai": 10.4,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover-velar/dynamic-se-20-petrol"
+   },
+   "_why": "Range Rover Velar / Dynamic SE 2.0 Petrol <- Land Rover Range Rover Velar Dynamic SE 2.0 Petrol (match 3)"
+  },
+  {
+   "id": "cmxswcz5i01yzgafouc3iskqe",
+   "brand": "Lexus",
+   "set": {
+    "mileageArai": 18.6,
+    "specSourceUrl": "https://www.autocarindia.com/cars/lexus/rx/350h-exquisite"
+   },
+   "_why": "RX / RX 350h Luxury <- Lexus RX 350h Exquisite (match 2)"
+  },
+  {
+   "id": "cmxswcl8101p9gafos9tirf1l",
+   "brand": "Lamborghini",
+   "set": {
+    "mileageArai": 8.93,
+    "specSourceUrl": "https://www.autocarindia.com/cars/lamborghini/temerario/v8-phev"
+   },
+   "_why": "Temerario / V8 Hybrid <- Lamborghini Temerario V8 PHEV (match 1)"
+  },
+  {
+   "id": "cmxsw9yl1002xgafo6gvy64mv",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 8.26,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/vantage/40-v8-petrol-coupe"
+   },
+   "_why": "Vantage / Vantage S Roadster <- Aston Martin Vantage 4.0 V8 Petrol Coupe (match 1)"
+  },
+  {
+   "id": "cmxsw9ydv002ugafo1a6skf0x",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 8.26,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/vantage/40-v8-petrol-coupe"
+   },
+   "_why": "Vantage / Vantage S Coupe <- Aston Martin Vantage 4.0 V8 Petrol Coupe (match 2)"
+  },
+  {
+   "id": "cmxsw9vgg0004gafoh4df71pl",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 8.2,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/db12/40-v8-petrol-coupe"
+   },
+   "_why": "DB12 / DB12 S Volante <- Aston Martin DB12 4.0 V8 Petrol Coupe (match 1)"
+  },
+  {
+   "id": "cmxsw9v410001gafoy3f6blt5",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 8.2,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/db12/40-v8-petrol-coupe"
+   },
+   "_why": "DB12 / DB12 S Coupe <- Aston Martin DB12 4.0 V8 Petrol Coupe (match 2)"
+  },
+  {
+   "id": "cmxswas2z00oegafo2rifng2v",
+   "brand": "Citroen",
+   "set": {
+    "widthMm": 1765,
+    "heightMm": 1593,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/basalt/x-12-petrol-mt-max"
+   },
+   "_why": "Basalt / MAX NA <- Citroen Basalt X 1.2 Petrol MT Max (match 1)"
+  },
+  {
+   "id": "cmxswarvs00obgafolqq1wh6s",
+   "brand": "Citroen",
+   "set": {
+    "mileageArai": 19.5,
+    "widthMm": 1765,
+    "heightMm": 1593,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/basalt/x-12-turbo-petrol-mt-you"
+   },
+   "_why": "Basalt / YOU Turbo <- Citroen Basalt X 1.2 Turbo Petrol MT You (match 2)"
+  },
+  {
+   "id": "cmxswarom00o8gafo94zb2daz",
+   "brand": "Citroen",
+   "set": {
+    "widthMm": 1765,
+    "heightMm": 1593,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/basalt/x-12-petrol-mt-max"
+   },
+   "_why": "Basalt / Range starting price <- Citroen Basalt X 1.2 Petrol MT Max (match 0)"
+  },
+  {
+   "id": "cmxswan7600lrgafoq1gday38",
+   "brand": "BYD",
+   "set": {
+    "batteryKwh": 71.8,
+    "specSourceUrl": "https://www.autocarindia.com/cars/byd/emax-7/comfort-6-seat-ev"
+   },
+   "_why": "eMax 7 / Comfort <- BYD eMax 7 Comfort 6 seat EV (match 1)"
+  },
+  {
+   "id": "cmxswanec00lugafo0ejtmeqd",
+   "brand": "BYD",
+   "set": {
+    "batteryKwh": 71.8,
+    "specSourceUrl": "https://www.autocarindia.com/cars/byd/emax-7/comfort-6-seat-ev"
+   },
+   "_why": "eMax 7 / Comfort – option 2 <- BYD eMax 7 Comfort 6 seat EV (match 1)"
+  },
+  {
+   "id": "cmxswat7x00p8gafo1v7rl6jh",
+   "brand": "Citroen",
+   "set": {
+    "mileageArai": 18.6,
+    "widthMm": 1969,
+    "heightMm": 1710,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/c5-aircross/shine-diesel"
+   },
+   "_why": "C5 Aircross / Shine <- Citroen C5 Aircross Shine Diesel (match 1)"
+  },
+  {
+   "id": "cmxsw9whb0015gafoyvnf7t6y",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 4.5,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/dbx/707-40-v8-petrol"
+   },
+   "_why": "DBX / DBX S <- Aston Martin DBX 707 4.0 V8 Petrol (match 1)"
+  },
+  {
+   "id": "cmxswaqs200nigafo70hhj0a7",
+   "brand": "Citroen",
+   "set": {
+    "widthMm": 1796,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/aircross/x-petrol-max-5-seat-mt"
+   },
+   "_why": "Aircross / MAX NA <- Citroen Aircross X Petrol Max 5 seat MT (match 1)"
+  },
+  {
+   "id": "cmxswaqdq00ncgafo946ycmpg",
+   "brand": "Citroen",
+   "set": {
+    "widthMm": 1796,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/aircross/petrol-you-5-seat-mt"
+   },
+   "_why": "Aircross / Range starting price <- Citroen Aircross Petrol You 5 Seat MT (match 0)"
+  },
+  {
+   "id": "cmxswaqkx00nfgafowmblgcdl",
+   "brand": "Citroen",
+   "set": {
+    "mileageArai": 18.5,
+    "widthMm": 1796,
+    "heightMm": 1669,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/aircross/x-turbo-petrol-you-comfort-edition-7-seat-mt"
+   },
+   "_why": "Aircross / YOU Turbo Comfort Edition <- Citroen Aircross X Turbo Petrol You Comfort Edition 7 Seat MT (match 4)"
+  },
+  {
+   "id": "cmxswaqzc00nlgafogvc89t2m",
+   "brand": "Citroen",
+   "set": {
+    "mileageArai": 17.6,
+    "widthMm": 1796,
+    "heightMm": 1669,
+    "specSourceUrl": "https://www.autocarindia.com/cars/citroen/aircross/x-turbo-petrol-max-7-seat-at"
+   },
+   "_why": "Aircross / MAX Turbo Automatic 7-seater <- Citroen Aircross X Turbo Petrol Max 7 Seat AT (match 3)"
+  },
+  {
+   "id": "cmxswcipc01nggafol2i08suo",
+   "brand": "Kia",
+   "set": {
+    "torqueNm": 255.0,
+    "specSourceUrl": "https://www.autocarindia.com/cars/kia/syros-ev/htk"
+   },
+   "_why": "Syros EV / HTK+ <- Kia Syros EV HTK (match 0)"
+  },
+  {
+   "id": "cmxswciwg01njgafosidtxsrx",
+   "brand": "Kia",
+   "set": {
+    "torqueNm": 255.0,
+    "specSourceUrl": "https://www.autocarindia.com/cars/kia/syros-ev/htx"
+   },
+   "_why": "Syros EV / HTX <- Kia Syros EV HTX (match 1)"
+  },
+  {
+   "id": "cmxswcii701ndgafograwzee4",
+   "brand": "Kia",
+   "set": {
+    "torqueNm": 255.0,
+    "specSourceUrl": "https://www.autocarindia.com/cars/kia/syros-ev/htk"
+   },
+   "_why": "Syros EV / HTK <- Kia Syros EV HTK (match 1)"
+  },
+  {
+   "id": "cmxsw9xfm0022gafo6thotert",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 7.09,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/vanquish/v12-52-petrol-at"
+   },
+   "_why": "Vanquish / Vanquish V12 Coupe <- Aston Martin Vanquish V12 5.2 Petrol AT (match 2)"
+  },
+  {
+   "id": "cmxsw9xmv0025gafoccmjo5hr",
+   "brand": "Aston Martin",
+   "set": {
+    "mileageArai": 7.09,
+    "specSourceUrl": "https://www.autocarindia.com/cars/aston-martin/vanquish/v12-52-petrol-at"
+   },
+   "_why": "Vanquish / Vanquish V12 Volante <- Aston Martin Vanquish V12 5.2 Petrol AT (match 2)"
+  },
+  {
+   "id": "cmxswa18t0057gafoyxpbcn15",
+   "brand": "Audi",
+   "set": {
+    "mileageArai": 12.08,
+    "specSourceUrl": "https://www.autocarindia.com/cars/audi/q3-sportback/20-petrol-40-tfsi-technology"
+   },
+   "_why": "Q3 Sportback / 40 TFSI Quattro <- Audi Q3 Sportback 2.0 Petrol 40 TFSI Technology (match 2)"
+  },
+  {
+   "id": "cmxswazfr00ubgafoncjrgnjr",
+   "brand": "Ferrari",
+   "set": {
+    "mileageArai": 10.75,
+    "specSourceUrl": "https://www.autocarindia.com/cars/ferrari/849-testarossa/v8"
+   },
+   "_why": "849 Testarossa / 4.0L V8 Hybrid Coupe <- Ferrari 849 Testarossa V8 (match 1)"
+  },
+  {
+   "id": "cmxswb16700vsgafodb57j9vw",
+   "brand": "Ferrari",
+   "set": {
+    "mileageArai": 8.85,
+    "specSourceUrl": "https://www.autocarindia.com/cars/ferrari/amalfi-spider/v8"
+   },
+   "_why": "Amalfi Spider / 3.9L V8 Spider <- Ferrari Amalfi Spider V8 (match 2)"
+  },
+  {
+   "id": "cmxswb1da00vvgafofj03s2zr",
+   "brand": "Ferrari",
+   "set": {
+    "mileageArai": 8.85,
+    "specSourceUrl": "https://www.autocarindia.com/cars/ferrari/amalfi-spider/v8"
+   },
+   "_why": "Amalfi Spider / 3.9L V8 Spider (Indicative On-Road Delhi) <- Ferrari Amalfi Spider V8 (match 2)"
+  },
+  {
+   "id": "cmxswcpm601swgafoikuuf3k3",
+   "brand": "Land Rover",
+   "set": {
+    "widthMm": 2209,
+    "heightMm": 1870,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover/sv-lwb-5-seat-p615-44-petrol"
+   },
+   "_why": "Range Rover / SV Ultra <- Land Rover Range Rover SV LWB 5 Seat P615 4.4 Petrol (match 1)"
+  },
+  {
+   "id": "cmxswcp7q01sqgafosfu93aao",
+   "brand": "Land Rover",
+   "set": {
+    "widthMm": 2209,
+    "heightMm": 1870,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover/hse-lwb-5-seat-d350-30-diesel"
+   },
+   "_why": "Range Rover / HSE LWB 5-seat D350 <- Land Rover Range Rover HSE LWB 5 Seat D350 3.0 Diesel (match 5)"
+  },
+  {
+   "id": "cmxswcpey01stgafom8j9f2l5",
+   "brand": "Land Rover",
+   "set": {
+    "widthMm": 2209,
+    "heightMm": 1870,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover/autobiography-lwb-5-seat-p400-30-petrol"
+   },
+   "_why": "Range Rover / Autobiography P400 <- Land Rover Range Rover Autobiography LWB 5 Seat P400 3.0 Petrol (match 2)"
+  },
+  {
+   "id": "cmxswcptb01szgafonvi48kzn",
+   "brand": "Land Rover",
+   "set": {
+    "powerBhp": 615.0,
+    "torqueNm": 750.0,
+    "widthMm": 2209,
+    "heightMm": 1870,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover/sv-lwb-5-seat-p615-44-petrol"
+   },
+   "_why": "Range Rover / SV P615 <- Land Rover Range Rover SV LWB 5 Seat P615 4.4 Petrol (match 2)"
+  },
+  {
+   "id": "cmxswcq0h01t2gafo3oeevxdx",
+   "brand": "Land Rover",
+   "set": {
+    "widthMm": 2209,
+    "heightMm": 1870,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover/sv-lwb-5-seat-p615-44-petrol"
+   },
+   "_why": "Range Rover / SV Sawai Collection <- Land Rover Range Rover SV LWB 5 Seat P615 4.4 Petrol (match 1)"
+  },
+  {
+   "id": "cmxswcrs001ulgafotgjva296",
+   "brand": "Land Rover",
+   "set": {
+    "mileageArai": 10.0,
+    "specSourceUrl": "https://www.autocarindia.com/cars/land-rover/range-rover-sport/dynamic-hse-p400-30-petrol"
+   },
+   "_why": "Range Rover Sport / Dynamic HSE P400 <- Land Rover Range Rover Sport Dynamic HSE P400 3.0 Petrol (match 3)"
+  },
+  {
+   "id": "cmxswego802wmgafos4y91bvl",
+   "brand": "MG",
+   "set": {
+    "rangeKm": 115,
+    "mileageArai": 40.0,
+    "specSourceUrl": "https://www.autocarindia.com/cars/mg/hector-tomahawk-phev/exclusive"
+   },
+   "_why": "Hector Tomahawk PHEV / Exclusive <- MG Hector Tomahawk PHEV Exclusive (match 1)"
+  },
+  {
+   "id": "cmxswegvi02wpgafolxvopi3e",
+   "brand": "MG",
+   "set": {
+    "rangeKm": 115,
+    "mileageArai": 40.0,
+    "specSourceUrl": "https://www.autocarindia.com/cars/mg/hector-tomahawk-phev/essence"
+   },
+   "_why": "Hector Tomahawk PHEV / Essence <- MG Hector Tomahawk PHEV Essence (match 1)"
+  },
+  {
+   "id": "cmxswf3au03b0gafo8adc983l",
+   "brand": "Renault",
+   "set": {
+    "engineCc": 1789,
+    "batteryKwh": 1.4,
+    "specSourceUrl": "https://www.autocarindia.com/cars/renault/duster/hybrid-emotion-18-petrol-at"
+   },
+   "_why": "Duster / E-Tech 160 Strong Hybrid <- Renault Duster Hybrid Emotion 1.8 Petrol AT (match 1)"
+  }
+ ],
+ "colours": []
+}

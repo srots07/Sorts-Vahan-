@@ -1,0 +1,81 @@
+{
+  "id": "cmx3d3bze005zgav0zi4u25s1",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "GLC Electric",
+  "slug": "glc-electric",
+  "bodyType": "SUV",
+  "segment": "SUV",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz GLC Electric: suv, Electric.",
+  "pros": [
+    "Large 94 kWh battery",
+    "Low running cost compared with petrol or diesel",
+    "Only 5% GST on electric vehicles",
+    "6 colour options"
+  ],
+  "cons": [
+    "Real-world range drops with speed, AC use and load",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1913,
+    "heightMm": 1652,
+    "lengthMm": 4856,
+    "wheelbaseMm": 2972
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/glc-electric] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Electric",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:57.005Z",
+  "variants": [
+    {
+      "id": "cmxswe4yv02q6gafozjp5977z",
+      "modelId": "cmx3d3bze005zgav0zi4u25s1",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Electric",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "Rear-wheel drive or 4MATIC AWD (version ",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 7850000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "batteryKwh": 94,
+        "gstRatePct": 5
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:27.463Z",
+      "updatedAt": "2026-12-18T11:21:27.463Z"
+    }
+  ]
+}

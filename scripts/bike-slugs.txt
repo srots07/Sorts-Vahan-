@@ -1,0 +1,479 @@
+# Bike Folder Slugs (476 models)
+# Format: slug | Brand | Model | Existing Media | Colours (for filename matching)
+
+magnus | Ampere | Magnus GMax | media:0 | matcha-green, monsoon-blue, cinnamon-copper
+magnus-neo | Ampere | Magnus Neo | media:0 | ocean-blue, butter-yellow, misty-mauve
+nexus | Ampere | Nexus | media:0 | steel-grey, carbon-knight
+reo | Ampere | Reo | media:0 | warm-white, pastel-purple, dark-grey, aqua-metallic
+rs-457 | Aprilia | RS 457 | media:0 | coral-snake-blue, arsenic-yellow, gp-replica
+rs-660 | Aprilia | RS 660 | media:0 | acid-gold, tribute
+rsv4 | Aprilia | RSV4 Factory 1100 | media:0 | ultra-dark, racing-red
+aprilia-sr-125 | Aprilia | SR 125 | media:0 | -
+sr-160 | Aprilia | SR 160 | media:0 | -
+sr-175 | Aprilia | SR 175 | media:0 | gp-replica
+sxr-160 | Aprilia | SXR 160 | media:0 | -
+sxr-gt | Aprilia | SXR GT | media:0 | metallic-blue, matte-black, matte-green, glossy-azzurro, glossy-white
+tuareg-660 | Aprilia | Tuareg 660 | media:0 | indaco-tagelmust, acid-gold
+tuono-457 | Aprilia | Tuono 457 | media:0 | mamba-black, puma-gray
+tuono-660 | Aprilia | Tuono 660 | media:0 | iridium-grey, acid-gold
+450-apex | Ather | 450 Apex | media:0 | indium-blue
+450s | Ather | 450S | media:0 | cosmic-black, true-red, still-white, hyper-sand, stealth-blue
+450x | Ather | 450X | media:1 | hyper-sand, stealth-blue, lunar-grey, still-white, space-grey, cosmic-black, true-red
+ather-electric-motorcycle | Ather | Electric Motorcycle | media:0 | -
+konarc | Ather | Konarc | media:0 | ather-red, still-white, cosmic-black
+rizta | Ather | Rizta | media:1 | pangong-blue, terracotta-red, alphonso-yellow-duo, cardamom-green-duo, deccan-grey, siachen-white
+avore-ex1 | Avore | EX1 | media:0 | starlit-blue, meteor-red, stellar-black
+avore-ex2 | Avore | EX2 | media:0 | starlit-blue-dt, meteor-red-dt, stellar-black-dt
+avore-ex2s | Avore | EX2S | media:0 | starlit-blue-dt, meteor-red-dt, stellar-black-dt, onyx-black-dt
+bgauss-c12-maxr | BGauss | BG C12 MaxR | media:0 | sparkling-wine-champagne-gold, terra-green-champagne-gold, satin-black, pearl-white
+bgauss-max-c12 | BGauss | BG MAX C12 | media:0 | foliage-green, brooklyn-black, matte-bgauss-blue, pearl-white, ice-green, champagne-gold, graphite-silk, satin-black, mystery-blue, monolith-grey
+bgauss-oowah | BGauss | BG OoWah | media:0 | tangy-toma, zesty-red, emerald-shadow, jamun-punch
+bgauss-ruv-350 | BGauss | BG RUV 350 | media:0 | platinum-silver, graphite-grey, mystic-green
+c-400-gt | BMW Motorrad | C 400 GT | media:0 | blackstorm-metallic, alpine-white
+ce-02 | BMW Motorrad | CE 02 | media:0 | cosmic-black, highlight-cosmic-black-gold
+ce-04 | BMW Motorrad | CE 04 | media:0 | light-white, magellan-grey-metallic
+f-450-gs | BMW Motorrad | F 450 GS | media:0 | racing-red, black-storm-metallic, trophy
+f-450-r | BMW Motorrad | F 450 R | media:0 | -
+f-900-gs | BMW Motorrad | F 900 GS | media:0 | racing-red, trophy
+f-900-gs-adventure | BMW Motorrad | F 900 GS Adventure | media:0 | black, white-aluminium-metallic-matt
+f-900-r | BMW Motorrad | F 900 R | media:0 | -
+g-310-gs | BMW Motorrad | G 310 GS | media:0 | cosmic-black, polar-white, racing-red
+g-310-r | BMW Motorrad | G 310 R | media:0 | cosmic-black, polar-white, racing-red
+g-310-rr | BMW Motorrad | G 310 RR | media:0 | cosmic-black, style-sport
+k-1600-b | BMW Motorrad | K 1600 B | media:0 | blackstorm-metallic
+k-1600-gtl | BMW Motorrad | K 1600 GTL | media:0 | blackstorm-metallic, manhattan-metallic
+k-1600-grand-america | BMW Motorrad | K 1600 Grand America | media:0 | blackstorm-metallic
+m-1000-r | BMW Motorrad | M 1000 R | media:0 | light-white-m-motorsport, blackstorm-metallic
+m-1000-rr | BMW Motorrad | M 1000 RR | media:0 | light-white-m-motorsport
+r-12 | BMW Motorrad | R 12 | media:0 | blackstorm-metallic, granite-grey-metallic
+r-12-gs | BMW Motorrad | R 12 G/S | media:0 | sandrover-matt, light-white-racing-red
+r-12-ninet | BMW Motorrad | R 12 nineT | media:0 | blackstorm-metallic, aluminium
+r-1300-gs | BMW Motorrad | R 1300 GS | media:0 | racing-red, triple-black, gs-trophy, option-719
+r-1300-gs-adventure | BMW Motorrad | R 1300 GS Adventure | media:0 | racing-red, triple-black, gs-trophy, option-719
+r-18 | BMW Motorrad | R 18 | media:0 | -
+s-1000-r | BMW Motorrad | S 1000 R | media:0 | blackstorm-metallic, m-motorsport
+s-1000-rr | BMW Motorrad | S 1000 RR | media:0 | racing-red, m-motorsport
+gold-star-650 | BSA | Gold Star 650 | media:0 | insignia-red, midnight-black, birmingham-blue, sheen-silver, brooklands-black-legacy
+scrambler-650 | BSA | Scrambler 650 | media:0 | raven-black, victor-yellow, thunder-grey
+adventure-sub-brand-bike | Bajaj | Adventure sub-brand bike | media:0 | -
+avenger-cruise-220 | Bajaj | Avenger Cruise 220 | media:0 | auburn-black, moon-white
+avenger-street-160 | Bajaj | Avenger Street 160 | media:0 | -
+avenger-street-220 | Bajaj | Avenger Street 220 | media:0 | ebony-black, cocktail-wine-red
+ct-110x | Bajaj | CT 110X | media:0 | ebony-black-blue, ebony-black-red, matte-wild-green
+chetak | Bajaj | Chetak | media:0 | -
+dominar-250 | Bajaj | Dominar 250 | media:0 | canyon-red, sparkling-black, citrus-rush
+dominar-400 | Bajaj | Dominar 400 | media:0 | aurora-green, charcoal-black
+freedom-125 | Bajaj | Freedom 125 | media:0 | caribbean-blue, ebony-black, cyber-white, racing-red, pewter-grey
+platina-100 | Bajaj | Platina 100 | media:0 | black-red, black-silver, black-gold, black-blue
+platina-110 | Bajaj | Platina 110 | media:0 | black-red, black-white, blue, red
+pulsar-125 | Bajaj | Pulsar 125 | media:0 | black-race-red, black-cyan-blue, black-dark-grey, racing-red-tan-beige
+pulsar-150 | Bajaj | Pulsar 150 | media:0 | ebony-black-cherry-red, ebony-black-ink-blue, ebony-black-dark-grey, bottle-green-copper-beige
+pulsar-220f | Bajaj | Pulsar 220F | media:0 | black-cherry-red, black-copper-beige, black-ink-blue, green-light-copper
+pulsar-n125 | Bajaj | Pulsar N125 | media:0 | -
+pulsar-n160 | Bajaj | Pulsar N160 | media:1 | glossy-racing-red, grey, racing-red, pearl-metallic-white, polar-sky-blue, brooklyn-black
+pulsar-n250 | Bajaj | Pulsar N250 | media:0 | pearl-metallic-white, brooklyn-black, glossy-racing-red
+pulsar-ns125 | Bajaj | Pulsar NS125 | media:0 | ebony-black, pewter-grey, burnt-red, beach-blue, pearl-metallic-white
+pulsar-ns160 | Bajaj | Pulsar NS160 | media:0 | cocktail-wine-red, ebony-black, pearl-metallic-white, pewter-grey
+pulsar-ns200 | Bajaj | Pulsar NS200 | media:0 | cocktail-wine-red-white, glossy-ebony-black, metallic-pearl-white, pewter-grey-blue
+pulsar-ns400z | Bajaj | Pulsar NS400Z | media:0 | brooklyn-black, glossy-racing-red, pearl-metallic-white, pewter-grey
+pulsar-rs200 | Bajaj | Pulsar RS200 | media:0 | active-black-satin, glossy-racing-red, pearl-metallic-white
+502c | Benelli | 502C | media:0 | matte-cognac-red, matte-black
+600-rr | Benelli | 600 RR | media:0 | -
+imperiale-400 | Benelli | Imperiale 400 | media:0 | silver, red, black
+leoncino-500 | Benelli | Leoncino 500 | media:0 | leoncino-red, grey
+trk-502 | Benelli | TRK 502 | media:0 | grey, black, white
+trk-502x | Benelli | TRK 502X | media:0 | grey, black, white
+bounce-infinity-e1 | Bounce | Infinity E1 | media:0 | wild-brown, pearl-white, sporty-red, comet-gray, sparkle-black
+cromwell-1200 | Brixton | Cromwell 1200 | media:0 | timberwolf-grey, desert-storm
+cromwell-1200x | Brixton | Cromwell 1200 X | media:0 | off-white
+crossfire-500-storr | Brixton | Crossfire 500 Storr | media:0 | -
+crossfire-500x | Brixton | Crossfire 500 X | media:0 | bullet-silver, backstage-black, scarlett-blaze
+crossfire-500xc | Brixton | Crossfire 500 XC | media:0 | green, black
+300nk | CFMoto | 300NK | media:0 | zircon-black, athens-blue
+300sr | CFMoto | 300SR | media:0 | -
+450mt | CFMoto | 450MT | media:0 | zephyr-blue, nebula-black
+450sr | CFMoto | 450SR | media:0 | -
+650mt | CFMoto | 650MT | media:0 | zircon-black, twilight-blue
+650nk | CFMoto | 650NK | media:0 | nebula-black, athens-blue
+desertx | Ducati | DesertX | media:0 | star-white-silk
+desmo450-edx | Ducati | Desmo450 EDX | media:0 | ducati-red
+desmo450-mx | Ducati | Desmo450 MX | media:0 | ducati-red
+diavel-v4 | Ducati | Diavel V4 | media:0 | ducati-red, thrilling-black
+formula-73 | Ducati | Formula 73 | media:0 | ducati-red
+hypermotard-698-mono | Ducati | Hypermotard 698 Mono | media:0 | ducati-red, rve-livery
+hypermotard-v2 | Ducati | Hypermotard V2 | media:0 | ducati-red
+monster | Ducati | Monster | media:0 | ducati-red, iceberg-white
+multistrada-v2 | Ducati | Multistrada V2 | media:0 | ducati-red
+multistrada-v4 | Ducati | Multistrada V4 | media:0 | ducati-red, jade-green, pikes-peak-livery
+panigale-v2 | Ducati | Panigale V2 | media:0 | ducati-red, ducati-yellow
+panigale-v4 | Ducati | Panigale V4 | media:0 | ducati-red
+scrambler-full-throttle | Ducati | Scrambler Full Throttle | media:0 | ducati-red-black
+scrambler-icon | Ducati | Scrambler Icon | media:0 | 62-yellow, ducati-red, thrilling-black, ocean-blue
+scrambler-nightshift | Ducati | Scrambler Nightshift | media:0 | nightshift-grey
+streetfighter-v2 | Ducati | Streetfighter V2 | media:0 | ducati-red, ducati-yellow
+streetfighter-v4 | Ducati | Streetfighter V4 | media:0 | ducati-red
+xdiavel-v4 | Ducati | XDiavel V4 | media:0 | burning-red, black-lava
+e3-trion | E3 Electric | TRION | media:0 | solar-red, misty-green, graphite-grey, nova-blue, teal-blue, luna-white
+evolet-derby | Evolet | Derby | media:0 | -
+evolet-dhanno | Evolet | Dhanno | media:0 | -
+evolet-pony | Evolet | Pony | media:0 | black, white, red
+ferrato-disruptor | Ferrato | Disruptor | media:0 | -
+ferrato-fev-650 | Ferrato | FEV 650 | media:0 | black, white, grey
+gemopai-astrid-lite | Gemopai | Astrid Lite | media:0 | red, blue, yellow, black, white, grey
+gemopai-ryder | Gemopai | Ryder | media:0 | black, white, red, blue, yellow, grey
+gemopai-ryder-supermax | Gemopai | Ryder Supermax | media:0 | black, white, red, blue, yellow, grey
+breakout | Harley-Davidson | Breakout | media:0 | vivid-black, iron-horse-metallic
+fat-bob | Harley-Davidson | Fat Bob | media:0 | vivid-black, billiard-gray
+fat-boy | Harley-Davidson | Fat Boy | media:0 | vivid-black, billiard-gray
+heritage-classic | Harley-Davidson | Heritage Classic | media:0 | vivid-black, alpine-green
+nightster | Harley-Davidson | Nightster | media:0 | vivid-black, gunship-grey
+pan-america-1250 | Harley-Davidson | Pan America 1250 Special | media:0 | vivid-black, white-sand-pearl
+road-glide | Harley-Davidson | Road Glide | media:0 | vivid-black, billiard-gray
+road-king | Harley-Davidson | Road King | media:0 | -
+sportster-s | Harley-Davidson | Sportster S | media:0 | vivid-black, black-denim
+street-bob | Harley-Davidson | Street Bob | media:0 | vivid-black, billiard-gray
+street-glide | Harley-Davidson | Street Glide | media:0 | vivid-black, billiard-gray
+x350t | Harley-Davidson | X350T | media:0 | -
+x440 | Harley-Davidson | X440 | media:0 | vivid-black, mustard-denim, metallic-thick-red
+x440t | Harley-Davidson | X440 T | media:0 | vivid-black, pearl-white, pearl-red, pearl-blue
+destini-110 | Hero MotoCorp | Destini 110 | media:0 | aqua-grey, nexus-blue, groovy-red, matt-steel-grey, eternal-white
+destini-125 | Hero MotoCorp | Destini 125 | media:0 | groovy-red, regal-black, eternal-white, cosmic-blue, mystique-magenta
+destini-prime | Hero MotoCorp | Destini Prime | media:0 | pearl-silver-white, metallic-nexus-blue, nobel-red, panther-black
+glamour | Hero MotoCorp | Glamour | media:0 | candy-blazing-red, black-tornado-grey, digital-silver
+glamour-x | Hero MotoCorp | Glamour X | media:0 | black-pearl-red, matt-metallic-silver, candy-blazing-red, black-teal-blue, metallic-nexus-blue
+hf-100 | Hero MotoCorp | HF 100 | media:0 | red-black, blue-black, nexus-blue
+hf-deluxe | Hero MotoCorp | HF Deluxe | media:0 | sports-red-black, black-nexus-blue, candy-blazing-red, black, black-grey-stripe, black-red-stripe, funk-lime-yellow
+karizma-xmr-250 | Hero MotoCorp | Karizma XMR 250 | media:0 | red-white
+mavrick-440 | Hero MotoCorp | Mavrick 440 | media:0 | -
+passion-plus | Hero MotoCorp | Passion Plus | media:0 | black-grey-stripe, sports-red, black-nexus-blue, black-heavy-grey
+pleasure-plus | Hero MotoCorp | Pleasure Plus | media:0 | matte-black, matte-vernier-grey, pearl-blue, copper-brown, teal-blue
+splendor-electric | Hero MotoCorp | Splendor Electric | media:0 | -
+splendor-plus | Hero MotoCorp | Splendor Plus | media:1 | blue-black, black-heavy-grey, force-silver, black-red-purple, sports-red-black
+super-splendor | Hero MotoCorp | Super Splendor | media:0 | candy-blazing-red, glossy-black, matt-axis-grey, matt-chestnut-brown, matt-nexus-blue
+xoom-110 | Hero MotoCorp | Xoom 110 | media:0 | pearl-silver-white, polestar-blue, black, matte-abrax-orange, sports-red, matt-shadow-grey
+xoom-125 | Hero MotoCorp | Xoom 125 | media:0 | matt-grey, vibrant-blue-metallic, candy-blazing-red, matt-giallo-lime
+xoom-160 | Hero MotoCorp | Xoom 160 | media:0 | canyon-red, summit-white, matte-volcanic-grey, matte-rainforest-green
+xpulse-200-4v | Hero MotoCorp | Xpulse 200 4V | media:0 | black-industrial-grey, techno-blue-met-black, met-nexus-blue-white, black-sports-red, pearl-fadeless-white
+xpulse-210 | Hero MotoCorp | Xpulse 210 | media:0 | azure-blue, glacier-white, alpine-silver
+xpulse-450 | Hero MotoCorp | Xpulse 450 | media:0 | -
+xtreme-125r | Hero MotoCorp | Xtreme 125R | media:0 | stealth-black
+xtreme-160r | Hero MotoCorp | Xtreme 160R | media:0 | kevlar-brown, matt-shadow-grey, matt-slate-black, neon-shooting-star, stealth-black
+xtreme-250r | Hero MotoCorp | Xtreme 250R | media:0 | firestorm-red, stealth-black, neon-shooting-star
+adv160 | Honda | ADV160 | media:0 | -
+activa | Honda | Activa | media:1 | rebel-red-metallic, pearl-precious-white, decent-blue-metallic, pearl-igneous-black, matte-axis-gray-metallic, pearl-siren-blue
+activa-125 | Honda | Activa 125 | media:0 | pearl-precious-white, heavy-grey-metallic, rebel-red-metallic, midnight-blue-metallic, pearl-siren-blue, matte-axis-gray-metallic
+activa-7g | Honda | Activa 7G | media:0 | -
+activa-e | Honda | Activa e: | media:0 | pearl-shallow-blue, pearl-misty-white, matte-fogbound-silver-metallic, pearl-igneous-black, pearl-serenity-blue
+africa-twin | Honda | Africa Twin | media:0 | -
+africa-twin-1150 | Honda | Africa Twin 1150 | media:0 | -
+cb1000-hornet-sp | Honda | CB1000 Hornet SP | media:0 | -
+cb125-hornet | Honda | CB125 Hornet | media:0 | pearl-siren-blue-with-lemon-ice-yellow, candy-blazing-red, pearl-igneous-black, matte-marvel-blue-metallic
+cb300f | Honda | CB300F | media:0 | sports-red, matte-axis-grey-metallic, matte-marvel-blue-metallic
+cb350 | Honda | CB350 | media:0 | precious-red-metallic, pearl-igneous-black
+h-ness-cb350 | Honda | CB350 H'ness | media:0 | precious-red-metallic, pearl-igneous-black, matte-massive-grey-metallic
+cb350c | Honda | CB350C | media:0 | rebel-red-metallic, pearl-igneous-black
+cb350rs | Honda | CB350RS | media:0 | pearl-igneous-black, radiant-red-metallic
+cb500 | Honda | CB500 | media:0 | pearl-smoky-grey, grand-prix-red
+cb650r | Honda | CB650R | media:0 | mat-gunpowder-black-metallic, candy-chromosphere-red
+cb750-hornet | Honda | CB750 Hornet E-Clutch | media:0 | pearl-glare-white, graphite-black
+cbr1000rr-r-sp | Honda | CBR1000RR-R SP | media:0 | -
+cbr650r | Honda | CBR650R | media:0 | grand-prix-red, mat-gunpowder-black-metallic
+dio | Honda | Dio | media:0 | sports-red, matt-marvel-blue-metallic, pearl-igneous-black, dazzle-yellow-metallic
+dio-125 | Honda | Dio 125 | media:0 | pearl-deep-ground-grey, pearl-igneous-black, sports-red
+gold-wing-tour | Honda | Gold Wing Tour | media:0 | gunmetal-black-metallic, pearl-glare-white
+hornet-2-0 | Honda | Hornet 2.0 | media:0 | matte-axis-gray-metallic, radiant-red-metallic, pearl-igneous-black, sports-red
+livo | Honda | Livo | media:0 | athletic-blue-metallic, black, imperial-red-metallic
+nx200 | Honda | NX200 | media:0 | pearl-igneous-black, matte-selene-silver-metallic, sports-red
+nx500 | Honda | NX500 E-Clutch | media:0 | grand-prix-red, pearl-horizon-white, mat-gunpowder-black-metallic
+qc1 | Honda | QC1 | media:0 | pearl-shallow-blue, pearl-misty-white, matte-fogbound-silver-metallic, pearl-igneous-black
+qc3 | Honda | QC3 | media:0 | -
+rebel-300 | Honda | Rebel 300 | media:0 | pearl-black, matte-grey
+rebel-500 | Honda | Rebel 500 | media:0 | -
+sp-125 | Honda | SP 125 | media:0 | pearl-igneous-black, matte-axis-gray-metallic, pearl-siren-blue, imperial-red-metallic, matte-marvel-blue-metallic
+sp-160 | Honda | SP 160 | media:0 | pearl-igneous-black, matte-axis-gray-metallic, pearl-siren-blue, imperial-red-metallic
+shine-100 | Honda | Shine 100 | media:1 | black-with-red-stripe, black-with-blue-stripe, black-with-green-stripe, black-with-grey-stripe, black-with-gold-stripe
+shine-125 | Honda | Shine 125 | media:0 | pearl-igneous-black, geny-gray-metallic, matte-axis-gray-metallic, rebel-red-metallic, decent-blue-metallic, pearl-siren-blue
+unicorn | Honda | Unicorn | media:0 | pearl-igneous-black, imperial-red-metallic, matte-axis-gray-metallic
+xl750-transalp | Honda | XL750 Transalp E-Clutch | media:0 | ross-white-tricolour, mat-ballistic-black-metallic
+xr300-rally | Honda | XR300 Rally | media:0 | -
+xr300l | Honda | XR300L | media:0 | -
+hop-leo | Hop Electric | LEO | media:0 | true-black, twilight-grey, electric-yellow
+hop-oxo | Hop Electric | OXO | media:0 | true-black, twilight-grey, electric-yellow, magnetic-blue, candy-red
+svartpilen-125 | Husqvarna | Svartpilen 125 | media:0 | -
+svartpilen-250 | Husqvarna | Svartpilen 250 | media:0 | -
+svartpilen-401 | Husqvarna | Svartpilen 401 | media:0 | granite-grey, black
+vitpilen-250 | Husqvarna | Vitpilen 250 | media:0 | white, black
+indian-101-scout | Indian Motorcycle | 101 Scout | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+challenger | Indian Motorcycle | Challenger | media:0 | -
+chief | Indian Motorcycle | Chief | media:0 | -
+indian-chief-bobber-dark-horse | Indian Motorcycle | Chief Bobber Dark Horse | media:0 | black-smoke, stealth-gray
+indian-chief-dark-horse | Indian Motorcycle | Chief Dark Horse | media:0 | black-smoke, stealth-gray
+chieftain | Indian Motorcycle | Chieftain | media:0 | -
+pursuit | Indian Motorcycle | Pursuit | media:0 | -
+roadmaster | Indian Motorcycle | Roadmaster | media:0 | -
+scout | Indian Motorcycle | Scout | media:0 | -
+indian-scout-bobber | Indian Motorcycle | Scout Bobber | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+indian-scout-classic | Indian Motorcycle | Scout Classic | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+indian-scout-sixty-bobber | Indian Motorcycle | Scout Sixty Bobber | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+indian-scout-sixty-classic | Indian Motorcycle | Scout Sixty Classic | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+indian-sport-scout | Indian Motorcycle | Sport Scout | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+indian-sport-scout-sixty | Indian Motorcycle | Sport Scout Sixty | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+indian-super-chief-limited | Indian Motorcycle | Super Chief Limited | media:0 | black-metallic, maroon-metallic
+indian-super-scout | Indian Motorcycle | Super Scout | media:0 | black-metallic, spirit-blue-metallic, maroon-metallic, silver-quartz-metallic, sunset-red-metallic, ghost-white-metallic
+dragster | Italjet | Dragster | media:0 | -
+jawa-42-bobber | Jawa | All Stars 42 Bobber | media:0 | all-stars-shadow-black, all-stars-silver-knight, all-stars-black-mirror, all-stars-jasper-red, all-stars-mystic-copper
+jawa-42-fj | Jawa | All Stars 42 FJ | media:0 | all-stars-chrome, all-stars-matte-black-with-black-clad, all-stars-matte-black-with-red-clad, all-stars-nebula-blue, all-stars-aurora-green, all-stars-red
+jawa-all-stars-42-og | Jawa | All Stars 42 OG | media:0 | all-stars-battle-green, all-stars-nebula-blue, all-stars-moss-grey, all-stars-ivory, all-stars-black
+jawa-350 | Jawa | Jawa 350 | media:0 | chrome-maroon, mystic-orange, chrome-black
+jawa-42 | Jawa | Jawa 42 | media:0 | -
+perak | Jawa | Jawa Perak | media:0 | stealth-matte-black-matte-grey
+joy-gen-next-nanu | Joy e-bike | Gen Next Nanu | media:0 | matte-black, white, grey
+joy-gen-next-nanu-eco | Joy e-bike | Gen Next Nanu Eco | media:0 | matte-black, white, grey
+joy-gen-next-nanu-plus | Joy e-bike | Gen Next Nanu+ | media:0 | matte-black, white, grey
+joy-glob | Joy e-bike | Glob | media:0 | matte-black, white, grey
+joy-mihos | Joy e-bike | Mihos | media:0 | matte-black, white, grey
+joy-nemo | Joy e-bike | Nemo | media:0 | matte-black, white, grey
+joy-wolf | Joy e-bike | Wolf | media:0 | matte-black, white, grey
+joy-wolf-eco | Joy e-bike | Wolf Eco | media:0 | matte-black, white, grey
+joy-wolf-plus | Joy e-bike | Wolf+ | media:0 | matte-black, stardust, deep-wine
+125-duke | KTM | 125 Duke | media:0 | -
+1390-super-duke-r | KTM | 1390 Super Duke R | media:0 | electronic-orange, black
+160-duke | KTM | 160 Duke | media:0 | electronic-orange, ceramic-white, ebony-black
+200-duke | KTM | 200 Duke | media:0 | electronic-orange, ebony-black, silver-metallic, atlantic-blue
+250-adventure | KTM | 250 Adventure | media:0 | electronic-orange, ceramic-white
+250-duke | KTM | 250 Duke | media:0 | electronic-orange, ebony-black, atlantic-blue
+ktm-250-sx-f | KTM | 250 SX-F | media:0 | orange
+ktm-350-exc-f | KTM | 350 EXC-F | media:0 | orange
+390-adventure | KTM | 390 Adventure | media:0 | electronic-orange, ebony-black
+ktm-390-adventure-r | KTM | 390 Adventure R | media:0 | electronic-orange
+ktm-390-adventure-s | KTM | 390 Adventure S | media:0 | electronic-orange
+ktm-390-adventure-x | KTM | 390 Adventure X | media:0 | dark-galvano, electronic-orange
+390-duke | KTM | 390 Duke | media:0 | electronic-orange, atlantic-blue, ebony-black
+ktm-390-duke-r | KTM | 390 Duke R | media:0 | electronic-orange, black
+390-enduro-r | KTM | 390 Enduro R | media:0 | electronic-orange
+ktm-450-sx-f | KTM | 450 SX-F | media:0 | orange
+ktm-50-sx | KTM | 50 SX | media:0 | orange
+ktm-65-sx | KTM | 65 SX | media:0 | orange
+790-duke | KTM | 790 Duke | media:0 | -
+ktm-85-sx | KTM | 85 SX | media:0 | orange
+rc-125 | KTM | RC 125 | media:0 | -
+rc-160 | KTM | RC 160 | media:0 | electronic-orange-matte, ceramic-white-matte, black
+rc-200 | KTM | RC 200 | media:0 | electronic-orange, dark-galvano
+rc-390 | KTM | RC 390 | media:0 | electronic-orange, atlantic-blue
+eliminator | Kawasaki | Eliminator | media:0 | metallic-flat-spark-black, pearl-robotic-white
+kle500-s | Kawasaki | KLE500 S | media:0 | lime-green, pearl-robotic-white
+klx110r-l | Kawasaki | KLX110R L | media:0 | lime-green
+klx140r-f | Kawasaki | KLX140R F | media:0 | lime-green
+klx230 | Kawasaki | KLX230 | media:0 | battle-gray-bright-white-ebony, lime-green
+klx230-s | Kawasaki | KLX230 S | media:0 | lime-green
+klx230r-s | Kawasaki | KLX230R S | media:0 | lime-green
+klx450r | Kawasaki | KLX450R | media:0 | lime-green
+kx112 | Kawasaki | KX112 | media:0 | lime-green
+kx450 | Kawasaki | KX450 | media:0 | lime-green
+kx85 | Kawasaki | KX85 | media:0 | lime-green
+ninja-1100sx | Kawasaki | Ninja 1100SX | media:0 | metallic-diablo-black-metallic-graphite-grey
+ninja-300 | Kawasaki | Ninja 300 | media:0 | lime-green, candy-lime-green-ebony, metallic-moondust-grey
+ninja-500 | Kawasaki | Ninja 500 | media:0 | lime-green, metallic-spark-black
+ninja-650 | Kawasaki | Ninja 650 | media:0 | lime-green, metallic-spark-black
+ninja-h2-sx-se | Kawasaki | Ninja H2 SX SE | media:0 | emerald-blazed-green-metallic-diablo-black
+ninja-zx-10r | Kawasaki | Ninja ZX-10R | media:0 | lime-green-ebony-pearl-blizzard-white
+ninja-zx-6r | Kawasaki | Ninja ZX-6R | media:0 | lime-green
+versys-1100 | Kawasaki | Versys 1100 | media:0 | metallic-matte-graphenesteel-gray
+versys-650 | Kawasaki | Versys 650 | media:0 | candy-lime-green, metallic-matte-graphenesteel-gray
+versys-900 | Kawasaki | Versys 900 | media:0 | -
+versys-x-300 | Kawasaki | Versys-X 300 | media:0 | lime-green, metallic-spark-black
+vulcan-s | Kawasaki | Vulcan S | media:0 | pearl-matte-sage-green, metallic-flat-spark-black
+w175 | Kawasaki | W175 | media:0 | ebony, candy-persimmon-red
+z1100 | Kawasaki | Z1100 | media:0 | metallic-spark-black, candy-lime-green
+z300 | Kawasaki | Z300 | media:0 | metallic-spark-black, candy-lime-green
+z400 | Kawasaki | Z400 | media:0 | -
+z650 | Kawasaki | Z650 | media:0 | metallic-matte-dark-gray-metallic-spark-black
+z650-s | Kawasaki | Z650 S | media:0 | metallic-matte-graphenesteel-gray, candy-lime-green
+z650rs | Kawasaki | Z650RS | media:0 | candy-emerald-green, metallic-spark-black
+z900 | Kawasaki | Z900 | media:0 | pearl-blizzard-white-green-frame, metallic-matte-graphenesteel-gray-black-frame
+keeway-hypevolt-r | Keeway | Hypevolt-R | media:0 | black, white
+k-light-250v | Keeway | K-Light 250V | media:0 | -
+rr-300 | Keeway | RR 300 | media:0 | -
+keeway-sr-125 | Keeway | SR125 | media:0 | glossy-black, glossy-white, glossy-grey
+sr-250 | Keeway | SR250 | media:0 | matte-black, glossy-white, glossy-grey
+v302c | Keeway | V302C | media:0 | red, black, yellow
+kinetic-dx | Kinetic | DX | media:0 | black, grey
+kinetic-dx-plus | Kinetic | DX+ | media:0 | black, grey, red, blue, white
+e-luna | Kinetic Green | E-Luna | media:0 | malbery-red, ocean-blue, pearl-yellow, night-star-black, sparkling-green
+kinetic-green-zing | Kinetic Green | Zing | media:0 | black, white, red
+zulu | Kinetic Green | Zulu | media:0 | black, white, red
+lectrix-lxs | Lectrix | LXS | media:0 | black, white, red, blue
+aera | Matter | AERA | media:0 | blaze-red, blue, white, black, grey
+seiemmezzo-scr | Moto Morini | Seiemmezzo SCR | media:0 | atomic-grey, nero
+seiemmezzo-str | Moto Morini | Seiemmezzo STR | media:0 | atomic-grey, nero
+x-cape-650 | Moto Morini | X-Cape 650 | media:0 | carrara-white, anthracite-grey
+x-cape-650x | Moto Morini | X-Cape 650X | media:0 | carrara-white, anthracite-grey
+450-urban | Norton | 450 Urban | media:0 | -
+atlas | Norton | Atlas | media:0 | -
+manx | Norton | Manx | media:0 | -
+rorr-ez | Oben | Rorr EZ Sigma | media:0 | photon-white, electro-amber, surge-cyan, lumina-green
+rorr | Oben | Rorr Evo | media:0 | photon-white, electro-amber, surge-cyan, lumina-green
+okinawa-okhi-90 | Okinawa | OKHI-90 | media:0 | glossy-black, glossy-red, glossy-white, matte-blue
+okinawa-praisepro | Okinawa | PraisePro | media:0 | glossy-black, glossy-red, glossy-white
+okinawa-ipraise-plus | Okinawa | iPraise+ | media:0 | glossy-red-black, electric-green, liquid-metal, mauve-purple, ocean-blue, sparkle-black
+diamondhead | Ola Electric | Diamondhead | media:0 | -
+gig | Ola Electric | Gig | media:0 | -
+gig-plus | Ola Electric | Gig+ | media:0 | -
+ola-roadster | Ola Electric | Roadster | media:0 | -
+ola-roadster-pro | Ola Electric | Roadster Pro | media:0 | -
+roadster-x | Ola Electric | Roadster X | media:0 | ceramic-white, industrial-silver, metallic-black, pine-green, stellar-blue
+roadster-x-plus | Ola Electric | Roadster X+ | media:0 | ceramic-white, industrial-silver, metallic-black, pine-green, stellar-blue
+s1-air | Ola Electric | S1 Air | media:0 | -
+s1-pro | Ola Electric | S1 Pro | media:1 | jet-black, stellar-blue, midnight-blue, passion-red, porcelain-white, industrial-silver
+s1-pro-sport | Ola Electric | S1 Pro Sport | media:0 | jet-black, porcelain-white, midnight-blue
+s1-x | Ola Electric | S1 X | media:0 | porcelain-white, liquid-silver, red-velocity, midnight, vogue, stellar, funk
+s1-z | Ola Electric | S1 Z | media:0 | jet-black, porcelain-white, stellar-blue
+pure-etrance-neo | PURE EV | ETRANCE NEO | media:0 | black, white, red, grey
+pure-epluto-7g | PURE EV | ePluto 7G | media:0 | black, white, red, grey
+pure-epluto-7g-max | PURE EV | ePluto 7G MAX | media:0 | black, white, red, grey
+src-250 | QJ Motor | SRC 250 | media:0 | black, red
+src-500 | QJ Motor | SRC 500 | media:0 | black, silver
+srk-400 | QJ Motor | SRK 400 | media:0 | black, red
+srv-300 | QJ Motor | SRV 300 | media:0 | black, grey
+raptee-t30 | Raptee HV | T30 | media:0 | arctic-white, eclipse-black, mercury-grey
+rv-blazex | Revolt | RV BlazeX | media:0 | stellar-black, eclipse-red
+rv1 | Revolt | RV1 | media:0 | titanium-red, black, cosmic-black
+rv400 | Revolt | RV400 | media:0 | cosmic-black, rebel-red, mist-grey
+revolt-rvx | Revolt | RVX | media:0 | stealth-black, eclipse-red
+indie | River | Indie | media:0 | monsoon-blue, spring-yellow, summer-red
+bear-650 | Royal Enfield | Bear 650 | media:0 | boardwalk-white, petrol-green, wild-honey, golden-shadow, two-four-nine
+bullet-350 | Royal Enfield | Bullet 350 | media:0 | military-red, military-black, standard-maroon, standard-black, battalion-black, black-gold
+bullet-650 | Royal Enfield | Bullet 650 | media:0 | cannon-black, battleship-blue
+classic-350 | Royal Enfield | Classic 350 | media:1 | madras-red, stealth-black, emerald-chrome, redditch-red, halcyon-black, halcyon-green, halcyon-blue, medallion-bronze, commando-sand, gun-grey, signature-white
+classic-650 | Royal Enfield | Classic 650 | media:0 | vallam-red, bruntingthorpe-blue, teal, black-chrome
+continental-gt-650 | Royal Enfield | Continental GT 650 | media:0 | rocker-red, british-racing-green
+continental-gt-750 | Royal Enfield | Continental GT 750 | media:0 | -
+flying-flea-c6 | Royal Enfield | Flying Flea C6 | media:0 | -
+flying-flea-s6 | Royal Enfield | Flying Flea S6 | media:0 | -
+goan-classic-350 | Royal Enfield | Goan Classic 350 | media:0 | purple-haze, shack-black, rave-red, trip-teal
+guerrilla-450 | Royal Enfield | Guerrilla 450 | media:0 | apex-red, apex-black, apex-green, twilight-blue, shadow-ash, smoke-silver, peix-bronze, brava-blue, yellow-ribbon
+himalayan-440 | Royal Enfield | Himalayan 440 | media:0 | kaza-brown, slate-himalayan-salt, hanle-black, kamet-white
+himalayan-450 | Royal Enfield | Himalayan 450 | media:0 | kaza-brown, slate-poppy-blue, slate-himalayan-salt, kamet-white, hanle-black, mana-black
+himalayan-750 | Royal Enfield | Himalayan 750 | media:0 | kaza-brown, hanle-black
+himalayan-electric | Royal Enfield | Himalayan Electric | media:0 | -
+hunter-350 | Royal Enfield | Hunter 350 | media:1 | dapper-grey, rebel-blue, rio-white, tarmac-black, tokyo-black, london-red, moonshot-white, mumbai-yellow
+interceptor-650 | Royal Enfield | Interceptor 650 | media:0 | canyon-red, cali-green, black-ray, barcelona-blue, black-pearl, mark-3
+meteor-350 | Royal Enfield | Meteor 350 | media:0 | fireball-orange, fireball-grey, stellar-matt-grey, stellar-marine-blue, aurora-retro-green, aurora-red, supernova-black
+scram-450 | Royal Enfield | Scram 440 | media:0 | trail-blue, trail-green, force-teal, force-grey, force-blue
+scram-440 | Royal Enfield | Scram 440 | media:0 | trail-blue, trail-green, force-blue, force-grey, force-teal
+shotgun-650 | Royal Enfield | Shotgun 650 | media:0 | sheet-metal-grey, plasma-blue, green-drill, stencil-white
+super-meteor-650 | Royal Enfield | Super Meteor 650 | media:0 | astral-green, astral-black, interstellar-grey, interstellar-green, celestial-red, celestial-blue
+ones | Simple Energy | OneS | media:0 | -
+one | Simple Energy | Simple One | media:0 | azure-blue, brazen-black, grace-white, sonic-red, aero-grey
+simple-ultra | Simple Energy | Simple Ultra | media:0 | brazen-black, grace-white, azure-blue
+simple-wave | Simple Energy | Simple Wave | media:0 | brazen-black, grace-white, azure-blue
+access-125 | Suzuki | Access 125 | media:1 | pearl-grace-white, solid-ice-green, metallic-mat-black-no-2, metallic-mat-stellar-blue, mat-aqua-silver, pearl-shiny-beige
+avenis-125 | Suzuki | Avenis 125 | media:0 | champion-yellow-no-2-glossy-sparkle-black, glossy-sparkle-black-pearl-mira-red, glossy-sparkle-black-pearl-glacier-white
+burgman-street-125 | Suzuki | Burgman Street 125 | media:0 | metallic-matte-black-no-2, pearl-grace-white, metallic-royal-bronze
+burgman-street-ex | Suzuki | Burgman Street EX | media:0 | pearl-grace-white, metallic-royal-bronze, metallic-matte-black-no-2
+gsx-8r | Suzuki | GSX-8R | media:0 | metallic-triton-blue, metallic-matte-sword-silver, metallic-matte-black-no-2
+gsx-s1000 | Suzuki | GSX-S1000 | media:0 | -
+gixxer | Suzuki | Gixxer | media:0 | metallic-oort-gray-pearl-blaze-orange, metallic-triton-blue-glass-sparkle-black, glass-sparkle-black-metallic-oort-gray
+gixxer-250 | Suzuki | Gixxer 250 | media:0 | pearl-glacier-white-metallic-mat-platinum-silver-no-2, metallic-triton-blue-glass-sparkle-black, glass-sparkle-black, glass-sparkle-black-metallic-oort-gray
+gixxer-sf | Suzuki | Gixxer SF | media:0 | metallic-oort-gray-pearl-blaze-orange, glass-sparkle-black-metallic-oort-gray, metallic-triton-blue-pearl-glacier-white, metallic-oort-gray-pearl-mira-red
+gixxer-sf-250 | Suzuki | Gixxer SF 250 | media:0 | pearl-glacier-white-metallic-mat-platinum-silver-no-2, metallic-triton-blue-glass-sparkle-black, glass-sparkle-black, glass-sparkle-black-metallic-oort-gray
+hayabusa | Suzuki | Hayabusa | media:0 | candy-daring-red-black, metallic-galaxy-gray-gold, pearl-vigor-blue-white
+v-strom-800de | Suzuki | V-Strom 800DE | media:0 | champion-yellow-no-2, glass-sparkle-black, pearl-tech-white
+v-strom-sx | Suzuki | V-Strom SX | media:0 | champion-yellow-no-2-glass-sparkle-black, glass-sparkle-black, pearl-fresh-blue-glass-sparkle-black, pearl-glacier-white, matte-grey
+e-access | Suzuki | e-Access | media:0 | metallic-mat-black-bordeaux-red, metallic-mat-stellar-blue-fibroin-gray, pearl-grace-white-fibroin-gray, pearl-jade-green-fibroin-gray
+apache-rr-310 | TVS | Apache RR 310 | media:0 | racing-red, bomber-grey, black-diamond
+apache-rtr-160 | TVS | Apache RTR 160 | media:1 | racing-red, matte-black, pearl-white
+apache-rtr-160-4v | TVS | Apache RTR 160 4V | media:0 | matte-black, pearl-white, granite-grey, marine-blue, racing-red, glossy-black
+apache-rtr-200-4v | TVS | Apache RTR 200 4V | media:0 | matte-black, racing-red, sepang-blue, armoury-green
+apache-rtr-310 | TVS | Apache RTR 310 | media:0 | fury-yellow, arsenal-black, black-diamond
+jupiter | TVS | Jupiter | media:1 | dawn-blue-matte, starlight-blue, meteor-red
+jupiter-125 | TVS | Jupiter 125 | media:0 | dawn-blue-matte, elegant-red, pristine-white, titanium-grey, indiblue
+ntorq-125 | TVS | Ntorq 125 | media:0 | drift-blue, rush-green, inferno-red, spiti-white, midnight-black, nardo-grey
+ntorq-150 | TVS | Ntorq 150 | media:0 | stealth-silver, racing-red, nitro-green, turbo-blue
+orbiter | TVS | Orbiter | media:0 | stratos-blue, lunar-grey, stellar-silver, cosmic-titanium, martian-copper, neon-sunburst
+radeon | TVS | Radeon | media:0 | royal-purple, titanium-grey, starlight-blue, black
+raider-125 | TVS | Raider 125 | media:0 | fiery-yellow, blazing-blue, striking-red, wicked-black
+ronin | TVS | Ronin | media:0 | lightning-black, magma-red, galactic-grey, dawn-orange, stargaze-black
+sport | TVS | Sport | media:0 | black-blue, black-red, grey-red, white-purple
+star-city-plus | TVS | Star City+ | media:0 | black-gold, red-black, titanium-grey, starlight-blue
+tangent-rr | TVS | Tangent RR | media:0 | -
+x | TVS | X | media:0 | -
+xl100 | TVS | XL100 | media:0 | mineral-purple, luster-gold, black, beaver-brown
+zest-110 | TVS | Zest 110 | media:0 | turquoise-blue, matte-yellow, glossy-black, purple-haze
+iqube | TVS | iQube | media:1 | pearl-white, titanium-grey, copper-bronze-matte
+triumph-bonneville-bobber | Triumph | Bonneville Bobber | media:0 | sapphire-black, competition-green
+triumph-bonneville-speedmaster | Triumph | Bonneville Speedmaster | media:0 | sapphire-black, cordovan-red
+triumph-bonneville-t100 | Triumph | Bonneville T100 | media:0 | jet-black, aluminium-silver-competition-green
+bonneville-t120 | Triumph | Bonneville T120 | media:0 | jet-black, meriden-blue-aluminium-silver
+bonneville-t40 | Triumph | Bonneville T40 | media:0 | phantom-black, racing-green
+daytona-660 | Triumph | Daytona 660 | media:0 | carnival-red-sapphire-black, snowdonia-white-sapphire-black
+rocket-3 | Triumph | Rocket 3 | media:0 | sapphire-black, carnival-red
+scrambler-1200 | Triumph | Scrambler 1200 | media:0 | -
+scrambler-400-x | Triumph | Scrambler 400 X | media:0 | carnival-red-phantom-black, matt-khaki-green-fusion-white, phantom-black-silver-ice, matt-pewter-grey-matt-khaki-green
+triumph-scrambler-400-xc | Triumph | Scrambler 400 XC | media:0 | vanilla-white, racing-yellow, storm-grey
+scrambler-900 | Triumph | Scrambler 900 | media:0 | carnival-red, jet-black
+scrambler-t4 | Triumph | Scrambler T4 | media:0 | -
+speed-400 | Triumph | Speed 400 | media:0 | pearl-metallic-white-pewter-grey, phantom-black-pewter-grey, racing-red-pearl-metallic-white, racing-yellow-pearl-metallic-white
+speed-t4 | Triumph | Speed T4 | media:0 | phantom-black, caspian-blue, racing-yellow, pearl-white
+speed-triple-1200 | Triumph | Speed Triple 1200 | media:0 | -
+speed-twin-1200 | Triumph | Speed Twin 1200 | media:0 | baja-orange, phantom-black, aluminium-silver
+speed-twin-900 | Triumph | Speed Twin 900 | media:0 | phantom-black, aluminium-silver, purple
+street-triple | Triumph | Street Triple | media:0 | crystal-white, phantom-black, carnival-red
+thruxton-400 | Triumph | Thruxton 400 | media:0 | racing-yellow, lava-red, pure-white, phantom-black
+tiger-1200 | Triumph | Tiger 1200 | media:0 | snowdonia-white, sapphire-black
+tiger-900 | Triumph | Tiger 900 | media:0 | snowdonia-white, graphite, carnival-red
+tiger-sport-660 | Triumph | Tiger Sport 660 | media:0 | lucerne-blue-sapphire-black, graphite-sapphire-black
+triumph-tracker-400 | Triumph | Tracker 400 | media:0 | racing-yellow, arctic-white, phantom-black
+trident-660 | Triumph | Trident 660 | media:0 | diablo-red, matt-jet-black, sapphire-black, matt-baja-orange, matte-storm-grey
+f77-mach-2 | Ultraviolette | F77 Mach 2 | media:0 | turbo-red, stellar-white, cosmic-black
+f77-superstreet | Ultraviolette | F77 SuperStreet | media:0 | turbo-red, stellar-white, cosmic-black
+shockwave | Ultraviolette | Shockwave | media:0 | -
+tesseract | Ultraviolette | Tesseract | media:0 | -
+x-47-venom | Ultraviolette | X47 Venom | media:0 | hyperion-red, desert-wing, stealth-black
+vlf-mobster-135 | VLF | Mobster 135 | media:0 | black, white, grey
+vlf-strada | VLF | Strada | media:0 | black, white
+vlf-tennis-1500 | VLF | Tennis 1500 | media:0 | black, white
+vespa-125 | Vespa | Vespa 125 | media:0 | rosso-red, bianco-innocenza, nero-lucido, azzurro-provenza, giallo-yellow
+vespa-150 | Vespa | Vespa 150 | media:0 | rosso-red, bianco-innocenza, nero-lucido, azzurro-provenza, giallo-yellow
+vespa-s-125 | Vespa | Vespa S 125 | media:0 | rosso-red, bianco-innocenza, nero-lucido, azzurro-provenza, giallo-yellow
+vespa-s-150 | Vespa | Vespa S 150 | media:0 | rosso-red, bianco-innocenza, nero-lucido, azzurro-provenza, giallo-yellow
+vespa-zx-125 | Vespa | Vespa ZX 125 | media:0 | rosso-red, bianco-innocenza, nero-lucido, azzurro-provenza, giallo-yellow
+vida-hero-electric-motorcycle | Vida (Hero) | Electric Motorcycle | media:0 | -
+v2 | Vida (Hero) | VIDA V2 | media:0 | matte-abrax-orange, matte-nexus-blue, glossy-sports-red, matte-white
+vx2 | Vida (Hero) | VIDA VX2 | media:0 | nexus-blue, pearl-white, matte-black, orange
+aerox-155 | Yamaha | Aerox 155 | media:0 | silver, racing-blue, grey-vermillion, metallic-black
+aerox-e | Yamaha | Aerox E | media:0 | -
+ec-06 | Yamaha | EC-06 | media:0 | bluish-white-pearl
+fz-blue-flex | Yamaha | FZ Blue Flex | media:0 | metallic-black, racing-blue
+fz-rave | Yamaha | FZ Rave | media:0 | matte-titan, metallic-black
+fz-fi | Yamaha | FZ-Fi | media:0 | metallic-black, matte-cyan
+fz-s-fi | Yamaha | FZ-S Fi | media:0 | metallic-grey, matte-black, cyber-green, ice-fluo-vermillion
+fz-s-fi-hybrid | Yamaha | FZ-S Fi Hybrid | media:0 | cyan-metallic-grey, racing-blue
+fz-x | Yamaha | FZ-X | media:0 | matte-copper, matte-black, metallic-blue
+fz-x-hybrid | Yamaha | FZ-X Hybrid | media:0 | matte-titan, metallic-black, dark-matte-blue
+fascino-125 | Yamaha | Fascino 125 Fi Hybrid | media:0 | yellow-cocktail, metallic-light-green, cool-blue-metallic, matte-black, metallic-orangish-gray-spl
+mt-03 | Yamaha | MT-03 | media:0 | midnight-cyan, midnight-black
+mt-09 | Yamaha | MT-09 | media:0 | -
+mt-15 | Yamaha | MT-15 Version 2.0 | media:0 | metallic-silver-cyan, ice-fluo-vermillion, ice-storm, vivid-violet-metallic, metallic-black
+nmax-155 | Yamaha | NMax 155 | media:0 | -
+r15-v4 | Yamaha | R15 V4 | media:1 | racing-blue, dark-knight, intensity-white, metallic-black, matte-pearl-white, motogp-edition
+r15m | Yamaha | R15M | media:0 | metallic-grey, icon-performance, carbon-fibre
+r15s | Yamaha | R15S | media:0 | racing-blue, matte-black
+r2 | Yamaha | R2 | media:0 | -
+rayzr-125 | Yamaha | RayZR 125 Fi Hybrid | media:0 | metallic-black, dark-matte-blue, ice-fluo-vermillion
+rayzr-street-rally-125 | Yamaha | RayZR Street Rally 125 Fi Hybrid | media:0 | matte-titan, matte-black, ice-fluo-vermillion
+tenere-700 | Yamaha | Tenere 700 | media:0 | -
+xsr-155 | Yamaha | XSR 155 | media:0 | metallic-grey, vivid-red, greyish-green-metallic, metallic-blue, metallic-black
+r3 | Yamaha | YZF-R3 | media:0 | icon-blue, midnight-black
+adventure | Yezdi | Yezdi Adventure | media:0 | nebula-blue-white, glacier-white, tornado-black, desert-khaki, yellow-falcon-tubeless, glacier-white-tubeless, tornado-black-tubeless
+roadster | Yezdi | Yezdi Roadster | media:0 | shadow-black, red-wolf, green-mamba, shark-skin-blue, smoke-grey
+scrambler | Yezdi | Yezdi Scrambler | media:0 | grey-panther, legacy-black, og-yellow, rogue-red, rally-blue
+yo-drift | Yo | Drift | media:0 | red, white, black
+yo-edge-dx | Yo | Edge DX | media:0 | red, white, black
+yo-electron-dx | Yo | Electron DX | media:0 | red, white, black
+zontes-350r | Zontes | 350R | media:0 | black, white
+zontes-350t | Zontes | 350T | media:0 | black, white
+zontes-350x | Zontes | 350X | media:0 | black, white
+zontes-gk350 | Zontes | GK350 | media:0 | black, silver
+ivoomi-jeet-x | iVOOMi | Jeet X | media:0 | black, white, red
+ivoomi-s1 | iVOOMi | S1 | media:0 | black, white, red

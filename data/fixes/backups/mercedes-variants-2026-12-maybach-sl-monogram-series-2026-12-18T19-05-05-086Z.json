@@ -1,0 +1,83 @@
+{
+  "id": "cmxswe9lo02spgafojbyq7d1c",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "Maybach SL Monogram Series",
+  "slug": "maybach-sl-monogram-series",
+  "bodyType": "Roadster",
+  "segment": "Roadster",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz Maybach SL Monogram Series is a roadster sold in India, priced from ₹4.40 crore ex-showroom, with a petrol engine making 577 bhp.",
+  "pros": [
+    "Strong performance with 577 bhp",
+    "Big torque (800 Nm)"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹440 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 2100,
+    "heightMm": 1358,
+    "lengthMm": 4697,
+    "fuelTankL": 70,
+    "wheelbaseMm": 2700,
+    "kerbWeightKg": 2050
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/sl] | previously: details.md (user folder, Dec 2026)",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-12-18T11:21:33.468Z",
+  "updatedAt": "2026-12-18T18:25:00.032Z",
+  "variants": [
+    {
+      "id": "cmxswe9ty02srgafoytae9oxm",
+      "modelId": "cmxswe9lo02spgafojbyq7d1c",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed automatic / 4MATIC+ AWD",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 44000000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "powerBhp": 577,
+        "torqueNm": 800,
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:33.766Z",
+      "updatedAt": "2026-12-18T11:21:33.766Z"
+    }
+  ]
+}

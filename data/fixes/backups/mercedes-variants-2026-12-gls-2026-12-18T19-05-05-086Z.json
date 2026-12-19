@@ -1,0 +1,79 @@
+{
+  "id": "cmx3d3bze0061gav02ygds9gj",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "GLS",
+  "slug": "gls",
+  "bodyType": "SUV",
+  "segment": "SUV",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz GLS: suv, Petrol/Diesel.",
+  "pros": [
+    "Backed by an established brand network"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹137.5 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 2157,
+    "heightMm": 1823,
+    "lengthMm": 5209,
+    "fuelTankL": 90,
+    "wheelbaseMm": 3135
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/gls] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:58.261Z",
+  "variants": [
+    {
+      "id": "cmxswe6s102rhgafo4bob5pof",
+      "modelId": "cmx3d3bze0061gav02ygds9gj",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed automatic / 4MATIC AWD",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 13750000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:29.809Z",
+      "updatedAt": "2026-12-18T11:21:29.809Z"
+    }
+  ]
+}

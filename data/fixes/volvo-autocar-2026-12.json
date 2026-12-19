@@ -1,0 +1,116 @@
+{
+ "brand": "Volvo",
+ "type": "CAR",
+ "source": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18",
+ "note": "Model-level specs only. Power in hp as published by Autocar.",
+ "models": [
+  {
+   "slug": "ec40",
+   "brochure": "https://www.autocarindia.com/cars/volvo/c40-recharge",
+   "dimensions": {
+    "lengthMm": 4440,
+    "widthMm": 1873,
+    "heightMm": 1591,
+    "wheelbaseMm": 2702,
+    "groundClearanceMm": 176,
+    "kerbWeightKg": 2185
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "78.0 kWh electric (Volvo EC40 Ultra)",
+     "batteryKwh": 78.0,
+     "powerBhp": 408.0,
+     "torqueNm": 660.0,
+     "rangeKmClaimed": 530
+    }
+   ]
+  },
+  {
+   "slug": "xc60",
+   "brochure": "https://www.autocarindia.com/cars/volvo/xc60",
+   "dimensions": {
+    "lengthMm": 4708,
+    "widthMm": 1999,
+    "heightMm": 1655,
+    "wheelbaseMm": 2865,
+    "groundClearanceMm": 176,
+    "kerbWeightKg": 1879,
+    "fuelTankL": 71.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Hybrid",
+     "engineName": "1969 cc hybrid (Volvo XC60 Ultra)",
+     "engineCc": 1969,
+     "powerBhp": 250.0,
+     "torqueNm": 360.0
+    }
+   ]
+  },
+  {
+   "slug": "ex30",
+   "brochure": "https://www.autocarindia.com/cars/volvo/ex30",
+   "dimensions": {
+    "lengthMm": 4233,
+    "widthMm": 1837,
+    "heightMm": 1549,
+    "wheelbaseMm": 2650,
+    "groundClearanceMm": 171,
+    "kerbWeightKg": 1850
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "69.0 kWh electric (Volvo EX30 RWD Ultra)",
+     "batteryKwh": 69.0,
+     "powerBhp": 272.0,
+     "torqueNm": 343.0,
+     "rangeKmClaimed": 480
+    }
+   ]
+  },
+  {
+   "slug": "xc90",
+   "brochure": "https://www.autocarindia.com/cars/volvo/xc90",
+   "dimensions": {
+    "lengthMm": 4953,
+    "widthMm": 2140,
+    "heightMm": 1773,
+    "wheelbaseMm": 2984,
+    "groundClearanceMm": 238,
+    "fuelTankL": 71.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "1969 cc petrol (Volvo XC90 Ultra B5)",
+     "engineCc": 1969,
+     "powerBhp": 250.0,
+     "torqueNm": 360.0
+    }
+   ]
+  },
+  {
+   "slug": "ex90",
+   "brochure": "https://www.autocarindia.com/cars/volvo/ex90",
+   "dimensions": {
+    "lengthMm": 5037,
+    "widthMm": 2113,
+    "heightMm": 1744,
+    "wheelbaseMm": 2985,
+    "groundClearanceMm": 210
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "106.0 kWh electric (Volvo EX90 Ultra)",
+     "batteryKwh": 106.0,
+     "powerBhp": 456.0,
+     "torqueNm": 670.0,
+     "rangeKmClaimed": 625
+    }
+   ]
+  }
+ ]
+}

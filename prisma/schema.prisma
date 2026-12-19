@@ -266,6 +266,8 @@ model Variant {
   specs           Json
   features        Json
   overrides       Json?
+  /// When this variant's price and specs were last checked against a source.
+  lastVerifiedAt  DateTime?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
 
@@ -295,6 +297,8 @@ model Colour {
   name       String
   hex        String
   hex2       String?
+  /// Manufacturer paint code, e.g. "PE7".
+  oemCode    String?
   imageUrl   String?
   priceDelta Int     @default(0)
 

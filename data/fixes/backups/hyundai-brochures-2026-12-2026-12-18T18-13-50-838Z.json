@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cmx3d3bzb002pgav080efbl40",
+    "slug": "exter",
+    "name": "Exter",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/CNG",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002qgav0c11mrnkz",
+    "slug": "aura",
+    "name": "Aura",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/CNG",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002ngav0h4uuzgfh",
+    "slug": "i20",
+    "name": "i20",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002tgav06za8xeyh",
+    "slug": "verna",
+    "name": "Verna",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002xgav0t681zrgu",
+    "slug": "alcazar",
+    "name": "Alcazar",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002vgav0de34tgmp",
+    "slug": "creta-n-line",
+    "name": "Creta N Line",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002zgav0vtqcgp8j",
+    "slug": "ioniq-5",
+    "name": "Ioniq 5",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002mgav0yoba9giy",
+    "slug": "grand-i10-nios",
+    "name": "Grand i10 Nios",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/CNG",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002rgav0meqkukoh",
+    "slug": "venue",
+    "name": "Venue",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002ogav0yk3o4h14",
+    "slug": "i20-n-line",
+    "name": "i20 N Line",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002wgav0jikh6mqg",
+    "slug": "creta-electric",
+    "name": "Creta Electric",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzb002sgav011768xpa",
+    "slug": "venue-n-line",
+    "name": "Venue N Line",
+    "brandId": "cmx3d3bjy0001gav0ba2hdody",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  }
+]

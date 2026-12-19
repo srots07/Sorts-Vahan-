@@ -1,0 +1,79 @@
+{
+  "id": "cmx3d3bze005tgav0fnglr4du",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "C-Class",
+  "slug": "c-class",
+  "bodyType": "Sedan",
+  "segment": "Sedan",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz C-Class: sedan, Petrol/Diesel.",
+  "pros": [
+    "5 colour options"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1820,
+    "heightMm": 1437,
+    "lengthMm": 4751,
+    "fuelTankL": 66,
+    "wheelbaseMm": 2865,
+    "kerbWeightKg": 1720
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/c-class] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:51.752Z",
+  "variants": [
+    {
+      "id": "cmxswdz5j02n3gafocwg0yy1y",
+      "modelId": "cmx3d3bze005tgav0fnglr4du",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Hybrid",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed automatic / Rear-wheel drive on ",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 6120000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:19.927Z",
+      "updatedAt": "2026-12-18T11:21:19.927Z"
+    }
+  ]
+}

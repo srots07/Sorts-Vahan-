@@ -1,0 +1,52 @@
+[
+ {
+  "variantId": "cmxswego802wmgafos4y91bvl",
+  "specs": {
+   "seating": 7,
+   "widthMm": 1850,
+   "engineCc": 1498,
+   "heightMm": 1770,
+   "lengthMm": 4745,
+   "powerBhp": 100.6,
+   "torqueNm": 125,
+   "batteryKwh": 20.5,
+   "bootSpaceL": 528,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2810,
+   "groundClearanceMm": 230
+  }
+ },
+ {
+  "variantId": "cmxswegvi02wpgafolxvopi3e",
+  "specs": {
+   "seating": 7,
+   "widthMm": 1850,
+   "engineCc": 1498,
+   "heightMm": 1770,
+   "lengthMm": 4745,
+   "powerBhp": 100.6,
+   "torqueNm": 125,
+   "batteryKwh": 20.5,
+   "bootSpaceL": 528,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2810,
+   "groundClearanceMm": 230
+  }
+ },
+ {
+  "variantId": "cmxswf3au03b0gafo8adc983l",
+  "specs": {
+   "seating": 5,
+   "widthMm": 1813,
+   "heightMm": 1659,
+   "lengthMm": 4343,
+   "powerBhp": 98.6,
+   "torqueNm": 208,
+   "bootSpaceL": 700,
+   "gstRatePct": 40,
+   "mileageArai": 29,
+   "wheelbaseMm": 2657,
+   "groundClearanceMm": 212
+  }
+ }
+]

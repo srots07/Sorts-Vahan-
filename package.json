@@ -19,6 +19,7 @@
     "check:services": "node --env-file-if-exists=.env scripts/check-services.mjs",
     "db:seed": "tsx prisma/seed.ts",
     "import:pincodes": "tsx --env-file=.env scripts/import-pincodes.ts",
+    "import:bike-images": "tsx --env-file=.env scripts/import-bike-images.ts",
     "import:data-pack": "tsx --env-file=.env scripts/import-data-pack.ts",
     "load:trucks": "tsx --env-file=.env scripts/load-trucks-data.ts",
     "publish:models": "tsx --env-file=.env scripts/publish-models.ts",
@@ -27,7 +28,10 @@
     "test:e2e:pricing": "node --import tsx --env-file=.env scripts/e2e/pricing.e2e.mjs",
     "test:e2e:media": "node --import tsx --env-file=.env scripts/e2e/media.e2e.mjs",
     "test:e2e:publish": "node --import tsx --env-file=.env scripts/e2e/publish.e2e.mjs",
-    "test:e2e:admin-2fa": "node --import tsx --env-file=.env scripts/e2e/admin-2fa.e2e.mjs"
+    "test:e2e:admin-2fa": "node --import tsx --env-file=.env scripts/e2e/admin-2fa.e2e.mjs",
+    "photos:upload": "tsx --env-file=.env --tsconfig tsconfig.json scripts/upload-photos.ts",
+    "report:cars": "tsx --env-file=.env scripts/vehicle-completeness-report.ts CAR",
+    "report:catalogue": "tsx --env-file=.env scripts/vehicle-completeness-report.ts"
   },
   "engines": {
     "node": ">=20.12"

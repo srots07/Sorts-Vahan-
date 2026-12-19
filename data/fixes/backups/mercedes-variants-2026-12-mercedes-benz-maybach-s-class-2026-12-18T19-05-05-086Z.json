@@ -1,0 +1,80 @@
+{
+  "id": "cmxswe94l02skgaforh1lyu83",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "Maybach S-Class",
+  "slug": "mercedes-benz-maybach-s-class",
+  "bodyType": "Sedan",
+  "segment": "Sedan",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz Maybach S-Class is a sedan sold in India, priced from ₹3.20 crore ex-showroom.",
+  "pros": [
+    "Backed by an established brand network"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹320 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1921,
+    "heightMm": 1510,
+    "lengthMm": 5484,
+    "fuelTankL": 67,
+    "wheelbaseMm": 3396,
+    "kerbWeightKg": 2650
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/s-class-maybach] | previously: details.md (user folder, Dec 2026)",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-12-18T11:21:32.853Z",
+  "updatedAt": "2026-12-18T18:24:59.584Z",
+  "variants": [
+    {
+      "id": "cmxswe9d002smgafollr9r6a4",
+      "modelId": "cmxswe94l02skgaforh1lyu83",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": null,
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 32000000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:33.156Z",
+      "updatedAt": "2026-12-18T11:21:33.156Z"
+    }
+  ]
+}

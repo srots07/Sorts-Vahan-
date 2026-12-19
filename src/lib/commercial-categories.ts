@@ -58,7 +58,7 @@ export const COMMERCIAL_CATEGORIES: Record<CommercialCategorySlug, CommercialCat
     titleTemplate: "Mini Trucks in {city}",
     descriptionTemplate: "Compare last-mile mini trucks and small commercial vehicles with mileage and payload in {city}.",
     href: "/new-trucks/mini-trucks",
-    bodyTypes: ["Mini Truck", "Light Commercial (LCV)"],
+    bodyTypes: ["Mini Truck"],
     cardSpecs: ["fuel", "payload", "mileage"],
   },
   "medium-trucks": {
@@ -68,7 +68,7 @@ export const COMMERCIAL_CATEGORIES: Record<CommercialCategorySlug, CommercialCat
     titleTemplate: "Medium Duty Trucks in {city}",
     descriptionTemplate: "Compare LCV and ICV medium-duty commercial trucks with GVW and on-road prices in {city}.",
     href: "/new-trucks/medium-trucks",
-    bodyTypes: ["Medium Duty Truck", "Intermediate Commercial (ICV)"],
+    bodyTypes: ["Commercial Truck"],
     gvwRange: [5000, 16500],
     cardSpecs: ["fuel", "power", "gvw"],
   },
@@ -90,7 +90,7 @@ export const COMMERCIAL_CATEGORIES: Record<CommercialCategorySlug, CommercialCat
     titleTemplate: "Tipper Trucks in {city}",
     descriptionTemplate: "Compare heavy-duty mining and construction tippers with GVW, payload, and prices in {city}.",
     href: "/new-trucks/tipper",
-    bodyTypes: ["Tipper", "Heavy Duty Tipper"],
+    bodyTypes: ["Tipper"],
     cardSpecs: ["fuel", "power", "gvw"],
   },
   trailers: {
@@ -222,6 +222,10 @@ export function matchesBodyAlias(modelBody: string, filterBody: string, fuels?: 
   if (f === "station wagon" && (m === "station wagon" || m === "shooting brake" || m === "estate")) return true;
   if (f === "coupe" && (m === "coupe" || m === "suv coupe")) return true;
   if (f === "tipper" && m === "heavy duty tipper") return true;
+  // Old truck body names merged into one (keeps saved ?body= links working).
+  if (f === "heavy duty tipper" && m === "tipper") return true;
+  if (f === "pickup truck" && m === "pickup") return true;
+  if (["light commercial (lcv)", "intermediate commercial (icv)", "medium duty truck"].includes(f) && m === "commercial truck") return true;
   if ((f === "3 wheeler" || f === "auto goods carrier") && (m === "3 wheeler" || m === "auto goods carrier")) return true;
   if ((f === "e rickshaw" || f === "ev auto rickshaw") && (m === "e rickshaw" || m === "ev auto rickshaw")) return true;
   if (f === "standard / roadster" && (m === "roadster" || m === "standard")) return true;

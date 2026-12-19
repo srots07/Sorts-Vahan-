@@ -1,0 +1,81 @@
+{
+  "id": "cmx3d3bzf0068gav0ooyb57ek",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "CLE Cabriolet",
+  "slug": "cle-cabriolet",
+  "bodyType": "Convertible",
+  "segment": "Convertible",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz CLE Cabriolet: convertible, Petrol.",
+  "pros": [
+    "Backed by an established brand network"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹116 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 2042,
+    "heightMm": 1424,
+    "lengthMm": 4850,
+    "fuelTankL": 66,
+    "wheelbaseMm": 2865,
+    "kerbWeightKg": 1985
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/cle-cabriolet] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:52.914Z",
+  "variants": [
+    {
+      "id": "cmxswe0bf02nzgafomo35rigs",
+      "modelId": "cmx3d3bzf0068gav0ooyb57ek",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed automatic / 4MATIC AWD",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 11600000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "powerBhp": 254.5,
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:21.435Z",
+      "updatedAt": "2026-12-18T11:21:21.435Z"
+    }
+  ]
+}

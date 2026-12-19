@@ -1,0 +1,81 @@
+{
+  "id": "cmx3d3bze0063gav0sadtbaga",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "G-Class",
+  "slug": "g-class",
+  "bodyType": "SUV",
+  "segment": "SUV",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz G-Class: suv, Diesel/Petrol.",
+  "pros": [
+    "Backed by an established brand network"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹290 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 2187,
+    "heightMm": 1976,
+    "lengthMm": 4873,
+    "fuelTankL": 100,
+    "wheelbaseMm": 2890,
+    "kerbWeightKg": 2640,
+    "groundClearanceMm": 229
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/g-class] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Diesel/Petrol",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:54.945Z",
+  "variants": [
+    {
+      "id": "cmxswe2e202orgaforaidw0nr",
+      "modelId": "cmx3d3bze0063gav0sadtbaga",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed automatic / Permanent 4WD",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 29000000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:24.122Z",
+      "updatedAt": "2026-12-18T11:21:24.122Z"
+    }
+  ]
+}

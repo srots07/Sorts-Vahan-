@@ -1,0 +1,543 @@
+[
+ {
+  "variantId": "cmxswcmyz01r3gafooj0ds468",
+  "specs": {
+   "seating": 5,
+   "widthMm": 2105,
+   "heightMm": 1967,
+   "lengthMm": 5018,
+   "powerBhp": 296,
+   "torqueNm": 400,
+   "bootSpaceL": 976,
+   "gstRatePct": 40,
+   "wheelbaseMm": 3022,
+   "groundClearanceMm": 293
+  }
+ },
+ {
+  "variantId": "cmxswct5701vcgafo5jw7y9bt",
+  "specs": {
+   "seating": 5,
+   "widthMm": 2147,
+   "engineCc": 1997,
+   "heightMm": 1678,
+   "lengthMm": 4797,
+   "powerBhp": 250,
+   "torqueNm": 365,
+   "fuelTankL": 82,
+   "bootSpaceL": 558,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2874
+  }
+ },
+ {
+  "variantId": "cmxswcz5i01yzgafouc3iskqe",
+  "specs": {
+   "seating": 5,
+   "widthMm": 1920,
+   "engineCc": 2487,
+   "heightMm": 1695,
+   "lengthMm": 4890,
+   "powerBhp": 250,
+   "torqueNm": 242,
+   "fuelTankL": 65,
+   "bootSpaceL": 505,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2850
+  }
+ },
+ {
+  "variantId": "cmxswcl8101p9gafos9tirf1l",
+  "specs": {
+   "seating": 2,
+   "widthMm": 1996,
+   "engineCc": 3995,
+   "heightMm": 1201,
+   "lengthMm": 4706,
+   "powerBhp": 789.1,
+   "torqueNm": 730,
+   "fuelTankL": 65,
+   "batteryKwh": 3.8,
+   "bootSpaceL": 112,
+   "gstRatePct": 40,
+   "zeroTo100s": 2.7,
+   "wheelbaseMm": 2658,
+   "topSpeedKmph": 343
+  }
+ },
+ {
+  "variantId": "cmxsw9yl1002xgafo6gvy64mv",
+  "specs": {
+   "seating": 2,
+   "widthMm": 1980,
+   "engineCc": 3982,
+   "lengthMm": 4495,
+   "powerBhp": 671,
+   "torqueNm": 800,
+   "fuelTankL": 78,
+   "bootSpaceL": 346,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.5,
+   "wheelbaseMm": 2705,
+   "topSpeedKmph": 325
+  }
+ },
+ {
+  "variantId": "cmxsw9ydv002ugafo1a6skf0x",
+  "specs": {
+   "seating": 2,
+   "widthMm": 1980,
+   "engineCc": 3982,
+   "heightMm": 1275,
+   "lengthMm": 4495,
+   "powerBhp": 671,
+   "torqueNm": 800,
+   "fuelTankL": 78,
+   "bootSpaceL": 346,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.3,
+   "wheelbaseMm": 2705,
+   "topSpeedKmph": 325
+  }
+ },
+ {
+  "variantId": "cmxsw9vgg0004gafoh4df71pl",
+  "specs": {
+   "seating": 4,
+   "widthMm": 1980,
+   "engineCc": 3982,
+   "lengthMm": 4725,
+   "powerBhp": 690,
+   "torqueNm": 800,
+   "fuelTankL": 78,
+   "bootSpaceL": 262,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2805,
+   "groundClearanceMm": 122
+  }
+ },
+ {
+  "variantId": "cmxsw9v410001gafoy3f6blt5",
+  "specs": {
+   "seating": 4,
+   "widthMm": 1980,
+   "engineCc": 3982,
+   "heightMm": 1290,
+   "lengthMm": 4725,
+   "powerBhp": 690,
+   "torqueNm": 800,
+   "fuelTankL": 78,
+   "bootSpaceL": 262,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.4,
+   "wheelbaseMm": 2805,
+   "kerbWeightKg": 1820,
+   "topSpeedKmph": 325,
+   "groundClearanceMm": 120
+  }
+ },
+ {
+  "variantId": "cmxswas2z00oegafo2rifng2v",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1199,
+   "lengthMm": 4352,
+   "powerBhp": 80.9,
+   "torqueNm": 115,
+   "fuelTankL": 45,
+   "bootSpaceL": 470,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2651,
+   "groundClearanceMm": 180
+  }
+ },
+ {
+  "variantId": "cmxswarvs00obgafolqq1wh6s",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1199,
+   "lengthMm": 4352,
+   "powerBhp": 108.6,
+   "torqueNm": 190,
+   "fuelTankL": 45,
+   "bootSpaceL": 470,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2651,
+   "groundClearanceMm": 180
+  }
+ },
+ {
+  "variantId": "cmxswarom00o8gafo94zb2daz",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1199,
+   "lengthMm": 4352,
+   "powerBhp": 80.9,
+   "torqueNm": 115,
+   "fuelTankL": 45,
+   "bootSpaceL": 470,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2651,
+   "groundClearanceMm": 180
+  }
+ },
+ {
+  "variantId": "cmxswan7600lrgafoq1gday38",
+  "specs": {
+   "rangeKm": 485,
+   "seating": 6,
+   "widthMm": 1810,
+   "heightMm": 1690,
+   "lengthMm": 4710,
+   "powerBhp": 160.8,
+   "torqueNm": 310,
+   "bootSpaceL": 180,
+   "gstRatePct": 5,
+   "zeroTo100s": 10.1,
+   "wheelbaseMm": 2800,
+   "kerbWeightKg": 1895,
+   "topSpeedKmph": 180,
+   "groundClearanceMm": 170
+  }
+ },
+ {
+  "variantId": "cmxswanec00lugafo0ejtmeqd",
+  "specs": {
+   "rangeKm": 485,
+   "seating": 6,
+   "widthMm": 1810,
+   "heightMm": 1690,
+   "lengthMm": 4710,
+   "powerBhp": 160.8,
+   "torqueNm": 310,
+   "bootSpaceL": 180,
+   "gstRatePct": 5,
+   "zeroTo100s": 10.1,
+   "wheelbaseMm": 2800,
+   "kerbWeightKg": 1895,
+   "topSpeedKmph": 180,
+   "groundClearanceMm": 170
+  }
+ },
+ {
+  "variantId": "cmxswat7x00p8gafo1v7rl6jh",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1997,
+   "lengthMm": 4500,
+   "powerBhp": 174.6,
+   "torqueNm": 400,
+   "fuelTankL": 53,
+   "bootSpaceL": 580,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2730,
+   "groundClearanceMm": 230
+  }
+ },
+ {
+  "variantId": "cmxsw9whb0015gafoyvnf7t6y",
+  "specs": {
+   "seating": 5,
+   "widthMm": 1998,
+   "engineCc": 3982,
+   "heightMm": 1680,
+   "lengthMm": 5039,
+   "powerBhp": 717,
+   "torqueNm": 900,
+   "bootSpaceL": 638,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.3,
+   "wheelbaseMm": 3060,
+   "kerbWeightKg": 2245,
+   "topSpeedKmph": 310,
+   "groundClearanceMm": 190
+  }
+ },
+ {
+  "variantId": "cmxswaqs200nigafo70hhj0a7",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1199,
+   "lengthMm": 4323,
+   "powerBhp": 80.9,
+   "torqueNm": 115,
+   "fuelTankL": 45,
+   "bootSpaceL": 444,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2671,
+   "groundClearanceMm": 200
+  }
+ },
+ {
+  "variantId": "cmxswaqdq00ncgafo946ycmpg",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1199,
+   "lengthMm": 4323,
+   "powerBhp": 80.9,
+   "torqueNm": 115,
+   "fuelTankL": 45,
+   "bootSpaceL": 444,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2671,
+   "groundClearanceMm": 200
+  }
+ },
+ {
+  "variantId": "cmxswaqkx00nfgafowmblgcdl",
+  "specs": {
+   "seating": 5,
+   "engineCc": 1199,
+   "lengthMm": 4323,
+   "powerBhp": 108.6,
+   "torqueNm": 190,
+   "fuelTankL": 45,
+   "bootSpaceL": 444,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2671,
+   "groundClearanceMm": 200
+  }
+ },
+ {
+  "variantId": "cmxswaqzc00nlgafogvc89t2m",
+  "specs": {
+   "seating": 7,
+   "engineCc": 1199,
+   "lengthMm": 4323,
+   "powerBhp": 108.6,
+   "torqueNm": 210,
+   "fuelTankL": 45,
+   "bootSpaceL": 511,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2671,
+   "groundClearanceMm": 200
+  }
+ },
+ {
+  "variantId": "cmxswcipc01nggafol2i08suo",
+  "specs": {
+   "rangeKm": 443,
+   "seating": 5,
+   "widthMm": 1805,
+   "heightMm": 1670,
+   "lengthMm": 3995,
+   "powerBhp": 133,
+   "batteryKwh": 42,
+   "bootSpaceL": 390,
+   "gstRatePct": 5,
+   "wheelbaseMm": 2550
+  }
+ },
+ {
+  "variantId": "cmxswciwg01njgafosidtxsrx",
+  "specs": {
+   "rangeKm": 443,
+   "seating": 5,
+   "widthMm": 1805,
+   "heightMm": 1670,
+   "lengthMm": 3995,
+   "powerBhp": 133,
+   "batteryKwh": 42,
+   "bootSpaceL": 390,
+   "gstRatePct": 5,
+   "wheelbaseMm": 2550
+  }
+ },
+ {
+  "variantId": "cmxswcii701ndgafograwzee4",
+  "specs": {
+   "rangeKm": 443,
+   "seating": 5,
+   "widthMm": 1805,
+   "heightMm": 1670,
+   "lengthMm": 3995,
+   "powerBhp": 133,
+   "batteryKwh": 42,
+   "bootSpaceL": 390,
+   "gstRatePct": 5,
+   "wheelbaseMm": 2550
+  }
+ },
+ {
+  "variantId": "cmxsw9xfm0022gafo6thotert",
+  "specs": {
+   "seating": 2,
+   "widthMm": 2044,
+   "engineCc": 5204,
+   "heightMm": 1290,
+   "lengthMm": 4855,
+   "powerBhp": 824,
+   "torqueNm": 1000,
+   "fuelTankL": 82,
+   "bootSpaceL": 248,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.3,
+   "wheelbaseMm": 2885,
+   "kerbWeightKg": 1910,
+   "topSpeedKmph": 345,
+   "groundClearanceMm": 120
+  }
+ },
+ {
+  "variantId": "cmxsw9xmv0025gafoccmjo5hr",
+  "specs": {
+   "seating": 2,
+   "widthMm": 2044,
+   "engineCc": 5204,
+   "heightMm": 1290,
+   "lengthMm": 4855,
+   "powerBhp": 824,
+   "torqueNm": 1000,
+   "fuelTankL": 82,
+   "bootSpaceL": 248,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.4,
+   "wheelbaseMm": 2885,
+   "topSpeedKmph": 345,
+   "groundClearanceMm": 120
+  }
+ },
+ {
+  "variantId": "cmxswa18t0057gafoyxpbcn15",
+  "specs": {
+   "seating": 5,
+   "widthMm": 1843,
+   "engineCc": 1984,
+   "heightMm": 1567,
+   "lengthMm": 4500,
+   "powerBhp": 187.4,
+   "torqueNm": 320,
+   "bootSpaceL": 530,
+   "gstRatePct": 40,
+   "zeroTo100s": 7.3,
+   "wheelbaseMm": 2680
+  }
+ },
+ {
+  "variantId": "cmxswazfr00ubgafoncjrgnjr",
+  "specs": {
+   "rangeKm": 25,
+   "seating": 2,
+   "widthMm": 2304,
+   "engineCc": 3990,
+   "heightMm": 1225,
+   "lengthMm": 4718,
+   "powerBhp": 1035,
+   "torqueNm": 842,
+   "fuelTankL": 68,
+   "batteryKwh": 7.45,
+   "gstRatePct": 40,
+   "zeroTo100s": 2.3,
+   "wheelbaseMm": 2650,
+   "topSpeedKmph": 330
+  }
+ },
+ {
+  "variantId": "cmxswb16700vsgafodb57j9vw",
+  "specs": {
+   "seating": 4,
+   "widthMm": 1974,
+   "engineCc": 3855,
+   "heightMm": 1305,
+   "lengthMm": 4660,
+   "powerBhp": 631.2,
+   "torqueNm": 760,
+   "fuelTankL": 80,
+   "bootSpaceL": 255,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.3,
+   "wheelbaseMm": 2670,
+   "topSpeedKmph": 320
+  }
+ },
+ {
+  "variantId": "cmxswb1da00vvgafofj03s2zr",
+  "specs": {
+   "seating": 4,
+   "widthMm": 1974,
+   "engineCc": 3855,
+   "heightMm": 1305,
+   "lengthMm": 4660,
+   "powerBhp": 631.2,
+   "torqueNm": 760,
+   "fuelTankL": 80,
+   "bootSpaceL": 255,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.3,
+   "wheelbaseMm": 2670,
+   "topSpeedKmph": 320
+  }
+ },
+ {
+  "variantId": "cmxswcpm601swgafoikuuf3k3",
+  "specs": {
+   "seating": 4,
+   "lengthMm": 5052,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2997
+  }
+ },
+ {
+  "variantId": "cmxswcp7q01sqgafosfu93aao",
+  "specs": {
+   "seating": 4,
+   "engineCc": 2997,
+   "lengthMm": 5052,
+   "powerBhp": 345,
+   "torqueNm": 700,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2997
+  }
+ },
+ {
+  "variantId": "cmxswcpey01stgafom8j9f2l5",
+  "specs": {
+   "seating": 4,
+   "engineCc": 2996,
+   "lengthMm": 5052,
+   "powerBhp": 394,
+   "torqueNm": 550,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2997
+  }
+ },
+ {
+  "variantId": "cmxswcptb01szgafonvi48kzn",
+  "specs": {
+   "seating": 4,
+   "engineCc": 4395,
+   "lengthMm": 5052,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2997
+  }
+ },
+ {
+  "variantId": "cmxswcq0h01t2gafo3oeevxdx",
+  "specs": {
+   "seating": 4,
+   "engineCc": 4395,
+   "lengthMm": 5052,
+   "powerBhp": 530,
+   "torqueNm": 750,
+   "gstRatePct": 40,
+   "wheelbaseMm": 2997
+  }
+ },
+ {
+  "variantId": "cmxswcrs001ulgafotgjva296",
+  "specs": {
+   "seating": 5,
+   "widthMm": 2209,
+   "engineCc": 2996,
+   "heightMm": 1820,
+   "lengthMm": 4946,
+   "powerBhp": 394,
+   "torqueNm": 550,
+   "fuelTankL": 86,
+   "bootSpaceL": 647,
+   "gstRatePct": 40,
+   "zeroTo100s": 3.8,
+   "wheelbaseMm": 2997
+  }
+ }
+]
