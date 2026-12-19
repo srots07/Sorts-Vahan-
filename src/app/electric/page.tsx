@@ -3,7 +3,6 @@ import { MapPin } from "lucide-react";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
-import { EvSavingsCalculator } from "@/components/EvSavingsCalculator";
 import { EvSubsidyChecker } from "@/components/EvSubsidyChecker";
 
 export const revalidate = 60;
@@ -37,7 +36,6 @@ export default async function ElectricHubPage() {
           </Link>
         </section>
         <EvSubsidyChecker />
-        <EvSavingsCalculator />
       </div>
       <ListingClient
         title={locale === "hi" ? `${currentCity.name} में इलेक्ट्रिक वाहन (EV)` : `Electric Vehicles in ${currentCity.name}`}
@@ -49,6 +47,7 @@ export default async function ElectricHubPage() {
         items={items}
         brands={brands}
         mode="ALL"
+        typeTabs={["CAR", "BIKE", "AUTO"]}
         topAd={topAd}
       inlineAd={inlineAd}
       bottomAd={bottomAd}

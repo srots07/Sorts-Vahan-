@@ -104,7 +104,10 @@ export const getActiveBrands = unstable_cache(
     const queryBrands = () =>
       prisma.brand.findMany({
         where: { isActive: true },
-        select: { id: true, name: true, slug: true, types: true, logo: true, country: true, about: true, updatedAt: true },
+        select: {
+          id: true, name: true, slug: true, types: true, logo: true, country: true, about: true, updatedAt: true,
+          _count: { select: { models: { where: { status: { in: ["LAUNCHED", "UPCOMING"] }, deletedAt: null } } } },
+        },
         orderBy: { name: "asc" },
       });
     let rows = await queryBrands();
@@ -121,7 +124,9 @@ export const getActiveBrands = unstable_cache(
     } else if (truckHasSvg) {
       rows = await queryBrands();
     }
-    return rows.map(({ updatedAt, ...b }) => ({
+    // Bike-only brands with nothing live or upcoming (e.g. not sold in India) would be empty pages: leave them out.
+    const visible = rows.filter((b) => !(b._count.models === 0 && b.types.length === 1 && b.types[0] === "BIKE"));
+    return visible.map(({ updatedAt, _count, ...b }) => ({
       ...b,
       logo:
         resolveBrandLogo(b),

@@ -31,7 +31,6 @@ const TRUCK_LOGO_STEM: Record<string, string> = {
   "evage-motors": "evage-motors",
   "eka-mobility": "eka-mobility",
   "omega-seiki-mobility": "omega-seiki-mobility",
-  "ipl-tech": "ipl-tech",
   "blue-energy-motors": "blue-energy-motors",
   "isuzu-trucks": "isuzu",
   "kia-trucks": "kia-trucks",
@@ -256,14 +255,6 @@ const TRUCK_BRANDS: Array<{
     country: "India",
     about: "Omega Seiki Mobility electric commercial vehicle maker offering Rage+ cargo EVs and last-mile logistics trucks.",
     logo: "/brand-logos/trucks/omega-seiki-mobility.png?v=2",
-  },
-  {
-    name: "IPL Tech",
-    slug: "ipl-tech",
-    type: "TRUCK",
-    country: "India",
-    about: "Indian electric heavy-duty commercial truck manufacturer (Rhino series).",
-    logo: "/brand-logos/trucks/ipl-tech.png",
   },
   {
     name: "Blue Energy",

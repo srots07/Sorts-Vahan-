@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { getCitiesAndCurrent } from "@/lib/queries";
-import { getSetting } from "@/lib/settings";
+import { getUsedPageData } from "@/lib/used-listings";
 import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 
 export const revalidate = 60;
@@ -12,22 +10,15 @@ export const metadata: Metadata = {
 };
 
 export default async function UsedBikesPage() {
-  const [{ currentCity }, rows, features] = await Promise.all([
-    getCitiesAndCurrent(),
-    prisma.usedVehicleListing.findMany({
-      where: { type: "BIKE", status: "PUBLISHED" },
-      orderBy: { createdAt: "desc" },
-      take: 48,
-    }),
-    getSetting("features"),
-  ]);
+  const { currentCity, features, listings, options } = await getUsedPageData("BIKE");
 
   return (
     <UsedVehiclesClient
       title={`Used Bikes & Scooters in ${currentCity.name}`}
       subtitle="Browse verified pre-owned motorcycles and scooters or submit an individual or dealer listing."
       vehicleType="BIKE"
-      initialListings={features.usedMarketplace ? rows : []}
+      initialListings={listings}
+      filterOptions={options}
       defaultCity={currentCity.name}
       defaultState={currentCity.state}
       publicUploads={features.usedMarketplace && features.usedPublicUploads}

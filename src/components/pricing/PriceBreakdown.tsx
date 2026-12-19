@@ -198,6 +198,8 @@ export function PriceBreakdown({
 
   const total = useCountUp(data?.total_paise ?? null);
   const incomplete = data?.status === "INCOMPLETE";
+  // EV insurance is banded by motor kW; when the variant has none on file the gap is the vehicle's data, not the state's.
+  const evPowerMissing = Boolean(data?.errors?.some((e) => e.includes("motor power (kW)")));
   const tcs = data?.lines.find((l) => l.component === "TCS");
 
   if (error && !data) return <p className="text-sm text-danger" role="alert">{error}</p>;
@@ -356,7 +358,9 @@ export function PriceBreakdown({
         <div role="status" className="rounded-[14px] border border-warning/40 bg-warning/10 p-3 text-sm">
           {data.missing.map((m) => (
             <p key={m} className="font-semibold">
-              {MISSING_TEXT[m] ?? m} for {data.location.state_name} not available yet.
+              {m === "INSURANCE" && evPowerMissing
+                ? "Insurance can't be estimated yet: this electric variant's motor power (kW) is still being verified."
+                : `${MISSING_TEXT[m] ?? m} for ${data.location.state_name} not available yet.`}
             </p>
           ))}
           <p className="text-xs text-muted mt-1">We don&apos;t show an on-road total until every mandatory charge is known.</p>

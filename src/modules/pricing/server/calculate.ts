@@ -147,8 +147,6 @@ export async function calculateForRequest(
 
 async function computeForRequest(req: CalculateRequest, actor: string | null, allowDraft: boolean): Promise<CalculateResponse> {
   const ds = await getPricingDataset();
-  const cacheKey = `onroad:${hashKey({ ...req, save_to_account: false }, ds.version)}`;
-  const cached = await kv().get(cacheKey).catch(() => null);
 
   const variant = await prisma.variant.findUnique({
     where: { id: req.vehicle_variant_id },
@@ -159,6 +157,10 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
   });
   // Unpublished (DRAFT) models are not priced for the public, even by direct API call.
   if (!variant || variant.model.deletedAt || (variant.model.status === "DRAFT" && !allowDraft)) throw new CalculateError("Variant not found", 404);
+  // The variant's updatedAt is part of the key: editing its fuel, GST rate or specs (e.g. motor kW) must not
+  // keep serving a quote computed from the old values for the rest of the 24 h TTL.
+  const cacheKey = `onroad:${hashKey({ ...req, save_to_account: false }, ds.version, variant.updatedAt.getTime())}`;
+  const cached = await kv().get(cacheKey).catch(() => null);
   if (cached) return JSON.parse(cached) as CalculateResponse;
 
   const loc = req.registration_location;

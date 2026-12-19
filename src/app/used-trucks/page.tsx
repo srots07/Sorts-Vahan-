@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import { getCitiesAndCurrent } from "@/lib/queries";
+import { getUsedPageData } from "@/lib/used-listings";
 import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
-import { getSetting } from "@/lib/settings";
 
 export const revalidate = 60;
 
@@ -12,22 +10,15 @@ export const metadata: Metadata = {
 };
 
 export default async function UsedTrucksPage() {
-  const [{ currentCity }, rows, features] = await Promise.all([
-    getCitiesAndCurrent(),
-    prisma.usedVehicleListing.findMany({
-      where: { type: "TRUCK", status: "PUBLISHED" },
-      orderBy: { createdAt: "desc" },
-      take: 48,
-    }),
-    getSetting("features"),
-  ]);
+  const { currentCity, features, listings, options } = await getUsedPageData("TRUCK");
 
   return (
     <UsedVehiclesClient
       title={`Used Commercial Trucks in ${currentCity.name}`}
       subtitle="Browse verified pre-owned pickups, mini trucks, tippers, and haulage trucks or list yours."
       vehicleType="TRUCK"
-      initialListings={features.usedMarketplace ? rows : []}
+      initialListings={listings}
+      filterOptions={options}
       defaultCity={currentCity.name}
       defaultState={currentCity.state}
       publicUploads={features.usedMarketplace && features.usedPublicUploads}
@@ -35,4 +26,3 @@ export default async function UsedTrucksPage() {
     />
   );
 }
-

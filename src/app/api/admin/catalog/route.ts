@@ -5,6 +5,7 @@ import { requirePermission, requireStaffSession } from "@/lib/rbac";
 import { revalidateCatalog } from "@/lib/catalog";
 import { HttpError, errorResponse } from "@/lib/http-error";
 import { ensureFeatureCatalog } from "@/modules/catalog/feature-catalog";
+import { pruneDiscontinuedModel } from "@/modules/catalog/discontinue";
 import { FullVehicleWizardSchema } from "@/modules/catalog/schemas";
 import { getBrandUrl } from "@/lib/utils";
 import { bustPricing } from "@/modules/pricing/server/admin";
@@ -353,6 +354,9 @@ export async function POST(req: NextRequest) {
             diff: { name: model.name, variantCount: d.variants.length, removedVariants: removed.length, status: model.status },
           },
         });
+
+        // A discontinued model keeps one photo and its variants (last price + specs); the rest is removed.
+        if (model.status === "DISCONTINUED") await pruneDiscontinuedModel(tx, model.id);
 
         return model;
       },

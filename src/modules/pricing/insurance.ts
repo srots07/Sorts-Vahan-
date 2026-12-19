@@ -110,7 +110,13 @@ export function computeInsurance(args: {
         b.fuels.length - a.fuels.length
     )[0];
 
-  if (!od) return { ok: false, reason: "No insurance estimate rule for this vehicle and state", unavailableAddons: [] };
+  if (!od) {
+    // EV rules are banded by motor kW only; never guess a band when the variant has no verified motor power.
+    const reason = isEv && vehicle.kw == null
+      ? "Insurance needs this electric variant's motor power (kW), which is not on file yet"
+      : "No insurance estimate rule for this vehicle and state";
+    return { ok: false, reason, unavailableAddons: [] };
+  }
 
   const idv = Math.round(exShowroomPaise * (1 - od.depreciationPct / 100));
   const details: Array<{ label: string; amountPaise: number }> = [];
