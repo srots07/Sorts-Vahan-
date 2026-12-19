@@ -1,0 +1,80 @@
+{
+  "id": "cmx3d3bze005vgav0v00uus60",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "S-Class",
+  "slug": "s-class",
+  "bodyType": "Sedan",
+  "segment": "Sedan",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz S-Class: sedan, Petrol/Diesel.",
+  "pros": [
+    "9 colour options"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹220 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 2123,
+    "heightMm": 1503,
+    "lengthMm": 5304,
+    "fuelTankL": 67,
+    "wheelbaseMm": 3216,
+    "kerbWeightKg": 2465
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/s-class] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:58.926Z",
+  "variants": [
+    {
+      "id": "cmxswe75p02rkgafoa2rgwqcp",
+      "modelId": "cmx3d3bze005vgav0v00uus60",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Hybrid",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed automatic / 4MATIC AWD or RWD",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 22000000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:30.301Z",
+      "updatedAt": "2026-12-18T11:21:30.301Z"
+    }
+  ]
+}

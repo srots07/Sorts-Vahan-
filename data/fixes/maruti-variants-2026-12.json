@@ -1,0 +1,326 @@
+{
+ "brand": "Maruti Suzuki",
+ "source": "Autocar India price-in-delhi (ex-showroom) and variant specification pages, fetched 2026-12-19 (secondary source)",
+ "models": {
+  "alto-k10": [
+   {
+    "name": "1.0 Petrol Std (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 369900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 66.62,
+     "torqueNm": 89.0,
+     "mileageArai": 24.39,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-petrol-std-o-mt"
+   },
+   {
+    "name": "1.0 Petrol LXi (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 399900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 66.62,
+     "torqueNm": 89.0,
+     "mileageArai": 24.39,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-petrol-lxi-o-mt"
+   },
+   {
+    "name": "1.0 Petrol VXi (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 452400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 66.62,
+     "torqueNm": 89.0,
+     "mileageArai": 24.39,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-petrol-vxi-o-mt"
+   },
+   {
+    "name": "1.0 CNG LXi (O) MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 484400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 56.69,
+     "torqueNm": 82.1,
+     "mileageArai": 33.4,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5,
+     "mileageUnit": "km/kg"
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-cng-lxi-o-mt"
+   },
+   {
+    "name": "1.0 Petrol VXi (O) AT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 497400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 66.62,
+     "torqueNm": 89.0,
+     "mileageArai": 24.9,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-petrol-vxi-o-at"
+   },
+   {
+    "name": "1.0 Petrol VXi+ (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 499900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 66.62,
+     "torqueNm": 89.0,
+     "mileageArai": 24.39,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-petrol-vxiplus-o-mt"
+   },
+   {
+    "name": "1.0 CNG VXi (O) MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 534400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 56.69,
+     "torqueNm": 82.1,
+     "mileageArai": 33.85,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5,
+     "mileageUnit": "km/kg"
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-cng-vxi-o-mt"
+   },
+   {
+    "name": "1.0 Petrol VXi+ (O) AT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 544900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 66.62,
+     "torqueNm": 89.0,
+     "mileageArai": 24.9,
+     "lengthMm": 3530,
+     "widthMm": 1490,
+     "heightMm": 1520,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/alto-k10/10-petrol-vxiplus-o-at"
+   }
+  ],
+  "s-presso": [
+   {
+    "name": "Std (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 349900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 68.524,
+     "torqueNm": 91.1,
+     "mileageArai": 24.12,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1553,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 736,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/std-o-mt"
+   },
+   {
+    "name": "LXi (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 387400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 68.524,
+     "torqueNm": 91.1,
+     "mileageArai": 24.12,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1553,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 736,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/lxi-o-mt"
+   },
+   {
+    "name": "VXi (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 437400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 68.524,
+     "torqueNm": 91.1,
+     "mileageArai": 24.76,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1567,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 736,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/vxi-o-mt"
+   },
+   {
+    "name": "LXi (O) CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 469400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 67.709,
+     "torqueNm": 91.1,
+     "mileageArai": 32.73,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1553,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 834,
+     "seating": 5,
+     "mileageUnit": "km/kg"
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/lxi-o-cng-mt"
+   },
+   {
+    "name": "VXi (O) AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 482400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 68.524,
+     "torqueNm": 91.1,
+     "mileageArai": 25.3,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1567,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 736,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/vxi-o-amt"
+   },
+   {
+    "name": "VXi+ (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 487400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 68.524,
+     "torqueNm": 91.1,
+     "mileageArai": 24.76,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1567,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 736,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/vxiplus-o-mt"
+   },
+   {
+    "name": "VXi (O) CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 519400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 67.709,
+     "torqueNm": 91.1,
+     "mileageArai": 32.73,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1567,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 834,
+     "seating": 5,
+     "mileageUnit": "km/kg"
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/vxi-o-cng-mt"
+   },
+   {
+    "name": "VXi+ (O) AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 532400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 68.524,
+     "torqueNm": 91.1,
+     "mileageArai": 25.3,
+     "lengthMm": 3565,
+     "widthMm": 1520,
+     "heightMm": 1567,
+     "wheelbaseMm": 2380,
+     "fuelTankL": 27.0,
+     "kerbWeightKg": 736,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/maruti-suzuki/s-presso/vxiplus-o-amt"
+   }
+  ]
+ }
+}

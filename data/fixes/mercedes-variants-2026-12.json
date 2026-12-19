@@ -1,0 +1,842 @@
+{
+ "brand": "Mercedes-Benz",
+ "source": "Autocar India price-in-delhi (ex-showroom) and variant specification pages, fetched 2026-12-19 (secondary source); seating = standard layout",
+ "models": {
+  "a-class-hatchback": [
+   {
+    "name": "AMG A45s Aero Track Edition",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 8700000,
+    "specs": {
+     "engineCc": 1991,
+     "powerBhp": 421.0,
+     "torqueNm": 500.0,
+     "lengthMm": 4453,
+     "widthMm": 1992,
+     "heightMm": 1414,
+     "wheelbaseMm": 2729,
+     "kerbWeightKg": 1680,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/a-class-hatchback/amg-a45s-aero-track-edition"
+   }
+  ],
+  "amg-gt-coupe": [
+   {
+    "name": "63 4Matic+",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 30500000,
+    "specs": {
+     "engineCc": 3982,
+     "powerBhp": 585.0,
+     "torqueNm": 800.0,
+     "mileageArai": 7.14,
+     "lengthMm": 4728,
+     "widthMm": 1984,
+     "heightMm": 1354,
+     "wheelbaseMm": 2700,
+     "fuelTankL": 70.0,
+     "kerbWeightKg": 2121,
+     "seating": 4,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/amg-gt/63-4maticplus"
+   },
+   {
+    "name": "63 Pro 4Matic+",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 36500000,
+    "specs": {
+     "engineCc": 3982,
+     "powerBhp": 612.0,
+     "torqueNm": 850.0,
+     "mileageArai": 7.14,
+     "lengthMm": 4728,
+     "widthMm": 1984,
+     "heightMm": 1354,
+     "wheelbaseMm": 2700,
+     "fuelTankL": 70.0,
+     "kerbWeightKg": 2090,
+     "seating": 4,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/amg-gt/63-pro-4maticplus"
+   }
+  ],
+  "c-class": [
+   {
+    "name": "200 Progressive 1.5 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 6120000,
+    "specs": {
+     "engineCc": 1496,
+     "powerBhp": 204.0,
+     "torqueNm": 300.0,
+     "mileageArai": 16.9,
+     "lengthMm": 4751,
+     "widthMm": 1820,
+     "heightMm": 1437,
+     "wheelbaseMm": 2865,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/c-class/200-progressive-15-petrol"
+   },
+   {
+    "name": "220d Progressive 2.0 Diesel",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 6200000,
+    "specs": {
+     "engineCc": 1993,
+     "powerBhp": 200.0,
+     "torqueNm": 440.0,
+     "mileageArai": 23.0,
+     "lengthMm": 4751,
+     "widthMm": 1820,
+     "heightMm": 1437,
+     "wheelbaseMm": 2865,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/c-class/220d-progressive-20-diesel"
+   },
+   {
+    "name": "C300 AMG Line 2.0 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 6700000,
+    "specs": {
+     "engineCc": 1991,
+     "powerBhp": 258.0,
+     "torqueNm": 400.0,
+     "lengthMm": 4793,
+     "widthMm": 1820,
+     "heightMm": 1446,
+     "wheelbaseMm": 2865,
+     "fuelTankL": 66.0,
+     "kerbWeightKg": 1720,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/c-class/c300-amg-line-20-petrol"
+   },
+   {
+    "name": "C43 AMG 4MATIC 2.0 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 9405000,
+    "specs": {
+     "engineCc": 1991,
+     "powerBhp": 408.0,
+     "torqueNm": 500.0,
+     "lengthMm": 4791,
+     "widthMm": 1824,
+     "heightMm": 1437,
+     "wheelbaseMm": 2865,
+     "fuelTankL": 50.0,
+     "kerbWeightKg": 1840,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/c-class/c43-amg-4matic-20-petrol"
+   },
+   {
+    "name": "C63 S E Performance AMG 4MATIC+ 2.0 Petrol-Hybrid",
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "exShowroomPrice": 19090909,
+    "specs": {
+     "engineCc": 1991,
+     "powerBhp": 476.0,
+     "torqueNm": 545.0,
+     "batteryKwh": 6.1,
+     "lengthMm": 4842,
+     "widthMm": 1900,
+     "heightMm": 1458,
+     "wheelbaseMm": 2865,
+     "fuelTankL": 60.0,
+     "kerbWeightKg": 2165,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/c-class/c63-s-e-performance-amg-4maticplus-20-petrol-hybrid"
+   }
+  ],
+  "cla": [
+   {
+    "name": "200",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 5650000,
+    "specs": {
+     "batteryKwh": 58.0,
+     "rangeKm": 542,
+     "lengthMm": 4723,
+     "widthMm": 1855,
+     "heightMm": 1468,
+     "wheelbaseMm": 2790,
+     "seating": 5,
+     "gstRatePct": 5
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/cla-electric/200"
+   },
+   {
+    "name": "250+",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 6050000,
+    "specs": {
+     "batteryKwh": 85.5,
+     "rangeKm": 792,
+     "lengthMm": 4723,
+     "widthMm": 1855,
+     "heightMm": 1468,
+     "wheelbaseMm": 2790,
+     "seating": 5,
+     "gstRatePct": 5
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/cla-electric/250plus"
+   }
+  ],
+  "cle-cabriolet": [
+   {
+    "name": "300 4Matic",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 11600000,
+    "specs": {
+     "engineCc": 1999,
+     "powerBhp": 258.0,
+     "torqueNm": 400.0,
+     "lengthMm": 4850,
+     "widthMm": 2042,
+     "heightMm": 1424,
+     "wheelbaseMm": 2865,
+     "fuelTankL": 66.0,
+     "kerbWeightKg": 1985,
+     "seating": 4,
+     "gstRatePct": 40,
+     "mildHybrid": true
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/cle-cabriolet/300-4matic"
+   }
+  ],
+  "cle-coupe": [
+   {
+    "name": "AMG 53 4Matic+",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 13400000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 449.0,
+     "torqueNm": 560.0,
+     "mileageArai": 10.42,
+     "lengthMm": 4853,
+     "widthMm": 2041,
+     "heightMm": 1435,
+     "wheelbaseMm": 2875,
+     "fuelTankL": 66.0,
+     "kerbWeightKg": 2000,
+     "seating": 4,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/cle-coupe/amg-53-4maticplus"
+   }
+  ],
+  "e-class": [
+   {
+    "name": "200 Avantgarde 2.0 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 8200000,
+    "specs": {
+     "engineCc": 1999,
+     "powerBhp": 204.0,
+     "torqueNm": 320.0,
+     "lengthMm": 5092,
+     "widthMm": 1880,
+     "heightMm": 1493,
+     "wheelbaseMm": 3094,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/e-class/200-avantgarde-20-petrol"
+   },
+   {
+    "name": "220d Avantgarde 2.0 Diesel",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 8400000,
+    "specs": {
+     "engineCc": 1993,
+     "powerBhp": 197.0,
+     "torqueNm": 440.0,
+     "lengthMm": 5092,
+     "widthMm": 1880,
+     "heightMm": 1493,
+     "wheelbaseMm": 3094,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/e-class/220d-avantgarde-20-diesel"
+   },
+   {
+    "name": "450 4Matic AMG Line 3.0 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 9650000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 381.0,
+     "torqueNm": 500.0,
+     "lengthMm": 5092,
+     "widthMm": 1880,
+     "heightMm": 1493,
+     "wheelbaseMm": 3094,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/e-class/450-4matic-amg-line-30-petrol"
+   }
+  ],
+  "eqs": [
+   {
+    "name": "EV 580 4Matic",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 13000000,
+    "specs": {
+     "powerBhp": 523.0,
+     "torqueNm": 855.0,
+     "batteryKwh": 107.8,
+     "rangeKm": 813,
+     "lengthMm": 5216,
+     "widthMm": 2125,
+     "heightMm": 1512,
+     "wheelbaseMm": 3210,
+     "kerbWeightKg": 2585,
+     "seating": 5,
+     "gstRatePct": 5
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/eqs/ev-580-4matic"
+   }
+  ],
+  "g-class": [
+   {
+    "name": "G450d 3.0 Diesel",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 29000000,
+    "specs": {
+     "engineCc": 2989,
+     "powerBhp": 367.0,
+     "torqueNm": 850.0,
+     "mileageArai": 11.23,
+     "lengthMm": 4873,
+     "widthMm": 1984,
+     "heightMm": 1969,
+     "wheelbaseMm": 2890,
+     "fuelTankL": 100.0,
+     "kerbWeightKg": 2560,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/g-class/g450d-30-diesel"
+   },
+   {
+    "name": "AMG G63 4.0 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 38000000,
+    "specs": {
+     "engineCc": 3982,
+     "powerBhp": 585.0,
+     "torqueNm": 850.0,
+     "lengthMm": 4873,
+     "widthMm": 2187,
+     "heightMm": 1976,
+     "wheelbaseMm": 2890,
+     "fuelTankL": 100.0,
+     "kerbWeightKg": 2640,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/g-class/amg-g63-40-petrol"
+   },
+   {
+    "name": "AMG G63 Offroad Pro",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 38000000,
+    "specs": {
+     "engineCc": 3982,
+     "powerBhp": 585.0,
+     "torqueNm": 850.0,
+     "lengthMm": 4873,
+     "widthMm": 2187,
+     "heightMm": 1976,
+     "wheelbaseMm": 2890,
+     "fuelTankL": 100.0,
+     "kerbWeightKg": 2640,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/g-class/amg-g63-offroad-pro"
+   }
+  ],
+  "g-class-electric": [
+   {
+    "name": "G 580 Edition One",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 31500000,
+    "specs": {
+     "powerBhp": 587.0,
+     "torqueNm": 1164.0,
+     "batteryKwh": 116.0,
+     "rangeKm": 473,
+     "lengthMm": 4624,
+     "widthMm": 2187,
+     "heightMm": 1986,
+     "wheelbaseMm": 2890,
+     "kerbWeightKg": 3085,
+     "seating": 5,
+     "gstRatePct": 5
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/g-class-electric/g-580-edition-one"
+   }
+  ],
+  "gla": [
+   {
+    "name": "200 Petrol Progressive Line",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 5180000,
+    "specs": {
+     "engineCc": 1332,
+     "powerBhp": 163.0,
+     "torqueNm": 250.0,
+     "lengthMm": 4410,
+     "widthMm": 1834,
+     "heightMm": 1611,
+     "wheelbaseMm": 2729,
+     "kerbWeightKg": 1410,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gla/200-petrol-progressive-line"
+   },
+   {
+    "name": "220d Diesel Progressive Line",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 5300000,
+    "specs": {
+     "engineCc": 1950,
+     "powerBhp": 190.0,
+     "torqueNm": 400.0,
+     "lengthMm": 4410,
+     "widthMm": 1834,
+     "heightMm": 1611,
+     "wheelbaseMm": 2729,
+     "kerbWeightKg": 1540,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gla/220d-diesel-progressive-line"
+   },
+   {
+    "name": "220d 4Matic Diesel AMG Line",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 5500000,
+    "specs": {
+     "engineCc": 1950,
+     "powerBhp": 190.0,
+     "torqueNm": 400.0,
+     "lengthMm": 4436,
+     "widthMm": 1834,
+     "heightMm": 1611,
+     "wheelbaseMm": 2729,
+     "kerbWeightKg": 1595,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gla/220d-4matic-diesel-amg-line"
+   }
+  ],
+  "glc": [
+   {
+    "name": "2.0 Petrol 300 4Matic",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 7700000,
+    "specs": {
+     "engineCc": 1999,
+     "powerBhp": 258.0,
+     "torqueNm": 400.0,
+     "mileageArai": 14.72,
+     "lengthMm": 4716,
+     "widthMm": 1890,
+     "heightMm": 1640,
+     "wheelbaseMm": 2888,
+     "fuelTankL": 62.0,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/glc/20-petrol-300-4matic"
+   },
+   {
+    "name": "2.0 Diesel 220d 4Matic",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 7800000,
+    "specs": {
+     "engineCc": 1993,
+     "powerBhp": 197.0,
+     "torqueNm": 440.0,
+     "mileageArai": 19.47,
+     "lengthMm": 4716,
+     "widthMm": 1890,
+     "heightMm": 1640,
+     "wheelbaseMm": 2888,
+     "fuelTankL": 62.0,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/glc/20-diesel-220d-4matic"
+   }
+  ],
+  "glc-coupe": [
+   {
+    "name": "AMG 43 4Matic 2.0 Petrol",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 9985000,
+    "specs": {
+     "engineCc": 1991,
+     "powerBhp": 421.0,
+     "torqueNm": 500.0,
+     "lengthMm": 4792,
+     "widthMm": 2076,
+     "heightMm": 1640,
+     "wheelbaseMm": 2888,
+     "fuelTankL": 66.0,
+     "kerbWeightKg": 1995,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/glc-coupe/amg-43-4matic-20-petrol"
+   }
+  ],
+  "glc-electric": [
+   {
+    "name": "400 4matic",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 7850000,
+    "specs": {
+     "powerBhp": 489.0,
+     "torqueNm": 800.0,
+     "batteryKwh": 94.0,
+     "rangeKm": 711,
+     "lengthMm": 4856,
+     "widthMm": 1913,
+     "heightMm": 1652,
+     "wheelbaseMm": 2972,
+     "seating": 5,
+     "gstRatePct": 5
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/glc-electric/400-4matic"
+   }
+  ],
+  "gle": [
+   {
+    "name": "2.0 Diesel 300d 4Matic AMG",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 10000000,
+    "specs": {
+     "engineCc": 1993,
+     "powerBhp": 269.0,
+     "torqueNm": 550.0,
+     "lengthMm": 4926,
+     "widthMm": 2157,
+     "heightMm": 1797,
+     "wheelbaseMm": 2995,
+     "fuelTankL": 85.0,
+     "kerbWeightKg": 2090,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gle/20-diesel-300d-4matic-amg"
+   },
+   {
+    "name": "3.0 Petrol 450 4Matic",
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "exShowroomPrice": 11150000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 381.0,
+     "torqueNm": 500.0,
+     "lengthMm": 4926,
+     "widthMm": 2157,
+     "heightMm": 1797,
+     "wheelbaseMm": 2995,
+     "fuelTankL": 85.0,
+     "kerbWeightKg": 2145,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gle/30-petrol-450-4matic"
+   },
+   {
+    "name": "3.0 Diesel 450d 4Matic",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 11650000,
+    "specs": {
+     "engineCc": 2989,
+     "powerBhp": 367.0,
+     "torqueNm": 700.0,
+     "lengthMm": 4926,
+     "widthMm": 2157,
+     "heightMm": 1797,
+     "wheelbaseMm": 2995,
+     "fuelTankL": 85.0,
+     "kerbWeightKg": 2405,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gle/30-diesel-450d-4matic"
+   }
+  ],
+  "gle-coupe": [
+   {
+    "name": "AMG 53 4MATIC",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 15200000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 435.0,
+     "torqueNm": 560.0,
+     "lengthMm": 4944,
+     "widthMm": 2157,
+     "heightMm": 1720,
+     "wheelbaseMm": 2935,
+     "fuelTankL": 85.0,
+     "kerbWeightKg": 2375,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gle-coupe/amg-53-4matic"
+   }
+  ],
+  "gls": [
+   {
+    "name": "3.0 Petrol AMG Line 450 4MATIC",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 13750000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 381.0,
+     "torqueNm": 500.0,
+     "lengthMm": 5209,
+     "widthMm": 2157,
+     "heightMm": 1823,
+     "wheelbaseMm": 3135,
+     "fuelTankL": 90.0,
+     "seating": 7,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gls/30-petrol-amg-line-450-4matic"
+   },
+   {
+    "name": "3.0 Diesel AMG Line 450d 4MATIC",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 13970000,
+    "specs": {
+     "engineCc": 2989,
+     "powerBhp": 367.0,
+     "torqueNm": 750.0,
+     "lengthMm": 5209,
+     "widthMm": 2157,
+     "heightMm": 1823,
+     "wheelbaseMm": 3135,
+     "fuelTankL": 90.0,
+     "seating": 7,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gls/30-diesel-amg-line-450d-4matic"
+   }
+  ],
+  "mercedes-benz-maybach-gls": [
+   {
+    "name": "4.0 Petrol Maybach 600 4Matic",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 27500000,
+    "specs": {
+     "engineCc": 3982,
+     "powerBhp": 557.0,
+     "torqueNm": 770.0,
+     "mileageArai": 8.5,
+     "lengthMm": 5205,
+     "widthMm": 2030,
+     "heightMm": 1838,
+     "wheelbaseMm": 3135,
+     "fuelTankL": 90.0,
+     "kerbWeightKg": 2825,
+     "seating": 4,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/gls/40-petrol-maybach-600-4matic"
+   }
+  ],
+  "maybach-eqs-suv": [
+   {
+    "name": "Maybach 680 4Matic EV",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 24000000,
+    "specs": {
+     "powerBhp": 658.0,
+     "torqueNm": 955.0,
+     "batteryKwh": 122.0,
+     "rangeKm": 611,
+     "lengthMm": 5125,
+     "widthMm": 2157,
+     "heightMm": 1718,
+     "wheelbaseMm": 3210,
+     "kerbWeightKg": 3075,
+     "seating": 4,
+     "gstRatePct": 5
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/eqs-suv/maybach-680-4matic-ev"
+   }
+  ],
+  "mercedes-benz-maybach-s-class": [
+   {
+    "name": "S580e",
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "exShowroomPrice": 32000000,
+    "specs": {
+     "engineCc": 2998,
+     "powerBhp": 449.0,
+     "batteryKwh": 21.96,
+     "lengthMm": 5484,
+     "widthMm": 1921,
+     "heightMm": 1510,
+     "wheelbaseMm": 3396,
+     "fuelTankL": 67.0,
+     "kerbWeightKg": 2650,
+     "seating": 4,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/s-class-maybach/s580e"
+   }
+  ],
+  "maybach-sl-monogram-series": [
+   {
+    "name": "680 Maybach Monogram Series",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 44000000,
+    "specs": {
+     "engineCc": 3982,
+     "powerBhp": 585.0,
+     "torqueNm": 800.0,
+     "lengthMm": 4697,
+     "widthMm": 2100,
+     "heightMm": 1358,
+     "wheelbaseMm": 2700,
+     "fuelTankL": 70.0,
+     "kerbWeightKg": 2050,
+     "seating": 2,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/sl/680-maybach-monogram-series"
+   }
+  ],
+  "s-class": [
+   {
+    "name": "S 450e Exclusive Line",
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "exShowroomPrice": 22000000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 326.0,
+     "torqueNm": 540.0,
+     "batteryKwh": 21.96,
+     "rangeKm": 115,
+     "mileageArai": 32.3,
+     "lengthMm": 5304,
+     "widthMm": 2123,
+     "heightMm": 1503,
+     "wheelbaseMm": 3216,
+     "fuelTankL": 67.0,
+     "kerbWeightKg": 2465,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/s-class/s-450e-exclusive-line"
+   },
+   {
+    "name": "S 450e AMG Line",
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "exShowroomPrice": 23800000,
+    "specs": {
+     "engineCc": 2999,
+     "powerBhp": 326.0,
+     "torqueNm": 540.0,
+     "batteryKwh": 21.96,
+     "rangeKm": 115,
+     "mileageArai": 32.3,
+     "lengthMm": 5304,
+     "widthMm": 2123,
+     "heightMm": 1503,
+     "wheelbaseMm": 3216,
+     "fuelTankL": 67.0,
+     "kerbWeightKg": 2465,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/s-class/s-450e-amg-line"
+   },
+   {
+    "name": "S 680 Guard 4Matic",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 129000000,
+    "specs": {
+     "engineCc": 5980,
+     "powerBhp": 612.0,
+     "torqueNm": 830.0,
+     "lengthMm": 5304,
+     "widthMm": 1954,
+     "heightMm": 1509,
+     "wheelbaseMm": 3216,
+     "fuelTankL": 76.0,
+     "kerbWeightKg": 4180,
+     "seating": 5,
+     "gstRatePct": 40
+    },
+    "source": "https://www.autocarindia.com/cars/mercedes-benz/s-class/s-680-guard-4matic"
+   }
+  ]
+ }
+}

@@ -1,0 +1,573 @@
+{
+ "brand": "Mercedes-Benz",
+ "type": "CAR",
+ "source": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18",
+ "note": "Model-level specs only. Power in hp as published by Autocar.",
+ "models": [
+  {
+   "slug": "a-class-hatchback",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/a-class-hatchback",
+   "dimensions": {
+    "lengthMm": 4453,
+    "widthMm": 1992,
+    "heightMm": 1414,
+    "wheelbaseMm": 2729,
+    "kerbWeightKg": 1680
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "1991 cc petrol (Mercedes-Benz A-class Hatchback AMG A45s Aero Track Edition)",
+     "engineCc": 1991,
+     "powerBhp": 421.0,
+     "torqueNm": 500.0
+    }
+   ]
+  },
+  {
+   "slug": "amg-gt-coupe",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/amg-gt",
+   "dimensions": {
+    "lengthMm": 4728,
+    "widthMm": 1984,
+    "heightMm": 1354,
+    "wheelbaseMm": 2700,
+    "kerbWeightKg": 2121,
+    "fuelTankL": 70.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "3982 cc petrol (Mercedes-Benz AMG GT 63 4Matic+, Mercedes-Benz AMG GT 63 Pro 4Matic+)",
+     "engineCc": 3982,
+     "powerBhp": 612.0,
+     "torqueNm": 850.0
+    }
+   ]
+  },
+  {
+   "slug": "c-class",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/c-class",
+   "dimensions": {
+    "lengthMm": 4751,
+    "widthMm": 1820,
+    "heightMm": 1437,
+    "wheelbaseMm": 2865,
+    "kerbWeightKg": 1720,
+    "fuelTankL": 66.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "1496 cc petrol (Mercedes-Benz C-Class 200 Progressive 1.5 Petrol)",
+     "engineCc": 1496,
+     "powerBhp": 204.0,
+     "torqueNm": 300.0
+    },
+    {
+     "fuel": "Diesel",
+     "engineName": "1993 cc diesel (Mercedes-Benz C-Class 220d Progressive 2.0 Diesel)",
+     "engineCc": 1993,
+     "powerBhp": 200.0,
+     "torqueNm": 440.0
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "1991 cc petrol (Mercedes-Benz C-Class C300 AMG Line 2.0 Petrol, Mercedes-Benz C-Class C43 AMG 4MATIC 2.0 Petrol)",
+     "engineCc": 1991,
+     "powerBhp": 408.0,
+     "torqueNm": 500.0
+    },
+    {
+     "fuel": "Hybrid",
+     "engineName": "1991 cc hybrid (Mercedes-Benz C-Class C63 S E Performance AMG 4MATIC+ 2.0 Petrol-Hybrid)",
+     "engineCc": 1991,
+     "batteryKwh": 6.1,
+     "powerBhp": 476.0,
+     "torqueNm": 545.0
+    }
+   ]
+  },
+  {
+   "slug": "cla",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/cla-electric",
+   "dimensions": {
+    "lengthMm": 4723,
+    "widthMm": 1855,
+    "heightMm": 1468,
+    "wheelbaseMm": 2790
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "58.0 kWh electric (Mercedes-Benz CLA Electric 200)",
+     "batteryKwh": 58.0,
+     "rangeKmClaimed": 542
+    },
+    {
+     "fuel": "Electric",
+     "engineName": "85.5 kWh electric (Mercedes-Benz CLA Electric 250+)",
+     "batteryKwh": 85.5,
+     "rangeKmClaimed": 792
+    }
+   ]
+  },
+  {
+   "slug": "cle-cabriolet",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/cle-cabriolet",
+   "dimensions": {
+    "lengthMm": 4850,
+    "widthMm": 2042,
+    "heightMm": 1424,
+    "wheelbaseMm": 2865,
+    "kerbWeightKg": 1985,
+    "fuelTankL": 66.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Hybrid",
+     "engineName": "1999 cc hybrid (Mercedes-Benz CLE Cabriolet 300 4Matic)",
+     "engineCc": 1999,
+     "powerBhp": 258.0,
+     "torqueNm": 400.0
+    }
+   ]
+  },
+  {
+   "slug": "cle-coupe",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/cle-coupe",
+   "dimensions": {
+    "lengthMm": 4853,
+    "widthMm": 2041,
+    "heightMm": 1435,
+    "wheelbaseMm": 2875,
+    "kerbWeightKg": 2000,
+    "fuelTankL": 66.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "2999 cc petrol (Mercedes-Benz CLE Coupe AMG 53 4Matic+)",
+     "engineCc": 2999,
+     "powerBhp": 449.0,
+     "torqueNm": 560.0
+    }
+   ]
+  },
+  {
+   "slug": "e-class",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/e-class",
+   "dimensions": {
+    "lengthMm": 5092,
+    "widthMm": 1880,
+    "heightMm": 1493,
+    "wheelbaseMm": 3094
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "1999 cc petrol (Mercedes-Benz E-Class 200 Avantgarde 2.0 Petrol)",
+     "engineCc": 1999,
+     "powerBhp": 204.0,
+     "torqueNm": 320.0
+    },
+    {
+     "fuel": "Diesel",
+     "engineName": "1993 cc diesel (Mercedes-Benz E-Class 220d Avantgarde 2.0 Diesel)",
+     "engineCc": 1993,
+     "powerBhp": 197.0,
+     "torqueNm": 440.0
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "2999 cc petrol (Mercedes-Benz E-Class 450 4Matic AMG Line 3.0 Petrol)",
+     "engineCc": 2999,
+     "powerBhp": 381.0,
+     "torqueNm": 500.0
+    }
+   ]
+  },
+  {
+   "slug": "eqs",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/eqs",
+   "dimensions": {
+    "lengthMm": 5216,
+    "widthMm": 2125,
+    "heightMm": 1512,
+    "wheelbaseMm": 3210,
+    "kerbWeightKg": 2585
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "107.8 kWh electric (Mercedes-Benz EQS EV 580 4Matic)",
+     "batteryKwh": 107.8,
+     "powerBhp": 523.0,
+     "torqueNm": 855.0,
+     "rangeKmClaimed": 813
+    }
+   ]
+  },
+  {
+   "slug": "maybach-eqs-suv",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/eqs-suv",
+   "dimensions": {
+    "lengthMm": 5125,
+    "widthMm": 2157,
+    "heightMm": 1718,
+    "wheelbaseMm": 3210,
+    "kerbWeightKg": 3075
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "122.0 kWh electric (Mercedes-Benz EQS SUV Maybach 680 4Matic EV)",
+     "batteryKwh": 122.0,
+     "powerBhp": 658.0,
+     "torqueNm": 955.0,
+     "rangeKmClaimed": 611
+    }
+   ]
+  },
+  {
+   "slug": "g-class",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/g-class",
+   "dimensions": {
+    "lengthMm": 4873,
+    "widthMm": 2187,
+    "heightMm": 1976,
+    "wheelbaseMm": 2890,
+    "groundClearanceMm": 229,
+    "kerbWeightKg": 2640,
+    "fuelTankL": 100.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "3982 cc petrol (Mercedes-Benz G-Class AMG G63 4.0 Petrol, Mercedes-Benz G-Class AMG G63 Offroad Pro)",
+     "engineCc": 3982,
+     "powerBhp": 585.0,
+     "torqueNm": 850.0
+    },
+    {
+     "fuel": "Diesel",
+     "engineName": "2989 cc diesel (Mercedes-Benz G-Class G450d 3.0 Diesel)",
+     "engineCc": 2989,
+     "powerBhp": 367.0,
+     "torqueNm": 850.0
+    }
+   ]
+  },
+  {
+   "slug": "g-class-electric",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/g-class-electric",
+   "dimensions": {
+    "lengthMm": 4624,
+    "widthMm": 2187,
+    "heightMm": 1986,
+    "wheelbaseMm": 2890,
+    "groundClearanceMm": 250,
+    "kerbWeightKg": 3085
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "116.0 kWh electric (Mercedes-Benz G-Class Electric G 580 Edition One)",
+     "batteryKwh": 116.0,
+     "powerBhp": 587.0,
+     "torqueNm": 1164.0,
+     "rangeKmClaimed": 473
+    }
+   ]
+  },
+  {
+   "slug": "gla",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/gla",
+   "dimensions": {
+    "lengthMm": 4410,
+    "widthMm": 1834,
+    "heightMm": 1611,
+    "wheelbaseMm": 2729,
+    "kerbWeightKg": 1410
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "1332 cc petrol (Mercedes-Benz GLA 200 Petrol Progressive Line)",
+     "engineCc": 1332,
+     "powerBhp": 163.0,
+     "torqueNm": 250.0
+    },
+    {
+     "fuel": "Diesel",
+     "engineName": "1950 cc diesel (Mercedes-Benz GLA 220d 4Matic Diesel AMG Line, Mercedes-Benz GLA 220d Diesel Progressive Line)",
+     "engineCc": 1950,
+     "powerBhp": 190.0,
+     "torqueNm": 400.0
+    }
+   ]
+  },
+  {
+   "slug": "glc",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/glc",
+   "dimensions": {
+    "lengthMm": 4716,
+    "widthMm": 1890,
+    "heightMm": 1640,
+    "wheelbaseMm": 2888,
+    "fuelTankL": 62.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Diesel",
+     "engineName": "1993 cc diesel (Mercedes-Benz GLC 2.0 Diesel 220d 4Matic)",
+     "engineCc": 1993,
+     "powerBhp": 197.0,
+     "torqueNm": 440.0
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "1999 cc petrol (Mercedes-Benz GLC 2.0 Petrol 300 4Matic)",
+     "engineCc": 1999,
+     "powerBhp": 258.0,
+     "torqueNm": 400.0
+    }
+   ]
+  },
+  {
+   "slug": "glc-coupe",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/glc-coupe",
+   "dimensions": {
+    "lengthMm": 4792,
+    "widthMm": 2076,
+    "heightMm": 1640,
+    "wheelbaseMm": 2888,
+    "kerbWeightKg": 1995,
+    "fuelTankL": 66.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "1991 cc petrol (Mercedes-Benz GLC Coupe AMG 43 4Matic 2.0 Petrol)",
+     "engineCc": 1991,
+     "powerBhp": 421.0,
+     "torqueNm": 500.0
+    },
+    {
+     "fuel": "Hybrid",
+     "engineName": "2999 cc hybrid (Mercedes-Benz GLC Coupe AMG 53 4MATIC+)",
+     "engineCc": 2999,
+     "powerBhp": 449.0,
+     "torqueNm": 600.0
+    }
+   ]
+  },
+  {
+   "slug": "glc-electric",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/glc-electric",
+   "dimensions": {
+    "lengthMm": 4856,
+    "widthMm": 1913,
+    "heightMm": 1652,
+    "wheelbaseMm": 2972
+   },
+   "powertrains": [
+    {
+     "fuel": "Electric",
+     "engineName": "94.0 kWh electric (Mercedes-Benz GLC Electric 400 4matic)",
+     "batteryKwh": 94.0,
+     "powerBhp": 489.0,
+     "torqueNm": 800.0,
+     "rangeKmClaimed": 711
+    }
+   ]
+  },
+  {
+   "slug": "gle",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/gle",
+   "dimensions": {
+    "lengthMm": 4926,
+    "widthMm": 2157,
+    "heightMm": 1797,
+    "wheelbaseMm": 2995,
+    "kerbWeightKg": 2090,
+    "fuelTankL": 85.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Diesel",
+     "engineName": "1993 cc diesel (Mercedes-Benz GLE 2.0 Diesel 300d 4Matic AMG)",
+     "engineCc": 1993,
+     "powerBhp": 269.0,
+     "torqueNm": 550.0
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "1950 cc petrol (Mercedes-Benz GLE 2.0 Diesel 300d Night Edition 4Matic)",
+     "engineCc": 1950
+    },
+    {
+     "fuel": "Diesel",
+     "engineName": "2989 cc diesel (Mercedes-Benz GLE 3.0 Diesel 450d 4Matic)",
+     "engineCc": 2989,
+     "powerBhp": 367.0,
+     "torqueNm": 700.0
+    },
+    {
+     "fuel": "Hybrid",
+     "engineName": "2999 cc hybrid (Mercedes-Benz GLE 3.0 Petrol 450 4Matic)",
+     "engineCc": 2999,
+     "powerBhp": 381.0,
+     "torqueNm": 500.0
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "2999 cc petrol (Mercedes-Benz GLE 3.0 Petrol 450 Night Edition 4Matic)",
+     "engineCc": 2999
+    }
+   ]
+  },
+  {
+   "slug": "gle-coupe",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/gle-coupe",
+   "dimensions": {
+    "lengthMm": 4944,
+    "widthMm": 2157,
+    "heightMm": 1720,
+    "wheelbaseMm": 2935,
+    "kerbWeightKg": 2375,
+    "fuelTankL": 85.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "2999 cc petrol (Mercedes-Benz GLE Coupe AMG 53 4MATIC)",
+     "engineCc": 2999,
+     "powerBhp": 435.0,
+     "torqueNm": 560.0
+    }
+   ]
+  },
+  {
+   "slug": "gls",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/gls",
+   "dimensions": {
+    "lengthMm": 5209,
+    "widthMm": 2157,
+    "heightMm": 1823,
+    "wheelbaseMm": 3135,
+    "fuelTankL": 90.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Diesel",
+     "engineName": "2989 cc diesel (Mercedes-Benz GLS 3.0 Diesel AMG Line 450d 4MATIC)",
+     "engineCc": 2989,
+     "powerBhp": 367.0,
+     "torqueNm": 750.0
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "2999 cc petrol (Mercedes-Benz GLS 3.0 Petrol AMG Line 450 4MATIC)",
+     "engineCc": 2999,
+     "powerBhp": 381.0,
+     "torqueNm": 500.0
+    }
+   ]
+  },
+  {
+   "slug": "mercedes-benz-maybach-gls",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/gls",
+   "dimensions": {
+    "lengthMm": 5205,
+    "widthMm": 2030,
+    "heightMm": 1838,
+    "wheelbaseMm": 3135,
+    "groundClearanceMm": 160,
+    "kerbWeightKg": 2825,
+    "fuelTankL": 90.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "3982 cc petrol (Mercedes-Benz GLS 4.0 Petrol Maybach 600 4Matic)",
+     "engineCc": 3982,
+     "powerBhp": 557.0,
+     "torqueNm": 770.0
+    }
+   ]
+  },
+  {
+   "slug": "s-class",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/s-class",
+   "dimensions": {
+    "lengthMm": 5304,
+    "widthMm": 2123,
+    "heightMm": 1503,
+    "wheelbaseMm": 3216,
+    "kerbWeightKg": 2465,
+    "fuelTankL": 67.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Hybrid",
+     "engineName": "2999 cc hybrid (Mercedes-Benz S-Class S 450e AMG Line, Mercedes-Benz S-Class S 450e Exclusive Line)",
+     "engineCc": 2999,
+     "batteryKwh": 21.96,
+     "powerBhp": 326.0,
+     "torqueNm": 540.0,
+     "rangeKmClaimed": 115
+    },
+    {
+     "fuel": "Petrol",
+     "engineName": "5980 cc petrol (Mercedes-Benz S-Class S 680 Guard 4Matic)",
+     "engineCc": 5980,
+     "powerBhp": 612.0,
+     "torqueNm": 830.0
+    }
+   ]
+  },
+  {
+   "slug": "mercedes-benz-maybach-s-class",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/s-class-maybach",
+   "dimensions": {
+    "lengthMm": 5484,
+    "widthMm": 1921,
+    "heightMm": 1510,
+    "wheelbaseMm": 3396,
+    "kerbWeightKg": 2650,
+    "fuelTankL": 67.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Hybrid",
+     "engineName": "2998 cc hybrid (Mercedes-Benz S-Class Maybach S580e)",
+     "engineCc": 2998,
+     "batteryKwh": 21.96,
+     "powerBhp": 449.0
+    }
+   ]
+  },
+  {
+   "slug": "maybach-sl-monogram-series",
+   "brochure": "https://www.autocarindia.com/cars/mercedes-benz/sl",
+   "dimensions": {
+    "lengthMm": 4697,
+    "widthMm": 2100,
+    "heightMm": 1358,
+    "wheelbaseMm": 2700,
+    "kerbWeightKg": 2050,
+    "fuelTankL": 70.0
+   },
+   "powertrains": [
+    {
+     "fuel": "Petrol",
+     "engineName": "3982 cc petrol (Mercedes-Benz SL 680 Maybach Monogram Series)",
+     "engineCc": 3982,
+     "powerBhp": 585.0,
+     "torqueNm": 800.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "brand": "Hyundai",
+  "type": "CAR",
+  "source": "Hyundai India official brochure PDFs (hyundai.com/content/dam/hyundai/in/en/data/brochure/<model>.pdf), downloaded 2026-12-18; values read from each brochure's Technical specifications page",
+  "note": "Specs and dimensions only. Prices, variant names, mileage and colours are NOT changed (brochures have no prices or mileage). Torque is not printed for Creta Electric and Ioniq 5.",
+  "models": [
+    { "slug": "aura", "brochure": "aura.pdf (Jun 2025)", "seating": 5,
+      "dimensions": { "lengthMm": 3995, "widthMm": 1680, "heightMm": 1520, "wheelbaseMm": 2450, "fuelTankL": 37 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2 l Kappa petrol", "engineCc": 1197, "powerBhp": 81.9, "torqueNm": 113.8 },
+        { "fuel": "CNG", "engineName": "1.2 l Bi-fuel Kappa (petrol with CNG)", "engineCc": 1197, "powerBhp": 68.1, "torqueNm": 95.2, "cngTankLitresWaterEq": 65, "petrolTankLitres": 37 } ] },
+    { "slug": "exter", "brochure": "exter.pdf (Aug 2026)", "seating": 5,
+      "dimensions": { "lengthMm": 3830, "widthMm": 1723, "heightMm": 1643, "wheelbaseMm": 2450, "fuelTankL": 37 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2 l Kappa petrol", "engineCc": 1197, "powerBhp": 81.9, "torqueNm": 113.8 },
+        { "fuel": "CNG", "engineName": "1.2 l Bi-fuel Kappa petrol with CNG", "engineCc": 1197, "powerBhp": 68.1, "torqueNm": 95.2, "cngTankLitresWaterEq": 60, "petrolTankLitres": 37 } ] },
+    { "slug": "grand-i10-nios", "brochure": "grand-i10-nios.pdf (Sep 2026)", "seating": 5,
+      "dimensions": { "lengthMm": 3815, "widthMm": 1680, "heightMm": 1520, "wheelbaseMm": 2450, "fuelTankL": 37 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2 l Kappa petrol", "engineCc": 1197, "powerBhp": 81.9, "torqueNm": 113.8 },
+        { "fuel": "CNG", "engineName": "1.2 l Bi-fuel Kappa (petrol with CNG)", "engineCc": 1197, "powerBhp": 68.1, "torqueNm": 95.2, "cngTankLitresWaterEq": 60, "petrolTankLitres": 37 } ] },
+    { "slug": "i20", "brochure": "i20.pdf (Sep 2026)", "seating": 5,
+      "dimensions": { "lengthMm": 3995, "widthMm": 1775, "heightMm": 1505, "wheelbaseMm": 2580, "fuelTankL": 37 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2 l Kappa petrol (83 PS MT / 88 PS iVT)", "engineCc": 1197, "powerBhp": 86.8, "torqueNm": 114.7 } ] },
+    { "slug": "i20-n-line", "brochure": "i20-n-line.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 3995, "widthMm": 1775, "heightMm": 1505, "wheelbaseMm": 2580, "fuelTankL": 37 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.0 l Turbo GDi petrol", "engineCc": 998, "powerBhp": 118.4, "torqueNm": 172, "turbo": true } ] },
+    { "slug": "venue", "brochure": "venue.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 3995, "widthMm": 1800, "heightMm": 1665, "wheelbaseMm": 2520, "fuelTankL": 45 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "Kappa 1.2 l MPi petrol", "engineCc": 1197, "powerBhp": 81.9, "torqueNm": 114.7 },
+        { "fuel": "Petrol", "engineName": "Kappa 1.0 l Turbo GDi petrol", "engineCc": 998, "powerBhp": 118.4, "torqueNm": 172, "turbo": true },
+        { "fuel": "Diesel", "engineName": "U2 1.5 l CRDi diesel", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "turbo": true } ] },
+    { "slug": "venue-n-line", "brochure": "venue-n-line.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 3995, "widthMm": 1800, "heightMm": 1665, "wheelbaseMm": 2520, "fuelTankL": 45 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "Kappa 1.0 l Turbo GDi petrol", "engineCc": 998, "powerBhp": 118.4, "torqueNm": 172, "turbo": true } ] },
+    { "slug": "verna", "brochure": "verna.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 4565, "widthMm": 1765, "heightMm": 1475, "wheelbaseMm": 2670, "fuelTankL": 45 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5 l MPi petrol", "engineCc": 1497, "powerBhp": 113.4, "torqueNm": 143.8 },
+        { "fuel": "Petrol", "engineName": "1.5 l Turbo GDi petrol", "engineCc": 1482, "powerBhp": 157.8, "torqueNm": 253, "turbo": true } ] },
+    { "slug": "creta-n-line", "brochure": "creta-n-line.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 4330, "widthMm": 1790, "heightMm": 1635, "wheelbaseMm": 2610, "fuelTankL": 50 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5 l Turbo GDi petrol", "engineCc": 1482, "powerBhp": 157.8, "torqueNm": 253, "turbo": true } ] },
+    { "slug": "alcazar", "brochure": "alcazar.pdf", "seating": 7,
+      "dimensions": { "lengthMm": 4560, "widthMm": 1800, "heightMm": 1710, "wheelbaseMm": 2760, "fuelTankL": 50 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5 l Turbo GDi petrol", "engineCc": 1482, "powerBhp": 157.8, "torqueNm": 253, "turbo": true },
+        { "fuel": "Diesel", "engineName": "1.5 l U2 CRDi diesel", "engineCc": 1493, "powerBhp": 114.4, "torqueNm": 250, "turbo": true } ] },
+    { "slug": "creta-electric", "brochure": "creta-ev.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 4340, "widthMm": 1790, "heightMm": 1655, "wheelbaseMm": 2610 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "42 kWh (99 kW motor)", "motorKw": 99, "powerBhp": 133.2, "batteryKwh": 42, "rangeKmClaimed": 420, "chargeAcHours": 6, "chargeDcMins": 39, "chargerType": "CCS2" },
+        { "fuel": "Electric", "engineName": "Long range 51.4 kWh (126 kW motor)", "motorKw": 126, "powerBhp": 168.7, "batteryKwh": 51.4, "rangeKmClaimed": 510, "chargeAcHours": 7.25, "chargeDcMins": 39, "chargerType": "CCS2" } ] },
+    { "slug": "ioniq-5", "brochure": "ioniq-5.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 4655, "widthMm": 1890, "heightMm": 1625, "wheelbaseMm": 3000 },
+      "powertrains": [
+        { "fuel": "Electric", "engineName": "84 kWh RWD (168 kW motor)", "motorKw": 168, "powerBhp": 225.4, "batteryKwh": 84, "chargeAcHours": 7.58, "chargeDcMins": 18 } ] }
+  ]
+}

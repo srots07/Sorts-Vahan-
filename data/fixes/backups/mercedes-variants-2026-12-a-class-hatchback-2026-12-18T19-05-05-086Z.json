@@ -1,0 +1,81 @@
+{
+  "id": "cmxswdyk802mygafoydd15e6z",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "A-Class Hatchback",
+  "slug": "a-class-hatchback",
+  "bodyType": "Hatchback",
+  "segment": "Hatchback",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz A-Class Hatchback is a hatchback sold in India, priced from ₹87.00 lakh ex-showroom, with a petrol engine making 415 bhp.",
+  "pros": [
+    "Strong performance with 415.2 bhp",
+    "Big torque (500 Nm)"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1992,
+    "heightMm": 1414,
+    "lengthMm": 4453,
+    "wheelbaseMm": 2729,
+    "kerbWeightKg": 1680
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/a-class-hatchback] | previously: details.md (user folder, Dec 2026)",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-12-18T11:21:19.160Z",
+  "updatedAt": "2026-12-18T18:24:50.564Z",
+  "variants": [
+    {
+      "id": "cmxswdysi02n0gafoaiha10p9",
+      "modelId": "cmxswdyk802mygafoydd15e6z",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "8-speed dual-clutch automatic / AWD (4MA",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 8700000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "powerBhp": 415.2,
+        "torqueNm": 500,
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:19.458Z",
+      "updatedAt": "2026-12-18T11:21:19.458Z"
+    }
+  ]
+}

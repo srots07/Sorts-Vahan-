@@ -1,0 +1,197 @@
+{
+ "source": "Autocar India colour pages, fetched 2026-12-19",
+ "variants": [],
+ "colours": [
+  {
+   "brand": "Tata",
+   "slug": "curvv",
+   "names": [
+    "Pristine White",
+    "Flame Red",
+    "Gold Essence",
+    "Royal Blue (Dual Tone)",
+    "Nitro Crimson (Dual Tone)",
+    "Pure Grey",
+    "Daytona Grey"
+   ]
+  },
+  {
+   "brand": "Tata",
+   "slug": "tiago",
+   "names": [
+    "Varanasi Vibrance",
+    "Pristine White",
+    "Pure Grey",
+    "Pangong Pulse",
+    "Daytona Grey",
+    "Sobo Surge"
+   ]
+  },
+  {
+   "brand": "Maruti Suzuki",
+   "slug": "victoris",
+   "names": [
+    "Arctic White",
+    "Splendid Silver",
+    "Sizzling Red With Black Roof",
+    "Splendid Silver With Black Roof",
+    "Magma Grey",
+    "Mystic Green",
+    "Bluish Black",
+    "Eternal Blue",
+    "Sizzling Red"
+   ]
+  },
+  {
+   "brand": "Maserati",
+   "slug": "mcpura",
+   "names": [
+    "Blu Infinito",
+    "Giallo Genio",
+    "Nero Essenza",
+    "Devil Orange",
+    "Grigio Incognito",
+    "Night Interaction",
+    "Rosso Vincente",
+    "Verde Royale",
+    "Grigio Mistero",
+    "Bianco Audace Matte"
+   ]
+  },
+  {
+   "brand": "Toyota",
+   "slug": "fortuner",
+   "names": [
+    "Silver Metallic",
+    "Phantom Brown",
+    "Super White",
+    "Sparkling Black Crystal Shine",
+    "White Pearl Crystal Shine",
+    "Avant Garde Bronze",
+    "Attitude Black"
+   ]
+  },
+  {
+   "brand": "Toyota",
+   "slug": "urban-cruiser-hyryder",
+   "names": [
+    "Sportin Red",
+    "Speedy Blue",
+    "Cave Black",
+    "Midnight Black",
+    "Gaming Grey",
+    "Enticing Silver",
+    "Cafe White"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "a-class-hatchback",
+   "names": [
+    "Polar White",
+    "Mountain Grey",
+    "Cosmos Black"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "amg-gt-coupe",
+   "names": [
+    "Sun Yellow Solid",
+    "Obsidian Black",
+    "Alpine Grey Solid",
+    "Opalith White Bright",
+    "Patagonia Red",
+    "Hightech Silver",
+    "Selenite Grey",
+    "Spectral Blue"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "cle-cabriolet",
+   "names": [
+    "High Tech Silver",
+    "Spectral Blue",
+    "Obsidian Black",
+    "Graphite Grey"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "cle-coupe",
+   "names": [
+    "Solid Sun Yellow",
+    "Metallic Spectral Blue",
+    "Metallic Obsidian Black",
+    "Opalite White",
+    "Alpine Grey Solid",
+    "Patagonia Red"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "eqs",
+   "names": [
+    "Opalith White Metallic Paint",
+    "Graphite Grey",
+    "Obsidian Black"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "g-class",
+   "names": [
+    "Mojave Silver",
+    "Obsidian Black",
+    "Iridium Silver",
+    "Emerald Green",
+    "Brilliant Blue",
+    "Selenite Grey",
+    "Magnetite Black",
+    "Sodalite Blue"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "g-class-electric",
+   "names": [
+    "Obsidian Black",
+    "Opalite White Bright",
+    "South Seas Blue Magno",
+    "Opalite White Magno",
+    "Classic Grey"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "gls",
+   "names": [
+    "Selenite Grey",
+    "Obsidian Black",
+    "Polar White",
+    "Sodalite Blue",
+    "High Tech Silver"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "maybach-sl-monogram-series",
+   "names": [
+    "Selenite Grey",
+    "Hyper Blue"
+   ]
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "slug": "v-class",
+   "names": [
+    "Alpine Grey",
+    "Metallic High Tech Silver",
+    "Metallic Rock Crystal White",
+    "Obsidian Black",
+    "Sodalite Blue"
+   ]
+  }
+ ]
+}

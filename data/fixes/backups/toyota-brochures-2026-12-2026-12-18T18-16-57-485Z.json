@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cmx3d3bzc0044gav0hakx58gl",
+    "slug": "fortuner",
+    "name": "Fortuner",
+    "brandId": "cmx3d3bjy0005gav0ivcnr0h4",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzc0046gav0799ntzp8",
+    "slug": "hilux",
+    "name": "Hilux",
+    "brandId": "cmx3d3bjy0005gav0ivcnr0h4",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzc0043gav0vehiic2y",
+    "slug": "innova-hycross",
+    "name": "Innova Hycross",
+    "brandId": "cmx3d3bjy0005gav0ivcnr0h4",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Hybrid",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzc0041gav0sye542gp",
+    "slug": "rumion",
+    "name": "Rumion",
+    "brandId": "cmx3d3bjy0005gav0ivcnr0h4",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/CNG",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzc003ygav03gecpwy4",
+    "slug": "glanza",
+    "name": "Glanza",
+    "brandId": "cmx3d3bjy0005gav0ivcnr0h4",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/CNG",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  },
+  {
+    "id": "cmx3d3bzd0048gav03uqbnkr5",
+    "slug": "vellfire",
+    "name": "Vellfire",
+    "brandId": "cmx3d3bjy0005gav0ivcnr0h4",
+    "seating": null,
+    "dimensions": null,
+    "dataSource": "Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Hybrid",
+    "lastVerifiedAt": null,
+    "powertrains": []
+  }
+]

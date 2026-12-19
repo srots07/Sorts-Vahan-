@@ -1,0 +1,80 @@
+{
+  "id": "cmxswdy3f02mtgafoud2fjdbg",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "AMG GT Coupé",
+  "slug": "amg-gt-coupe",
+  "bodyType": "Coupe",
+  "segment": "Coupe",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz AMG GT Coupé is a coupe sold in India, priced from ₹3.05 crore ex-showroom.",
+  "pros": [
+    "Backed by an established brand network"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹305 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1984,
+    "heightMm": 1354,
+    "lengthMm": 4728,
+    "fuelTankL": 70,
+    "wheelbaseMm": 2700,
+    "kerbWeightKg": 2121
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/amg-gt] | previously: details.md (user folder, Dec 2026)",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-12-18T11:21:18.555Z",
+  "updatedAt": "2026-12-18T18:24:51.335Z",
+  "variants": [
+    {
+      "id": "cmxswdybo02mvgafox6phc2mf",
+      "modelId": "cmxswdy3f02mtgafoud2fjdbg",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "9-speed AMG SPEEDSHIFT MCT / AMG Perform",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 30500000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:18.852Z",
+      "updatedAt": "2026-12-18T11:21:18.852Z"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "brand": "Toyota",
+  "type": "CAR",
+  "source": "Toyota Kirloskar Motor official brochure PDFs (toyotabharat.com/documents/brochures/...), downloaded 2026-12-18; values read from each brochure's Specifications page",
+  "note": "Specs and dimensions only; prices, variant names and colours not changed. Power converted from kW at 1 kW = 1.341 hp. No usable spec table found for Innova Crysta; no brochure found for Camry, Fortuner Legender, Land Cruiser 300, Urban Cruiser Hyryder/Taisor/Ebella.",
+  "models": [
+    { "slug": "fortuner", "brochure": "fortuner-mmc/combined-brochure-mobile.pdf", "seating": 7,
+      "dimensions": { "lengthMm": 4795, "widthMm": 1855, "heightMm": 1835, "wheelbaseMm": 2745, "fuelTankL": 80 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "2.7 l petrol (2694 cc)", "engineCc": 2694, "cylinders": 4, "powerBhp": 163.6, "torqueNm": 245 },
+        { "fuel": "Diesel", "engineName": "2.8 l diesel (2755 cc), 420 Nm MT / 500 Nm AT", "engineCc": 2755, "cylinders": 4, "powerBhp": 201.2, "torqueNm": 500, "turbo": true } ] },
+    { "slug": "innova-hycross", "brochure": "e-brochure-hycross.pdf", "seating": 7,
+      "dimensions": { "lengthMm": 4755, "widthMm": 1845, "heightMm": 1790, "wheelbaseMm": 2850, "fuelTankL": 52 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "2.0 l petrol, CVT", "engineCc": 1987, "cylinders": 4, "powerBhp": 170.3, "torqueNm": 206 },
+        { "fuel": "Hybrid", "engineName": "2.0 l strong hybrid, e-Drive (engine 188 Nm, motor 206 Nm)", "engineCc": 1987, "cylinders": 4, "powerBhp": 197.1, "torqueNm": 188 } ] },
+    { "slug": "rumion", "brochure": "e-brochure-rumion.pdf", "seating": 7,
+      "dimensions": { "lengthMm": 4460, "widthMm": 1735, "heightMm": 1690, "wheelbaseMm": 2740, "fuelTankL": 45, "kerbWeightKg": 1200 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.5 l Neodrive petrol (1462 cc)", "engineCc": 1462, "powerBhp": 101.6, "torqueNm": 139 },
+        { "fuel": "CNG", "engineName": "1.5 l petrol + CNG (1462 cc)", "engineCc": 1462, "powerBhp": 86.6, "torqueNm": 121.5, "cngTankLitresWaterEq": 60, "petrolTankLitres": 45 } ] },
+    { "slug": "vellfire", "brochure": "e-brochure-vellfire.pdf", "seating": 7,
+      "dimensions": { "lengthMm": 5005, "widthMm": 1850, "heightMm": 1950, "wheelbaseMm": 3000, "fuelTankL": 60 },
+      "powertrains": [
+        { "fuel": "Hybrid", "engineName": "2.5 l Toyota Hybrid System, CVT", "engineCc": 2487, "powerBhp": 190.4, "torqueNm": 240 } ] },
+    { "slug": "hilux", "brochure": "e-brochure-hilux.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 5320, "widthMm": 1855, "heightMm": 1815, "wheelbaseMm": 3085, "fuelTankL": 80 },
+      "powertrains": [
+        { "fuel": "Diesel", "engineName": "2.8 l diesel (2755 cc)", "engineCc": 2755, "cylinders": 4, "powerBhp": 201.2, "torqueNm": 500, "turbo": true } ] },
+    { "slug": "glanza", "brochure": "e-brochure-glanza.pdf", "seating": 5,
+      "dimensions": { "lengthMm": 3990, "widthMm": 1745, "heightMm": 1530, "wheelbaseMm": 2520, "fuelTankL": 37 },
+      "powertrains": [
+        { "fuel": "Petrol", "engineName": "1.2 l petrol, 3-cyl (1197 cc)", "engineCc": 1197, "cylinders": 3, "powerBhp": 81.8, "torqueNm": 112.4 },
+        { "fuel": "CNG", "engineName": "1.2 l E-CNG (1197 cc)", "engineCc": 1197, "cylinders": 3, "powerBhp": 68.8, "torqueNm": 101.8, "cngTankLitresWaterEq": 55, "petrolTankLitres": 37 } ] }
+  ]
+}

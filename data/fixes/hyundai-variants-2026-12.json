@@ -1,0 +1,2665 @@
+{
+ "brand": "Hyundai",
+ "source": "Autocar India price-in-delhi (ex-showroom) and variant specification pages, fetched 2026-12-19 (secondary source)",
+ "models": {
+  "alcazar": [
+   {
+    "name": "Executive 1.5 Petrol MT 7 seat",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1450700,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 17.5,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/executive-15-petrol-mt-7-seat"
+   },
+   {
+    "name": "Executive 1.5 Diesel MT 7 seat",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1549800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 20.4,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/executive-15-diesel-mt-7-seat"
+   },
+   {
+    "name": "Prestige 1.5 Petrol MT 7 seat",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1681300,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 17.5,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/prestige-15-petrol-mt-7-seat"
+   },
+   {
+    "name": "Corporate 1.5 Diesel MT 7 seat",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1744300,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7,
+     "mileageArai": 20.4,
+     "mileageNote": "copied from Executive 1.5 Diesel MT 7 seat (same engine/gearbox)"
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/corporate-15-diesel-mt-7-seat"
+   },
+   {
+    "name": "Prestige 1.5 Petrol DCT 7 seat",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1808300,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.0,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/prestige-15-petrol-dct-7-seat"
+   },
+   {
+    "name": "Corporate 1.5 Diesel AT 7 seat",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1881300,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7,
+     "mileageArai": 18.1,
+     "mileageNote": "copied from Signature 1.5 Diesel AT 7 seat (same engine/gearbox)"
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/corporate-15-diesel-at-7-seat"
+   },
+   {
+    "name": "Platinum 1.5 Petrol MT 7 seat",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1901300,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 17.5,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/platinum-15-petrol-mt-7-seat"
+   },
+   {
+    "name": "Platinum 1.5 Diesel MT 7 seat",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1901300,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 20.4,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/platinum-15-diesel-mt-7-seat"
+   },
+   {
+    "name": "Signature 1.5 Petrol DCT 7 seat",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2095800,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.0,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-15-petrol-dct-7-seat"
+   },
+   {
+    "name": "Signature 1.5 Diesel AT 7 seat",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2095800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 18.1,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-15-diesel-at-7-seat"
+   },
+   {
+    "name": "Signature Knight 1.5 Petrol DCT 7 seat",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2109800,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.0,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-knight-15-petrol-dct-7-seat"
+   },
+   {
+    "name": "Signature Knight 1.5 Diesel AT 7 seat",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2109800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 18.1,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 7
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-knight-15-diesel-at-7-seat"
+   },
+   {
+    "name": "Signature 1.5 Petrol DCT 6 seat",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2114800,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.0,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 6
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-15-petrol-dct-6-seat"
+   },
+   {
+    "name": "Signature 1.5 Diesel AT 6 seat",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2114800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 18.1,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 6
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-15-diesel-at-6-seat"
+   },
+   {
+    "name": "Signature Lounge Edition 1.5 Diesel AT 5 seat",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2180700,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 18.1,
+     "lengthMm": 4560,
+     "widthMm": 1800,
+     "heightMm": 1710,
+     "wheelbaseMm": 2760,
+     "fuelTankL": 50.0,
+     "seating": 5
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/alcazar/signature-lounge-edition-15-diesel-at-5-seat"
+   }
+  ],
+  "aura": [
+   {
+    "name": "Petrol E MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 599990,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 17.0,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/petrol-e-mt"
+   },
+   {
+    "name": "Petrol S MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 698000,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 17.0,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/petrol-s-mt"
+   },
+   {
+    "name": "Petrol SX MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 777200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 17.0,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/petrol-sx-mt"
+   },
+   {
+    "name": "CNG S MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 789200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 28.4,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/cng-s-mt"
+   },
+   {
+    "name": "CNG Corporate MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 798200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 28.4,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/cng-corporate-mt"
+   },
+   {
+    "name": "Petrol SX (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 823200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 17.0,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/petrol-sx-o-mt"
+   },
+   {
+    "name": "Petrol SX+ AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 842200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 17.0,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/petrol-sxplus-amt"
+   },
+   {
+    "name": "CNG SX MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 867200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 28.4,
+     "lengthMm": 3995,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/aura/cng-sx-mt"
+   }
+  ],
+  "creta": [
+   {
+    "name": "Petrol E MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1090700,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-e-mt"
+   },
+   {
+    "name": "Petrol EX MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1206700,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-ex-mt"
+   },
+   {
+    "name": "Diesel E MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1261000,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-e-mt"
+   },
+   {
+    "name": "Petrol EX(O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1314200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-exo-mt"
+   },
+   {
+    "name": "Diesel EX MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1373000,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-ex-mt"
+   },
+   {
+    "name": "Petrol S(O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1420700,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-so-mt"
+   },
+   {
+    "name": "Petrol S(O) Knight MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1439200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-so-knight-mt"
+   },
+   {
+    "name": "Petrol EX(O) CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1449700,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.7,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0,
+     "kerbWeightKg": 1282
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-exo-cvt"
+   },
+   {
+    "name": "Diesel EX(O) MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1480200,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-exo-mt"
+   },
+   {
+    "name": "Petrol SX MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1504400,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-sx-mt"
+   },
+   {
+    "name": "Petrol S(O) CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1565700,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.7,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0,
+     "kerbWeightKg": 1282
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-so-cvt"
+   },
+   {
+    "name": "Diesel S(O) MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1591700,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-so-mt"
+   },
+   {
+    "name": "Diesel S(O) Knight MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1610200,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-so-knight-mt"
+   },
+   {
+    "name": "Diesel EX(O) AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1615200,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 19.1,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-exo-at"
+   },
+   {
+    "name": "Petrol SX Premium MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1634200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-sx-premium-mt"
+   },
+   {
+    "name": "Petrol King MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1727800,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-king-mt"
+   },
+   {
+    "name": "Diesel S(O) AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1736700,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 19.1,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-so-at"
+   },
+   {
+    "name": "Petrol SX Premium CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1778700,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.7,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0,
+     "kerbWeightKg": 1282
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-sx-premium-cvt"
+   },
+   {
+    "name": "Diesel SX Premium MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1799700,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-sx-premium-mt"
+   },
+   {
+    "name": "Petrol King CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1868800,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.7,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-king-cvt"
+   },
+   {
+    "name": "Petrol King Knight CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1883300,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 17.7,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/petrol-king-knight-cvt"
+   },
+   {
+    "name": "Diesel King MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1892800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 21.8,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-king-mt"
+   },
+   {
+    "name": "Diesel King AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1980800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 19.1,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-king-at"
+   },
+   {
+    "name": "Turbo Petrol King DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1991300,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/turbo-petrol-king-dct"
+   },
+   {
+    "name": "Diesel King Knight AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2014300,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 19.1,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/diesel-king-knight-at"
+   }
+  ],
+  "creta-n-line": [
+   {
+    "name": "N10 Turbo Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1903300,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.0,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/n-line-n10-turbo-petrol-mt"
+   },
+   {
+    "name": "N10 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1994990,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 18.4,
+     "lengthMm": 4330,
+     "widthMm": 1790,
+     "heightMm": 1635,
+     "wheelbaseMm": 2610,
+     "fuelTankL": 50.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta/n-line-n10-turbo-petrol-dct"
+   }
+  ],
+  "creta-electric": [
+   {
+    "name": "Executive",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1802800,
+    "specs": {
+     "powerBhp": 135.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 42.0,
+     "rangeKm": 420,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/executive"
+   },
+   {
+    "name": "Executive Tech",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1899900,
+    "specs": {
+     "powerBhp": 135.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 42.0,
+     "rangeKm": 420,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/executive-tech"
+   },
+   {
+    "name": "Executive (O) LR",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1999900,
+    "specs": {
+     "powerBhp": 171.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 51.4,
+     "rangeKm": 510,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/executive-o-lr"
+   },
+   {
+    "name": "Premium",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1999900,
+    "specs": {
+     "powerBhp": 135.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 42.0,
+     "rangeKm": 420,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/premium"
+   },
+   {
+    "name": "Excellence",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2130500,
+    "specs": {
+     "powerBhp": 135.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 42.0,
+     "rangeKm": 420,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/excellence"
+   },
+   {
+    "name": "Excellence Knight",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2145400,
+    "specs": {
+     "powerBhp": 135.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 42.0,
+     "rangeKm": 420,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/excellence-knight"
+   },
+   {
+    "name": "Smart (O) LR",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2193700,
+    "specs": {
+     "powerBhp": 171.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 51.4,
+     "rangeKm": 510,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/smart-o-lr"
+   },
+   {
+    "name": "Excellence LR Knight",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2382100,
+    "specs": {
+     "powerBhp": 171.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 51.4,
+     "rangeKm": 510,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/excellence-lr-knight"
+   },
+   {
+    "name": "Excellence LR",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2407200,
+    "specs": {
+     "powerBhp": 171.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 51.4,
+     "rangeKm": 510,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/excellence-lr"
+   },
+   {
+    "name": "Excellence LR Lounge",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 2434100,
+    "specs": {
+     "powerBhp": 171.0,
+     "torqueNm": 255.0,
+     "batteryKwh": 51.4,
+     "rangeKm": 510,
+     "lengthMm": 4340,
+     "widthMm": 1790,
+     "heightMm": 1655,
+     "wheelbaseMm": 2610,
+     "groundClearanceMm": 200
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/creta-electric/excellence-lr-lounge"
+   }
+  ],
+  "exter": [
+   {
+    "name": "HX2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 580600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 19.4,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx2-petrol-mt"
+   },
+   {
+    "name": "HX3 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 633600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 19.4,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx3-petrol-mt"
+   },
+   {
+    "name": "HX3 Petrol AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 698600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx3-petrol-amt"
+   },
+   {
+    "name": "HX2 CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 699900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 27.1,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx2-cng-mt"
+   },
+   {
+    "name": "HX4 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 731600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 19.4,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx4-petrol-mt"
+   },
+   {
+    "name": "HX3 CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 749600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 27.1,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx3-cng-mt"
+   },
+   {
+    "name": "HX6 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 802600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 19.4,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx6-petrol-mt"
+   },
+   {
+    "name": "HX4+ Petrol AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 813600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx4plus-petrol-amt"
+   },
+   {
+    "name": "HX4 CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 832600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 27.1,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx4-cng-mt"
+   },
+   {
+    "name": "HX8 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 843600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 19.4,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx8-petrol-mt"
+   },
+   {
+    "name": "HX6 Petrol AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 862600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx6-petrol-amt"
+   },
+   {
+    "name": "HX6 CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 899600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 27.1,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx6-cng-mt"
+   },
+   {
+    "name": "HX8 Petrol AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 915600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx8-petrol-amt"
+   },
+   {
+    "name": "HX8 CNG MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 946600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 69.0,
+     "torqueNm": 95.2,
+     "mileageArai": 27.1,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx8-cng-mt"
+   },
+   {
+    "name": "HX10 Petrol AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 949600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3830,
+     "widthMm": 1723,
+     "heightMm": 1643,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/exter/hx10-petrol-amt"
+   }
+  ],
+  "grand-i10-nios": [
+   {
+    "name": "1.2 Petrol Era MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 559700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 18.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-era-mt"
+   },
+   {
+    "name": "1.2 Petrol Magna MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 637400,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 18.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-magna-mt"
+   },
+   {
+    "name": "1.2 Petrol Corporate MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 660400,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 18.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-corporate-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 692900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 18.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz Vibe MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 715800,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0,
+     "mileageArai": 18.0,
+     "mileageNote": "copied from 1.2 Petrol Era MT (same engine/gearbox)"
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-vibe-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 717900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 18.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-o-mt"
+   },
+   {
+    "name": "1.2 Petrol Corporate AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 721400,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 16.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-corporate-amt"
+   },
+   {
+    "name": "1.2 Dual CNG Magna MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 732700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-dual-cng-magna-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 744900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 16.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-amt"
+   },
+   {
+    "name": "1.2 Petrol Asta MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 757100,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 18.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-asta-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz Vibe AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 767800,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0,
+     "mileageArai": 16.0,
+     "mileageNote": "copied from 1.2 Petrol Corporate AMT (same engine/gearbox)"
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-vibe-amt"
+   },
+   {
+    "name": "1.2 Petrol Sportz (O) AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 771900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 16.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-o-amt"
+   },
+   {
+    "name": "1.2 Petrol Sportz (O) Vibe AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 779800,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0,
+     "mileageArai": 16.0,
+     "mileageNote": "copied from 1.2 Petrol Corporate AMT (same engine/gearbox)"
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-sportz-o-vibe-amt"
+   },
+   {
+    "name": "1.2 Dual CNG Sportz MT",
+    "fuel": "CNG",
+    "transmission": "Manual",
+    "exShowroomPrice": 782700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-dual-cng-sportz-mt"
+   },
+   {
+    "name": "1.2 Petrol Asta AMT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 809000,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 113.8,
+     "mileageArai": 16.0,
+     "lengthMm": 3815,
+     "widthMm": 1680,
+     "heightMm": 1520,
+     "wheelbaseMm": 2450,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/grand-i10-nios/12-petrol-asta-amt"
+   }
+  ],
+  "i20": [
+   {
+    "name": "1.2 Petrol Era MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 599700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-era-mt"
+   },
+   {
+    "name": "1.2 Petrol Magna Executive MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 676100,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-magna-executive-mt"
+   },
+   {
+    "name": "1.2 Petrol Magna MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 706400,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-magna-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 786700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-sportz-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 840200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-sportz-o-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz (O) Knight MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 849200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-sportz-o-knight-mt"
+   },
+   {
+    "name": "1.2 Petrol Asta MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 872700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-asta-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz IVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 887700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 88.0,
+     "torqueNm": 114.7,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-sportz-ivt"
+   },
+   {
+    "name": "1.2 Petrol Asta (O) MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 926200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-asta-o-mt"
+   },
+   {
+    "name": "1.2 Petrol Sportz (O) IVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 932200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 88.0,
+     "torqueNm": 114.7,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-sportz-o-ivt"
+   },
+   {
+    "name": "1.2 Petrol Asta (O) IVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1045200,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 88.0,
+     "torqueNm": 114.7,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-asta-o-ivt"
+   },
+   {
+    "name": "1.2 Petrol Asta (O) Knight IVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1054700,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 88.0,
+     "torqueNm": 114.7,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/12-petrol-asta-o-knight-ivt"
+   }
+  ],
+  "i20-n-line": [
+   {
+    "name": "1.0 Turbo Petrol N6 MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 937200,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/10-turbo-petrol-n-line-n6-mt"
+   },
+   {
+    "name": "1.0 Turbo Petrol N8 MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1068200,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 16.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/10-turbo-petrol-n-line-n8-mt"
+   },
+   {
+    "name": "1.0 Turbo Petrol N8 DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1168700,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1775,
+     "heightMm": 1505,
+     "wheelbaseMm": 2580,
+     "fuelTankL": 37.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/i20/10-turbo-petrol-n-line-n8-dct"
+   }
+  ],
+  "ioniq-5": [
+   {
+    "name": "EV",
+    "fuel": "Electric",
+    "transmission": "Automatic",
+    "exShowroomPrice": 5570600,
+    "specs": {
+     "powerBhp": 228.5,
+     "torqueNm": 350.0,
+     "batteryKwh": 84.0,
+     "rangeKm": 690,
+     "lengthMm": 4655,
+     "widthMm": 1890,
+     "heightMm": 1625,
+     "wheelbaseMm": 3000
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/ioniq-5/ev"
+   }
+  ],
+  "venue": [
+   {
+    "name": "HX2 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 799900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx2-12-petrol-mt"
+   },
+   {
+    "name": "HX2 1.0 Turbo Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 893600,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 18.74,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx2-10-turbo-petrol-mt"
+   },
+   {
+    "name": "HX4 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 899900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx4-12-petrol-mt"
+   },
+   {
+    "name": "HX5 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 955600,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-12-petrol-mt"
+   },
+   {
+    "name": "HX5 Knight Edition 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 970500,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1650,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-knight-edition-12-petrol-mt"
+   },
+   {
+    "name": "HX5 1.0 Turbo Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 993100,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 18.74,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-10-turbo-petrol-mt"
+   },
+   {
+    "name": "HX2 1.5 Diesel MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 994600,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 20.99,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx2-15-diesel-mt"
+   },
+   {
+    "name": "HX5+ 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 999900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5plus-12-petrol-mt"
+   },
+   {
+    "name": "HX6T 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1089000,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx6t-12-petrol-mt"
+   },
+   {
+    "name": "HX5 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1094600,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-10-turbo-petrol-dct"
+   },
+   {
+    "name": "HX5 1.5 Diesel MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1099600,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 20.99,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-15-diesel-mt"
+   },
+   {
+    "name": "HX6T Knight Edition 1.2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1103900,
+    "specs": {
+     "engineCc": 1197,
+     "powerBhp": 83.0,
+     "torqueNm": 114.7,
+     "mileageArai": 18.05,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1650,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1127
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx6t-knight-edition-12-petrol-mt"
+   },
+   {
+    "name": "HX5 Knight Edition 1.5 Diesel MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1118500,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 20.99,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-knight-edition-15-diesel-mt"
+   },
+   {
+    "name": "HX5 1.5 Diesel AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1194100,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 17.9,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1250,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx5-15-diesel-at"
+   },
+   {
+    "name": "HX8 1.0 Turbo Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1194400,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 18.74,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx8-10-turbo-petrol-mt"
+   },
+   {
+    "name": "HX6 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1220500,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx6-10-turbo-petrol-dct"
+   },
+   {
+    "name": "HX7 1.5 Diesel MT",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "exShowroomPrice": 1281800,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 20.99,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx7-15-diesel-mt"
+   },
+   {
+    "name": "HX8 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1302900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx8-10-turbo-petrol-dct"
+   },
+   {
+    "name": "HX8 1.5 Diesel AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1376600,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 17.9,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx8-15-diesel-at"
+   },
+   {
+    "name": "HX8 Knight Edition 1.5 Diesel AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1391500,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 17.9,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx8-knight-edition-15-diesel-at"
+   },
+   {
+    "name": "HX10 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1467800,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx10-10-turbo-petrol-dct"
+   },
+   {
+    "name": "HX10 Knight Edition 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1481900,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx10-knight-edition-10-turbo-petrol-dct"
+   },
+   {
+    "name": "HX10 1.5 Diesel AT",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1564700,
+    "specs": {
+     "engineCc": 1493,
+     "powerBhp": 116.0,
+     "torqueNm": 250.0,
+     "mileageArai": 17.9,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0,
+     "kerbWeightKg": 1250,
+     "groundClearanceMm": 190
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/hx10-15-diesel-at"
+   }
+  ],
+  "venue-n-line": [
+   {
+    "name": "N6 1.0 Turbo Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1066100,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 18.74,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/n-line-n6-10-turbo-petrol-mt"
+   },
+   {
+    "name": "N6 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1156100,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/n-line-n6-10-turbo-petrol-dct"
+   },
+   {
+    "name": "N10 1.0 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1548700,
+    "specs": {
+     "engineCc": 998,
+     "powerBhp": 120.0,
+     "torqueNm": 172.0,
+     "mileageArai": 20.0,
+     "lengthMm": 3995,
+     "widthMm": 1800,
+     "heightMm": 1665,
+     "wheelbaseMm": 2520,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/venue/n-line-n10-10-turbo-petrol-dct"
+   }
+  ],
+  "verna": [
+   {
+    "name": "HX2 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1099200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 18.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx2-petrol-mt"
+   },
+   {
+    "name": "HX4 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1231200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 18.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx4-petrol-mt"
+   },
+   {
+    "name": "HX6 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1325200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 18.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx6-petrol-mt"
+   },
+   {
+    "name": "HX6+ Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1387200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 18.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx6plus-petrol-mt"
+   },
+   {
+    "name": "HX6 Petrol CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1446200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 19.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx6-petrol-cvt"
+   },
+   {
+    "name": "HX8 Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1494200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 18.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx8-petrol-mt"
+   },
+   {
+    "name": "HX6+ Petrol CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1503200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 19.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx6plus-petrol-cvt"
+   },
+   {
+    "name": "HX8 Petrol CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1615200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 19.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx8-petrol-cvt"
+   },
+   {
+    "name": "HX8 Turbo Petrol MT",
+    "fuel": "Petrol",
+    "transmission": "Manual",
+    "exShowroomPrice": 1634200,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 20.0,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx8-turbo-petrol-mt"
+   },
+   {
+    "name": "HX10 Petrol CVT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1721200,
+    "specs": {
+     "engineCc": 1497,
+     "powerBhp": 115.0,
+     "torqueNm": 143.8,
+     "mileageArai": 19.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx10-petrol-cvt"
+   },
+   {
+    "name": "HX8 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1763200,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 20.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx8-turbo-petrol-dct"
+   },
+   {
+    "name": "HX10 Turbo Petrol DCT",
+    "fuel": "Petrol",
+    "transmission": "Automatic",
+    "exShowroomPrice": 1831200,
+    "specs": {
+     "engineCc": 1482,
+     "powerBhp": 160.0,
+     "torqueNm": 253.0,
+     "mileageArai": 20.6,
+     "lengthMm": 4565,
+     "widthMm": 1765,
+     "heightMm": 1475,
+     "wheelbaseMm": 2670,
+     "fuelTankL": 45.0
+    },
+    "source": "https://www.autocarindia.com/cars/hyundai/verna/hx10-turbo-petrol-dct"
+   }
+  ]
+ }
+}

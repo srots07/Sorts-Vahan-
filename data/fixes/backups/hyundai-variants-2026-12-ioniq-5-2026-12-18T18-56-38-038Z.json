@@ -1,0 +1,83 @@
+{
+  "id": "cmx3d3bzb002zgav0vtqcgp8j",
+  "brandId": "cmx3d3bjy0001gav0ba2hdody",
+  "type": "CAR",
+  "name": "Ioniq 5",
+  "slug": "ioniq-5",
+  "bodyType": "SUV",
+  "segment": "SUV",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Hyundai Ioniq 5: suv, Electric.",
+  "pros": [
+    "Low running cost compared with petrol or diesel",
+    "Only 5% GST on electric vehicles"
+  ],
+  "cons": [
+    "Real-world range drops with speed, AC use and load",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": 5,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1890,
+    "heightMm": 1625,
+    "lengthMm": 4655,
+    "wheelbaseMm": 3000
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Hyundai India official brochure PDFs (hyundai.com/content/dam/hyundai/in/en/data/brochure/<model>.pdf), downloaded 2026-12-18; values read from each brochure's Technical specifications page [ioniq-5.pdf] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Electric | Variants/ARAI mileage/EV specs/GST 2.0 verified 2026-12-19 (Hyundai India / CarDekho / ZigWheels / Autocar India)",
+  "lastVerifiedAt": "2026-12-18T18:55:47.044Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:55:51.706Z",
+  "variants": [
+    {
+      "id": "cmxswpoiw001dga3cn55kwb9t",
+      "modelId": "cmx3d3bzb002zgav0vtqcgp8j",
+      "name": "Long Range RWD 84 kWh",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Electric",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": null,
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 5570000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "rangeKm": 690,
+        "seating": 5,
+        "powerBhp": 214,
+        "torqueNm": 350,
+        "batteryKwh": 84,
+        "gstRatePct": 5
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": "2026-12-18T18:55:47.044Z",
+      "createdAt": "2026-12-18T11:30:26.024Z",
+      "updatedAt": "2026-12-18T18:55:51.615Z"
+    }
+  ]
+}

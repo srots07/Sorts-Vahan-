@@ -1,0 +1,79 @@
+{
+  "id": "cmx3d3bzb002ogav0yk3o4h14",
+  "brandId": "cmx3d3bjy0001gav0ba2hdody",
+  "type": "CAR",
+  "name": "i20 N Line",
+  "slug": "i20-n-line",
+  "bodyType": "Hatchback",
+  "segment": "Hatchback",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Hyundai i20 N Line: hatchback, Petrol.",
+  "pros": [
+    "Backed by an established brand network"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": 5,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1775,
+    "heightMm": 1505,
+    "lengthMm": 3995,
+    "fuelTankL": 37,
+    "wheelbaseMm": 2580
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Hyundai India official brochure PDFs (hyundai.com/content/dam/hyundai/in/en/data/brochure/<model>.pdf), downloaded 2026-12-18; values read from each brochure's Technical specifications page [i20-n-line.pdf] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol | Variants/ARAI mileage/EV specs/GST 2.0 verified 2026-12-19 (Hyundai India / CarDekho / ZigWheels / Autocar India)",
+  "lastVerifiedAt": "2026-12-18T18:55:47.044Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:55:50.932Z",
+  "variants": [
+    {
+      "id": "cmxswpp9f001mga3ci457p6ij",
+      "modelId": "cmx3d3bzb002ogav0yk3o4h14",
+      "name": "N6 1.0T Petrol MT",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Manual",
+      "transmissionId": null,
+      "drivetrain": null,
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 932000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 18,
+        "mileageArai": 20
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": "2026-12-18T18:55:47.044Z",
+      "createdAt": "2026-12-18T11:30:26.979Z",
+      "updatedAt": "2026-12-18T18:55:50.846Z"
+    }
+  ]
+}

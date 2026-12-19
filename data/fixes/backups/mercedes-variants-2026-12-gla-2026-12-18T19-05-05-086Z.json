@@ -1,0 +1,78 @@
+{
+  "id": "cmx3d3bze005xgav05os867xm",
+  "brandId": "cmx3d3bjy000kgav0wbywytd7",
+  "type": "CAR",
+  "name": "GLA",
+  "slug": "gla",
+  "bodyType": "SUV",
+  "segment": "SUV",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Mercedes-Benz GLA: suv, Petrol/Diesel.",
+  "pros": [
+    "4 colour options"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 1834,
+    "heightMm": 1611,
+    "lengthMm": 4410,
+    "wheelbaseMm": 2729,
+    "kerbWeightKg": 1410
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Autocar India specification pages (autocarindia.com, secondary source, not the manufacturer), fetched 2026-12-18 [https://www.autocarindia.com/cars/mercedes-benz/gla] | previously: Sorts Vahan data pack (Nov 2026); listed as LAUNCHED; fuel Petrol/Diesel",
+  "lastVerifiedAt": "2026-12-18T18:24:50.557Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-11-30T14:26:56.228Z",
+  "updatedAt": "2026-12-18T18:24:55.717Z",
+  "variants": [
+    {
+      "id": "cmxswe37z02ozgafoukzdbf8p",
+      "modelId": "cmx3d3bze005xgav05os867xm",
+      "name": "Standard",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "7-speed or 8-speed dual-clutch automatic",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 5180000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "gstRatePct": 40
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:25.199Z",
+      "updatedAt": "2026-12-18T11:21:25.199Z"
+    }
+  ]
+}

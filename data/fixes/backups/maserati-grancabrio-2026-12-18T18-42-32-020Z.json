@@ -1,0 +1,238 @@
+{
+  "id": "cmxswdrau02i2gafozl9d0iby",
+  "brandId": "cmx3d3bjy000ygav075nl0nuf",
+  "type": "CAR",
+  "name": "GranCabrio",
+  "slug": "grancabrio",
+  "bodyType": "Convertible",
+  "segment": "Convertible",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 50,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Maserati GranCabrio is a convertible sold in India, priced from ₹2.91 crore ex-showroom.",
+  "pros": [
+    "15 colour options"
+  ],
+  "cons": [
+    "Attracts 40% GST",
+    "Premium price of ₹291 lakh and up",
+    "Only one variant on offer"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": 4,
+  "showroomChannel": null,
+  "dimensions": {
+    "widthMm": 2113,
+    "heightMm": 1365,
+    "lengthMm": 4959,
+    "wheelbaseMm": 2929
+  },
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "details.md (user folder, Dec 2026); verified Dec 2026 (CarWale)",
+  "lastVerifiedAt": "2026-12-18T18:31:39.268Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-12-18T11:21:09.750Z",
+  "updatedAt": "2026-12-18T18:32:02.775Z",
+  "variants": [
+    {
+      "id": "cmxswdrj402i4gafohxbnaxoo",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Modena",
+      "code": null,
+      "trimRank": 1,
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "transmissionId": null,
+      "drivetrain": "AWD",
+      "availability": null,
+      "description": null,
+      "exShowroomPrice": 29100000,
+      "isBase": true,
+      "isTop": true,
+      "status": "PUBLISHED",
+      "specs": {
+        "seating": 4,
+        "widthMm": 2113,
+        "engineCc": 2992,
+        "heightMm": 1365,
+        "lengthMm": 4959,
+        "powerBhp": 483,
+        "torqueNm": 600,
+        "gstRatePct": 40,
+        "wheelbaseMm": 2929
+      },
+      "features": [],
+      "overrides": null,
+      "lastVerifiedAt": null,
+      "createdAt": "2026-12-18T11:21:10.049Z",
+      "updatedAt": "2026-12-18T18:32:02.775Z"
+    }
+  ],
+  "colours": [
+    {
+      "id": "cmxswdrt902idgafoko98po6w",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio BIANCO ELDORADO",
+      "hex": "#F3F6FD",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/01f3be63-80c3-4230-acd4-733d28103243-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrvo02ihgafofroran26",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio BLU SOFISTICATO",
+      "hex": "#355CA9",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/bc15bf16-7f3d-46ce-8d16-5c8ede9b3565-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrwx02ijgafo9g53rw0m",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio BORDEAUX PONTEVECCHIO",
+      "hex": "#742C40",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/017e6ab1-4a53-4d77-a9ef-cd1bda589979-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswds0k02ipgafo7bp8hkjf",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio NERO CARBONIO",
+      "hex": "#374550",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/c2fcb24a-f0a6-48bb-8080-bab0565b63ca-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswds3002itgafo3g29n4cv",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio ROSSO TRIONFALE",
+      "hex": "#952E43",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/62e2622a-b559-4d42-b809-cf50c4a9551a-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswds5i02ixgafonamm81fx",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "White",
+      "hex": "#C8C1BB",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8205aa6a-6e61-41e0-97c4-98d36dbb9938-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrs202ibgafoik5qyezl",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Gray Pitera",
+      "hex": "#A8A19E",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/eb7baa1b-de56-43e4-adc9-6dd29fbd0223-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrzc02ingafoesp1976i",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio GRIGIO TOURING",
+      "hex": "#C1CBD7",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/1803c3ae-b8d9-4edd-a057-f1cfba2a7fdb-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswds6r02izgafoqlpcx3h9",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Yellow",
+      "hex": "#F7C145",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/f72ceda8-b862-40e7-8424-c880f6543fdb-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrqu02i9gafo36lmk6lc",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Gray Lava",
+      "hex": "#69646A",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/45b15434-29fe-48a1-b6e4-1cebef95058a-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrpm02i7gafoj8g5wh22",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Gray Garnito",
+      "hex": "#454346",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/f3b56b2b-3d25-4f7e-bc8e-42a64fee0e26-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdry502ilgafowlnen8i1",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio GRIGIO ALFIERI",
+      "hex": "#969FA8",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/9550ec9f-986c-4f6c-af4d-5119d586d0b4-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswds4802ivgafo6ouvdx9p",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Rad Italian",
+      "hex": "#E1383F",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/06b36dc0-0435-4b45-abac-0e4e190dd44c-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswds1t02irgafokl7boy06",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio NERO",
+      "hex": "#34424D",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/99b37ab2-07c8-4cd3-9f18-767739708ba7-grancabrio.avif",
+      "priceDelta": 0
+    },
+    {
+      "id": "cmxswdrug02ifgafov8eeqslh",
+      "modelId": "cmxswdrau02i2gafozl9d0iby",
+      "name": "Maserati Gran Cabrio BLU NETTUNO",
+      "hex": "#38498E",
+      "hex2": null,
+      "oemCode": null,
+      "imageUrl": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/17dab8af-97d7-4c60-b4e1-4b21d16bcf2f-grancabrio.avif",
+      "priceDelta": 0
+    }
+  ]
+}
