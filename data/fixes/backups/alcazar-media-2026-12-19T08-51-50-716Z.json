@@ -1,0 +1,85 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxtcs4ba000fgam0f9uvy5th",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Atlas White",
+   "hex": "#F5F5F2",
+   "hex2": null,
+   "oemCode": "SAW",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4ew000hgam0z4siyhbm",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Abyss Black Pearl",
+   "hex": "#14161A",
+   "hex2": null,
+   "oemCode": "A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4i1000jgam043jx7yiv",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Starry Night",
+   "hex": "#1C2A45",
+   "hex2": null,
+   "oemCode": "UB7",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4kr000lgam0qdzhd6dn",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Robust Emerald Pearl",
+   "hex": "#1E463B",
+   "hex2": null,
+   "oemCode": "R8N",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4nd000ngam094f5l9vr",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Golden Bronze",
+   "hex": "#8A6D46",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4q4000pgam092jqtct1",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Robust Emerald Matte",
+   "hex": "#284B41",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4so000rgam0baznmp5m",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Titanium Black Matte",
+   "hex": "#1E2024",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs4v8000tgam0jc5gsm24",
+   "modelId": "cmx3d3bzb002xgav0t681zrgu",
+   "name": "Atlas White with Titanium Black Roof",
+   "hex": "#F5F5F2",
+   "hex2": "#14161A",
+   "oemCode": "SAW/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

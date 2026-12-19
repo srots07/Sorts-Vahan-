@@ -1,0 +1,75 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxtzzmgb0000gaz0jh1wbhh2",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Pristine White",
+   "hex": "#F2F2F0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtzzmgc0001gaz0bv4ugsip",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Flame Red",
+   "hex": "#A31F24",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtzzmgc0002gaz0m4o53cqk",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Gold Essence",
+   "hex": "#9B7A4C",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtzzmgc0003gaz0n67p77zw",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Royal Blue",
+   "hex": "#1F4E8C",
+   "hex2": "#151515",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtzzmgc0004gaz061zzbh6c",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Nitro Crimson",
+   "hex": "#A31F24",
+   "hex2": "#151515",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtzzmgc0005gaz04bhwqc9y",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Pure Grey",
+   "hex": "#6E7073",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtzzmgc0006gaz03zef2ekb",
+   "modelId": "cmx3d3bzc0039gav0sr9j4ur6",
+   "name": "Daytona Grey",
+   "hex": "#6E7073",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
