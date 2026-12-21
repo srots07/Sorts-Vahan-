@@ -39,7 +39,6 @@ const STATIC_PATHS = [
   "/insurance",
   "/about",
   "/contact",
-  "/advertise",
   "/credits",
   "/privacy",
   "/terms",

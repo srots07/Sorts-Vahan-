@@ -116,29 +116,18 @@ export async function ensureCarBrandsSeeded(prisma: PrismaClient): Promise<void>
 async function runCarBrandsSeed(prisma: PrismaClient): Promise<void> {
   const existing = await prisma.brand.findMany({
     where: { types: { has: "CAR" } },
-    select: { slug: true, isActive: true, logo: true },
+    select: { slug: true },
   });
-  const bySlug = new Map(existing.map((b) => [b.slug, b]));
+  const have = new Set(existing.map((b) => b.slug));
 
   for (const b of ALL_CAR_BRANDS) {
+    // An existing brand is never changed: its name, logo and active flag are the admin's.
+    if (have.has(b.slug)) continue;
     const localLogo = resolveLocalCarBrandLogo(b.slug, b.name);
-    const found = bySlug.get(b.slug);
-    if (found) {
-      const updates: { isActive?: boolean; logo?: string } = {};
-      if (!found.isActive) updates.isActive = true;
-      if (localLogo && found.logo !== localLogo) updates.logo = localLogo;
-      if (Object.keys(updates).length > 0) {
-        await prisma.brand.update({
-          where: { slug: b.slug },
-          data: updates,
-        });
-      }
-      continue;
-    }
 
     await prisma.brand.upsert({
       where: { slug: b.slug },
-      update: { isActive: true, ...(localLogo ? { logo: localLogo } : {}) },
+      update: {},
       create: {
         name: b.name,
         slug: b.slug,

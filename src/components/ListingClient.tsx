@@ -7,7 +7,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
-import { AdSlot, type AdData } from "./AdSlot";
 import { BodySilhouette } from "./BodySilhouette";
 import { SmartImage } from "./SmartImage";
 import { getBikeStyleIcon, getBodyVisualMeta, getCarStyleIcon } from "@/lib/visual-filters";
@@ -118,11 +117,6 @@ export function ListingClient({
   brands: allBrands,
   mode: baseMode,
   typeTabs,
-  topAd = null,
-  inlineAd,
-  bottomAd = null,
-  pagePath,
-  citySlug,
   initialMaxBudget,
 }: {
   /** Shown to the left of the heading, e.g. a brand logo. */
@@ -134,11 +128,6 @@ export function ListingClient({
   mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" | "ALL";
   /** Electric page: vehicle-type tabs; body types and brands follow the chosen type, and only brands with listed models show. */
   typeTabs?: VehicleKind[];
-  topAd?: AdData | null;
-  inlineAd: AdData | null;
-  bottomAd?: AdData | null;
-  pagePath: string;
-  citySlug: string;
   initialMaxBudget?: number;
 }) {
   const { locale, t } = useLocale();
@@ -872,7 +861,6 @@ export function ListingClient({
         </div>
       )}
 
-      {topAd && <AdSlot ad={topAd} page={pagePath} citySlug={citySlug} variant="banner" />}
 
       <div className="space-y-5">
         <div aria-live="polite" className="text-xs font-semibold text-muted">
@@ -912,21 +900,10 @@ export function ListingClient({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {visible.map((item, idx) => (
-              <React.Fragment key={item.id}>
-                <VehicleCard {...item} />
-                {inlineAd && (idx + 1) % 8 === 0 && (
-                  <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
-                    <AdSlot ad={inlineAd} page={pagePath} citySlug={citySlug} />
-                  </div>
-                )}
-              </React.Fragment>
+            {visible.map((item) => (
+              <VehicleCard key={item.id} {...item} />
             ))}
           </div>
-        )}
-
-        {inlineAd && visible.length > 0 && visible.length < 8 && (
-          <AdSlot ad={inlineAd} page={pagePath} citySlug={citySlug} />
         )}
 
         {visibleCount < filtered.length && (
@@ -942,7 +919,6 @@ export function ListingClient({
         )}
       </div>
 
-      {bottomAd && <AdSlot ad={bottomAd} page={pagePath} citySlug={citySlug} variant="banner" />}
 
       {activePopup && (
         <div

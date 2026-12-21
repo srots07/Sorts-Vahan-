@@ -25,6 +25,7 @@
     "load:trucks": "tsx --env-file=.env scripts/load-trucks-data.ts",
     "publish:models": "tsx --env-file=.env scripts/publish-models.ts",
     "rbac:seed": "tsx --env-file=.env scripts/rbac-seed.ts",
+    "seed:catalog": "tsx --env-file=.env scripts/seed-catalog.ts",
     "seed:pricing": "tsx --env-file=.env prisma/seed-pricing.ts",
     "test:e2e:pricing": "node --import tsx --env-file=.env scripts/e2e/pricing.e2e.mjs",
     "test:e2e:media": "node --import tsx --env-file=.env scripts/e2e/media.e2e.mjs",

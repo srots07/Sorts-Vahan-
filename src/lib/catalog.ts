@@ -1,13 +1,11 @@
 import { revalidateTag, unstable_cache } from "next/cache";
-import type { AdPlacement, ArticleKind, ModelStatus, VehicleType } from "@prisma/client";
+import type { ArticleKind, ModelStatus, VehicleType } from "@prisma/client";
 import { prisma } from "./prisma";
 import { packListedFuels } from "@/modules/catalog/pack-meta";
 import { normalizeTransmission } from "./transmissions";
-import { ensureTrucksSeeded, resolveLocalTruckBrandLogo } from "@/modules/catalog/trucks-seed";
-import { ensureAutoPricingSeeded, ensureAutosAndTrailersSeeded } from "@/modules/catalog/autos-trailers-seed";
-import { ensureNewsSeeded } from "@/modules/catalog/news-seed";
-import { ensureBikeBrandsSeeded, resolveLocalBikeBrandLogo } from "@/modules/catalog/bike-brands-seed";
-import { ensureCarBrandsSeeded, resolveLocalCarBrandLogo } from "@/modules/catalog/car-brands-seed";
+import { resolveLocalTruckBrandLogo } from "@/modules/catalog/trucks-seed";
+import { resolveLocalBikeBrandLogo } from "@/modules/catalog/bike-brands-seed";
+import { resolveLocalCarBrandLogo } from "@/modules/catalog/car-brands-seed";
 import { primaryBrandType } from "@/modules/catalog/brand-types";
 
 /**
@@ -19,6 +17,8 @@ import { primaryBrandType } from "@/modules/catalog/brand-types";
  * as epoch milliseconds / ISO strings.
  *
  * Admin writes call `revalidateCatalog(...)` with the matching tags.
+ *
+ * These helpers only read. Built-in catalogue data is loaded on purpose with `npm run seed:catalog`.
  */
 
 export const CACHE_TAGS = {
@@ -26,7 +26,6 @@ export const CACHE_TAGS = {
   rules: "onroad-rules",
   brands: "brands",
   models: "models",
-  ads: "ads",
   articles: "articles",
   reviews: "reviews",
   dealers: "dealers",
@@ -101,29 +100,14 @@ export type BrandItem = {
 
 export const getActiveBrands = unstable_cache(
   async (): Promise<BrandItem[]> => {
-    const queryBrands = () =>
-      prisma.brand.findMany({
-        where: { isActive: true },
-        select: {
-          id: true, name: true, slug: true, types: true, logo: true, country: true, about: true, updatedAt: true,
-          _count: { select: { models: { where: { status: { in: ["LAUNCHED", "UPCOMING"] }, deletedAt: null } } } },
-        },
-        orderBy: { name: "asc" },
-      });
-    let rows = await queryBrands();
-    const bikeCount = rows.filter((b) => b.types.includes("BIKE")).length;
-    const truckHasSvg = rows.some((b) => b.types.includes("TRUCK") && b.logo.startsWith("data:image/svg"));
-    // Keep car logos/activation in sync with public/brand-logos/cars (once per process).
-    await ensureCarBrandsSeeded(prisma).catch((err) => console.error("[car-brands-seed]", err));
-    // Always refresh truck brand logo URLs (replaces old SVG placeholders in DB).
-    await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
-    rows = await queryBrands();
-    if (bikeCount < 50) {
-      await ensureBikeBrandsSeeded(prisma).catch((err) => console.error("[bike-brands-seed]", err));
-      rows = await queryBrands();
-    } else if (truckHasSvg) {
-      rows = await queryBrands();
-    }
+    const rows = await prisma.brand.findMany({
+      where: { isActive: true },
+      select: {
+        id: true, name: true, slug: true, types: true, logo: true, country: true, about: true, updatedAt: true,
+        _count: { select: { models: { where: { status: { in: ["LAUNCHED", "UPCOMING"] }, deletedAt: null } } } },
+      },
+      orderBy: { name: "asc" },
+    });
     // Bike-only brands with nothing live or upcoming (e.g. not sold in India) would be empty pages: leave them out.
     const visible = rows.filter((b) => !(b._count.models === 0 && b.types.length === 1 && b.types[0] === "BIKE"));
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- _count is stripped from the public shape
@@ -256,20 +240,7 @@ export const getCatalogModels = unstable_cache(
         orderBy: { popularity: "desc" },
       });
 
-    let rows = await queryModels();
-    const truckRows = rows.filter((m) => m.type === "TRUCK");
-    const autoRows = rows.filter((m) => m.type === "AUTO");
-    if (
-      truckRows.length < 15 ||
-      autoRows.length < 10 ||
-      truckRows.some((m) => !m.media[0]?.url || m.media[0].url.startsWith("data:image/svg+xml"))
-    ) {
-      await ensureTrucksSeeded(prisma).catch((err) => console.error("[trucks-seed]", err));
-      await ensureAutosAndTrailersSeeded(prisma).catch((err) => console.error("[autos-trailers-seed]", err));
-      rows = await queryModels();
-    } else {
-      await ensureAutoPricingSeeded(prisma).catch((err) => console.error("[auto-pricing-seed]", err));
-    }
+    const rows = await queryModels();
 
     const extractFeatureTags = (variants: typeof rows[number]["variants"]) => {
       const tags = new Set<string>();
@@ -421,51 +392,6 @@ export const getDealers = unstable_cache(
   { tags: [CACHE_TAGS.dealers], revalidate: 3600 }
 );
 
-// ---------- Ads ----------
-
-export type CachedAd = {
-  id: string;
-  advertiser: string;
-  title: string;
-  text: string;
-  cta: string;
-  link: string;
-  imageDesktop: string;
-  imageMobile: string;
-  placement: AdPlacement;
-  targeting: { type?: string; citySlugs?: string[]; brandIds?: string[] };
-  priority: number;
-  startAtMs: number;
-  endAtMs: number;
-};
-
-/** All ACTIVE ads; the time window is checked per request so scheduling stays accurate. */
-export const getActiveAds = unstable_cache(
-  async (): Promise<CachedAd[]> => {
-    const rows = await prisma.ad.findMany({
-      where: { status: "ACTIVE", endAt: { gte: new Date() } },
-      orderBy: { priority: "desc" },
-    });
-    return rows.map((a) => ({
-      id: a.id,
-      advertiser: a.advertiser,
-      title: a.title,
-      text: a.text,
-      cta: a.cta,
-      link: a.link,
-      imageDesktop: a.imageDesktop,
-      imageMobile: a.imageMobile,
-      placement: a.placement,
-      targeting: (a.targeting || {}) as CachedAd["targeting"],
-      priority: a.priority,
-      startAtMs: a.startAt.getTime(),
-      endAtMs: a.endAt.getTime(),
-    }));
-  },
-  ["active-ads-v1"],
-  { tags: [CACHE_TAGS.ads], revalidate: 120 }
-);
-
 // ---------- Articles (list metadata, no body) ----------
 
 export type ArticleListItem = {
@@ -510,11 +436,7 @@ export const getPublishedArticles = unstable_cache(
       },
       orderBy: { publishAt: "desc" },
     });
-    let rows = await queryArticles();
-    if (rows.length === 0) {
-      await ensureNewsSeeded(prisma).catch((err) => console.error("[news-seed]", err));
-      rows = await queryArticles();
-    }
+    const rows = await queryArticles();
     return rows.map(({ author, publishAt, updatedAt, ...a }) => ({
       ...a,
       authorName: author.name,

@@ -64,7 +64,9 @@ const KINDS = new Set(["OVERVIEW", "EXTERIOR", "INTERIOR", "INFOTAINMENT", "DASH
     const done: Record<string, string> = existsSync(logFile) ? JSON.parse(readFileSync(logFile, "utf8")) : {};
     const created: string[] = [];
     for (const ph of plan.photos) {
-      let url = done[ph.file];
+      // Key by model + full path: a reused plan file with the same file name must not reuse another photo's upload.
+      const logKey = `${plan.slug}:${path.resolve(plan.dir, ph.file)}`;
+      let url = done[logKey];
       if (!url) {
         const buf = readFileSync(path.join(plan.dir, ph.file));
         const det = detectMediaType(buf)!;
@@ -72,7 +74,7 @@ const KINDS = new Set(["OVERVIEW", "EXTERIOR", "INTERIOR", "INFOTAINMENT", "DASH
         const res = await putObject(cfg, obj, buf, det.mime);
         if (!res.ok) throw new Error(`Upload failed for ${ph.file}: ${res.status} ${await res.text()}`);
         url = publicObjectUrl(cfg, obj);
-        done[ph.file] = url;
+        done[logKey] = url;
         writeFileSync(logFile, JSON.stringify(done, null, 1));
       }
       if (m.media.some((x) => x.url === url)) continue;
@@ -91,6 +93,7 @@ const KINDS = new Set(["OVERVIEW", "EXTERIOR", "INTERIOR", "INFOTAINMENT", "DASH
     const after = await p.media.findMany({ where: { modelId: m.id }, orderBy: { order: "asc" }, include: { colour: { select: { name: true } } } });
     let bad = 0;
     for (const x of after) {
+      if (!/^https?:\/\//.test(x.url)) continue; // site-relative files (public/) aren't fetchable here
       const r = await fetch(x.url, { method: "HEAD" });
       if (!r.ok) bad++;
     }

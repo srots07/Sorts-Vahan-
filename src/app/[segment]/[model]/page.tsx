@@ -46,10 +46,6 @@ export default async function ModelPage({
     similar,
     cities,
     currentCity,
-    topAd,
-    sidebarAd,
-    midAd,
-    bottomAd,
     cityPrices,
   } = await loadModelPage(segment, modelSlug);
 
@@ -147,10 +143,6 @@ export default async function ModelPage({
         similar={similar}
         cities={cities}
         currentCity={currentCity}
-        topAd={topAd}
-        sidebarAd={sidebarAd}
-        midAd={midAd}
-        bottomAd={bottomAd}
         cityPrices={cityPrices}
       />
     </>

@@ -7,6 +7,7 @@
 import fs from "fs";
 import path from "path";
 import type { PrismaClient, VehicleType } from "@prisma/client";
+import { addMissingOdRules, addMissingPricingRules, addMissingTpRates } from "./add-missing";
 import { addBrandType } from "./brand-types";
 
 const TRUCK_LOGOS_DIR = path.join(process.cwd(), "public", "brand-logos", "trucks");
@@ -753,16 +754,15 @@ const TRUCKS: TruckSpec[] = [
 let seedPromise: Promise<void> | null = null;
 
 /**
- * Ensures TRUCK enum values, truck brands (with PNG logos), popular TrucksDekho models,
- * media, FAQs, and commercial vehicle RTO/insurance rules exist in the DB.
- * Idempotent and safe to call automatically if a fresh/production DB has 0 trucks.
+ * Adds whatever is missing of: truck brands, popular TrucksDekho models (with colours, photo, FAQs, variants and
+ * prices) and commercial vehicle RTO/insurance rules. Existing records are never changed or deleted.
  */
 export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
   if (seedPromise) return seedPromise;
   seedPromise = (async () => {
     await prisma.$executeRawUnsafe(`ALTER TYPE "VehicleType" ADD VALUE IF NOT EXISTS 'TRUCK'`).catch(() => {});
 
-    // Always sync truck brand rows + logos (even when models are already seeded).
+    // Missing brands are added; existing ones keep their details.
     const brandIdBySlug = new Map<string, string>();
     for (const b of TRUCK_BRANDS) {
       const row = await prisma.brand.upsert({
@@ -776,109 +776,68 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
           logo: b.logo,
           isActive: true,
         },
-        update: {
-          name: b.name,
-          country: b.country,
-          about: b.about,
-          logo: b.logo,
-          isActive: true,
-        },
+        update: {},
         select: { id: true, slug: true },
       });
       brandIdBySlug.set(row.slug, row.id);
       await addBrandType(prisma, b.slug, b.type);
     }
 
-    const existingCount = await prisma.model.count({ where: { type: "TRUCK" } }).catch(() => 0);
-    const hasRegRule = (await prisma.pricingRule.count({ where: { vehicleType: "TRUCK", component: "REGISTRATION", status: "ACTIVE" } }).catch(() => 0)) > 0;
-    const hasSvgMedia =
-      (await prisma.media.count({
-        where: { model: { type: "TRUCK" }, url: { startsWith: "data:image/svg+xml" } },
-      }).catch(() => 0)) > 0;
-
-    if (existingCount >= TRUCKS.length && hasRegRule && !hasSvgMedia) return;
-
-  let modelsUpserted = 0;
-  let variantsUpserted = 0;
+  let modelsAdded = 0;
+  let variantsAdded = 0;
 
   for (const t of TRUCKS) {
     const brandId = brandIdBySlug.get(t.brandSlug);
     if (!brandId) throw new Error(`Missing brand ${t.brandSlug}`);
 
-    const model = await prisma.model.upsert({
+    const photo = {
+      kind: "EXTERIOR" as const,
+      url: `/trucks/${t.slug}.jpg`,
+      alt: `${t.name} ${t.bodyType} (${t.specs.gvwKg} kg GVW)`,
+      order: 1,
+    };
+
+    // An existing truck (soft-deleted ones too) is never changed; it only gets a photo if it has none.
+    const existing = await prisma.model.findUnique({
       where: { slug: t.slug },
-      create: {
-        brandId,
-        name: t.name,
-        slug: t.slug,
-        type: "TRUCK",
-        bodyType: t.bodyType,
-        segment: t.segment,
-        status: "LAUNCHED",
-        popularity: t.popularity,
-        expertScore: t.expertScore,
-        expertScores: { performance: 8.5, payload: 8.8, mileage: 8.4, comfort: 8.0, reliability: 8.9 },
-        summary: t.summary,
-        pros: t.pros,
-        cons: t.cons,
-        verdict: t.verdict,
-        dataSource: "TrucksDekho (trucks.cardekho.com)",
-        isSample: false,
-      },
-      update: {
-        name: t.name,
-        bodyType: t.bodyType,
-        segment: t.segment,
-        status: "LAUNCHED",
-        popularity: t.popularity,
-        expertScore: t.expertScore,
-        summary: t.summary,
-        pros: t.pros,
-        cons: t.cons,
-        verdict: t.verdict,
-        dataSource: "TrucksDekho (trucks.cardekho.com)",
-        isSample: false,
-        deletedAt: null,
-      },
-      select: { id: true },
+      select: { id: true, deletedAt: true, media: { take: 1, select: { id: true } } },
     });
-    modelsUpserted++;
+    if (existing) {
+      if (!existing.deletedAt && existing.media.length === 0) await prisma.media.create({ data: { modelId: existing.id, ...photo } });
+      continue;
+    }
 
-    // Ensure colours exist
-    for (const c of t.colours) {
-      const existingColour = await prisma.colour.findFirst({ where: { modelId: model.id, name: c.name } });
-      if (!existingColour) {
-        await prisma.colour.create({ data: { modelId: model.id, name: c.name, hex: c.hex } });
+    // One transaction, so a failed run can't leave a half-built model that later runs would skip.
+    await prisma.$transaction(async (tx) => {
+      const model = await tx.model.create({
+        data: {
+          brandId,
+          name: t.name,
+          slug: t.slug,
+          type: "TRUCK",
+          bodyType: t.bodyType,
+          segment: t.segment,
+          status: "LAUNCHED",
+          popularity: t.popularity,
+          expertScore: t.expertScore,
+          expertScores: { performance: 8.5, payload: 8.8, mileage: 8.4, comfort: 8.0, reliability: 8.9 },
+          summary: t.summary,
+          pros: t.pros,
+          cons: t.cons,
+          verdict: t.verdict,
+          dataSource: "TrucksDekho (trucks.cardekho.com)",
+          isSample: false,
+        },
+        select: { id: true },
+      });
+
+      for (const c of t.colours) {
+        await tx.colour.create({ data: { modelId: model.id, name: c.name, hex: c.hex } });
       }
-    }
+      await tx.media.create({ data: { modelId: model.id, ...photo } });
 
-    // Ensure primary media exists with real truck photograph
-    const photoUrl = `/trucks/${t.slug}.jpg`;
-    const existingMedia = await prisma.media.findFirst({ where: { modelId: model.id } });
-    if (!existingMedia) {
-      await prisma.media.create({
-        data: {
-          modelId: model.id,
-          kind: "EXTERIOR",
-          url: photoUrl,
-          alt: `${t.name} ${t.bodyType} (${t.specs.gvwKg} kg GVW)`,
-          order: 1,
-        },
-      });
-    } else if (existingMedia.url !== photoUrl) {
-      await prisma.media.update({
-        where: { id: existingMedia.id },
-        data: {
-          url: photoUrl,
-          alt: `${t.name} ${t.bodyType} (${t.specs.gvwKg} kg GVW)`,
-        },
-      });
-    }
-
-    // Ensure 3 helpful FAQs exist per truck
-    const faqCount = await prisma.fAQ.count({ where: { modelId: model.id } });
-    if (faqCount === 0) {
-      await prisma.fAQ.createMany({
+      // 3 helpful FAQs per truck
+      await tx.fAQ.createMany({
         data: [
           {
             modelId: model.id,
@@ -900,50 +859,26 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
           },
         ],
       });
-    }
 
-    // Ensure variants + ExShowroomPrice exist
-    for (let i = 0; i < t.variants.length; i++) {
-      const v = t.variants[i];
-      const existingVar = await prisma.variant.findFirst({ where: { modelId: model.id, name: v.name } });
-      const variant = existingVar
-        ? await prisma.variant.update({
-            where: { id: existingVar.id },
-            data: {
-              fuel: v.fuel,
-              transmission: v.transmission,
-              exShowroomPrice: v.exShowroomPrice,
-              isBase: Boolean(v.isBase),
-              isTop: Boolean(v.isTop),
-              status: "PUBLISHED",
-              specs: t.specs,
-              features: { abs: true },
-            },
-            select: { id: true },
-          })
-        : await prisma.variant.create({
-            data: {
-              modelId: model.id,
-              name: v.name,
-              trimRank: i + 1,
-              fuel: v.fuel,
-              transmission: v.transmission,
-              exShowroomPrice: v.exShowroomPrice,
-              isBase: Boolean(v.isBase),
-              isTop: Boolean(v.isTop),
-              status: "PUBLISHED",
-              specs: t.specs,
-              features: { abs: true },
-            },
-            select: { id: true },
-          });
-      variantsUpserted++;
-
-      const existingPrice = await prisma.exShowroomPrice.findFirst({
-        where: { variantId: variant.id, stateCode: null, cityId: null },
-      });
-      if (!existingPrice) {
-        await prisma.exShowroomPrice.create({
+      for (let i = 0; i < t.variants.length; i++) {
+        const v = t.variants[i];
+        const variant = await tx.variant.create({
+          data: {
+            modelId: model.id,
+            name: v.name,
+            trimRank: i + 1,
+            fuel: v.fuel,
+            transmission: v.transmission,
+            exShowroomPrice: v.exShowroomPrice,
+            isBase: Boolean(v.isBase),
+            isTop: Boolean(v.isTop),
+            status: "PUBLISHED",
+            specs: t.specs,
+            features: { abs: true },
+          },
+          select: { id: true },
+        });
+        await tx.exShowroomPrice.create({
           data: {
             variantId: variant.id,
             stateCode: null,
@@ -955,14 +890,14 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
           },
         });
       }
-    }
+    }, { timeout: 60_000 });
+    modelsAdded++;
+    variantsAdded += t.variants.length;
   }
 
-  // Seed Commercial Vehicle (TRUCK) RTO & Insurance rules (idempotent)
+  // Commercial Vehicle (TRUCK) RTO & insurance rules that are missing
   const effectiveFrom = new Date("2026-01-01T00:00:00Z");
-  await prisma.insuranceTpRate.deleteMany({ where: { vehicleType: "TRUCK" } });
-  await prisma.insuranceTpRate.createMany({
-    data: [
+  await addMissingTpRates(prisma, [
       {
         vehicleType: "TRUCK",
         unit: "CC",
@@ -993,12 +928,9 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
         effectiveFrom,
         source: "IRDAI Commercial Goods Carrying Vehicle TP Schedule",
       },
-    ],
-  });
+  ]);
 
-  await prisma.insuranceOdEstimateRule.deleteMany({ where: { vehicleType: "TRUCK" } });
-  await prisma.insuranceOdEstimateRule.createMany({
-    data: [
+  await addMissingOdRules(prisma, [
       {
         vehicleType: "TRUCK",
         stateCode: null,
@@ -1031,10 +963,8 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
         source: "IMT Commercial Vehicle OD Estimate (Zone B)",
         isSample: false,
       },
-    ],
-  });
+  ]);
 
-  await prisma.pricingRule.deleteMany({ where: { createdBy: "system:trucks-loader" } });
   const truckStates = [
     { code: "MH", pct: 7.0, label: "Maharashtra Commercial MV Tax (7%)" },
     { code: "KA", pct: 8.5, label: "Karnataka Goods Vehicle Tax (8.5%)" },
@@ -1052,8 +982,7 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
     { code: "MP", pct: 7.0, label: "Madhya Pradesh Commercial MV Tax (7%)" },
   ];
   const now = new Date();
-  await prisma.pricingRule.createMany({
-    data: [
+  await addMissingPricingRules(prisma, [
       ...truckStates.map((st) => ({
         component: "ROAD_TAX" as const,
         stateCode: st.code,
@@ -1144,10 +1073,9 @@ export async function ensureTrucksSeeded(prisma: PrismaClient): Promise<void> {
         verifiedBy: "system:trucks-loader",
         verifiedAt: now,
       },
-    ],
-  });
+  ]);
 
-    console.log(`Loaded ${TRUCK_BRANDS.length} truck brands, ${modelsUpserted} truck models, ${variantsUpserted} variants, plus TRUCK RTO & insurance rules.`);
+    console.log(`Added ${modelsAdded} truck models and ${variantsAdded} variants.`);
   })();
   return seedPromise;
 }

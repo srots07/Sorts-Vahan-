@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Clock, Eye } from "lucide-react";
 import { getLiveArticleBySlug, getLiveArticles } from "@/lib/catalog";
-import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
-import { AdSlot } from "@/components/AdSlot";
 import { SmartImage } from "@/components/SmartImage";
 import { jsonLdString } from "@/lib/utils";
 import { videoEmbed } from "@/lib/validation";
@@ -61,18 +59,13 @@ function ArticleBody({ body }: { body: string }) {
 
 export default async function ArticleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [{ currentCity }, article, allArticles] = await Promise.all([
-    getCitiesAndCurrent(),
+  const [article, allArticles] = await Promise.all([
     getLiveArticleBySlug(slug),
     getLiveArticles(),
   ]);
   if (!article) notFound();
 
   const video = videoEmbed(article.videoUrl);
-  const [inlineAd, sidebarAd] = await Promise.all([
-    getTargetedAd("NEWS_INLINE", { citySlug: currentCity.slug }),
-    getTargetedAd("NEWS_SIDEBAR", { citySlug: currentCity.slug }),
-  ]);
   const latestSidebar = allArticles.filter((a) => a.slug !== slug).slice(0, 6);
 
   const jsonLd = {
@@ -152,12 +145,10 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
           <ArticleBody body={article.bodyMDX} />
 
-          {inlineAd && <AdSlot ad={inlineAd} page={`/news/${slug}`} citySlug={currentCity.slug} variant="banner" />}
         </div>
 
         {/* Right Sticky Newsroom Sidebar */}
         <aside className="space-y-6 lg:sticky lg:top-24">
-          {sidebarAd && <AdSlot ad={sidebarAd} page={`/news/${slug}`} citySlug={currentCity.slug} />}
           <div className="rounded-[14px] border border-border bg-surface p-5 space-y-3">
             <h2 className="font-display font-bold text-base">Latest Automobile News</h2>
             <ul className="divide-y divide-border">

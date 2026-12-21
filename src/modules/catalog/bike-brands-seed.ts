@@ -131,29 +131,18 @@ export async function ensureBikeBrandsSeeded(prisma: PrismaClient): Promise<void
 async function runBikeBrandsSeed(prisma: PrismaClient): Promise<void> {
   const existing = await prisma.brand.findMany({
     where: { types: { has: "BIKE" } },
-    select: { slug: true, isActive: true, logo: true },
+    select: { slug: true },
   });
-  const bySlug = new Map(existing.map((b) => [b.slug, b]));
+  const have = new Set(existing.map((b) => b.slug));
 
   for (const b of ALL_BIKE_BRANDS) {
+    // An existing brand is never changed: its name, logo and active flag are the admin's.
+    if (have.has(b.slug)) continue;
     const localLogo = resolveLocalBikeBrandLogo(b.slug, b.name) ?? b.logo;
-    const found = bySlug.get(b.slug);
-    if (found) {
-      const updates: { isActive?: boolean; logo?: string } = {};
-      if (!found.isActive) updates.isActive = true;
-      if (localLogo && found.logo !== localLogo) updates.logo = localLogo;
-      if (Object.keys(updates).length > 0) {
-        await prisma.brand.update({
-          where: { slug: b.slug },
-          data: updates,
-        });
-      }
-      continue;
-    }
 
     await prisma.brand.upsert({
       where: { slug: b.slug },
-      update: { isActive: true, ...(localLogo ? { logo: localLogo } : {}) },
+      update: {},
       create: {
         name: b.name,
         slug: b.slug,
