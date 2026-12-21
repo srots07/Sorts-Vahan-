@@ -141,6 +141,10 @@ async function checkNeon() {
         if (m.n === folders) ok(`Migrations: all ${folders} applied.`);
         else warn(`Migrations: ${m.n} of ${folders} applied. Run npm run db:deploy against this database before deploying the code.`);
 
+        const [ext] = await db.$queryRaw`SELECT extversion AS v FROM pg_extension WHERE extname = 'vector'`;
+        if (ext) ok(`pgvector ${ext.v} enabled.`);
+        else warn("pgvector is not enabled: the database owner must run CREATE EXTENSION vector (docs/DATABASE.md).");
+
         const key = val("ENCRYPTION_KEY");
         const rows = await db.$queryRaw`SELECT totp_secret_encrypted AS s FROM "User" WHERE totp_secret_encrypted IS NOT NULL LIMIT 20`;
         if (rows.length && key) {
@@ -171,6 +175,43 @@ async function checkUpstash() {
     else fail(`PING failed (${res.status}): ${body.error || "check the REST URL and token"}`);
   } catch (e) {
     fail(`Unreachable: ${e instanceof Error ? e.message : e}`);
+  }
+}
+
+/* ── Elasticsearch (optional) ──────────────────────────────────────────── */
+async function checkElasticsearch() {
+  section = "Elasticsearch";
+  const url = val("ELASTICSEARCH_URL");
+  const key = val("ELASTICSEARCH_API_KEY");
+  if (!url && !key) return info("Not configured (optional).");
+  if (!url || !key) return fail("Set both ELASTICSEARCH_URL and ELASTICSEARCH_API_KEY.");
+  try {
+    const res = await timed(fetch(url, { headers: { Authorization: `ApiKey ${key}` } }));
+    if (!res.ok) return fail(`Request failed (${res.status}): check the endpoint and API key.`);
+    const body = await res.json();
+    ok(`Connected (version ${body.version?.number ?? "unknown"}).`);
+  } catch (e) {
+    fail(`Unreachable: ${e instanceof Error ? e.message : e}`);
+  }
+}
+
+/* ── Cassandra / Astra DB (optional) ───────────────────────────────────── */
+async function checkCassandra() {
+  section = "Cassandra (Astra DB)";
+  const bundle = val("ASTRA_DB_SECURE_BUNDLE_PATH");
+  const token = val("ASTRA_DB_APPLICATION_TOKEN");
+  if (!bundle && !token) return info("Not configured (optional).");
+  if (!bundle || !token) return fail("Set both ASTRA_DB_SECURE_BUNDLE_PATH and ASTRA_DB_APPLICATION_TOKEN.");
+  if (!existsSync(bundle)) return fail("ASTRA_DB_SECURE_BUNDLE_PATH: file not found.");
+  const { default: cassandra } = await import("cassandra-driver");
+  const client = new cassandra.Client({ cloud: { secureConnectBundle: bundle }, credentials: { username: "token", password: token } });
+  try {
+    const res = await timed(client.execute("SELECT release_version FROM system.local"), 30000);
+    ok(`Connected (Cassandra ${res.rows[0]?.release_version}).`);
+  } catch (e) {
+    fail(`Connection failed: ${e instanceof Error ? e.message : e}`);
+  } finally {
+    await client.shutdown().catch(() => {});
   }
 }
 
@@ -307,6 +348,8 @@ checkSettings();
 checkVercelConfig();
 await checkNeon();
 await checkUpstash();
+await checkElasticsearch();
+await checkCassandra();
 await checkSupabase();
 await checkResend();
 await checkDomain();
