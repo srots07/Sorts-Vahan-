@@ -45,6 +45,7 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
     invoicePaise: effectiveExShowroomPaise + accessoriesPaise,
     cc: vehicle.cc ?? null,
     kw: vehicle.kw ?? null,
+    gvwKg: vehicle.gvwKg ?? null,
     components: {},
   };
 

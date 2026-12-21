@@ -425,6 +425,7 @@ function Rules({ rules, states, me }: { rules: Rule[]; states: Array<{ code: str
 {"type":"slab","base":"EX_SHOWROOM","mode":"WHOLE","slabs":[{"upTo":1000000,"rate":0.12},{"upTo":null,"rate":0.14}]}
 {"type":"fixed","amount":600}
 {"type":"cc_slab","slabs":[{"upTo":150,"amount":300},{"upTo":null,"amount":500}]}
+{"type":"gvw_slab","period":"ANNUAL","slabs":[{"upTo":3000,"amount":1000},{"upTo":null,"perStep":850}]}
 {"type":"percent_of_component","component":"ROAD_TAX","rate":0.1}
 {"type":"exempt"}`}</pre>
         </details>

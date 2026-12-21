@@ -29,6 +29,14 @@ export type CalcBase = "EX_SHOWROOM" | "EX_SHOWROOM_EXCL_GST" | "INVOICE";
 
 export type Slab = { upTo: number | null; rate: number };
 export type AmountSlab = { upTo: number | null; amount: number };
+/**
+ * GVW band (kg): `amount` ₹ plus `perStep` ₹ for every `stepKg` (default 1000 = per tonne) or part of it
+ * above `aboveKg` (default 0 = the whole weight). E.g. "₹3,150 + ₹735 per tonne above 3 t" →
+ * { amount: 3150, perStep: 735, aboveKg: 3000 }; "₹25 per 100 kg above 16,200" → { perStep: 25, stepKg: 100, aboveKg: 16200 }.
+ */
+export type WeightSlab = { upTo: number | null; amount?: number; perStep?: number; stepKg?: number; aboveKg?: number };
+/** How often a weight-based tax is due; the on-road price carries one payment (the first). */
+export type TaxPeriod = "ONE_TIME" | "ANNUAL" | "QUARTERLY";
 
 export type CalcSpec =
   | { type: "percent"; base: CalcBase; rate: number }
@@ -36,6 +44,7 @@ export type CalcSpec =
   | { type: "fixed"; amount: number }
   | { type: "cc_slab"; slabs: AmountSlab[] }
   | { type: "kw_slab"; slabs: AmountSlab[] }
+  | { type: "gvw_slab"; slabs: WeightSlab[]; period: TaxPeriod }
   | { type: "percent_of_component"; component: RuleComponent; rate: number }
   | { type: "exempt" };
 
@@ -98,6 +107,8 @@ export type VehicleFacts = {
   kw?: number | null;
   seating?: number | null;
   weightKg?: number | null;
+  /** Gross vehicle weight (registered laden weight), kg: used by weight-based goods-vehicle tax. */
+  gvwKg?: number | null;
   lengthMm?: number | null;
   bodyType?: string | null;
   ageYears?: number;

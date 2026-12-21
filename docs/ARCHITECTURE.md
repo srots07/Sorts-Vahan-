@@ -81,7 +81,7 @@ Dark first. The server renders `<html class="dark">` unless the `gh_theme` cooki
 
 ```
 types.ts            shared types; money = integer paise; rule JSON amounts are rupees
-rules/calc.ts       calc types: percent, slab (WHOLE | MARGINAL), fixed, cc_slab, kw_slab, percent_of_component, exempt
+rules/calc.ts       calc types: percent, slab (WHOLE | MARGINAL), fixed, cc_slab, kw_slab, gvw_slab (₹ fixed + ₹ per weight step by GVW band), percent_of_component, exempt
 rules/select.ts     rule matching (state/national, vehicle type, fuel, usage, conditions, effective dates) + conflict detection
 rules/schema.ts     zod schemas for rule JSON (admin editor, XLSX import)
 insurance.ts        insurer quote (InsuranceQuoteProvider) → else estimate (OD on IDV + TP table + add-ons + GST)

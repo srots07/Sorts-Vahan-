@@ -218,6 +218,7 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
       kw: (Number(specs.motorKw) || null) ?? pt?.motorKw ?? null,
       seating: (Number(specs.seating) || null) ?? variant.model.seating ?? null,
       weightKg: Number(specs.kerbWeightKg) || null,
+      gvwKg: Number(specs.gvwKg) || null,
       lengthMm: Number(specs.lengthMm) || null,
       bodyType: variant.model.bodyType,
       gstRatePct: Number(specs.gstRatePct) || null,

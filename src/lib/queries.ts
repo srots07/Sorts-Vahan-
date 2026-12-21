@@ -37,6 +37,7 @@ export type VehicleExtras = {
   kw?: number | null;
   seating?: number | null;
   weightKg?: number | null;
+  gvwKg?: number | null;
   lengthMm?: number | null;
   bodyType?: string | null;
   gstRatePct?: number | null;
@@ -53,11 +54,12 @@ export function quoteBreakup(ctx: PricingCtx, v: VariantForPricing, type: Vehicl
   const kw = (Number(vSpecs.motorKw) || null) ?? extras.kw ?? null;
   const seating = (Number(vSpecs.seating) || null) ?? extras.seating ?? null;
   const weightKg = (Number(vSpecs.kerbWeightKg) || null) ?? extras.weightKg ?? null;
+  const gvwKg = (Number(vSpecs.gvwKg) || null) ?? extras.gvwKg ?? null;
   const lengthMm = (Number(vSpecs.lengthMm) || null) ?? extras.lengthMm ?? null;
   const gstRatePct = (Number(vSpecs.gstRatePct) || null) ?? extras.gstRatePct ?? null;
 
   const r = quoteWithDataset(ctx.ds, {
-    vehicle: { variantId: v.id, type, fuel: v.fuel, cc, kw, seating, weightKg, lengthMm, bodyType: extras.bodyType ?? null, gstRatePct },
+    vehicle: { variantId: v.id, type, fuel: v.fuel, cc, kw, seating, weightKg, gvwKg, lengthMm, bodyType: extras.bodyType ?? null, gstRatePct },
     modelId: extras.modelId,
     exShowroomFallbackRupees: v.exShowroomPrice,
     stateCode,
@@ -203,6 +205,7 @@ export function toVehicleCard(
     kw: Number(specs.motorKw) || null,
     seating: Number(specs.seating) || null,
     weightKg: Number(specs.kerbWeightKg) || null,
+    gvwKg: Number(specs.gvwKg) || null,
     lengthMm: Number(specs.lengthMm) || null,
     bodyType: m.bodyType,
     gstRatePct: Number(specs.gstRatePct) || null,
