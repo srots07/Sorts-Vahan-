@@ -4,6 +4,7 @@ import { getPricingDataset, quoteWithDataset, resolveExShowroom } from "./data";
 import { hashKey, kv } from "./http";
 import { noInsuranceProvider, type InsuranceQuoteProvider } from "../insurance";
 import type { CalculationResult } from "../types";
+import { kwFromBhp } from "../specs";
 
 /** Request body for POST /api/v1/pricing/on-road/calculate. */
 export const CalculateSchema = z.object({
@@ -215,7 +216,7 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
       fuel: variant.fuel,
       transmission: variant.transmission,
       cc: (Number(specs.engineCc) || null) ?? pt?.engineCc ?? null,
-      kw: (Number(specs.motorKw) || null) ?? pt?.motorKw ?? null,
+      kw: (Number(specs.motorKw) || null) ?? pt?.motorKw ?? kwFromBhp(specs, variant.fuel),
       seating: (Number(specs.seating) || null) ?? variant.model.seating ?? null,
       weightKg: Number(specs.kerbWeightKg) || null,
       gvwKg: Number(specs.gvwKg) || null,

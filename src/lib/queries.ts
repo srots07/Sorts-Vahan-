@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { getSelectedCitySlug } from "./city";
 import type { OnRoadBreakup } from "./onroad";
+import { kwFromBhp } from "@/modules/pricing/specs";
 import { getActiveAds, getCities, type CachedAd, type CatalogModel } from "./catalog";
 import { getDemoAd } from "./demo-ads";
 import { getPricingDataset, getRegistrationLocation, quoteWithDataset, resolveExShowroom } from "@/modules/pricing/server/data";
@@ -51,7 +52,7 @@ const stateName = (code: string) => STATES.find((s) => s.code === code)?.name ??
 export function quoteBreakup(ctx: PricingCtx, v: VariantForPricing, type: VehicleType, stateCode: string, extras: VehicleExtras): OnRoadBreakup {
   const vSpecs = (v.specs ?? {}) as Record<string, unknown>;
   const cc = (Number(vSpecs.engineCc) || null) ?? extras.cc ?? null;
-  const kw = (Number(vSpecs.motorKw) || null) ?? extras.kw ?? null;
+  const kw = (Number(vSpecs.motorKw) || null) ?? extras.kw ?? kwFromBhp(vSpecs, v.fuel);
   const seating = (Number(vSpecs.seating) || null) ?? extras.seating ?? null;
   const weightKg = (Number(vSpecs.kerbWeightKg) || null) ?? extras.weightKg ?? null;
   const gvwKg = (Number(vSpecs.gvwKg) || null) ?? extras.gvwKg ?? null;
