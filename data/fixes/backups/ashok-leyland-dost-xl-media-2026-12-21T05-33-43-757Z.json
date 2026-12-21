@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwu7rzs002cgabcg8y4c2s2",
+   "modelId": "cmxwu7rzs002bgabcny742tn2",
+   "name": "Stable Grey",
+   "hex": "#808080",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwu7rzs002dgabcxpgajshj",
+   "modelId": "cmxwu7rzs002bgabcny742tn2",
+   "name": "Irish Cream",
+   "hex": "#e9dbbe",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

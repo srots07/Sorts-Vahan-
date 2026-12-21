@@ -1,0 +1,1078 @@
+[
+ {
+  "folder": "bada-dost-i3",
+  "slug": "ashok-leyland-bada-dost-i3",
+  "name": "Bada Dost i3+",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i3",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/BADA-DOST-i3-and-i4.pdf",
+  "specs": {
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "engineCc": 1478,
+   "engine": "1.5 L, 3 Cylinder Diesel Engine"
+  },
+  "variants": [
+   {
+    "name": "LS",
+    "price": 981000
+   },
+   {
+    "name": "LX",
+    "price": 1006000
+   }
+  ],
+  "colours": [
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Stable Grey",
+    "#000000"
+   ],
+   [
+    "Casablanca White",
+    "#808080"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ]
+  ]
+ },
+ {
+  "folder": "bada-dost-i3xl",
+  "slug": "ashok-leyland-bada-dost-i3xl",
+  "name": "Bada Dost i3+ XL",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i3xl",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/09/BADA-DOST-i3XL_UPDATED_April-2026.pdf",
+  "specs": {
+   "engine": "1.5 L, 3 Cylinder Diesel Engine",
+   "engineCc": 1478,
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "gvwKg": 2990,
+   "payloadKg": 1298,
+   "wheelbaseMm": 2740
+  },
+  "variants": [
+   {
+    "name": "LS",
+    "price": 1011000
+   },
+   {
+    "name": "LX",
+    "price": 1036000
+   }
+  ],
+  "colours": [
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Stable Grey",
+    "#000000"
+   ],
+   [
+    "Casablanca White",
+    "#808080"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ]
+  ]
+ },
+ {
+  "folder": "bada-dost-i4",
+  "slug": "ashok-leyland-bada-dost-i4",
+  "name": "Bada Dost i4",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i41",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/01/BADA-DOST-i4-May-2023_No-7190_compressed_11zon.pdf",
+  "specs": {
+   "engine": "190 Nm @ 1600 -2400 RPM",
+   "engineCc": 1478,
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "gvwKg": 3490,
+   "payloadKg": 1825
+  },
+  "variants": [
+   {
+    "name": "LS",
+    "price": 981000
+   },
+   {
+    "name": "LX",
+    "price": 1006000
+   }
+  ],
+  "colours": [
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Stable Grey",
+    "#808080"
+   ],
+   [
+    "Casablanca White",
+    "#FFFFFF"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ]
+  ]
+ },
+ {
+  "folder": "bada-dost-i5",
+  "slug": "ashok-leyland-bada-dost-i5",
+  "name": "Bada Dost i5",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i5",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/08/0108-AL-BADA-DOST-i5-A4-fin-2.pdf",
+  "specs": {
+   "engine": "1.5 L, 3 Cylinder Diesel Engine Type Turbo Charged, with Intercooler",
+   "engineCc": 1478,
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "wheelbaseMm": 2590,
+   "gvwKg": 3490,
+   "payloadKg": 1817
+  },
+  "variants": [
+   {
+    "name": "LS",
+    "price": 982000
+   },
+   {
+    "name": "LX",
+    "price": 1007000
+   }
+  ],
+  "colours": [
+   [
+    "Casablanca White",
+    "#FFFFFF"
+   ],
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Stable Grey",
+    "#808080"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ],
+   [
+    "Golden Brown",
+    "#966919"
+   ]
+  ]
+ },
+ {
+  "folder": "bada-dost-i5plus",
+  "slug": "ashok-leyland-bada-dost-i5plus",
+  "name": "Bada Dost i5+",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i5-2",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/08/JOB.NO_.000139-AL-BADA-DOST-i5-PLUS-BRO-A4.pdf",
+  "specs": {
+   "engine": "1.5 L, 3 Cylinder Diesel Engine Type Turbo Charged, with Intercooler",
+   "engineCc": 1478,
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "wheelbaseMm": 2590,
+   "gvwKg": 3800,
+   "payloadKg": 2114
+  },
+  "variants": [
+   {
+    "name": "LX",
+    "price": 1053000
+   }
+  ],
+  "colours": [
+   [
+    "Casablanca White",
+    "#FFFFFF"
+   ],
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Stable Grey",
+    "#808080"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ],
+   [
+    "Golden Brown",
+    "#996515"
+   ]
+  ]
+ },
+ {
+  "folder": "bada-dost-i5xl",
+  "slug": "ashok-leyland-bada-dost-i5xl",
+  "name": "Bada Dost i5 XL",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i5-xl",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/08/0108-AL-BADA-DOST-i5-XL-A4.pdf",
+  "specs": {
+   "engine": "1.5 L, 3 Cylinder Diesel Engine Type Turbo Charged, with Intercooler",
+   "engineCc": 1478,
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "wheelbaseMm": 2740,
+   "gvwKg": 3490,
+   "payloadKg": 1758
+  },
+  "variants": [
+   {
+    "name": "LX",
+    "price": 1035000
+   },
+   {
+    "name": "LS",
+    "price": 1048000
+   }
+  ],
+  "colours": [
+   [
+    "Stable Grey",
+    "#808080"
+   ],
+   [
+    "Casablanca White",
+    "#FFFFFF"
+   ],
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ],
+   [
+    "Golden Brown",
+    "#996515"
+   ]
+  ]
+ },
+ {
+  "folder": "bada-dost-i6",
+  "slug": "ashok-leyland-bada-dost-i6",
+  "name": "Bada Dost i6",
+  "bodyType": "Mini Truck",
+  "segment": "LCV pickup truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/bada-dost-i6",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/BADA-DOST-i6_-Updated_Brochure_April-2026.pdf",
+  "specs": {
+   "engine": "1.5 L, 3 Cylinder Diesel Engine (BS VI)",
+   "engineCc": 1478,
+   "powerBhp": 80.0,
+   "torqueNm": 190,
+   "wheelbaseMm": 2740,
+   "gvwKg": 4100,
+   "payloadKg": 2357
+  },
+  "variants": [
+   {
+    "name": "LX",
+    "price": 1099000
+   }
+  ],
+  "colours": [
+   [
+    "Stable Grey",
+    "#808080"
+   ],
+   [
+    "Ultra Blue",
+    "#0533D5"
+   ],
+   [
+    "Casablanca White",
+    "#FFFFFF"
+   ],
+   [
+    "Irish Cream",
+    "#FFFDD0"
+   ],
+   [
+    "Golden Brown",
+    "#996515"
+   ]
+  ]
+ },
+ {
+  "folder": "dost-xl",
+  "slug": "ashok-leyland-dost-xl",
+  "name": "Dost XL",
+  "bodyType": "Mini Truck",
+  "segment": "Small commercial vehicle",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/05/14-DOST-XL-JOB.NO_.8105.pdf",
+  "specs": {
+   "engine": "1.5L, 3 Cylinder Diesel Engine (BS VI) Type Diesel",
+   "engineCc": 1478,
+   "powerBhp": 70.0,
+   "wheelbaseMm": 2350
+  },
+  "variants": [],
+  "colours": [
+   [
+    "Stable Grey",
+    "#808080"
+   ],
+   [
+    "Irish Cream",
+    "#e9dbbe"
+   ]
+  ]
+ },
+ {
+  "folder": "dost-plus-xl",
+  "slug": "ashok-leyland-dost-plus-xl",
+  "name": "Dost+ XL",
+  "bodyType": "Mini Truck",
+  "segment": "Small commercial vehicle",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl-2",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/02/Job-No_8266_Dost-XL-_-Brochure-A4_04.pdf",
+  "specs": {
+   "engine": "1.5 L, 3 Cylinder Diesel Engine Type Turbo Charged Intercooled",
+   "engineCc": 1478,
+   "powerBhp": 70.0,
+   "torqueNm": 190,
+   "wheelbaseMm": 2510
+  },
+  "variants": [],
+  "colours": [
+   [
+    "Irish Cream",
+    "#DEC8AC"
+   ],
+   [
+    "Stable Grey",
+    "#708090"
+   ],
+   [
+    "Casablanca White",
+    "#F2F0EF"
+   ]
+  ]
+ },
+ {
+  "folder": "dost-plus-xl-cng",
+  "slug": "ashok-leyland-dost-plus-xl-cng",
+  "name": "Dost+ XL CNG",
+  "bodyType": "Mini Truck",
+  "segment": "Small commercial vehicle",
+  "fuel": "CNG",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl-cng",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/03/Job-No_7860_Dost-XL-CNG-Brochure_A4-Leaflet-front-Back_04-1.pdf",
+  "specs": {
+   "engine": "1.5L,3 Cylinder CNG engine",
+   "engineCc": 1478,
+   "powerBhp": 58.0,
+   "torqueNm": 160,
+   "wheelbaseMm": 2510,
+   "gvwKg": 2905,
+   "payloadKg": 1400
+  },
+  "variants": [],
+  "colours": []
+ },
+ {
+  "folder": "dost-twin-fuel",
+  "slug": "ashok-leyland-dost-twin-fuel",
+  "name": "Dost Twin Fuel",
+  "bodyType": "Mini Truck",
+  "segment": "Small commercial vehicle",
+  "fuel": "CNG",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-twin-fuel",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-Dost-Twin-Fuel-Brochure-A4-EN-Digital.pdf",
+  "specs": {
+   "engine": "1.5L, 3 Cylinder, CNG (BS VI)",
+   "engineCc": 1478,
+   "powerBhp": 45.0,
+   "torqueNm": 105,
+   "wheelbaseMm": 2350,
+   "gvwKg": 2555,
+   "payloadKg": 1218
+  },
+  "variants": [],
+  "colours": []
+ },
+ {
+  "folder": "dost-plus-xl-twin-fuel",
+  "slug": "ashok-leyland-dost-plus-xl-twin-fuel",
+  "name": "Dost+ XL Twin Fuel",
+  "bodyType": "Mini Truck",
+  "segment": "Small commercial vehicle",
+  "fuel": "CNG",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl-twin-fuel",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-Dost-XL-Twin-Fuel-Brochure-A4-Digital.pdf",
+  "specs": {
+   "engine": "1.5L, 3 Cylinder CNG (BS VI)",
+   "engineCc": 1478,
+   "powerBhp": 58.0,
+   "torqueNm": 160,
+   "wheelbaseMm": 2510,
+   "gvwKg": 2915,
+   "payloadKg": 1410
+  },
+  "variants": [],
+  "colours": []
+ },
+ {
+  "folder": "saathi",
+  "slug": "ashok-leyland-saathi",
+  "name": "Saathi",
+  "bodyType": "Mini Truck",
+  "segment": "Small commercial vehicle",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/saathi",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/01/SAATHI-Brochure_Updated.pdf",
+  "specs": {
+   "engine": "1.5 Litres, Turbo Charged, 3 Cylinder Diesel Engine",
+   "engineCc": 1478,
+   "powerBhp": 45.0,
+   "torqueNm": 110,
+   "gearbox": "5F+1R Manual Gearbox",
+   "gvwKg": 2288,
+   "payloadKg": 1120,
+   "fuelTankLitres": 40,
+   "wheelbaseMm": 2250
+  },
+  "variants": [],
+  "colours": [
+   [
+    "Emerald Teal",
+    "#008080"
+   ]
+  ]
+ },
+ {
+  "folder": "partner-4-tyre",
+  "slug": "ashok-leyland-partner-4-tyre",
+  "name": "Partner 4 Tyre",
+  "bodyType": "Commercial Truck",
+  "segment": "LCV truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/partner-4-tyre",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/PARTNER-10FT-14FT-Brochure.pdf",
+  "specs": {
+   "engine": "ZD30 Diesel Engine with DDTi (Double Overhead Camshaft, Common Rail, Direct Injection, Turbo Intercooled)",
+   "powerBhp": 140.0,
+   "torqueNm": 360,
+   "gvwKg": 6250,
+   "payloadKg": 3760
+  },
+  "variants": [
+   {
+    "name": "Partner LS 10 ft LB",
+    "price": 1595000
+   },
+   {
+    "name": "Partner LS 14 ft LB",
+    "price": 1679000
+   }
+  ],
+  "colours": [
+   [
+    "Casablanca White",
+    "#f5b942"
+   ]
+  ]
+ },
+ {
+  "folder": "partner-6-tyre",
+  "slug": "ashok-leyland-partner-6-tyre",
+  "name": "Partner 6 Tyre",
+  "bodyType": "Commercial Truck",
+  "segment": "LCV truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/partner",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/PARTNER-10FT-14FT.pdf",
+  "specs": {
+   "engine": "ZD30 Diesel Engine with DDTi (Double Overhead Camshaft, Common Rail, Direct Injection, Turbo Intercooled)",
+   "gvwKg": 7490,
+   "payloadKg": 4885
+  },
+  "variants": [
+   {
+    "name": "Partner 11ft",
+    "price": 1618000
+   },
+   {
+    "name": "Partner 14ft",
+    "price": 1747000
+   },
+   {
+    "name": "Partner 17ft",
+    "price": 1814000
+   }
+  ],
+  "colours": [
+   [
+    "White",
+    "#FFFFF"
+   ]
+  ]
+ },
+ {
+  "folder": "partner-super",
+  "slug": "ashok-leyland-partner-super",
+  "name": "Partner Super",
+  "bodyType": "Commercial Truck",
+  "segment": "ICV truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/icv/icv-partner-super",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Partner-Super_1014_Leaflet.pdf",
+  "specs": {
+   "engine": "ZD30 4 cylinder",
+   "engineCc": 2900,
+   "gearbox": "S636 Gearbox",
+   "gvwKg": 9150,
+   "powerBhp": 139
+  },
+  "variants": [
+   {
+    "name": "914",
+    "price": 1950000
+   },
+   {
+    "name": "1014",
+    "price": 2020000
+   },
+   {
+    "name": "1114",
+    "price": 2100000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "boss-icv",
+  "slug": "ashok-leyland-boss-icv",
+  "name": "Boss",
+  "bodyType": "Commercial Truck",
+  "segment": "ICV truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/icv/icv-boss",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ICV_Boss-LX_1115HB_Jan-2023.pdf",
+  "specs": {
+   "engine": "H4 series 4 cylinder",
+   "engineCc": 3800,
+   "gearbox": "6 speed Over Drive",
+   "gvwKg": 11440,
+   "powerBhp": 148
+  },
+  "variants": [
+   {
+    "name": "1115 HE",
+    "price": 2200000
+   },
+   {
+    "name": "1215",
+    "price": 2350000
+   },
+   {
+    "name": "1415",
+    "price": 2470000
+   },
+   {
+    "name": "1615",
+    "price": 2620000
+   },
+   {
+    "name": "1815",
+    "price": 2770000
+   },
+   {
+    "name": "1915",
+    "price": 2870000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "ecomet-star",
+  "slug": "ashok-leyland-ecomet-star",
+  "name": "Ecomet Star",
+  "bodyType": "Commercial Truck",
+  "segment": "ICV truck",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/icv/icv-ecomet-star",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ecomet-STAR-1015HE.pdf",
+  "specs": {
+   "engine": "H4 series 4 cylinder",
+   "engineCc": 3800,
+   "gearbox": "S636 Gearbox",
+   "gvwKg": 11440,
+   "powerBhp": 148
+  },
+  "variants": [
+   {
+    "name": "ecomet 1015 HE",
+    "price": 2150000
+   },
+   {
+    "name": "ecomet 1215 HE",
+    "price": 2250000
+   },
+   {
+    "name": "ecomet 1415 HE",
+    "price": 2400000
+   },
+   {
+    "name": "ecomet 1615",
+    "price": 2550000
+   },
+   {
+    "name": "ecomet 1815+ HE",
+    "price": 2700000
+   },
+   {
+    "name": "ecomet 1915",
+    "price": 2800000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "icv-tippers",
+  "slug": "ashok-leyland-icv-tippers",
+  "name": "ICV Tipper",
+  "bodyType": "Tipper",
+  "segment": "ICV tipper",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/icv/icv-tippers",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/08/ecomet-STAR-1015TE_Tipper-1.pdf",
+  "specs": {
+   "engine": "H4 series 4 cylinder",
+   "engineCc": 3800,
+   "gearbox": "S636",
+   "gvwKg": 11120,
+   "powerBhp": 148
+  },
+  "variants": [
+   {
+    "name": "ecomet 1015TE",
+    "price": 2300000
+   },
+   {
+    "name": "BOSS 1115TB",
+    "price": 2370000
+   },
+   {
+    "name": "ecomet 1215TE",
+    "price": 2600000
+   },
+   {
+    "name": "ecomet 1415TE",
+    "price": 2800000
+   },
+   {
+    "name": "ecomet 1615TE",
+    "price": 3050000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "avtr-haulage-4x2",
+  "slug": "ashok-leyland-avtr-haulage-4x2",
+  "name": "AVTR 4x2 Haulage",
+  "bodyType": "Commercial Truck",
+  "segment": "HCV haulage (19T)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/haulage/haulage-4x2gvw-19t",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Long-Haul_1920_AVTR_4x2_Jan-2023.pdf",
+  "specs": {
+   "engine": "H series 6 cylinder",
+   "torqueNm": 700,
+   "fuelTankLitres": 7000,
+   "powerBhp": 197,
+   "gvwKg": 18500
+  },
+  "variants": [
+   {
+    "name": "Cowl 1916H",
+    "price": 2640000
+   },
+   {
+    "name": "Cowl 1920H",
+    "price": 2720000
+   },
+   {
+    "name": "AVTR 1920H",
+    "price": 2790000
+   },
+   {
+    "name": "BOSS 1920H",
+    "price": 2880000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "avtr-haulage-6x2",
+  "slug": "ashok-leyland-avtr-haulage-6x2",
+  "name": "AVTR 6x2 Haulage",
+  "bodyType": "Commercial Truck",
+  "segment": "HCV haulage (26-31T)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/haulage/haulage-6x2-gvw-26t-31t",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Long-Haul_2620_6x2_Jan-2023.pdf",
+  "specs": {
+   "engine": "Compression Ignition Turbo-charged Inter-Cooled",
+   "torqueNm": 700,
+   "fuelTankLitres": 7000,
+   "gvwKg": 18500
+  },
+  "variants": [
+   {
+    "name": "AVTR 2620H STLA",
+    "price": 3320000
+   },
+   {
+    "name": "AVTR 2820H",
+    "price": 3330000
+   },
+   {
+    "name": "AVTR 2825H",
+    "price": 3400000
+   },
+   {
+    "name": "Cowl 2820H",
+    "price": 3440000
+   },
+   {
+    "name": "AVTR 3120H DTLA",
+    "price": 3700000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "avtr-haulage-6x4",
+  "slug": "ashok-leyland-avtr-haulage-6x4",
+  "name": "AVTR 6x4 Haulage",
+  "bodyType": "Commercial Truck",
+  "segment": "HCV haulage (6x4)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/haulage/6x4",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Long-Haul_2620_6x2_Jan-2023.pdf",
+  "specs": {
+   "engine": "H series BS-VI with i-Gen6 technology",
+   "fuelTankLitres": 7000,
+   "powerBhp": 197,
+   "gvwKg": 28000
+  },
+  "variants": [
+   {
+    "name": "AVTR 2820H 6X4",
+    "price": 3850000
+   },
+   {
+    "name": "AVTR 2825H 6X4",
+    "price": 4170000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "avtr-haulage-8x2",
+  "slug": "ashok-leyland-avtr-haulage-8x2",
+  "name": "AVTR 8x2 Haulage",
+  "bodyType": "Commercial Truck",
+  "segment": "HCV haulage (35T)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/haulage/haulage-8x2-gvw-35t",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Long-Haul_3520_8x2_LA_Oct-2023.pdf",
+  "specs": {
+   "engine": "H series BS-VI with i-Gen6 technology",
+   "torqueNm": 700,
+   "fuelTankLitres": 7000,
+   "gvwKg": 35000
+  },
+  "variants": [
+   {
+    "name": "AVTR 3520H TS",
+    "price": 4000000
+   },
+   {
+    "name": "AVTR 3520H LA",
+    "price": 4050000
+   },
+   {
+    "name": "AVTR 3525H LA",
+    "price": 4160000
+   },
+   {
+    "name": "AVTR 4120H",
+    "price": 4200000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "avtr-haulage-10x2",
+  "slug": "ashok-leyland-avtr-haulage-10x2",
+  "name": "AVTR 10x2 Haulage",
+  "bodyType": "Commercial Truck",
+  "segment": "HCV haulage (48T)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/haulage/haulage-10x2-gvw-48t",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Long-Haul_4220_10x2_Oct-2023-1.pdf",
+  "specs": {
+   "engine": "H series BS-VI with i-Gen6 technology",
+   "torqueNm": 700,
+   "fuelTankLitres": 7000,
+   "gvwKg": 42000
+  },
+  "variants": [
+   {
+    "name": "AVTR 4220H",
+    "price": 4370000
+   },
+   {
+    "name": "AVTR 4225H",
+    "price": 4460000
+   },
+   {
+    "name": "AVTR 4825H",
+    "price": 4850000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "tipper-8x4",
+  "slug": "ashok-leyland-tipper-8x4",
+  "name": "AVTR 8x4 Tipper",
+  "bodyType": "Tipper",
+  "segment": "HCV tipper",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tippers/8x4-tipper",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/Tipper_4825_10x2_DTLA_Feb-2023.pdf",
+  "specs": {
+   "engine": "H series 6 cylinder",
+   "engineCc": 6000,
+   "gearbox": "ZF9S1110 Gearbox",
+   "powerBhp": 247,
+   "gvwKg": 35000
+  },
+  "variants": [
+   {
+    "name": "AVTR 3525T",
+    "price": 5920000
+   },
+   {
+    "name": "AVTR 3532T",
+    "price": 6210000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "tipper-10x2",
+  "slug": "ashok-leyland-tipper-10x2",
+  "name": "AVTR 10x2 Tipper",
+  "bodyType": "Tipper",
+  "segment": "HCV tipper",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tippers/10x2-tipper",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/Tipper_4825_10x2_DTLA_Feb-2023.pdf",
+  "specs": {
+   "engine": "H series 6 cylinder",
+   "engineCc": 6000,
+   "gearbox": "ZF9S1110 Gearbox",
+   "powerBhp": 247,
+   "gvwKg": 48000
+  },
+  "variants": [
+   {
+    "name": "AVTR 4825T DTLA 10x2",
+    "price": 5940000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "tipper-10x4",
+  "slug": "ashok-leyland-tipper-10x4",
+  "name": "AVTR 10x4 Tipper",
+  "bodyType": "Tipper",
+  "segment": "HCV tipper",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tippers/10x4-tipper",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/Tipper_4825_10x4_Jan-2023.pdf",
+  "specs": {
+   "engine": "H series 6 cylinder",
+   "engineCc": 6000,
+   "gearbox": "ZF9S1110 Gearbox",
+   "powerBhp": 247,
+   "gvwKg": 48000
+  },
+  "variants": [
+   {
+    "name": "AVTR 4825T DTLA",
+    "price": 6500000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "transit-mixer",
+  "slug": "ashok-leyland-transit-mixer",
+  "name": "AVTR Transit Mixer",
+  "bodyType": "Commercial Truck",
+  "segment": "Transit mixer",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tippers/transit-mixers",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/Tipper_4825_10x4_Jan-2023.pdf",
+  "specs": {
+   "engine": "H series 6 cylinder",
+   "engineCc": 5700,
+   "gearbox": "ALGB940 Gearbox",
+   "fuelTankLitres": 220,
+   "powerBhp": 197
+  },
+  "variants": [
+   {
+    "name": "Cargo 2820 RMC",
+    "price": 5240000
+   },
+   {
+    "name": "AVTR 2820 RMC",
+    "price": 5300000
+   },
+   {
+    "name": "AVTR 2825 RMC",
+    "price": 5350000
+   },
+   {
+    "name": "AVTR 3525 RMC",
+    "price": 6470000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "boom-pump",
+  "slug": "ashok-leyland-boom-pump",
+  "name": "AVTR Boom Pump",
+  "bodyType": "Commercial Truck",
+  "segment": "Concrete boom pump",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tippers/boom-pump",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/Tipper_4825_10x4_Jan-2023.pdf",
+  "specs": {
+   "engine": "H series 6 cylinder",
+   "engineCc": 6000,
+   "gearbox": "ZF9S1110 Gearbox",
+   "fuelTankLitres": 300,
+   "powerBhp": 247
+  },
+  "variants": [
+   {
+    "name": "AVTR 2820 Boom Pump",
+    "price": 4360000
+   },
+   {
+    "name": "AVTR 2825 Boom Pump",
+    "price": 4710000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "tractor-4x2",
+  "slug": "ashok-leyland-tractor-4x2",
+  "name": "AVTR 4x2 Tractor",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer (46-55T GCW)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tractors/4x2-gcw-46t-55t",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Tractor_4620_4x2_Oct-2023.pdf",
+  "specs": {
+   "engine": "H6 5.7L",
+   "powerBhp": 197,
+   "engineCc": 5700,
+   "gcwKg": 45500
+  },
+  "variants": [
+   {
+    "name": "4620",
+    "price": 3350000
+   },
+   {
+    "name": "5525",
+    "price": 3980000
+   },
+   {
+    "name": "5532",
+    "price": 4220000
+   }
+  ],
+  "colours": []
+ },
+ {
+  "folder": "tractor-6x4",
+  "slug": "ashok-leyland-tractor-6x4",
+  "name": "AVTR 6x4 Tractor",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer (55T GCW)",
+  "fuel": "Diesel",
+  "src": "https://www.ashokleyland.com/in/trucks/tractors/6x4-gcw-55t",
+  "brochure": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Tractor_5525_6x4_Oct-2023.pdf",
+  "specs": {
+   "engine": "H6 – 6L",
+   "powerBhp": 247,
+   "gcwKg": 55000
+  },
+  "variants": [
+   {
+    "name": "5525",
+    "price": 3980000
+   },
+   {
+    "name": "5532 Tractor 6X4",
+    "price": 4590000
+   }
+  ],
+  "colours": []
+ }
+]
