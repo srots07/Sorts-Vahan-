@@ -419,7 +419,7 @@ export function CustomerAccountClient({
                     <Link key={a.id} href={a.url} className="p-3 rounded-lg bg-surface-2 border border-border flex items-center justify-between">
                       <div>
                         <p className="font-semibold text-sm">{a.brandName} {a.modelName}</p>
-                        <p className="text-[11px] text-muted">
+                        <p className="text-xs text-muted">
                           {a.notifiedAt
                             ? `Launched — we emailed you on ${new Date(a.notifiedAt).toLocaleDateString()}`
                             : a.status === "LAUNCHED"
@@ -558,7 +558,7 @@ export function CustomerAccountClient({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-display font-bold text-lg">Your Enquiries</h2>
-                <span className="text-[11px] px-2.5 py-1 rounded-full bg-surface-2 border border-border text-muted">
+                <span className="text-xs px-2.5 py-1 rounded-full bg-surface-2 border border-border text-muted">
                   Dealer quotations: coming soon
                 </span>
               </div>

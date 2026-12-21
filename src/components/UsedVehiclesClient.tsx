@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { BadgeCheck, MapPin, Plus, Search, ShieldCheck, SlidersHorizontal, Store, X } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 
-type VType = "CAR" | "BIKE" | "TRUCK" | "AUTO";
+type VType = "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
 
 export type UsedListingView = {
   id: string;
@@ -71,12 +71,19 @@ const PRICE_RANGES: Record<VType, Range[]> = {
     { label: "₹2 – 3 Lakh", min: 2 * L, max: 3 * L },
     { label: "Above ₹3 Lakh", min: 3 * L, max: null },
   ],
+  BUS: [
+    { label: "Under ₹10 Lakh", min: null, max: 10 * L },
+    { label: "₹10 – 25 Lakh", min: 10 * L, max: 25 * L },
+    { label: "₹25 – 50 Lakh", min: 25 * L, max: 50 * L },
+    { label: "Above ₹50 Lakh", min: 50 * L, max: null },
+  ],
 };
 const BASE_FUELS: Record<VType, string[]> = {
   CAR: ["Petrol", "Diesel", "CNG", "Electric", "Hybrid"],
   BIKE: ["Petrol", "Electric"],
   TRUCK: ["Diesel", "CNG", "Electric"],
   AUTO: ["CNG", "LPG", "Petrol", "Diesel", "Electric"],
+  BUS: ["Diesel", "CNG", "Electric"],
 };
 const YEAR_OPTIONS = [2024, 2022, 2020, 2018, 2015];
 const KM_OPTIONS = [10_000, 25_000, 50_000, 75_000, 100_000];
@@ -99,9 +106,10 @@ const NOUN: Record<VType, { one: string; pitch: string }> = {
   BIKE: { one: "Bike", pitch: "bike or scooter" },
   TRUCK: { one: "Truck", pitch: "truck, pickup or tipper" },
   AUTO: { one: "Auto (3-Wheeler)", pitch: "auto rickshaw or 3-wheeler" },
+  BUS: { one: "Bus", pitch: "school, staff or city bus" },
 };
 
-const DEFAULT_BODY: Record<VType, string> = { CAR: "Hatchback", BIKE: "Commuter", TRUCK: "Mini Truck", AUTO: "Auto Rickshaw" };
+const DEFAULT_BODY: Record<VType, string> = { CAR: "Hatchback", BIKE: "Commuter", TRUCK: "Mini Truck", AUTO: "Auto Rickshaw", BUS: "Staff Bus / Mini Bus" };
 
 type Filters = {
   q: string;
@@ -293,7 +301,7 @@ export function UsedVehiclesClient({
             value={f.q}
             onChange={(e) => set("q", e.target.value)}
             placeholder="Brand or model"
-            className="h-10 w-full pl-9 pr-3 rounded-[10px] bg-surface-2 border border-border text-sm"
+            className="h-10 w-full pl-9 pr-3 rounded-lg bg-surface-2 border border-border text-sm"
           />
         </div>
       </Section>
@@ -322,31 +330,31 @@ export function UsedVehiclesClient({
         )}
       </Section>
 
-      <Section title={`Brand (${filterOptions.brands.length})`}>
+      <Section title="Brand">
         {filterOptions.brands.length > 12 && (
           <input
             value={brandSearch}
             onChange={(e) => setBrandSearch(e.target.value)}
             placeholder="Find a brand"
-            className="h-9 w-full mb-2 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
+            className="h-9 w-full mb-2 px-3 rounded-lg bg-surface-2 border border-border text-xs"
           />
         )}
         <div className="max-h-64 overflow-y-auto space-y-1 pr-1">
-          {visibleBrands.map((b) => (
+          {visibleBrands.filter((b) => f.brands.includes(b) || count((l) => l.brandName, b) > 0).map((b) => (
             <Check key={b} checked={f.brands.includes(b)} onChange={() => set("brands", toggle(f.brands, b))} label={b} n={count((l) => l.brandName, b)} />
           ))}
           {visibleBrands.length === 0 && <p className="text-xs text-muted">No brand matches “{brandSearch}”.</p>}
         </div>
-        {!brandSearch && filterOptions.brands.length > 12 && (
+        {!brandSearch && filterOptions.brands.filter((b) => count((l) => l.brandName, b) > 0).length > 12 && (
           <button type="button" onClick={() => setShowAllBrands((v) => !v)} className="mt-2 text-xs font-semibold text-accent hover:underline">
-            {showAllBrands ? "Show fewer" : `Show all ${filterOptions.brands.length} brands`}
+            {showAllBrands ? "Show fewer" : "Show more brands"}
           </button>
         )}
       </Section>
 
-      <Section title={`Body type (${filterOptions.bodyTypes.length})`}>
+      <Section title="Body type">
         <div className="flex flex-wrap gap-1.5">
-          {filterOptions.bodyTypes.map((b) => (
+          {filterOptions.bodyTypes.filter((b) => f.bodyTypes.includes(b) || count((l) => l.bodyType, b) > 0).map((b) => (
             <Chip key={b} active={f.bodyTypes.includes(b)} onClick={() => set("bodyTypes", toggle(f.bodyTypes, b))}>
               {b} <span className="opacity-60">({count((l) => l.bodyType, b)})</span>
             </Chip>
@@ -364,8 +372,8 @@ export function UsedVehiclesClient({
           ))}
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <input type="number" min={0} inputMode="numeric" placeholder="Min ₹" value={f.priceMin} onChange={(e) => setF((p) => ({ ...p, priceMin: e.target.value, price: null }))} className="h-9 px-2 rounded-[10px] bg-surface-2 border border-border text-xs" />
-          <input type="number" min={0} inputMode="numeric" placeholder="Max ₹" value={f.priceMax} onChange={(e) => setF((p) => ({ ...p, priceMax: e.target.value, price: null }))} className="h-9 px-2 rounded-[10px] bg-surface-2 border border-border text-xs" />
+          <input type="number" min={0} inputMode="numeric" placeholder="Min ₹" value={f.priceMin} onChange={(e) => setF((p) => ({ ...p, priceMin: e.target.value, price: null }))} className="h-9 px-2 rounded-lg bg-surface-2 border border-border text-xs" />
+          <input type="number" min={0} inputMode="numeric" placeholder="Max ₹" value={f.priceMax} onChange={(e) => setF((p) => ({ ...p, priceMax: e.target.value, price: null }))} className="h-9 px-2 rounded-lg bg-surface-2 border border-border text-xs" />
         </div>
       </Section>
 
@@ -425,16 +433,9 @@ export function UsedVehiclesClient({
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
       {!marketplaceEnabled && (
         <div className="rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
-          Preview mode: the used-vehicle UI is enabled for review, but live listings and public submissions are disabled.
-          Cards below are clearly marked sample data.
+          Used vehicle listings are coming soon. The cards below are samples.
         </div>
       )}
-      <div className="rounded-[14px] border border-border bg-surface p-4 text-sm text-muted">
-        <strong className="text-foreground">Who can list a used vehicle?</strong>{" "}
-        Individual owners and showroom/dealer businesses can submit a listing when public submissions are enabled.
-        Selecting dealer identifies the seller type only; it does not verify the business. New listings remain in DRAFT
-        until staff review them.
-      </div>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
         <div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl">{title}</h1>
@@ -465,7 +466,7 @@ export function UsedVehiclesClient({
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         {/* Filters: sidebar on desktop, toggled panel on mobile */}
         <aside className={`${panelOpen ? "block" : "hidden"} lg:block`}>
-          <div className="lg:sticky lg:top-24 rounded-[16px] border border-border bg-surface p-4 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+          <div className="lg:sticky lg:top-24 rounded-[14px] border border-border bg-surface p-4 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display font-bold text-base flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4" /> Filters
@@ -489,7 +490,7 @@ export function UsedVehiclesClient({
                 className="lg:hidden inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs font-bold"
               >
                 <SlidersHorizontal className="w-4 h-4" /> {panelOpen ? "Hide filters" : "Filters"}
-                {chips.length > 0 && <span className="rounded-full bg-accent text-white px-1.5 text-[10px]">{chips.length}</span>}
+                {chips.length > 0 && <span className="rounded-full bg-accent text-white px-1.5 text-xs">{chips.length}</span>}
               </button>
               <p className="text-sm text-muted">
                 <strong className="text-foreground">{filtered.length}</strong> of {displayedListings.length} listings
@@ -497,7 +498,7 @@ export function UsedVehiclesClient({
             </div>
             <label className="flex items-center gap-2 text-xs font-semibold text-muted">
               Sort
-              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="h-10 px-3 rounded-[10px] bg-surface border border-border text-xs font-semibold text-foreground">
+              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="h-10 px-3 rounded-lg bg-surface border border-border text-xs font-semibold text-foreground">
                 {SORTS.map((s) => (
                   <option key={s.value} value={s.value}>{s.label}</option>
                 ))}
@@ -521,7 +522,7 @@ export function UsedVehiclesClient({
           )}
 
           {filtered.length === 0 ? (
-            <div className="rounded-[18px] border border-border bg-surface p-10 text-center space-y-3">
+            <div className="rounded-[14px] border border-border bg-surface p-10 text-center space-y-3">
               <p className="font-display font-bold text-lg">
                 {displayedListings.length === 0
                   ? `No verified used ${NOUN[vehicleType].pitch} listings yet`
@@ -541,7 +542,7 @@ export function UsedVehiclesClient({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
               {filtered.map((item) => (
-                <div key={item.id} className="rounded-[16px] border border-border bg-surface overflow-hidden shadow-sm flex flex-col">
+                <div key={item.id} className="rounded-[14px] border border-border bg-surface overflow-hidden shadow-sm flex flex-col">
                   {item.images?.[0] && (
                     // eslint-disable-next-line @next/next/no-img-element -- seller uploads may be any host
                     <img src={item.images[0]} alt={`${item.brandName} ${item.modelName}`} loading="lazy" className="h-44 w-full object-cover bg-surface-2" />
@@ -556,17 +557,17 @@ export function UsedVehiclesClient({
                       <h2 className="font-display font-bold text-lg">{item.modelName}</h2>
                       <div className="mt-1 flex flex-wrap gap-1.5">
                         {!marketplaceEnabled && (
-                          <span className="inline-flex rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">
+                          <span className="inline-flex rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs font-bold uppercase text-amber-700 dark:text-amber-300">
                             Sample listing
                           </span>
                         )}
                         {item.sellerType === "DEALER" && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-2 py-0.5 text-[10px] font-bold uppercase text-muted">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-2 py-0.5 text-xs font-bold uppercase text-muted">
                             <Store className="w-3 h-3" /> Dealer
                           </span>
                         )}
                         {item.sellerVerified && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-bold uppercase text-emerald-700 dark:text-emerald-300">
                             <BadgeCheck className="w-3 h-3" /> Verified seller
                           </span>
                         )}
@@ -593,7 +594,7 @@ export function UsedVehiclesClient({
 
       {openPost && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onMouseDown={(e) => e.target === e.currentTarget && setOpenPost(false)}>
-          <form onSubmit={submitListing} className="w-full max-w-lg rounded-[20px] bg-surface border border-border p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+          <form onSubmit={submitListing} className="w-full max-w-lg rounded-[14px] bg-surface border border-border p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-bold text-xl">List Used {NOUN[vehicleType].one}</h2>
               <button type="button" onClick={() => setOpenPost(false)} className="p-1.5 rounded-full hover:bg-surface-2" aria-label="Close">
@@ -601,12 +602,12 @@ export function UsedVehiclesClient({
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-              <label className="sm:col-span-2 flex items-center gap-3 rounded-[10px] bg-surface-2 border border-border px-3 py-2">
+              <label className="sm:col-span-2 flex items-center gap-3 rounded-lg bg-surface-2 border border-border px-3 py-2">
                 <span className="text-xs font-semibold">Seller type</span>
                 <select
                   value={form.sellerType}
                   onChange={(e) => setForm({ ...form, sellerType: e.target.value as "INDIVIDUAL" | "DEALER" })}
-                  className="h-8 flex-1 rounded-[8px] bg-surface border border-border px-2"
+                  className="h-8 flex-1 rounded-lg bg-surface border border-border px-2"
                 >
                   <option value="INDIVIDUAL">Individual seller / owner</option>
                   <option value="DEALER">Showroom / dealer business</option>
@@ -662,7 +663,7 @@ export function UsedVehiclesClient({
               <input required placeholder="Seller name" value={form.sellerName} onChange={(e) => setForm({ ...form, sellerName: e.target.value })} className={fieldCls} />
               <input required type="tel" placeholder="Phone number" value={form.sellerPhone} onChange={(e) => setForm({ ...form, sellerPhone: e.target.value })} className={fieldCls} />
             </div>
-            <textarea rows={3} placeholder="Condition, service history, papers (optional)" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-3 rounded-[10px] bg-surface-2 border border-border text-sm" />
+            <textarea rows={3} placeholder="Condition, service history, papers (optional)" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-3 rounded-lg bg-surface-2 border border-border text-sm" />
             <button type="submit" disabled={submitting} className="w-full h-11 rounded-full bg-cta text-white font-bold text-sm hover:brightness-110 disabled:opacity-50">
               {submitting ? "Submitting..." : "Submit for Verification"}
             </button>
@@ -673,8 +674,8 @@ export function UsedVehiclesClient({
   );
 }
 
-const selectCls = "h-10 w-full px-3 rounded-[10px] bg-surface-2 border border-border text-sm";
-const fieldCls = "h-10 w-full px-3 rounded-[10px] bg-surface-2 border border-border";
+const selectCls = "h-10 w-full px-3 rounded-lg bg-surface-2 border border-border text-sm";
+const fieldCls = "h-10 w-full px-3 rounded-lg bg-surface-2 border border-border";
 
 function uniq(values: string[]): string[] {
   const seen = new Map<string, string>();
@@ -694,7 +695,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[11px] font-semibold text-muted">{label}</span>
+      <span className="text-xs font-semibold text-muted">{label}</span>
       {children}
     </label>
   );
@@ -717,7 +718,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function Check({ checked, onChange, label, n }: { checked: boolean; onChange: () => void; label: string; n: number }) {
   return (
-    <label className="flex items-center justify-between gap-2 rounded-[8px] px-1.5 py-1 hover:bg-surface-2 cursor-pointer">
+    <label className="flex items-center justify-between gap-2 rounded-lg px-1.5 py-1 hover:bg-surface-2 cursor-pointer">
       <span className="flex items-center gap-2 min-w-0">
         <input type="checkbox" checked={checked} onChange={onChange} className="accent-[var(--accent)]" />
         <span className="truncate">{label}</span>

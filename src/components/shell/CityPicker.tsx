@@ -205,11 +205,11 @@ function LocationDialog({
 
   const filteredCities = cities.filter((c) => !cityFilter.trim() || c.name.toLowerCase().includes(cityFilter.trim().toLowerCase()));
   const stateRow = states.find((s) => s.code === stateCode);
-  const field = "w-full h-11 px-3 rounded-[12px] bg-surface-2 border border-border text-sm";
+  const field = "w-full h-11 px-3 rounded-[14px] bg-surface-2 border border-border text-sm";
 
   return (
     <div className="fixed inset-0 z-[80] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-xl rounded-t-[24px] sm:rounded-[24px] bg-surface border border-border p-5 shadow-2xl max-h-[90vh] flex flex-col">
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-xl rounded-t-[24px] sm:rounded-[14px] bg-surface border border-border p-5 shadow-2xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between gap-3">
           <h2 id={titleId} className="font-display font-bold text-lg flex items-center gap-2">
             <MapPin className="w-5 h-5 text-accent" aria-hidden="true" /> {t("whereRegister")}

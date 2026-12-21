@@ -45,7 +45,7 @@ export function ContactForm({ defaultTopic = "SUPPORT", showCompany = false }: {
     );
   }
 
-  const input = "w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border text-sm";
+  const input = "w-full h-11 px-3 rounded-lg bg-surface-2 border border-border text-sm";
   return (
     <form onSubmit={submit} className="not-prose rounded-[14px] border border-border bg-surface p-5 space-y-3">
       <label className="block text-xs font-semibold">
@@ -78,7 +78,7 @@ export function ContactForm({ defaultTopic = "SUPPORT", showCompany = false }: {
       </div>
       <label className="block text-xs font-semibold">
         Message
-        <textarea required minLength={10} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="mt-1 w-full p-3 rounded-[10px] bg-surface-2 border border-border text-sm" />
+        <textarea required minLength={10} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="mt-1 w-full p-3 rounded-lg bg-surface-2 border border-border text-sm" />
       </label>
       {/* Honeypot for bots: hidden from people and screen readers. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} className="hidden" />

@@ -83,7 +83,7 @@ export function ModelHeader({
   variants,
   compare,
 }: {
-  model: { id: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; summary: string };
+  model: { id: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"; summary: string };
   priceMin: number;
   priceMax: number;
   /** Set when the on-road price is unavailable and the range shown is ex-showroom. */
@@ -180,13 +180,17 @@ export function ModelHeader({
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <div className="inline-flex flex-wrap sm:flex-nowrap items-stretch rounded-2xl sm:rounded-full border border-border bg-surface overflow-hidden text-xs sm:text-sm max-w-full">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
-              <Star className="w-4 h-4 fill-warning text-warning shrink-0" aria-hidden="true" />
-              <strong>{expertScore !== null ? (expertScore / 2).toFixed(1) : "—"}</strong>
-              <span className="text-muted">{t("expertRating")}</span>
-            </span>
-            <span className="hidden sm:block w-px bg-border" aria-hidden="true" />
+          <div className="inline-flex flex-wrap sm:flex-nowrap items-stretch rounded-[14px] sm:rounded-full border border-border bg-surface overflow-hidden text-xs sm:text-sm max-w-full">
+            {expertScore !== null && (
+              <>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
+                  <Star className="w-4 h-4 fill-warning text-warning shrink-0" aria-hidden="true" />
+                  <strong>{(expertScore / 2).toFixed(1)}</strong>
+                  <span className="text-muted">{t("expertRating")}</span>
+                </span>
+                <span className="hidden sm:block w-px bg-border" aria-hidden="true" />
+              </>
+            )}
             <span className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2">
               {userRating !== null ? (
                 <>
@@ -265,7 +269,7 @@ export function ModelHeader({
             </button>
 
             {moreOpen && (
-              <ul id={moreId} className="absolute right-0 top-full mt-1 z-40 w-56 rounded-[18px] bg-surface border border-border shadow-2xl py-2">
+              <ul id={moreId} className="absolute right-0 top-full mt-1 z-40 w-56 rounded-[14px] bg-surface border border-border shadow-2xl py-2">
                 {MORE_TABS.map((tab) => (
                   <li key={tab.id}>
                     <a
@@ -288,7 +292,7 @@ export function ModelHeader({
       </nav>
 
       {/* Hero panel */}
-      <section id="overview" aria-label={`${fullName} overview`} className="scroll-mt-32 rounded-[24px] bg-surface border border-border p-4 sm:p-6 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <section id="overview" aria-label={`${fullName} overview`} className="scroll-mt-32 rounded-[14px] bg-surface border border-border p-4 sm:p-6 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div id="studio" className="scroll-mt-32 min-w-0">
           <MediaViewer type={model.type} modelName={fullName} media={media} colours={colours} spin360Frames={spin360Frames} />
         </div>
@@ -318,7 +322,7 @@ export function ModelHeader({
           </div>
 
           {emi > 0 && (
-            <div className="rounded-[18px] bg-surface-2 border border-border p-4 space-y-3">
+            <div className="rounded-[14px] bg-surface-2 border border-border p-4 space-y-3">
               <div className="flex items-center gap-1.5 text-sm">
                 <span>
                   EMI <strong className="font-display text-lg tabular-nums">{formatINR(emi, false)}</strong> / {locale === "hi" ? "माह (5 वर्ष)" : "for 5 years"}
@@ -327,7 +331,7 @@ export function ModelHeader({
                   <button type="button" aria-label="How EMI is calculated" className="text-muted hover:text-foreground">
                     <Info className="w-4 h-4" />
                   </button>
-                  <span role="tooltip" className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-6 w-56 rounded-[12px] bg-surface border border-border p-2.5 text-[11px] text-muted shadow-xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition">
+                  <span role="tooltip" className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-6 w-56 rounded-[14px] bg-surface border border-border p-2.5 text-xs text-muted shadow-xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition">
                     20% down payment, {EMI.rate}% interest, {EMI.months} months on the lowest on-road price. Actual offers vary by lender.
                   </span>
                 </span>
@@ -373,7 +377,7 @@ export function ModelHeader({
       {/* Mobile sticky price bar */}
       <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-surface border-t border-border px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-12px_30px_-18px_rgba(0,0,0,0.6)]">
         <div className="min-w-0">
-          <div className="text-[11px] text-muted truncate">{fullName}</div>
+          <div className="text-xs text-muted truncate">{fullName}</div>
           <div className="font-display font-extrabold text-base tabular-nums truncate">{priceComingSoon ? "Price coming soon" : formatPriceRange(priceMin, priceMax)}</div>
         </div>
         <LeadCta modelId={model.id} modelName={fullName} kind="OFFER" variants={variants} title={`Get ${month} offers`} source="model-sticky" className="h-11 px-5 rounded-full bg-cta text-white text-sm font-bold shrink-0">

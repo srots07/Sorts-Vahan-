@@ -47,7 +47,7 @@ export function SponsoredPill({
         <SmartImage src={ad.imageMobile} alt="" width={64} height={64} className="w-full h-full object-cover" />
       </span>
       {ad.title}
-      <span className="rounded-md bg-surface border border-border px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-muted">Ad</span>
+      <span className="rounded-md bg-surface border border-border px-1.5 py-px text-xs font-bold uppercase tracking-wide text-muted">Ad</span>
     </a>
   );
 }

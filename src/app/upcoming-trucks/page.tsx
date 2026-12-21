@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getListingPageData } from "@/lib/listing-data";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Upcoming Commercial Trucks — Expected Launch & Prices",
-  description: "Explore upcoming commercial trucks, electric mini trucks, and heavy-duty haulers launching in India.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Upcoming Commercial Trucks: Expected Launch & Prices",
+  description: "Upcoming commercial trucks, electric mini trucks and heavy-duty haulers launching in India.",
+  path: "/upcoming-trucks",
+});
 
 export default async function UpcomingTrucksPage() {
   const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({

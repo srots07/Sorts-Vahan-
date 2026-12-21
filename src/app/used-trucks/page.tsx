@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getUsedPageData } from "@/lib/used-listings";
 import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Used Commercial Trucks, Pickups & Tippers",
-  description: "Browse verified pre-owned trucks, mini trucks, pickups, tippers, and trailers across India.",
-};
+  description: "Browse verified pre-owned trucks, mini trucks, pickups, tippers and trailers across India.",
+  path: "/used-trucks",
+});
 
 export default async function UsedTrucksPage() {
   const { currentCity, features, listings, options } = await getUsedPageData("TRUCK");

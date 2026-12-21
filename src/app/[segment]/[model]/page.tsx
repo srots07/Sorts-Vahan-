@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { loadModelPage } from "@/lib/model-page-data";
 import { ModelDetailClient } from "@/components/ModelDetailClient";
-import { formatINR, jsonLdString } from "@/lib/utils";
+import { formatINR, getBrandUrl, getModelUrl, jsonLdString } from "@/lib/utils";
+import { absoluteUrl, canonicalPath, pageMeta, SITE_NAME } from "@/lib/seo";
+import { getCatalogModels } from "@/lib/catalog";
 
 export const revalidate = 60;
 
@@ -14,14 +16,20 @@ export async function generateMetadata({
   const { model, variantsWithOnRoad, currentCity } = await loadModelPage(segment, modelSlug);
   const price = variantsWithOnRoad[0]?.onRoad.onRoadTotal ?? model.expectedPriceMin ?? 0;
 
-  return {
+  return pageMeta({
     title: model.seoTitle || `${model.brand.name} ${model.name} Price in ${currentCity.name}, Photos & Specs`,
     description:
       model.seoDesc ||
       (price > 0
         ? `${model.brand.name} ${model.name} starts at ${formatINR(price)} on-road in ${currentCity.name}. See it in every colour, check mileage, variants, and reviews.`
         : `${model.brand.name} ${model.name}: on-road price in ${currentCity.name} coming soon. Specs, variants, reviews and dealer offers.`),
-  };
+    path: canonicalPath(
+      getModelUrl(model.type, model.brand.slug, model.slug),
+      new Set((await getCatalogModels()).map((m) => getModelUrl(m.type, m.brand.slug, m.slug))),
+    ),
+    image: model.media.find((m) => !/\.(mp4|webm)(\?|$)/i.test(m.url))?.url,
+    noindex: model.isSample,
+  });
 }
 
 export default async function ModelPage({
@@ -45,43 +53,66 @@ export default async function ModelPage({
     cityPrices,
   } = await loadModelPage(segment, modelSlug);
 
-  const lowPrice = variantsWithOnRoad[0]?.onRoad.onRoadTotal ?? model.expectedPriceMin ?? 0;
-  const highPrice = variantsWithOnRoad[variantsWithOnRoad.length - 1]?.onRoad.onRoadTotal ?? model.expectedPriceMax ?? 0;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${model.brand.name} ${model.name}`,
-    brand: { "@type": "Brand", name: model.brand.name },
-    description: model.summary,
-    image: model.media[0]?.url,
-    // No offer at all until there is a price: a ₹0 offer would read as "free" to search engines.
-    ...(lowPrice > 0 ? { offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice, highPrice: highPrice || lowPrice } } : {}),
-    ...(model.expertScore
+  // An offer only for a vehicle on sale with a real price: ₹0 would read as "free", and an
+  // expected price is not an offer.
+  const prices = variantsWithOnRoad.map((v) => v.onRoad.onRoadTotal).filter((p): p is number => p !== null && p > 0);
+  const offers =
+    model.status === "LAUNCHED" && prices.length
+      ? { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length }
+      : null;
+  // The score is our editorial team's, so it is one review, never a crowd "aggregate rating".
+  const review = model.expertScore
+    ? {
+        "@type": "Review",
+        author: { "@type": "Organization", name: SITE_NAME },
+        reviewRating: { "@type": "Rating", ratingValue: model.expertScore, bestRating: 10, worstRating: 0 },
+      }
+    : null;
+  const productName = `${model.brand.name} ${model.name}`;
+  const image = model.media.find((m) => !/\.(mp4|webm)(\?|$)/i.test(m.url))?.url;
+  // Google rejects a Product with neither an offer nor a review.
+  const jsonLd =
+    offers || review
       ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: model.expertScore,
-            bestRating: 10,
-            reviewCount: Math.max(1, model.reviews.length),
-          },
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: productName,
+          brand: { "@type": "Brand", name: model.brand.name },
+          description: model.summary,
+          ...(image ? { image: absoluteUrl(image) } : {}),
+          ...(offers ? { offers } : {}),
+          ...(review ? { review } : {}),
         }
-      : {}),
+      : null;
+
+  const crumbs = [
+    ["Home", "/"],
+    [model.brand.name, getBrandUrl(model.type, model.brand.slug)],
+    [productName, getModelUrl(model.type, model.brand.slug, model.slug)],
+  ];
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: absoluteUrl(path) })),
   };
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: model.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
+  const faqJsonLd = model.faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: model.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }
+    : null;
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
+      {[jsonLd, breadcrumbJsonLd, faqJsonLd].map(
+        (data, i) => data && <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />,
+      )}
       <ModelDetailClient
         model={{
           id: model.id,

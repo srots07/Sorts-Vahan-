@@ -92,7 +92,7 @@ export type BrandItem = {
   id: string;
   name: string;
   slug: string;
-  types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO">;
+  types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS">;
   logo: string;
   country: string;
   about: string;
@@ -126,6 +126,7 @@ export const getActiveBrands = unstable_cache(
     }
     // Bike-only brands with nothing live or upcoming (e.g. not sold in India) would be empty pages: leave them out.
     const visible = rows.filter((b) => !(b._count.models === 0 && b.types.length === 1 && b.types[0] === "BIKE"));
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- _count is stripped from the public shape
     return visible.map(({ updatedAt, _count, ...b }) => ({
       ...b,
       logo:
@@ -238,6 +239,7 @@ export const getCatalogModels = unstable_cache(
           brand: { select: { name: true, slug: true, logo: true } },
           media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 },
           variants: {
+            where: { status: "PUBLISHED" },
             select: {
               id: true,
               name: true,
@@ -354,6 +356,7 @@ export const getModelDetail = unstable_cache(
       include: {
         brand: { select: { name: true, slug: true } },
         variants: {
+          where: { status: "PUBLISHED" },
           select: { id: true, name: true, fuel: true, transmission: true, exShowroomPrice: true, specs: true, features: true },
           orderBy: { exShowroomPrice: "asc" },
         },
@@ -400,7 +403,7 @@ export const getModelDetail = unstable_cache(
       })),
     };
   },
-  ["model-detail-v3"], // v3: rematched gallery photos / colours from sample seed
+  ["model-detail-v4"], // v4: unpublished variants are no longer shown
   { tags: [CACHE_TAGS.models, CACHE_TAGS.reviews, CACHE_TAGS.brands], revalidate: REVALIDATE }
 );
 

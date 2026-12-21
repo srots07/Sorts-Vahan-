@@ -1,6 +1,6 @@
 import type { PrismaClient, VehicleType } from "@prisma/client";
 
-export const VEHICLE_TYPES = ["CAR", "BIKE", "TRUCK", "AUTO"] as const satisfies readonly VehicleType[];
+export const VEHICLE_TYPES = ["CAR", "BIKE", "TRUCK", "AUTO", "BUS"] as const satisfies readonly VehicleType[];
 
 /** True when the brand sells this vehicle type. */
 export const brandSells = (b: { types: readonly string[] } | null | undefined, type: string): boolean =>

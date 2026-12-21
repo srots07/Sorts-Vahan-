@@ -6,7 +6,7 @@ import { formatINR } from "@/lib/utils";
 
 export function DisabledFeature({ title }: { title: string }) {
   return (
-    <div className="rounded-[18px] border border-border bg-surface p-10 text-center space-y-3">
+    <div className="rounded-[14px] border border-border bg-surface p-10 text-center space-y-3">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-2">
         <Zap className="h-5 w-5 text-muted" />
       </div>
@@ -44,7 +44,7 @@ export function EvIntelligenceClient({ enabled = true }: { enabled?: boolean }) 
     return { usableRange, chargeCost, fullChargeTime, monthlyEvCost, monthlyIceCost, monthlySaving, batteryReplacementReserve, degradationThreeYear };
   }, [exPrice, battery, range, current, rate, distance, iceCost, traffic, temperature]);
 
-  const numberInput = "h-10 w-full rounded-[10px] border border-border bg-surface-2 px-3 text-sm";
+  const numberInput = "h-10 w-full rounded-lg border border-border bg-surface-2 px-3 text-sm";
 
   return (
     <div className="space-y-6">
@@ -54,7 +54,7 @@ export function EvIntelligenceClient({ enabled = true }: { enabled?: boolean }) 
         </div>
       )}
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-        <section className="rounded-[18px] border border-border bg-surface p-5 space-y-5">
+        <section className="rounded-[14px] border border-border bg-surface p-5 space-y-5">
           <div className="flex items-center gap-2">
             <BatteryCharging className="h-5 w-5 text-cobalt" />
             <h2 className="font-display text-xl font-bold">EV charging & ownership estimate</h2>
@@ -97,7 +97,7 @@ export function EvIntelligenceClient({ enabled = true }: { enabled?: boolean }) 
           </div>
         </section>
 
-        <aside className="rounded-[18px] border border-border bg-surface p-5 space-y-4">
+        <aside className="rounded-[14px] border border-border bg-surface p-5 space-y-4">
           <h3 className="font-display text-lg font-bold">Estimated results</h3>
           {[
             ["Real-world range", `${Math.round(result.usableRange)} km`],
@@ -114,7 +114,7 @@ export function EvIntelligenceClient({ enabled = true }: { enabled?: boolean }) 
               <strong className="text-right text-sm">{value}</strong>
             </div>
           ))}
-          <p className="text-[11px] text-muted">
+          <p className="text-xs text-muted">
             Indicative estimate only. Confirm energy consumption, battery warranty, state subsidy and taxes before purchase.
           </p>
         </aside>

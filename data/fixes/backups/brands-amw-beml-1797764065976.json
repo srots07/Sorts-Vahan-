@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cmxm32gen000ogazsg3l71ffz",
+    "name": "AMW",
+    "slug": "amw",
+    "types": [
+      "TRUCK"
+    ],
+    "logo": "/brand-logos/trucks/amw.png?v=2",
+    "country": "India",
+    "about": "Asia MotorWorks commercial vehicle brand specializing in heavy-duty tippers, tractor-trailers, and haulage trucks.",
+    "isActive": true,
+    "createdAt": "2026-12-13T16:53:56.495Z",
+    "updatedAt": "2026-12-19T13:59:12.902Z"
+  },
+  {
+    "id": "cmxm55d500016ga90k70kukr5",
+    "name": "BEML",
+    "slug": "beml",
+    "types": [
+      "TRUCK"
+    ],
+    "logo": "/brand-logos/trucks/beml.png?v=2",
+    "country": "India",
+    "about": "Heavy-duty mining dumpers, defense trucks, and tractor-trailers.",
+    "isActive": true,
+    "createdAt": "2026-12-13T17:52:11.460Z",
+    "updatedAt": "2026-12-19T13:59:21.045Z"
+  }
+]

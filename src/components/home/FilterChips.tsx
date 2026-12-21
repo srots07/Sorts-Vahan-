@@ -14,7 +14,7 @@ import { matchesTransmissionFilter } from "@/lib/transmissions";
 
 type Range = { label: string; min: number; max: number | null };
 
-const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK" | "AUTO", Range[]> = {
+const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS", Range[]> = {
   CAR: [
     { label: "Under ₹5 Lakh", min: 0, max: 500_000 },
     { label: "₹5–10 Lakh", min: 500_000, max: 1_000_000 },
@@ -42,6 +42,12 @@ const BUDGETS: Record<"CAR" | "BIKE" | "TRUCK" | "AUTO", Range[]> = {
     { label: "₹3.5–4.5 Lakh", min: 350_000, max: 450_000 },
     { label: "Above ₹4.5 Lakh", min: 450_000, max: null },
   ],
+  BUS: [
+    { label: "Under ₹25 Lakh", min: 0, max: 2_500_000 },
+    { label: "₹25–50 Lakh", min: 2_500_000, max: 5_000_000 },
+    { label: "₹50 Lakh–1 Crore", min: 5_000_000, max: 10_000_000 },
+    { label: "Above ₹1 Crore", min: 10_000_000, max: null },
+  ],
 };
 
 /** Same buckets as the listing page's cc filter (ids are passed through the URL). */
@@ -56,7 +62,7 @@ const CC_BUCKETS = [
 type Sel = { budget?: number; body?: string; fuel?: string; trans?: string; cc?: string; brand?: string };
 type ChipKey = "budget" | "body" | "fuel" | "trans" | "cc" | "brand";
 
-function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK" | "AUTO") {
+function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS") {
   if (f.t !== type) return false;
   if (s.budget !== undefined) {
     const r = BUDGETS[type][s.budget];
@@ -73,7 +79,7 @@ function matches(f: Facet, s: Sel, type: "CAR" | "BIKE" | "TRUCK" | "AUTO") {
   return true;
 }
 
-function listingUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO", s: Sel) {
+function listingUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS", s: Sel) {
   const p = new URLSearchParams();
   if (s.budget !== undefined) {
     const r = BUDGETS[type][s.budget];
@@ -85,11 +91,11 @@ function listingUrl(type: "CAR" | "BIKE" | "TRUCK" | "AUTO", s: Sel) {
   if (s.cc) p.set("cc", s.cc);
   if (s.brand) p.set("brand", s.brand);
   const qs = p.toString();
-  const base = type === "CAR" ? "/new-cars" : type === "TRUCK" ? "/new-trucks" : type === "AUTO" ? "/new-autos" : "/new-bikes";
+  const base = type === "CAR" ? "/new-cars" : type === "TRUCK" ? "/new-trucks" : type === "AUTO" ? "/new-autos" : type === "BUS" ? "/new-buses" : "/new-bikes";
   return `${base}${qs ? `?${qs}` : ""}`;
 }
 
-export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; facets: Facet[]; initialBody?: string }) {
+export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"; facets: Facet[]; initialBody?: string }) {
   const { locale, t } = useLocale();
   const [sel, setSel] = useState<Sel>(() => (initialBody ? { body: initialBody } : {}));
   const [open, setOpen] = useState<ChipKey | null>(null);
@@ -148,7 +154,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
           { key: "trans", label: t("transmission"), Icon: Cog },
           { key: "brand", label: t("brandFilter"), Icon: Tag },
         ]
-      : type === "TRUCK" || type === "AUTO"
+      : type === "TRUCK" || type === "AUTO" || type === "BUS"
         ? [
             { key: "budget", label: t("budget"), Icon: Wallet },
             { key: "body", label: t("bodyType"), Icon: Truck },
@@ -210,7 +216,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
           id={popId}
           role="dialog"
           aria-label={chips.find((c) => c.key === open)?.label}
-          className={`absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 max-w-full max-h-[70vh] overflow-y-auto rounded-[18px] bg-surface border border-border shadow-2xl p-4 ${
+          className={`absolute left-0 right-0 sm:right-auto top-[calc(100%+8px)] z-40 max-w-full max-h-[70vh] overflow-y-auto rounded-[14px] bg-surface border border-border shadow-2xl p-4 ${
             open === "body" ? "sm:w-[560px]" : open === "fuel" ? "sm:w-[480px]" : "sm:w-[420px]"
           }`}
         >
@@ -230,7 +236,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                 const on = sel.body === o.value;
                 const meta = getBodyVisualMeta(o.label, locale, type);
                 const carIcon = type === "CAR" ? getCarStyleIcon(o.label) : null;
-                const truckIcon = type === "TRUCK" || type === "AUTO" ? meta.image ?? null : null;
+                const truckIcon = type === "TRUCK" || type === "AUTO" || type === "BUS" ? meta.image ?? null : null;
                 const photoIcon = carIcon || truckIcon;
                 const optCount = facets.filter((f) => matches(f, { ...sel, body: o.value }, type)).length;
                 return (
@@ -244,7 +250,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                     }`}
                   >
                     {optCount > 0 && (
-                      <span className="absolute top-1.5 right-1.5 z-[1] inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-cobalt text-white text-[10px] font-bold shadow-sm">
+                      <span className="absolute top-1.5 right-1.5 z-[1] inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-cobalt text-white text-xs font-bold shadow-sm">
                         {optCount}
                       </span>
                     )}
@@ -260,13 +266,13 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                       )}
                     </div>
                     <span
-                      className={`w-full rounded-md px-1.5 py-1 text-[11px] font-bold leading-tight line-clamp-1 ${
+                      className={`w-full rounded-md px-1.5 py-1 text-xs font-bold leading-tight line-clamp-1 ${
                         on ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-cobalt dark:bg-white/10 dark:text-foreground"
                       }`}
                     >
                       {translateBody(locale, o.label)}
                     </span>
-                    <p className="text-[9.5px] text-muted leading-tight line-clamp-1 min-h-[1.1em]">{meta.hint}</p>
+                    <p className="text-xs text-muted leading-tight line-clamp-1 min-h-[1.1em]">{meta.hint}</p>
                   </button>
                 );
               })}
@@ -287,15 +293,15 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
                       on ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent/60 bg-surface-2/40"
                     }`}
                   >
-                    <span className={`shrink-0 rounded-lg border px-2 py-1 text-[10px] font-extrabold ${meta.accentClass}`}>
+                    <span className={`shrink-0 rounded-lg border px-2 py-1 text-xs font-extrabold ${meta.accentClass}`}>
                       {meta.short}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-xs font-bold truncate">{translateFuel(locale, o.label)}</span>
-                        <span className="text-[10px] font-semibold text-muted shrink-0">({optCount})</span>
+                        <span className="text-xs font-semibold text-muted shrink-0">({optCount})</span>
                       </div>
-                      <p className="text-[10px] text-muted truncate mt-0.5">{meta.hint}</p>
+                      <p className="text-xs text-muted truncate mt-0.5">{meta.hint}</p>
                     </div>
                   </button>
                 );
@@ -333,7 +339,7 @@ export function FilterChips({ type, facets, initialBody }: { type: "CAR" | "BIKE
               aria-disabled={count === 0}
               className={`inline-flex h-11 items-center justify-center px-5 text-sm font-bold text-white hover:brightness-110 ${
                 open === "body"
-                  ? "w-full rounded-[10px] bg-cobalt"
+                  ? "w-full rounded-lg bg-cobalt"
                   : "rounded-full bg-cta"
               } ${count === 0 ? "opacity-50 pointer-events-none" : ""}`}
             >

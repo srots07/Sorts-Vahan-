@@ -46,7 +46,7 @@ function Spin360({ frames, alt }: { frames: string[]; alt: string }) {
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- frames swap every few px; must not go through the optimizer */}
       <img src={frames[i]} alt={alt} className="w-full h-full object-contain" draggable={false} />
-      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 text-white text-[11px] font-semibold px-3 py-1">Drag to rotate</span>
+      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 text-white text-xs font-semibold px-3 py-1">Drag to rotate</span>
     </div>
   );
 }
@@ -64,7 +64,7 @@ export function MediaViewer({
   colours,
   spin360Frames,
 }: {
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   modelName: string;
   media: GalleryMedia[];
   colours: GalleryColour[];
@@ -104,7 +104,7 @@ export function MediaViewer({
   return (
     <div className="space-y-3">
       <div
-        className="relative aspect-[16/10] rounded-[18px] overflow-hidden bg-surface-2 touch-pan-y"
+        className="relative aspect-[16/10] rounded-[14px] overflow-hidden bg-surface-2 touch-pan-y"
         onPointerDown={(e) => {
           if (!isSpin && e.pointerType !== "mouse") swipe.current = { x: e.clientX, y: e.clientY };
         }}
@@ -134,7 +134,7 @@ export function MediaViewer({
 
         {!isSpin && current && (
           <>
-            <span className="absolute top-3 left-3 rounded-full bg-black/55 text-white text-[11px] font-semibold px-2.5 py-1 pointer-events-none">
+            <span className="absolute top-3 left-3 rounded-full bg-black/55 text-white text-xs font-semibold px-2.5 py-1 pointer-events-none">
               {at + 1} / {list.length}
               {colour ? ` · ${colour.name}` : ""}
             </span>
@@ -180,7 +180,7 @@ export function MediaViewer({
               aria-current={i === at}
               aria-label={`Image ${i + 1} of ${list.length}`}
               onClick={() => setIndex(i)}
-              className={`relative h-14 w-20 sm:h-16 sm:w-24 shrink-0 overflow-hidden rounded-[10px] border-2 transition ${
+              className={`relative h-14 w-20 sm:h-16 sm:w-24 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                 i === at ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"
               }`}
             >

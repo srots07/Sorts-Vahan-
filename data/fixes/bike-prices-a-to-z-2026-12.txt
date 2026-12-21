@@ -1,0 +1,125 @@
+# Delhi ex-showroom prices read from https://www.autocarindia.com/bikes/<path>/price-in-delhi on 2026-12-21.
+# slug|page last updated|path|our variant name=rupees;...
+magnus|15 Dec 2026|ampere/magnus|IntelliPack=109999
+nexus|19 Nov 2026|ampere/nexus|EX+=129999;EX+ with IntelliPack=135999
+reo|19 Nov 2026|ampere/reo|VYB=71999
+rs-457|15 Dec 2026|aprilia/rs-457|Standard=422000;GP Replica=437000
+rs-660|07 Dec 2026|aprilia/rs-660|Standard=1895878
+rsv4|19 Nov 2026|aprilia/rsv4|Factory 1100=3340763
+sr-175|19 Nov 2026|aprilia/sr-175|SR 175 hp-e=120627;GP Replica=125626
+tuareg-660|07 Dec 2026|aprilia/tuareg-660|Standard=2014504
+tuono-457|15 Dec 2026|aprilia/tuono-457|Special Edition=399000
+tuono-660|07 Dec 2026|aprilia/tuono-660|Standard=1863817
+450-apex|17 Dec 2026|ather/450-apex|450 Apex Standard (3.5 kWh)=194999
+450s|03 Dec 2026|ather/450s|450S 122 km (2.9 kWh)=127888;450S 161 km (3.5 kWh)=152045
+450x|03 Dec 2026|ather/450x|450X 126 km (2.9 kWh)=151046;450X 161 km (3.5 kWh)=165046
+konarc|14 Dec 2026|ather/konarc|Konarc S 100 km (2.1 kWh)=99999;Konarc S 125 km (2.7 kWh)=121999;Konarc S 161 km (3.5 kWh)=144999
+rizta|15 Dec 2026|ather/rizta|Rizta S (2.9 kWh)=121499;Rizta Z (2.9 kWh)=136999;Rizta S (3.7 kWh)=144500;Rizta Z (3.7 kWh)=156999
+avore-ex1|03 Dec 2026|avore/ex1|Standard=134999
+avore-ex2|15 Dec 2026|avore/ex2|Standard=159999
+avore-ex2s|17 Dec 2026|avore/ex2s|Standard=179999
+avenger-cruise-220|19 Nov 2026|bajaj/avenger-cruise-220|Standard=136691
+avenger-street-220|19 Nov 2026|bajaj/avenger-220-street|Standard=130172
+ct-110x|15 Dec 2026|bajaj/ct-110x|Standard=74930
+dominar-250|17 Dec 2026|bajaj/dominar-250|Standard=177124
+dominar-400|03 Dec 2026|bajaj/dominar-400|Standard=213757
+freedom-125|02 Dec 2026|bajaj/freedom-125|NG04 Drum=90976;NG04 Drum LED=103468;NG04 Disc LED=107026
+platina-100|15 Dec 2026|bajaj/platina-100|Standard=65407
+platina-110|15 Dec 2026|bajaj/platina-110-h-gear|Drum=69284
+pulsar-220f|15 Dec 2026|bajaj/pulsar-220f|Standard=135582
+pulsar-n160|14 Dec 2026|bajaj/pulsar-n160|Dual-Channel ABS USD Fork=142585
+pulsar-ns125|10 Dec 2026|bajaj/pulsar-ns125|Standard=92182
+pulsar-ns160|10 Dec 2026|bajaj/pulsar-ns160|Standard=120171
+pulsar-ns400z|17 Dec 2026|bajaj/pulsar-ns400z|Standard=190015
+pulsar-rs200|17 Dec 2026|bajaj/pulsar-rs-200|Standard=198441
+c-400-gt|07 Dec 2026|bmw-bikes/c-400-gt|Standard=1125000;Style Exclusive=1150000
+ce-02|07 Dec 2026|bmw-bikes/ce-02|Standard=449900
+ce-04|07 Dec 2026|bmw-bikes/ce-04|Standard=1525000;Style Avantgarde=1550000
+f-450-gs|15 Dec 2026|bmw-bikes/f-450-gs|Base=535000;Exclusive=555000;Sport=590000;GS Trophy=615000
+f-900-gs|16 Dec 2026|bmw-bikes/f-900-gs|Style Passion=1600000;Style GS Trophy=1650000
+f-900-gs-adventure|16 Dec 2026|bmw-bikes/f-900-gs-adventure|Black=1750000;White Aluminium Metallic Matt=1800000
+g-310-rr|15 Dec 2026|bmw-bikes/g-310-rr|Standard=290000;Style Passion=305000;Style Sport=305000
+k-1600-b|19 Nov 2026|bmw-bikes/k-1600-b|Pro=3750000
+k-1600-gtl|19 Nov 2026|bmw-bikes/k-1600-gtl|Pro=3750000
+m-1000-r|19 Nov 2026|bmw-bikes/m-1000-r|Standard=3350000;M Competition Package=4000000
+m-1000-rr|01 Dec 2026|bmw-bikes/m-1000-rr|Standard=5990000
+r-12|03 Dec 2026|bmw-bikes/r-12|Standard=2200000;Option 719=2415000
+r-12-ninet|03 Dec 2026|bmw-bikes/r-12-ninet|Standard=2300000;Option 719=2475000
+r-1300-gs-adventure|15 Dec 2026|bmw-bikes/r-1300-gsa|Racing Red=2575000;Style Triple Black=2690000;Style GS Trophy=2715000;Style GS Trophy + Auto Shift=2795000;Option 719 + Auto Shift=2930000
+s-1000-r|03 Dec 2026|bmw-bikes/s-1000-r|Standard=2175000;Standard + Style Sport=2230000;Pro=2335000;Pro + Style Sport=2390000;Pro M Sport=2825000
+s-1000-rr|03 Dec 2026|bmw-bikes/s-1000-rr|Standard=2325000;Standard + Style Sport=2380000;Pro=2600000;Pro + Style Sport=2655000;M Sport=2890000
+502c|07 Dec 2026|benelli/502c|Standard=580000
+leoncino-500|07 Dec 2026|benelli/leoncino-500|Standard=560000
+bgauss-max-c12|19 Nov 2026|bgauss/max-c12|C12i EX=99990;MAX C12i 2.0=117990;MAX C12 3.0=124990
+bgauss-oowah|19 Nov 2026|bgauss/oowah|EX=89990
+bgauss-ruv-350|19 Nov 2026|bgauss/ruv-350|MAX=134990
+bounce-infinity-e1|19 Nov 2026|bounce/e.1|E1+=115605;E1 Standard=118125;E1 LE=125615
+gold-star-650|15 Dec 2026|bsa/gold-star-650|Legacy Edition=359950
+desmo450-mx|16 Dec 2026|ducati/desmo450-mx|Standard=1723600
+hypermotard-698-mono|07 Dec 2026|ducati/hypermotard-698-mono|Mono RVE=1908000
+monster|07 Dec 2026|ducati/monster-937|Monster+=1434000
+multistrada-v2|07 Dec 2026|ducati/multistrada-v2|V2 S=2142000
+multistrada-v4|15 Dec 2026|ducati/multistrada-v4|V4 S=3123000;V4 Rally Ducati Red=3240000;V4 Rally Jade Green=3240000;V4 Pikes Peak=3690000;V4 RS=4346700
+panigale-v2|07 Dec 2026|ducati/panigale-v2|V2 S=2153000
+panigale-v4|26 Nov 2026|ducati/panigale-v4|V4 S=3979000
+scrambler-icon|07 Dec 2026|ducati/scrambler-2g|Icon Dark=1087000;Icon=1190000
+streetfighter-v2|16 Dec 2026|ducati/streetfighter-v2|V2 S Ducati Red=1988000
+streetfighter-v4|15 Dec 2026|ducati/streetfighter-v4|V4 S=3304000
+xdiavel-v4|19 Nov 2026|ducati/xdiavel|Standard=3151000
+breakout|15 Dec 2026|harley-davidson/breakout|Standard=3436000
+fat-boy|15 Dec 2026|harley-davidson/fat-boy|Standard=2803000
+heritage-classic|15 Dec 2026|harley-davidson/heritage-classic|Standard=2571000
+road-glide|01 Dec 2026|harley-davidson/road-glide-special|Standard=4575000
+sportster-s|16 Dec 2026|harley-davidson/sportster-s|Standard=1805000
+street-bob|07 Dec 2026|harley-davidson/street-bob|Standard=2023000
+street-glide|01 Dec 2026|harley-davidson/street-glide-special|Standard=4250000
+x440t|07 Dec 2026|harley-davidson/x440t|Standard=286000
+nightster|16 Dec 2026|harley-davidson/nightster|Standard=1454000
+destini-110|19 Nov 2026|hero-motocorp/destini-110|VX=73900
+destini-125|07 Dec 2026|hero-motocorp/destini-125|VX=79388
+destini-prime|19 Nov 2026|hero-motocorp/destini-prime|Standard=74710
+hf-100|15 Dec 2026|hero-motocorp/hf-100|Standard=59839
+pleasure-plus|23 Nov 2026|hero-motocorp/pleasureplus|VX=72479;XTEC ZX=76862
+xoom-125|02 Dec 2026|hero-motocorp/xoom-125|VX=81994
+xoom-160|19 Nov 2026|hero-motocorp/xoom-160|Standard=137898
+xpulse-210|17 Dec 2026|hero-motocorp/xpulse-210|Base=164565;Top=173783
+xtreme-125r|25 Nov 2026|hero-motocorp/xtreme-125r|IBS=91500;Dual Channel ABS=108300
+activa-e|03 Dec 2026|honda-bikes/activa-e|Standard (2 swappable batteries)=120133
+adv160|17 Dec 2026|honda-bikes/adv160|Standard=170000
+cb125-hornet|15 Dec 2026|honda-bikes/cb125-hornet|Standard=115235
+hornet-2-0|03 Dec 2026|honda-bikes/hornet-2.0|Standard=147849
+nx200|03 Dec 2026|honda-bikes/nx200|Standard=158594
+qc1|19 Nov 2026|honda-bikes/qc1|Standard=90487
+unicorn|14 Dec 2026|honda-bikes/unicorn|Standard=113605
+cb350|17 Dec 2026|honda-bikes/cb350|STD=195200;DLX=197900;Chrome=199900
+cb350c|08 Dec 2026|honda-bikes/cb350c|STD=200300;DLX=202700;Special Edition=204700
+cb350rs|17 Dec 2026|honda-bikes/cb350rs|STD=199900;DLX=202500
+cb750-hornet|07 Dec 2026|honda-bikes/cb750-hornet|E-Clutch=1049000
+nx500|07 Dec 2026|honda-bikes/nx500|E-Clutch=743900
+dio|15 Dec 2026|honda-bikes/dio|STD=70309
+dio-125|15 Dec 2026|honda-bikes/dio-125|STD=87258
+livo|02 Dec 2026|honda-bikes/livo|Drum=80081
+rebel-300|17 Dec 2026|honda-bikes/rebel-300|Standard=222000;E-Clutch=262000
+sp-125|14 Dec 2026|honda-bikes/sp-125|STD=89279
+svartpilen-401|14 Dec 2026|husqvarna/svartpilen-401|Standard=297741
+vitpilen-250|03 Dec 2026|husqvarna/vitpilen-250|Standard=212963
+indian-101-scout|16 Dec 2026|indian/101-scout|Standard=1708855
+indian-chief-bobber-dark-horse|03 Dec 2026|indian/chief-bobber-dark-horse|Standard=2286943
+indian-chief-dark-horse|07 Dec 2026|indian/chief-dark-horse|Standard=2158779
+indian-scout-bobber|16 Dec 2026|indian/scout-bobber|Standard=1495115
+indian-scout-classic|16 Dec 2026|indian/scout-classic|Standard=1498321
+indian-scout-sixty-bobber|07 Dec 2026|indian/scout-sixty-bobber|Standard=1388244
+indian-scout-sixty-classic|07 Dec 2026|indian/scout-sixty-classic|Standard=1434198
+indian-sport-scout|16 Dec 2026|indian/sport-scout|Standard=1505802
+indian-sport-scout-sixty|07 Dec 2026|indian/sport-scout-sixty|Standard=1419237
+indian-super-chief-limited|03 Dec 2026|indian/super-chief-limited|Standard=2438944
+indian-super-scout|16 Dec 2026|indian/super-scout|Standard=1725954
+jawa-350|03 Dec 2026|jawa/350|Standard=211063
+perak|03 Dec 2026|jawa/perak|Standard=219950
+eliminator|07 Dec 2026|kawasaki/eliminator-500|Standard=616000
+kle500-s|07 Dec 2026|kawasaki/kle500-s|Standard=670000
+klx110r-l|07 Dec 2026|kawasaki/klx110rl|Standard=288000
+klx140r-f|19 Nov 2026|kawasaki/klx140f|Standard=379000
+klx230|15 Dec 2026|kawasaki/klx230|Standard=219000
+klx230-s|15 Dec 2026|kawasaki/klx230-s|Standard=219000
+klx230r-s|17 Dec 2026|kawasaki/klx230r-s|Standard=189000

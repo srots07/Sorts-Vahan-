@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta({
+  title: "New Cars in India: Prices, Variants & Offers",
+  description: "Browse new cars in India with city-wise on-road prices, variants, colours, specifications and dealer offers.",
+  path: "/new-cars",
+});
 
 export default async function NewCarsPage() {
   const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([

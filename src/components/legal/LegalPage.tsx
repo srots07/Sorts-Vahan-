@@ -16,7 +16,7 @@ function formatLegalDate(value: string): React.ReactNode {
   const trimmed = value.trim();
   if (!trimmed || trimmed.includes("{{")) {
     return (
-      <span className="inline-flex items-center rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-[11px] font-mono font-semibold text-amber-800 dark:text-amber-200">
+      <span className="inline-flex items-center rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-xs font-mono font-semibold text-amber-800 dark:text-amber-200">
         [not set]
       </span>
     );
@@ -111,7 +111,7 @@ function renderBlock(block: LegalBlock, idx: number, docKind: "terms" | "privacy
   return (
     <div
       key={idx}
-      className="rounded-xl border-l-4 border-cobalt bg-cobalt/10 dark:bg-cobalt/20 px-4 py-3.5 text-[15px] leading-[1.65] text-foreground max-w-[72ch]"
+      className="rounded-[14px] border-l-4 border-cobalt bg-cobalt/10 dark:bg-cobalt/20 px-4 py-3.5 text-[15px] leading-[1.65] text-foreground max-w-[72ch]"
     >
       {renderInlineRichText(block.text, docKind)}
     </div>
@@ -158,14 +158,14 @@ export function LegalPage({
   return (
     <div id="top" className="container-sv py-10">
       {showPlaceholderBanner && (
-        <div className="no-print mb-6 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-semibold text-amber-800 dark:text-amber-200">
+        <div className="no-print mb-6 rounded-[14px] border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-semibold text-amber-800 dark:text-amber-200">
           {t(locale, "legalPlaceholdersBanner")}
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Legal Document Card */}
-        <article className="lg:col-span-8 rounded-[24px] border border-border bg-surface p-6 md:p-10 space-y-6">
+        <article className="lg:col-span-8 rounded-[14px] border border-border bg-surface p-6 md:p-10 space-y-6">
           <nav aria-label="Breadcrumb" className="no-print text-xs text-muted">
             <Link href="/" className="hover:text-accent">
               {t(locale, "home")}
@@ -191,7 +191,7 @@ export function LegalPage({
           </p>
 
           {/* Mobile / Tablet Collapsible TOC */}
-          <details className="no-print lg:hidden rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm">
+          <details className="no-print lg:hidden rounded-[14px] border border-border bg-surface-2 px-4 py-3 text-sm">
             <summary className="font-display font-bold cursor-pointer text-foreground">
               {t(locale, "onThisPage")}
             </summary>
@@ -240,7 +240,7 @@ export function LegalPage({
         {/* Desktop Sticky TOC */}
         <aside
           style={{ maxHeight: "calc(100vh - 6rem - 2rem)" }}
-          className="no-print hidden lg:block lg:col-span-4 sticky top-24 overflow-y-auto rounded-[24px] border border-border bg-surface p-6 space-y-3"
+          className="no-print hidden lg:block lg:col-span-4 sticky top-24 overflow-y-auto rounded-[14px] border border-border bg-surface p-6 space-y-3"
         >
           <h2 className="font-display font-bold text-sm uppercase tracking-wider text-muted">
             {t(locale, "onThisPage")}

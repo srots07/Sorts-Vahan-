@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { Scale, Star, Fuel, Gauge, Zap } from "lucide-react";
 import { formatINR, formatINRRange, getModelUrl } from "@/lib/utils";
@@ -15,7 +15,7 @@ export interface VehicleCardProps {
   slug: string;
   brandName: string;
   brandSlug: string;
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   bodyType: string;
   status: string;
   image: string;
@@ -40,29 +40,12 @@ export function VehicleCard(v: VehicleCardProps) {
   const { addItem, hasItem } = useCompare();
   const { locale, t } = useLocale();
   const compared = hasItem(v.id);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const href = getModelUrl(v.type, v.brandSlug, v.slug);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -py * 8, y: px * 8 });
-  };
-
   return (
     <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      style={{
-        transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-        transition: "transform 180ms ease-out",
-      }}
-      className="group relative rounded-[14px] border border-border bg-surface overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col"
+      className="group relative rounded-[14px] border border-border bg-surface overflow-hidden shadow-sm hover:shadow-xl motion-safe:hover:-translate-y-1 transition flex flex-col"
     >
       <Link href={href} className="relative aspect-[16/10] bg-surface-2 overflow-hidden block">
         <ModelThumb
@@ -76,16 +59,16 @@ export function VehicleCard(v: VehicleCardProps) {
           className="group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          <span className="rounded-full bg-foreground/80 text-background px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="rounded-full bg-foreground/80 text-background px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
             {translateBody(locale, v.bodyType)}
           </span>
           {v.status === "UPCOMING" && (
-            <span className="rounded-full bg-coral text-white px-2.5 py-0.5 text-[10px] font-bold uppercase">
+            <span className="rounded-full bg-coral text-white px-2.5 py-0.5 text-xs font-bold uppercase">
               {t("upcoming")}
             </span>
           )}
           {v.isSample && (
-            <span className="rounded-full bg-warning text-black px-2.5 py-0.5 text-[10px] font-bold uppercase" title="Sample data for demonstration, not a real listing">
+            <span className="rounded-full bg-warning text-black px-2.5 py-0.5 text-xs font-bold uppercase" title="Sample data for demonstration, not a real listing">
               {t("sample")}
             </span>
           )}
@@ -101,7 +84,7 @@ export function VehicleCard(v: VehicleCardProps) {
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">
               {v.brandName}
             </span>
           </div>
@@ -113,12 +96,12 @@ export function VehicleCard(v: VehicleCardProps) {
             {v.priceBasis === "NONE" || v.onRoadMin <= 0 ? (
               <>
                 <div className="text-base font-bold text-foreground">{t("priceComingSoon")}</div>
-                <div className="text-[11px] text-muted">{t("confirmingPricesFor")} {v.cityName}</div>
+                <div className="text-xs text-muted">{t("confirmingPricesFor")} {v.cityName}</div>
               </>
             ) : (
               <>
                 <div className="text-base font-bold text-foreground">{formatINRRange(v.onRoadMin, v.onRoadMax)}</div>
-                <div className="text-[11px] text-muted">
+                <div className="text-xs text-muted">
                   {v.priceBasis === "EX_SHOWROOM"
                     ? v.priceNote ?? t("exShowroom")
                     : v.priceBasis === "EXPECTED"
@@ -129,7 +112,7 @@ export function VehicleCard(v: VehicleCardProps) {
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-muted">
+          <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted">
             {v.fuel && (
               <span className="inline-flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1">
                 {v.fuel === "Electric" ? <Zap className="w-3 h-3 text-success" /> : <Fuel className="w-3 h-3 text-cobalt" />}
@@ -156,7 +139,7 @@ export function VehicleCard(v: VehicleCardProps) {
         <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-2">
           <Link
             href={href}
-            className="flex-1 text-center rounded-[10px] bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold py-2.5 transition"
+            className="flex-1 text-center rounded-lg bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold py-2.5 transition"
           >
             {t("viewDetails")}
           </Link>
@@ -174,7 +157,7 @@ export function VehicleCard(v: VehicleCardProps) {
                 price: v.onRoadMin,
               })
             }
-            className={`inline-flex items-center gap-1 rounded-[10px] border px-3 py-2.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1 rounded-lg border px-3 py-2.5 text-xs font-semibold transition ${
               compared
                 ? "border-coral bg-coral/10 text-coral"
                 : "border-border hover:bg-surface-2 text-foreground"

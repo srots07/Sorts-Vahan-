@@ -1,3 +1,6 @@
+import { env } from "@/lib/env";
+import { absoluteUrl, DEFAULT_OG_IMAGE, SITE_NAME, siteUrl } from "@/lib/seo";
+import { jsonLdString } from "@/lib/utils";
 import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -5,6 +8,7 @@ import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { MobileNav } from "@/components/shell/MobileNav";
 import { CompareProvider } from "@/components/CompareContext";
 import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
 import { getSelectedLocale } from "@/lib/city";
@@ -38,6 +42,13 @@ function logoSrc() {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  // "./" resolves to the current path, so every page is self-canonical unless it says otherwise.
+  alternates: { canonical: "./" },
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_IN", url: "./", images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
+  // Search Console ownership (HTML tag method).
+  verification: { google: env.GOOGLE_SITE_VERIFICATION },
   title: {
     default: "Sorts Vahan — India's Cars & Bikes Portal",
     template: "%s | Sorts Vahan",
@@ -45,6 +56,16 @@ export const metadata: Metadata = {
   description:
     "Explore new cars, bikes, scooters and EVs. Check city-wise on-road prices, compare variants, read expert reviews, and book test drives.",
 };
+
+function siteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${siteUrl()}/#organization`, name: SITE_NAME, url: siteUrl(), logo: absoluteUrl("/brand/logo.png") },
+      { "@type": "WebSite", name: SITE_NAME, url: siteUrl(), publisher: { "@id": `${siteUrl()}/#organization` } },
+    ],
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -68,6 +89,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${archivo.variable} ${inter.variable}${dark ? " dark" : ""}`}>
       <body className="min-h-screen flex flex-col antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd()) }} />
         <LocaleProvider initialLocale={locale}>
           <CityPickerProvider
             // Only popular cities + the current one ship with every page; the picker loads the rest by state.
@@ -87,6 +109,7 @@ export default async function RootLayout({
                 <main className="flex-1 min-w-0 w-full">{children}</main>
                 <SiteChromeAds slot="footer" ad={footerAd} citySlug={currentCity.slug} />
                 <Footer locale={locale} />
+                <MobileNav />
                 <PageEnhancers />
                 <CookieConsent />
                 <GoogleAdsScripts />

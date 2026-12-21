@@ -19,8 +19,8 @@ export function SiteChromeAds({
   if (!ad || HIDDEN.some((re) => re.test(path))) return null;
   return (
     <div className={slot === "header" ? "border-b border-border bg-surface-2/40" : "border-t border-border bg-surface-2/40"}>
-      <div className="container-sv py-3">
-        <AdSlot ad={ad} page={path} citySlug={citySlug} variant="banner" />
+      <div className={slot === "header" ? "container-sv py-2" : "container-sv py-3"}>
+        <AdSlot ad={ad} page={path} citySlug={citySlug} variant={slot === "header" ? "strip" : "banner"} />
       </div>
     </div>
   );

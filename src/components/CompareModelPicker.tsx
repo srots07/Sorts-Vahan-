@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Search, X, Scale, ArrowRight, CarFront, Bike, Truck } from "lucide-react";
+import { Bus, Plus, Search, X, Scale, ArrowRight, CarFront, Bike, Truck } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
 import { useCompare } from "@/components/CompareContext";
@@ -15,7 +15,7 @@ export interface CompareCatalogOption {
   brandSlug: string;
   brandLogo: string;
   bodyType: string;
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   image: string;
   exMin: number;
 }
@@ -29,7 +29,7 @@ export function CompareAddSearch({
 }: {
   options: CompareCatalogOption[];
   selectedSlugs: string[];
-  vehicleType?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | null;
+  vehicleType?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" | null;
   onSelect: (option: CompareCatalogOption) => void;
   placeholder?: string;
 }) {
@@ -64,7 +64,7 @@ export function CompareAddSearch({
           }}
           placeholder={placeholder}
           aria-label={placeholder}
-          className="w-full h-10 pl-9 pr-8 rounded-[10px] bg-surface-2 border border-border text-xs focus:outline-none focus:border-cobalt"
+          className="w-full h-10 pl-9 pr-8 rounded-lg bg-surface-2 border border-border text-xs focus:outline-none focus:border-cobalt"
         />
         {query && (
           <button
@@ -79,7 +79,7 @@ export function CompareAddSearch({
       </div>
 
       {open && (
-        <div className="absolute left-0 right-0 mt-1.5 z-30 rounded-[12px] border border-border bg-surface shadow-2xl max-h-72 overflow-y-auto divide-y divide-border/60">
+        <div className="absolute left-0 right-0 mt-1.5 z-30 rounded-[14px] border border-border bg-surface shadow-2xl max-h-72 overflow-y-auto divide-y divide-border/60">
           {filtered.length === 0 ? (
             <div className="p-3 text-xs text-muted text-center">No matching models found</div>
           ) : (
@@ -111,12 +111,12 @@ export function CompareAddSearch({
                     <div className="text-xs font-bold truncate">
                       {o.brandName} {o.name}
                     </div>
-                    <div className="text-[11px] text-muted">
+                    <div className="text-xs text-muted">
                       {o.exMin > 0 ? `From ${formatINR(o.exMin)}` : "Price coming soon"} · {o.bodyType}
                     </div>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-lg bg-cobalt/10 text-cobalt px-2 py-1 text-[11px] font-bold shrink-0">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-cobalt/10 text-cobalt px-2 py-1 text-xs font-bold shrink-0">
                   <Plus className="w-3 h-3" /> Add
                 </span>
               </button>
@@ -131,7 +131,7 @@ export function CompareAddSearch({
 export function CompareLandingBuilder({ options }: { options: CompareCatalogOption[] }) {
   const router = useRouter();
   const { items, addItem, removeItem, clear } = useCompare();
-  const [typeFilter, setTypeFilter] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK" | "AUTO">("ALL");
+  const [typeFilter, setTypeFilter] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS">("ALL");
 
   const lockedType = items[0]?.type ?? (typeFilter === "ALL" ? null : typeFilter);
   const selectedSlugs = items.map((s) => `${s.brandSlug}-${s.slug}`);
@@ -156,7 +156,7 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
   };
 
   return (
-    <div className="rounded-[16px] border border-border bg-surface p-6 space-y-5">
+    <div className="rounded-[14px] border border-border bg-surface p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display font-bold text-lg flex items-center gap-2">
@@ -171,9 +171,11 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
                       ? "trucks"
                       : items[0].type === "AUTO"
                         ? "autos & 3-wheelers"
+                        : items[0].type === "BUS"
+                          ? "buses"
                         : "bikes/scooters"
                 } below.`
-              : "Pick Cars, Bikes, Trucks or Autos below, or use + Compare on any vehicle card."}
+              : "Pick Cars, Bikes, Trucks, Autos or Buses below, or use + Compare on any vehicle card."}
           </p>
         </div>
 
@@ -215,6 +217,13 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
               >
                 <Truck className="w-3.5 h-3.5" /> Autos
               </button>
+              <button
+                type="button"
+                onClick={() => setTypeFilter("BUS")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${typeFilter === "BUS" ? "bg-cobalt text-white" : "text-muted"}`}
+              >
+                <Bus className="w-3.5 h-3.5" /> Buses
+              </button>
             </div>
           )}
 
@@ -234,7 +243,7 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
         {items.map((item) => {
           const opt = optionById.get(item.id);
           return (
-            <div key={item.id} className="relative rounded-xl border border-cobalt/40 bg-surface-2/60 p-3 flex items-center gap-3">
+            <div key={item.id} className="relative rounded-[14px] border border-cobalt/40 bg-surface-2/60 p-3 flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => removeItem(item.id)}
@@ -255,9 +264,9 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
                 />
               </div>
               <div className="min-w-0 pr-5">
-                <div className="text-[10px] font-semibold text-muted truncate">{item.brandName}</div>
+                <div className="text-xs font-semibold text-muted truncate">{item.brandName}</div>
                 <div className="font-display font-bold text-xs truncate">{item.name}</div>
-                <div className="text-[11px] font-bold text-cobalt">
+                <div className="text-xs font-bold text-cobalt">
                   {item.price > 0 ? formatINR(item.price) : "Coming soon"}
                 </div>
               </div>
@@ -266,7 +275,7 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
         })}
 
         {items.length < 4 && (
-          <div className="rounded-xl border border-dashed border-border p-3 flex flex-col justify-center">
+          <div className="rounded-[14px] border border-dashed border-border p-3 flex flex-col justify-center">
             <CompareAddSearch
               options={options}
               selectedSlugs={selectedSlugs}
@@ -281,8 +290,10 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
                       ? "truck"
                       : lockedType === "AUTO"
                         ? "auto"
-                        : "vehicle"
-              } (${items.length + 1}/4)`}
+                        : lockedType === "BUS"
+                          ? "bus"
+                          : "vehicle"
+              } (${items.length}/4)`}
             />
           </div>
         )}
@@ -300,8 +311,10 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
                       ? "truck"
                       : lockedType === "AUTO"
                         ? "auto"
-                        : "vehicle"
-              } to start comparing.`
+                        : lockedType === "BUS"
+                          ? "bus"
+                          : "vehicle"
+              }${items.length === 0 ? (lockedType === "BUS" ? "es" : "s") : ""} to start comparing.`
             : `Ready to compare ${items.length} ${
                 items[0].type === "BIKE"
                   ? "bikes"
@@ -309,14 +322,16 @@ export function CompareLandingBuilder({ options }: { options: CompareCatalogOpti
                     ? "trucks"
                     : items[0].type === "AUTO"
                       ? "autos"
-                      : "cars"
+                      : items[0].type === "BUS"
+                        ? "buses"
+                        : "cars"
               } side-by-side.`}
         </span>
         <button
           type="button"
           disabled={items.length < 2}
           onClick={goCompare}
-          className="inline-flex items-center gap-2 rounded-[10px] bg-cobalt text-white px-5 py-2.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95 transition"
+          className="inline-flex items-center gap-2 rounded-lg bg-cobalt text-white px-5 py-2.5 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-95 transition"
         >
           Compare {items.length >= 2 ? `${items.length} Models` : "(Select at least 2)"}
           <ArrowRight className="w-4 h-4" />

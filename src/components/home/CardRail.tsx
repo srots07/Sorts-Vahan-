@@ -50,7 +50,7 @@ function Footer({ c, kind }: { c: HomeCard; kind: CardFooter }) {
 export function CardRail({ label, cards, footer = "breakup" }: { label: string; cards: HomeCard[]; footer?: CardFooter }) {
   const { locale, t } = useLocale();
   if (cards.length === 0) {
-    return <p className="rounded-[18px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted">{t("noModelsYet")}</p>;
+    return <p className="rounded-[14px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted">{t("noModelsYet")}</p>;
   }
   return (
     <Rail label={label}>

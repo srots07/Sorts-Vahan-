@@ -12,7 +12,7 @@ type RawTaxJson = {
   rules: Array<{
     component: RuleComponent;
     stateCode: string | null;
-    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | null;
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" | null;
     fuels: string[];
     conditions: Record<string, unknown>;
     calc: Record<string, unknown>;
@@ -28,7 +28,7 @@ type RawTaxJson = {
 type RawInsJson = {
   effectiveFrom: string;
   tpRates: Array<{
-    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
     unit: "CC" | "KW";
     rangeFrom: number;
     rangeTo: number | null;
@@ -37,7 +37,7 @@ type RawInsJson = {
     source: string;
   }>;
   odRules: Array<{
-    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
     zone: "A" | "B" | "ALL";
     ccFrom: number;
     ccTo: number | null;
@@ -50,7 +50,7 @@ type RawInsJson = {
     source: string;
   }>;
   addonRates: Array<{
-    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+    vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
     addon: "ZERO_DEP" | "ENGINE_PROTECT" | "RSA" | "PA_COVER";
     calc: Record<string, unknown>;
     source: string;

@@ -1,5 +1,6 @@
 "use client";
 
+import { isPublicSpec, specLabel, specValue } from "@/lib/spec-labels";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Bell, ChevronDown, Flag } from "lucide-react";
@@ -43,7 +44,7 @@ export function ModelDetailClient({
     id: string;
     name: string;
     slug: string;
-    type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+    type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
     brandId: string;
     brandName: string;
     brandSlug: string;
@@ -84,6 +85,7 @@ export function ModelDetailClient({
   // Syncs across the price breakup, variants table, specs section, and EMI calculator.
   const [selectedVariantId, setSelectedVariantId] = useState(variants[0]?.id || "");
   const [mediaKind, setMediaKind] = useState("ALL");
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [leadKind, setLeadKind] = useState<"OFFER" | "TEST_DRIVE" | "ONROAD" | null>(null);
   const [openFaq, setOpenFaq] = useState<string | null>(faqs[0]?.id || null);
 
@@ -148,7 +150,7 @@ export function ModelDetailClient({
   }, [reviewList]);
 
   const baseSpecs = selectedVariant?.specs || {};
-  const specEntries = Object.entries(baseSpecs).filter(([, val]) => val !== 0 && val !== undefined && val !== "");
+  const specEntries = Object.entries(baseSpecs).filter(([k, val]) => isPublicSpec(k) && val !== 0 && val !== undefined && val !== "");
 
   const submitAlert = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,6 +185,8 @@ export function ModelDetailClient({
         ? "/new-trucks"
         : model.type === "AUTO"
           ? "/new-autos"
+          : model.type === "BUS"
+            ? "/new-buses"
           : "/new-bikes";
   const categoryLabel =
     model.type === "CAR"
@@ -258,7 +262,7 @@ export function ModelDetailClient({
       {discontinued && (
         <section
           id="discontinued"
-          className="rounded-[24px] border border-danger/40 bg-danger/10 p-6 space-y-2"
+          className="rounded-[14px] border border-danger/40 bg-danger/10 p-6 space-y-2"
           aria-label="Discontinued"
         >
           <div className="text-xs font-bold uppercase tracking-wide text-danger">Discontinued</div>
@@ -280,7 +284,7 @@ export function ModelDetailClient({
       {/* Offers + colours (anchors for the section tab bar) */}
       {!discontinued && (
       <div className="grid gap-6 md:grid-cols-2">
-        <section id="offers" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-3">
+        <section id="offers" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-3">
           <h2 className="font-display font-bold text-xl">{t("offersOnThe")} {model.name}</h2>
           <p className="text-sm text-muted">
             Dealer discounts, exchange bonuses and finance schemes change every month. Share your number and partner dealers in{" "}
@@ -292,7 +296,7 @@ export function ModelDetailClient({
           </button>
         </section>
 
-        <section id="colours" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-3">
+        <section id="colours" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-3">
           <h2 className="font-display font-bold text-xl">{model.name} {t("coloursTitle")}</h2>
           {colours.length ? (
             <ul className="flex flex-wrap gap-3">
@@ -336,9 +340,9 @@ export function ModelDetailClient({
                     value={notifyEmail}
                     onChange={(e) => setNotifyEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="h-10 px-3 rounded-[10px] bg-surface border border-border text-xs flex-1"
+                    className="h-10 px-3 rounded-lg bg-surface border border-border text-xs flex-1"
                   />
-                  <button type="submit" className="rounded-[10px] bg-coral text-white px-4 py-2 text-xs font-bold">
+                  <button type="submit" className="rounded-lg bg-coral text-white px-4 py-2 text-xs font-bold">
                     Notify Me
                   </button>
                   {notifyError && <span className="self-center text-xs font-semibold text-danger">{notifyError}</span>}
@@ -349,7 +353,7 @@ export function ModelDetailClient({
 
           {/* On-Road Price Breakup (not shown for discontinued models: they can't be bought new) */}
           {!discontinued && (
-          <section id="price" className="scroll-mt-36 rounded-[24px] border border-border bg-surface p-6 space-y-4">
+          <section id="price" className="scroll-mt-36 rounded-[14px] border border-border bg-surface p-6 space-y-4">
             <div>
               <h2 className="font-display font-bold text-xl">
                 {model.name} {t("onRoadPriceIn")} {currentCity.name}
@@ -386,7 +390,7 @@ export function ModelDetailClient({
                     key={k}
                     type="button"
                     onClick={() => setMediaKind(k)}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold ${
+                    className={`rounded-full px-3 py-1 text-xs font-bold ${
                       mediaKind === k ? "bg-cobalt text-white" : "bg-surface-2 text-muted"
                     }`}
                   >
@@ -399,15 +403,20 @@ export function ModelDetailClient({
               <p className="text-xs text-muted">No images found in this category yet.</p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {filteredMedia.map((m) => (
-                  <div key={m.id} className="rounded-xl overflow-hidden aspect-[16/10] bg-surface-2 relative">
+                {(showAllPhotos ? filteredMedia : filteredMedia.slice(0, 9)).map((m) => (
+                  <div key={m.id} className="rounded-[14px] overflow-hidden aspect-[16/10] bg-surface-2 relative">
                     <SmartImage width={640} height={400} sizes="(min-width:640px) 33vw, 50vw" src={m.url} alt={m.alt} className="w-full h-full object-cover" />
-                    <span className="absolute bottom-2 left-2 rounded bg-black/60 text-white px-2 py-0.5 text-[10px] font-bold">
+                    <span className="absolute bottom-2 left-2 rounded bg-black/60 text-white px-2 py-0.5 text-xs font-bold">
                       {m.kind}
                     </span>
                   </div>
                 ))}
               </div>
+            )}
+            {filteredMedia.length > 9 && (
+              <button type="button" onClick={() => setShowAllPhotos((x) => !x)} aria-expanded={showAllPhotos} className="w-full rounded-lg border border-border bg-surface-2 py-2.5 text-xs font-bold hover:border-accent">
+                {showAllPhotos ? t("showFewerPhotos") : `${t("showAllPhotos")} (${filteredMedia.length})`}
+              </button>
             )}
           </section>
           )}
@@ -428,7 +437,7 @@ export function ModelDetailClient({
             </div>
 
             {ownerAvgMileage && (
-              <div className="rounded-xl bg-cobalt/10 border border-cobalt/20 p-3 text-xs flex flex-wrap gap-4">
+              <div className="rounded-[14px] bg-cobalt/10 border border-cobalt/20 p-3 text-xs flex flex-wrap gap-4">
                 <span>
                   ARAI Claimed: <strong>{String(baseSpecs.mileageArai || baseSpecs.mileage || "N/A")} kmpl</strong>
                 </span>
@@ -440,15 +449,15 @@ export function ModelDetailClient({
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {specEntries.map(([k, val]) => (
-                <div key={k} className="rounded-xl bg-surface-2 p-3">
-                  <div className="text-[11px] uppercase text-muted font-semibold">{k.replace(/([A-Z])/g, " $1")}</div>
-                  <div className="font-bold text-sm mt-0.5">{String(val)}</div>
+                <div key={k} className="rounded-[14px] bg-surface-2 p-3">
+                  <div className="text-xs uppercase text-muted font-semibold">{specLabel(k)}</div>
+                  <div className="font-bold text-sm mt-0.5 break-words">{specValue(val)}</div>
                 </div>
               ))}
             </div>
 
             {reportOpen && (
-              <form onSubmit={submitSpecReport} className="p-4 rounded-xl bg-surface-2 space-y-3 text-xs">
+              <form onSubmit={submitSpecReport} className="p-4 rounded-[14px] bg-surface-2 space-y-3 text-xs">
                 <div className="font-bold">Report Incorrect Specification</div>
                 <input
                   value={reportField}
@@ -500,7 +509,7 @@ export function ModelDetailClient({
                 batteryKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || null}
                 reportedMileages={reviewList.map((r) => r.reportedMileage).filter((m): m is number => typeof m === "number" && m > 0)}
               />
-              {(model.type === "TRUCK" || model.type === "AUTO") && (
+              {(model.type === "TRUCK" || model.type === "AUTO" || model.type === "BUS") && (
                 <CommercialRoiCalculator
                   modelName={`${model.brandName} ${model.name}`}
                   vehicleType={model.type}
@@ -513,7 +522,7 @@ export function ModelDetailClient({
               )}
               {(selectedVariant?.fuel ?? "").toLowerCase().includes("electric") && (
                 <EvSubsidyChecker
-                  defaultType={model.type}
+                  defaultType={model.type === "BUS" ? "TRUCK" : model.type}
                   defaultPrice={selectedVariant?.exShowroomPrice ?? effectiveVariantPrice}
                   defaultKwh={Number(selectedVariant?.specs?.batteryKwh ?? 0) || undefined}
                   modelName={`${model.brandName} ${model.name}`}
@@ -529,7 +538,7 @@ export function ModelDetailClient({
               <p className="text-xs text-muted">FAQs for {model.name} will be added shortly.</p>
             ) : (
               faqs.map((f) => (
-                <div key={f.id} className="border border-border rounded-xl overflow-hidden">
+                <div key={f.id} className="border border-border rounded-[14px] overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(openFaq === f.id ? null : f.id)}
@@ -564,7 +573,7 @@ export function ModelDetailClient({
       {/* Similar Vehicles */}
       <section id="similar" className="scroll-mt-36 space-y-4 pt-6 border-t border-border">
         <h2 className="font-display font-extrabold text-2xl">
-          {t("similarTitle")} {model.type === "CAR" ? t("cars") : model.type === "TRUCK" ? t("trucks") : model.type === "AUTO" ? t("autoThreeWheel") : t("bikes")}
+          {t("similarTitle")} {model.type === "CAR" ? t("cars") : model.type === "TRUCK" ? t("trucks") : model.type === "AUTO" ? t("autoThreeWheel") : model.type === "BUS" ? t("buses") : t("bikes")}
         </h2>
         {similar.length === 0 ? (
           <p className="text-xs text-muted">Explore all models in {categoryLabel} to compare alternatives.</p>

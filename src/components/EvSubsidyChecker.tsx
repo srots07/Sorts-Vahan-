@@ -7,7 +7,7 @@ import { useCityPicker } from "@/components/shell/CityPicker";
 import { useLocale } from "@/components/shell/LocaleContext";
 import { formatINR } from "@/lib/utils";
 
-type EvVehicleType = "CAR" | "BIKE" | "AUTO" | "TRUCK";
+type EvVehicleType = "CAR" | "BIKE" | "AUTO" | "TRUCK" | "BUS" | "BUS";
 
 /**
  * State EV road-tax waiver highlights (indicative policy status by state code).
@@ -71,10 +71,10 @@ export function EvSubsidyChecker({
   const [vehicleType, setVehicleType] = useState<EvVehicleType>(defaultType);
   const [stateCode, setStateCode] = useState<string>(registration.stateCode || "MH");
   const [exShowroom, setExShowroom] = useState<number>(
-    defaultPrice ?? (defaultType === "CAR" ? 1400000 : defaultType === "TRUCK" ? 1200000 : defaultType === "AUTO" ? 320000 : 125000)
+    defaultPrice ?? (defaultType === "CAR" ? 1400000 : defaultType === "BUS" ? 9000000 : defaultType === "TRUCK" ? 1200000 : defaultType === "AUTO" ? 320000 : 125000)
   );
   const [batteryKwh, setBatteryKwh] = useState<number>(
-    defaultKwh ?? (defaultType === "CAR" ? 40 : defaultType === "TRUCK" ? 35 : defaultType === "AUTO" ? 10 : 3.2)
+    defaultKwh ?? (defaultType === "CAR" ? 40 : defaultType === "BUS" ? 250 : defaultType === "TRUCK" ? 35 : defaultType === "AUTO" ? 10 : 3.2)
   );
 
   const calc = useMemo(() => {
@@ -100,7 +100,7 @@ export function EvSubsidyChecker({
     <section className="rounded-[14px] border border-border bg-surface p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 text-[11px] font-bold uppercase">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 text-xs font-bold uppercase">
             <Landmark className="w-3 h-3" /> {hi ? "केंद्र + राज्य EV सब्सिडी चेकर" : "Central + State EV Subsidy Checker"}
           </span>
           <h2 className="font-display font-bold text-xl mt-1">
@@ -120,7 +120,7 @@ export function EvSubsidyChecker({
         </div>
 
         <div className="text-right">
-          <div className="text-[11px] uppercase font-bold text-muted">{hi ? "अनुमानित कुल लाभ" : "Est. Total EV Benefit"}</div>
+          <div className="text-xs uppercase font-bold text-muted">{hi ? "अनुमानित कुल लाभ" : "Est. Total EV Benefit"}</div>
           <div className="font-display font-extrabold text-2xl text-success tabular-nums">
             {formatINR(calc.totalBenefit, false)}
           </div>
@@ -184,22 +184,22 @@ export function EvSubsidyChecker({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-        <div className="rounded-xl bg-surface-2 p-4 space-y-1">
+        <div className="rounded-[14px] bg-surface-2 p-4 space-y-1">
           <div className="text-muted font-semibold flex items-center gap-1">
             <Zap className="w-3.5 h-3.5 text-emerald-500" /> {hi ? "केंद्रीय PM E-DRIVE" : "Central PM E-DRIVE"}
           </div>
           <div className="font-display font-bold text-xl tabular-nums">{formatINR(calc.central.amount, false)}</div>
-          <p className="text-[11px] text-muted leading-snug">{hi ? calc.central.noteHi : calc.central.noteEn}</p>
+          <p className="text-xs text-muted leading-snug">{hi ? calc.central.noteHi : calc.central.noteEn}</p>
         </div>
 
-        <div className="rounded-xl bg-surface-2 p-4 space-y-1">
+        <div className="rounded-[14px] bg-surface-2 p-4 space-y-1">
           <div className="text-muted font-semibold flex items-center gap-1">
             <BadgeCheck className="w-3.5 h-3.5 text-cobalt" /> {calc.stateName} {hi ? "रोड-टैक्स छूट" : "Road-Tax Waiver"}
           </div>
           <div className="font-display font-bold text-xl tabular-nums">
             {calc.fullWaiver ? `~${formatINR(calc.stateTaxSaving, false)}` : hi ? "नियमित टैक्स" : "Standard Tax"}
           </div>
-          <p className="text-[11px] text-muted leading-snug">
+          <p className="text-xs text-muted leading-snug">
             {calc.fullWaiver
               ? hi
                 ? `${calc.stateName} में EV पर रोड-टैक्स छूट लागू है।`
@@ -210,10 +210,10 @@ export function EvSubsidyChecker({
           </p>
         </div>
 
-        <div className="rounded-xl bg-success/10 border border-success/30 p-4 space-y-1">
+        <div className="rounded-[14px] bg-success/10 border border-success/30 p-4 space-y-1">
           <div className="text-success font-bold">{hi ? "अनुमानित प्रभावी कीमत" : "Net Effective Ex-Showroom"}</div>
           <div className="font-display font-extrabold text-xl text-success tabular-nums">{formatINR(calc.netEffectiveEx, false)}</div>
-          <p className="text-[11px] text-muted leading-snug">
+          <p className="text-xs text-muted leading-snug">
             {hi
               ? "बीमा और रजिस्ट्रेशन शुल्क शहर के अनुसार अलग से जुड़ेंगे।"
               : "Insurance & registration charges apply as per your city RTO."}

@@ -31,7 +31,7 @@ export type SilhouetteKind =
 
 export function resolveSilhouetteKind(
   bodyType?: string,
-  type?: "CAR" | "BIKE" | "TRUCK" | "AUTO"
+  type?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"
 ): SilhouetteKind {
   const b = (bodyType ?? "").toLowerCase();
 
@@ -103,7 +103,7 @@ export function BodySilhouette({
   className = "w-24 h-12 text-slate-300",
 }: {
   bodyType?: string;
-  type?: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  type?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   className?: string;
 }) {
   const kind = resolveSilhouetteKind(bodyType, type);

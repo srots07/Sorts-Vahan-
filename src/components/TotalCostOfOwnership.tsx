@@ -24,7 +24,7 @@ export function TotalCostOfOwnership({
   reportedMileages,
 }: {
   modelName: string;
-  vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  vehicleType: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   onRoadPrice: number;
   fuel: string;
   claimedMileage?: number | null;
@@ -34,7 +34,7 @@ export function TotalCostOfOwnership({
 }) {
   const { locale, t } = useLocale();
   const [dailyKm, setDailyKm] = useState(
-    vehicleType === "TRUCK" ? 120 : vehicleType === "AUTO" ? 90 : vehicleType === "BIKE" ? 30 : 35
+    (vehicleType === "TRUCK" || vehicleType === "BUS") ? 120 : vehicleType === "AUTO" ? 90 : vehicleType === "BIKE" ? 30 : 35
   );
   const fuelKey = fuel.toLowerCase().includes("electric")
     ? "electric"
@@ -54,12 +54,12 @@ export function TotalCostOfOwnership({
     let costPerKm = 0;
 
     if (isEv) {
-      const kwh = batteryKwh && batteryKwh > 0 ? batteryKwh : vehicleType === "BIKE" ? 3.5 : vehicleType === "AUTO" ? 10 : vehicleType === "TRUCK" ? 35 : 40;
-      const realRange = rangeKm && rangeKm > 0 ? rangeKm * 0.8 : vehicleType === "BIKE" ? 100 : vehicleType === "AUTO" ? 120 : vehicleType === "TRUCK" ? 180 : 320;
+      const kwh = batteryKwh && batteryKwh > 0 ? batteryKwh : vehicleType === "BIKE" ? 3.5 : vehicleType === "AUTO" ? 10 : (vehicleType === "TRUCK" || vehicleType === "BUS") ? 35 : 40;
+      const realRange = rangeKm && rangeKm > 0 ? rangeKm * 0.8 : vehicleType === "BIKE" ? 100 : vehicleType === "AUTO" ? 120 : (vehicleType === "TRUCK" || vehicleType === "BUS") ? 180 : 320;
       const kmPerKwh = realRange / kwh;
       costPerKm = rate.price / Math.max(1, kmPerKwh);
     } else {
-      const fallback = vehicleType === "TRUCK" ? 10 : vehicleType === "AUTO" ? 28 : vehicleType === "BIKE" ? 45 : rate.defaultEff;
+      const fallback = (vehicleType === "TRUCK" || vehicleType === "BUS") ? 10 : vehicleType === "AUTO" ? 28 : vehicleType === "BIKE" ? 45 : rate.defaultEff;
       const claimed = claimedMileage && claimedMileage > 0 ? claimedMileage : fallback;
       // Real-world efficiency is typically ~82% of ARAI/WMTC figure.
       const realEff = claimed * 0.82;
@@ -68,8 +68,8 @@ export function TotalCostOfOwnership({
 
     const fiveYearEnergy = Math.round(fiveYearKm * costPerKm);
     const annualService = isEv
-      ? vehicleType === "BIKE" ? 2200 : vehicleType === "AUTO" ? 2800 : vehicleType === "TRUCK" ? 9500 : 4500
-      : vehicleType === "BIKE" ? 3800 : vehicleType === "AUTO" ? 6500 : vehicleType === "TRUCK" ? 18000 : 8500;
+      ? vehicleType === "BIKE" ? 2200 : vehicleType === "AUTO" ? 2800 : (vehicleType === "TRUCK" || vehicleType === "BUS") ? 9500 : 4500
+      : vehicleType === "BIKE" ? 3800 : vehicleType === "AUTO" ? 6500 : (vehicleType === "TRUCK" || vehicleType === "BUS") ? 18000 : 8500;
     const fiveYearService = annualService * 5;
     const totalFiveYear = onRoadPrice + fiveYearEnergy + fiveYearService;
 
@@ -98,7 +98,7 @@ export function TotalCostOfOwnership({
     <section className="rounded-[14px] border border-border bg-surface p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-cobalt/10 text-cobalt px-2.5 py-0.5 text-[11px] font-bold uppercase">
+          <span className="inline-flex items-center gap-1 rounded-full bg-cobalt/10 text-cobalt px-2.5 py-0.5 text-xs font-bold uppercase">
             {isEv ? <Zap className="w-3 h-3" /> : <Fuel className="w-3 h-3" />}
             {t("fiveYearTcoBadge")}
           </span>
@@ -111,7 +111,7 @@ export function TotalCostOfOwnership({
         </div>
 
         <div className="text-right">
-          <div className="text-[11px] uppercase font-bold text-muted">{t("runningCost")}</div>
+          <div className="text-xs uppercase font-bold text-muted">{t("runningCost")}</div>
           <div className="font-display font-extrabold text-2xl text-cobalt tabular-nums">
             ₹{calc.costPerKm.toFixed(2)}<span className="text-xs font-semibold text-muted">/km</span>
           </div>
@@ -119,7 +119,7 @@ export function TotalCostOfOwnership({
       </div>
 
       {/* Daily distance slider */}
-      <div className="rounded-xl bg-surface-2 p-4 space-y-2">
+      <div className="rounded-[14px] bg-surface-2 p-4 space-y-2">
         <div className="flex items-center justify-between text-xs font-bold">
           <span>{t("dailyDriving")}</span>
           <span className="text-cobalt tabular-nums">{dailyKm} km/{locale === "hi" ? "दिन" : "day"} ({calc.fiveYearKm.toLocaleString("en-IN")} km)</span>
@@ -127,17 +127,17 @@ export function TotalCostOfOwnership({
         <input
           type="range"
           min={10}
-          max={vehicleType === "TRUCK" ? 350 : vehicleType === "AUTO" ? 200 : 120}
+          max={(vehicleType === "TRUCK" || vehicleType === "BUS") ? 350 : vehicleType === "AUTO" ? 200 : 120}
           step={5}
           value={dailyKm}
           onChange={(e) => setDailyKm(Number(e.target.value))}
           aria-label="Daily travel in km"
           className="w-full accent-cobalt"
         />
-        <div className="flex justify-between text-[10px] text-muted">
+        <div className="flex justify-between text-xs text-muted">
           <span>10 km/day (City)</span>
-          <span>{vehicleType === "TRUCK" || vehicleType === "AUTO" ? "100 km/day (Fleet)" : "50 km/day (Commute)"}</span>
-          <span>{vehicleType === "TRUCK" ? "350 km/day (Highway)" : vehicleType === "AUTO" ? "200 km/day (Shift)" : "120 km/day (Heavy)"}</span>
+          <span>{vehicleType === "TRUCK" || vehicleType === "AUTO" || vehicleType === "BUS" ? "100 km/day (Fleet)" : "50 km/day (Commute)"}</span>
+          <span>{(vehicleType === "TRUCK" || vehicleType === "BUS") ? "350 km/day (Highway)" : vehicleType === "AUTO" ? "200 km/day (Shift)" : "120 km/day (Heavy)"}</span>
         </div>
       </div>
 
@@ -149,19 +149,19 @@ export function TotalCostOfOwnership({
           <div style={{ width: `${calc.pService}%` }} className="bg-warning transition-all" title={`Service: ${calc.pService}%`} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
-          <div className="rounded-xl border border-border p-3">
+          <div className="rounded-[14px] border border-border p-3">
             <div className="flex items-center gap-1.5 text-muted font-semibold">
               <span className="w-2.5 h-2.5 rounded-full bg-cobalt" /> On-Road Purchase ({calc.pPurchase}%)
             </div>
             <div className="font-display font-bold text-base mt-1 tabular-nums">{formatINR(onRoadPrice)}</div>
           </div>
-          <div className="rounded-xl border border-border p-3">
+          <div className="rounded-[14px] border border-border p-3">
             <div className="flex items-center gap-1.5 text-muted font-semibold">
               <span className="w-2.5 h-2.5 rounded-full bg-coral" /> 5-Yr {isEv ? "Charging" : "Fuel"} ({calc.pEnergy}%)
             </div>
             <div className="font-display font-bold text-base mt-1 tabular-nums">{formatINR(calc.fiveYearEnergy)}</div>
           </div>
-          <div className="rounded-xl border border-border p-3">
+          <div className="rounded-[14px] border border-border p-3">
             <div className="flex items-center gap-1.5 text-muted font-semibold">
               <span className="w-2.5 h-2.5 rounded-full bg-warning" /> 5-Yr Service ({calc.pService}%)
             </div>
@@ -174,7 +174,7 @@ export function TotalCostOfOwnership({
 
       {/* Real-world vs Claimed Mileage summary */}
       {(claimedMileage || avgReported) && (
-        <div className="rounded-xl border border-border bg-surface-2/60 p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="rounded-[14px] border border-border bg-surface-2/60 p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2">
             <Gauge className="w-4 h-4 text-cobalt shrink-0" />
             <div>

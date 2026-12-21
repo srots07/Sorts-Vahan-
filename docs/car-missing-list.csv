@@ -82,7 +82,7 @@ status,brand,car,url,score,variants_score,specs_score,colours_score,photos_score
 "LIVE","Hyundai","Creta N Line","/hyundai-cars/creta-n-line","98","100","100","89","100","100","100","9","6","6","2","2 colours without OEM code"
 "LIVE","Hyundai","Exter","/hyundai-cars/exter","78","100","100","58","13","100","100","2","0","8","15","2/8 exterior photos; no interior photos; 8 colours without photo; 2 colours without OEM code"
 "LIVE","Hyundai","Grand i10 Nios","/hyundai-cars/grand-i10-nios","97","100","100","83","100","100","100","11","8","10","15","3 colours without photo; 2 colours without OEM code"
-"LIVE","Hyundai","Ioniq 5","/hyundai-cars/ioniq-5","97","100","100","100","81","100","100","7","3","4","1","7/8 exterior photos; 3/4 interior photos"
+"LIVE","Hyundai","Ioniq 5","/hyundai-cars/ioniq-5","100","100","100","100","100","100","100","16","4","4","1",""
 "LIVE","Hyundai","Venue","/hyundai-cars/venue","84","100","100","63","44","100","100","5","1","8","23","5/8 exterior photos; 1/4 interior photos; 8 colours without photo; 1 colour without OEM code"
 "LIVE","Hyundai","Venue N Line","/hyundai-cars/venue-n-line","85","100","100","67","44","100","100","5","1","8","3","5/8 exterior photos; 1/4 interior photos; 8 colours without photo"
 "LIVE","Hyundai","Verna","/hyundai-cars/verna","96","100","100","73","100","100","100","10","4","10","12","3 colours without photo; 5 colours without OEM code"

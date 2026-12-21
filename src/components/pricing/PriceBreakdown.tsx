@@ -69,7 +69,7 @@ function LineTip({ line }: { line: CalculateResponse["lines"][number] }) {
       <button type="button" aria-describedby={id} aria-label={`About ${line.label}`} className="text-muted hover:text-foreground">
         <Info className="w-3.5 h-3.5" />
       </button>
-      <span id={id} role="tooltip" className="pointer-events-none absolute left-0 bottom-6 z-20 w-64 rounded-[12px] bg-surface border border-border p-3 text-[11px] text-muted shadow-xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition">
+      <span id={id} role="tooltip" className="pointer-events-none absolute left-0 bottom-6 z-20 w-64 rounded-[14px] bg-surface border border-border p-3 text-xs text-muted shadow-xl opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition">
         {parts.map((p) => (
           <span key={p} className="block">
             {p}
@@ -206,7 +206,7 @@ export function PriceBreakdown({
   if (!data) {
     return (
       <div className="space-y-3" aria-busy="true" aria-live="polite">
-        <div className="skeleton h-16 rounded-[18px]" />
+        <div className="skeleton h-16 rounded-[14px]" />
         {Array.from({ length: 5 }, (_, i) => (
           <div key={i} className="skeleton h-6 rounded" />
         ))}
@@ -227,7 +227,7 @@ export function PriceBreakdown({
       {/* Vehicle + location */}
       <div className="flex gap-3 items-start">
         {!compact && data.vehicle.image && (
-          <span className="relative h-16 w-24 rounded-[12px] overflow-hidden bg-surface-2 shrink-0">
+          <span className="relative h-16 w-24 rounded-[14px] overflow-hidden bg-surface-2 shrink-0">
             <SmartImage src={data.vehicle.image} alt="" width={192} height={128} className="w-full h-full object-cover" />
           </span>
         )}
@@ -238,7 +238,7 @@ export function PriceBreakdown({
             <select
               value={variantId}
               onChange={(e) => selectVariant(e.target.value)}
-              className="w-full h-10 px-3 rounded-[12px] bg-surface-2 border border-border text-sm"
+              className="w-full h-10 px-3 rounded-[14px] bg-surface-2 border border-border text-sm"
             >
               {data.model_variants.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -253,7 +253,7 @@ export function PriceBreakdown({
               <select
                 value={colourId}
                 onChange={(e) => setColourId(e.target.value)}
-                className="w-full h-9 px-3 rounded-[12px] bg-surface-2 border border-border text-xs"
+                className="w-full h-9 px-3 rounded-[14px] bg-surface-2 border border-border text-xs"
               >
                 <option value="">Standard colour (base price)</option>
                 {data.model_colours.map((c) => (
@@ -278,7 +278,7 @@ export function PriceBreakdown({
         </div>
       </div>
 
-      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${badge.cls}`}>
+      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${badge.cls}`}>
         <badge.Icon className="w-3.5 h-3.5" aria-hidden="true" /> {badge.text}
       </span>
 
@@ -294,14 +294,14 @@ export function PriceBreakdown({
         const pIns = Math.round((ins / total) * 100);
         const pOther = Math.max(0, 100 - pEx - pRto - pIns);
         return (
-          <div className="space-y-1.5 rounded-xl bg-surface-2/60 border border-border p-3">
+          <div className="space-y-1.5 rounded-[14px] bg-surface-2/60 border border-border p-3">
             <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-surface-2">
               <div style={{ width: `${pEx}%` }} className="bg-cobalt" title={`Ex-Showroom: ${pEx}%`} />
               <div style={{ width: `${pRto}%` }} className="bg-coral" title={`RTO & Taxes: ${pRto}%`} />
               <div style={{ width: `${pIns}%` }} className="bg-warning" title={`Insurance: ${pIns}%`} />
               {pOther > 0 && <div style={{ width: `${pOther}%` }} className="bg-muted" title={`Fees/Other: ${pOther}%`} />}
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
               <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-cobalt" /> Ex-Showroom {pEx}%</span>
               <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-coral" /> RTO &amp; Taxes {pRto}%</span>
               <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-warning" /> Insurance {pIns}%</span>
@@ -322,7 +322,7 @@ export function PriceBreakdown({
                 <dt className="flex items-center gap-1.5 text-muted min-w-0">
                   <span className="truncate">{l.label}</span>
                   <LineTip line={l} />
-                  {l.status === "SAMPLE" && <span className="rounded bg-warning/15 text-warning px-1.5 text-[10px] font-bold">SAMPLE</span>}
+                  {l.status === "SAMPLE" && <span className="rounded bg-warning/15 text-warning px-1.5 text-xs font-bold">SAMPLE</span>}
                   {l.details && l.details.length > 0 && (
                     <button
                       type="button"
@@ -337,7 +337,7 @@ export function PriceBreakdown({
                 </dt>
                 <dd className={`font-semibold tabular-nums shrink-0 ${isOffer ? "text-success" : ""}`}>{isOffer ? `− ${rupees(-l.amount_paise)}` : rupees(l.amount_paise)}</dd>
               </div>
-              {l.refundable && <p className="text-[11px] text-muted mt-0.5">Refundable — adjustable against your income tax.</p>}
+              {l.refundable && <p className="text-xs text-muted mt-0.5">Refundable — adjustable against your income tax.</p>}
               {open[key] && l.details && (
                 <ul className="mt-2 space-y-1 pl-3 border-l-2 border-border text-xs text-muted">
                   {l.details.map((d) => (
@@ -368,15 +368,15 @@ export function PriceBreakdown({
       )}
 
       {/* Total */}
-      <div className="rounded-[18px] bg-surface-2 border border-border p-4 flex items-end justify-between gap-3">
+      <div className="rounded-[14px] bg-surface-2 border border-border p-4 flex items-end justify-between gap-3">
         <div>
           <div className="text-xs font-semibold text-muted">On-road price{data.location.rto_code ? ` · ${data.location.rto_code}` : ""}</div>
           <div className="font-display font-extrabold text-3xl tabular-nums" aria-live="polite">
             {incomplete || total === null ? <span className="text-lg text-muted">Not available</span> : rupees(total)}
           </div>
-          {tcs && !incomplete && <div className="text-[11px] text-muted">Includes {rupees(tcs.amount_paise)} TCS (refundable)</div>}
+          {tcs && !incomplete && <div className="text-xs text-muted">Includes {rupees(tcs.amount_paise)} TCS (refundable)</div>}
           {data.dealer_confirmed && data.status !== "DEALER_CONFIRMED" && (
-            <div className="text-[11px] text-muted">
+            <div className="text-xs text-muted">
               Baseline dealer-confirmed quote: {rupees(data.dealer_confirmed.total_paise)} (recalculated for your selected options)
             </div>
           )}
@@ -401,7 +401,7 @@ export function PriceBreakdown({
             </button>
           ))}
         </div>
-        {data.insurance_label && <p className="text-[11px] text-muted">{data.insurance_label}</p>}
+        {data.insurance_label && <p className="text-xs text-muted">{data.insurance_label}</p>}
         {insType === "COMPREHENSIVE" && (
           <div className="grid grid-cols-2 gap-1.5">
             {ADDONS.map((a) => {
@@ -414,7 +414,7 @@ export function PriceBreakdown({
                     onChange={(e) => setAddons((s) => (e.target.checked ? [...s, a.id] : s.filter((x) => x !== a.id)))}
                   />
                   {a.label}
-                  {unavailable && addons.includes(a.id) && <span className="text-[10px] text-warning">(rate not available)</span>}
+                  {unavailable && addons.includes(a.id) && <span className="text-xs text-warning">(rate not available)</span>}
                 </label>
               );
             })}
@@ -455,30 +455,30 @@ export function PriceBreakdown({
           <input type="checkbox" checked={financed} onChange={(e) => setFinanced(e.target.checked)} /> Buying on loan (adds hypothecation where applicable)
         </label>
         <div className="grid grid-cols-2 gap-2 pt-1">
-          <label className="block text-[11px] text-muted">
+          <label className="block text-xs text-muted">
             <span className="block mb-1 font-semibold">Registration</span>
-            <select value={regType} onChange={(e) => setRegType(e.target.value as "STATE" | "BH")} className="w-full h-9 px-2.5 rounded-[10px] bg-surface-2 border border-border text-xs text-foreground">
+            <select value={regType} onChange={(e) => setRegType(e.target.value as "STATE" | "BH")} className="w-full h-9 px-2.5 rounded-lg bg-surface-2 border border-border text-xs text-foreground">
               <option value="STATE">State RTO</option>
               <option value="BH">BH Series (2-yr tax)</option>
             </select>
           </label>
-          <label className="block text-[11px] text-muted">
+          <label className="block text-xs text-muted">
             <span className="block mb-1 font-semibold">Buyer</span>
-            <select value={buyerType} onChange={(e) => setBuyerType(e.target.value as "INDIVIDUAL" | "COMPANY")} className="w-full h-9 px-2.5 rounded-[10px] bg-surface-2 border border-border text-xs text-foreground">
+            <select value={buyerType} onChange={(e) => setBuyerType(e.target.value as "INDIVIDUAL" | "COMPANY")} className="w-full h-9 px-2.5 rounded-lg bg-surface-2 border border-border text-xs text-foreground">
               <option value="INDIVIDUAL">Individual</option>
               <option value="COMPANY">Company</option>
             </select>
           </label>
         </div>
         {data.ineligible_offers.map((o) => (
-          <p key={o.id} className="text-[11px] text-muted">
+          <p key={o.id} className="text-xs text-muted">
             <strong className="text-foreground">{o.title}</strong> — {o.reason}
           </p>
         ))}
-        {!data.lines.some((l) => l.component === "OFFER") && data.ineligible_offers.length === 0 && <p className="text-[11px] text-muted">No offers listed for this variant and location right now.</p>}
+        {!data.lines.some((l) => l.component === "OFFER") && data.ineligible_offers.length === 0 && <p className="text-xs text-muted">No offers listed for this variant and location right now.</p>}
       </fieldset>
 
-      <p className="text-[11px] text-muted">Estimated price. Final price confirmed by dealer.</p>
+      <p className="text-xs text-muted">Estimated price. Final price confirmed by dealer.</p>
 
       <button type="button" onClick={() => setLead(true)} className="w-full h-12 rounded-full bg-cta text-white font-bold hover:brightness-110">
         Get best offer
@@ -524,7 +524,7 @@ export function PriceBreakdownSheet({ variantId, title, onClose }: { variantId: 
   }, [onClose]);
   const modal = (
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-lg rounded-t-[24px] sm:rounded-[24px] bg-surface border border-border p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-lg rounded-t-[24px] sm:rounded-[14px] bg-surface border border-border p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3 mb-3">
           <h2 id={titleId} className="font-display font-bold text-lg">
             {title} — price breakup

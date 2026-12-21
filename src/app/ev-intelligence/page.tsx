@@ -1,7 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { EvIntelligenceClient } from "@/components/VehicleTools";
 
-export const metadata: Metadata = { title: "EV Intelligence" };
+export const metadata: Metadata = pageMeta({
+  title: "EV Intelligence: Subsidy, Range & Running Cost",
+  description: "Plan EV ownership: check subsidies, running costs and range before buying an electric vehicle.",
+  path: "/ev-intelligence",
+});
 
 export default async function EvIntelligencePage() {
   return (

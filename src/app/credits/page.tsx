@@ -1,7 +1,7 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { BRAND_ASSET_CREDITS, LIBRARY_CREDITS, type AssetCredit } from "@/lib/site-credits";
 import { safeHref } from "@/lib/validation";
-
-export const metadata = { title: "Credits & Attribution" };
 
 function CreditTable({ title, rows }: { title: string; rows: AssetCredit[] }) {
   return (
@@ -51,6 +51,12 @@ function CreditTable({ title, rows }: { title: string; rows: AssetCredit[] }) {
     </section>
   );
 }
+
+export const metadata: Metadata = pageMeta({
+  title: "Credits & Attribution",
+  description: "Image, data and open-source credits for Sorts Vahan.",
+  path: "/credits",
+});
 
 export default function CreditsPage() {
   return (

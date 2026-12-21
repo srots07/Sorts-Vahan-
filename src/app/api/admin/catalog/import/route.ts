@@ -9,6 +9,7 @@ import { isImageRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 import { bustPricing } from "@/modules/pricing/server/admin";
 import { setAllIndiaExShowroom, setExShowroomPrice } from "@/modules/pricing/server/ex-showroom";
+import { refreshPriceText } from "@/lib/price-text";
 
 /**
  * The XLSX parser buffers and expands the whole workbook in memory, so cap the upload
@@ -332,6 +333,7 @@ export async function POST(req: NextRequest) {
 
     await prisma.$transaction(async (tx) => {
       const importedVariantMap = new Map<string, string>(existingVariantMap);
+      const repricedModelIds = new Set<string>();
       for (const r of vehiclesSheet) {
         const brand = brandBySlug.get(String(r.brandSlug).trim())!;
         const name = String(r.name).trim();
@@ -426,6 +428,7 @@ export async function POST(req: NextRequest) {
             variantId = created.id;
           }
           importedVariantMap.set(`${slug}:${vName.toLowerCase()}`, variantId);
+          repricedModelIds.add(model.id);
           // The on-road engine reads this table first; keep it in step with the imported price.
           await setAllIndiaExShowroom(tx, { variantId, rupees: price, source: `Excel import: ${file.name}`, updatedBy: session.email });
         }
@@ -484,6 +487,8 @@ export async function POST(req: NextRequest) {
         });
         if (changed) cityPricingUpdatedCount++;
       }
+
+      for (const modelId of repricedModelIds) await refreshPriceText(tx, modelId);
 
       await tx.vehicleImportJob.create({
         data: {

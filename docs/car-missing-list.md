@@ -1,6 +1,6 @@
 # Car catalogue: completeness report
 
-Generated 2026-12-19 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
+Generated 2026-12-20 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
 
 Live cars: 287. Upcoming cars: 6. Published variants: 849.
 
@@ -36,10 +36,10 @@ Each car is scored only on fields that apply to it, then the categories are aver
 |---|---|
 | colours without OEM code | 231 |
 | not fully source-verified | 179 |
-| fewer than 4 interior photos | 117 |
+| fewer than 4 interior photos | 116 |
 | only 1 variant (check if more are sold) | 96 |
 | colours without photo | 61 |
-| fewer than 8 exterior photos | 58 |
+| fewer than 8 exterior photos | 57 |
 | no colours | 15 |
 | missing spec: mileage | 14 |
 | missing spec: dimensions | 7 |
@@ -89,7 +89,7 @@ Each car is scored only on fields that apply to it, then the categories are aver
 | Maserati | 7 | **88%** | 100% | 100% | 61% | 64% | 100% | 100% |
 | Mahindra | 14 | **88%** | 100% | 100% | 66% | 99% | 100% | 61% |
 | Bentley | 5 | **89%** | 100% | 100% | 69% | 63% | 100% | 100% |
-| Hyundai | 13 | **92%** | 100% | 100% | 78% | 76% | 100% | 100% |
+| Hyundai | 13 | **93%** | 100% | 100% | 78% | 77% | 100% | 100% |
 | Tesla | 1 | **96%** | 100% | 100% | 100% | 75% | 100% | 100% |
 | Denza | 2 | **97%** | 100% | 100% | 85% | 100% | 100% | 100% |
 | Jeep | 4 | **98%** | 100% | 100% | 99% | 91% | 100% | 100% |
@@ -100,7 +100,7 @@ Each car is scored only on fields that apply to it, then the categories are aver
 
 ## Complete cars (100%)
 
-BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Citroen C3, Citroen C5 Aircross, Citroen eC3, Jeep Grand Cherokee, Jeep Meridian, Land Rover Defender, Land Rover Discovery, Land Rover Range Rover Evoque, Land Rover Range Rover Sport, Land Rover Range Rover Velar, Maserati GT2 Stradale, Maserati GranTurismo, Maserati Grecale, Mercedes-Benz E-Class, Mercedes-Benz GLC, Mercedes-Benz GLE Coupé, Volvo EC40, Volvo EX30, Volvo EX40, Volvo EX90
+BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Citroen C3, Citroen C5 Aircross, Citroen eC3, Hyundai Ioniq 5, Jeep Grand Cherokee, Jeep Meridian, Land Rover Defender, Land Rover Discovery, Land Rover Range Rover Evoque, Land Rover Range Rover Sport, Land Rover Range Rover Velar, Maserati GT2 Stradale, Maserati GranTurismo, Maserati Grecale, Mercedes-Benz E-Class, Mercedes-Benz GLC, Mercedes-Benz GLE Coupé, Volvo EC40, Volvo EX30, Volvo EX40, Volvo EX90
 
 ## Live cars
 
@@ -188,7 +188,7 @@ BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Cit
 | Hyundai | [Creta N Line](/hyundai-cars/creta-n-line) | **98%** | 100% | 100% | 89% | 100% | 100% | 100% | 9/6 | 6 | 2 | 2 colours without OEM code |
 | Hyundai | [Exter](/hyundai-cars/exter) | **78%** | 100% | 100% | 58% | 13% | 100% | 100% | 2/0 | 8 | 15 | 2/8 exterior photos; no interior photos; 8 colours without photo; 2 colours without OEM code |
 | Hyundai | [Grand i10 Nios](/hyundai-cars/grand-i10-nios) | **97%** | 100% | 100% | 83% | 100% | 100% | 100% | 11/8 | 10 | 15 | 3 colours without photo; 2 colours without OEM code |
-| Hyundai | [Ioniq 5](/hyundai-cars/ioniq-5) | **97%** | 100% | 100% | 100% | 81% | 100% | 100% | 7/3 | 4 | 1 | 7/8 exterior photos; 3/4 interior photos |
+| Hyundai | [Ioniq 5](/hyundai-cars/ioniq-5) | **100%** | 100% | 100% | 100% | 100% | 100% | 100% | 16/4 | 4 | 1 | – |
 | Hyundai | [Venue](/hyundai-cars/venue) | **84%** | 100% | 100% | 63% | 44% | 100% | 100% | 5/1 | 8 | 23 | 5/8 exterior photos; 1/4 interior photos; 8 colours without photo; 1 colour without OEM code |
 | Hyundai | [Venue N Line](/hyundai-cars/venue-n-line) | **85%** | 100% | 100% | 67% | 44% | 100% | 100% | 5/1 | 8 | 3 | 5/8 exterior photos; 1/4 interior photos; 8 colours without photo |
 | Hyundai | [Verna](/hyundai-cars/verna) | **96%** | 100% | 100% | 73% | 100% | 100% | 100% | 10/4 | 10 | 12 | 3 colours without photo; 5 colours without OEM code |

@@ -22,10 +22,13 @@ const EXPLORE_LINKS = [
   { href: "/new-bikes", label: "Bikes" },
   { href: "/new-trucks", label: "Trucks" },
   { href: "/new-autos", label: "Auto (3-Wheel)" },
+  { href: "/new-buses", label: "Buses" },
   { href: "/scooters", label: "Scooters" },
   { href: "/electric", label: "Electric" },
   { href: "/upcoming-cars", label: "Upcoming Car" },
   { href: "/compare", label: "Compare" },
+  { href: "/vehicle-check", label: "Vehicle Check" },
+  { href: "/challan-check", label: "Challan Check" },
 ] as const;
 
 const DEFAULT_YOUTUBE = "https://www.youtube.com/@sorts_vahan";
@@ -109,8 +112,8 @@ export async function Footer({ locale }: { locale: Locale }) {
           <div className="py-8 border-b border-white/15 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-5 space-y-4">
               {existsSync(path.join(process.cwd(), "public", "brand", "logo.png")) ? (
-                <span className="inline-flex rounded-[12px] bg-white px-3 py-1.5">
-                  <Image src="/brand/logo.png?v=2" alt="Sorts Vahan" width={1024} height={341} unoptimized className="h-16 sm:h-20 w-auto object-contain" />
+                <span className="inline-flex rounded-[14px] bg-white px-3 py-1.5">
+                  <Image src="/brand/logo.png?v=2" alt="Sorts Vahan" width={1024} height={341} sizes="260px" className="h-16 sm:h-20 w-auto object-contain" />
                 </span>
               ) : (
                 <SortsVahanLogo />
@@ -170,7 +173,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                     )
                   )}
                 </div>
-                <p className="text-[11px] text-white/60">
+                <p className="text-xs text-white/60">
                   YouTube active (<a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">@sorts_vahan</a>) · Instagram &amp; other channels coming soon
                 </p>
               </div>
@@ -181,12 +184,12 @@ export async function Footer({ locale }: { locale: Locale }) {
                   {["Android App", "iOS App"].map((label) => (
                     <span
                       key={label}
-                      className="inline-flex items-center gap-2 rounded-[10px] border border-white/25 bg-white/10 px-3.5 py-2 text-xs"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs"
                     >
                       <Smartphone className="w-4 h-4 text-sky-300" aria-hidden="true" />
                       <span>
                         <span className="block font-semibold text-white">{label}</span>
-                        <span className="block text-[10px] text-white/65">Coming Soon</span>
+                        <span className="block text-xs text-white/65">Coming Soon</span>
                       </span>
                     </span>
                   ))}

@@ -112,7 +112,7 @@ export function ModelReviewsSection({
         <div className="flex items-center justify-between">
           <h2 className="font-display font-bold text-xl">Sorts Vahan Expert Verdict</h2>
           {expertScore && (
-            <span className="rounded-xl bg-cobalt text-white px-3 py-1.5 font-display font-extrabold text-sm">
+            <span className="rounded-[14px] bg-cobalt text-white px-3 py-1.5 font-display font-extrabold text-sm">
               {expertScore}/10
             </span>
           )}
@@ -133,7 +133,7 @@ export function ModelReviewsSection({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div className="rounded-xl bg-success/10 p-4 space-y-2">
+          <div className="rounded-[14px] bg-success/10 p-4 space-y-2">
             <div className="font-bold text-success uppercase">Pros</div>
             {pros.map((p, i) => (
               <div key={i} className="flex items-start gap-1.5">
@@ -142,7 +142,7 @@ export function ModelReviewsSection({
               </div>
             ))}
           </div>
-          <div className="rounded-xl bg-danger/10 p-4 space-y-2">
+          <div className="rounded-[14px] bg-danger/10 p-4 space-y-2">
             <div className="font-bold text-danger uppercase">Cons</div>
             {cons.map((c, i) => (
               <div key={i} className="flex items-start gap-1.5">
@@ -178,7 +178,7 @@ export function ModelReviewsSection({
         ) : (
           <div className="space-y-3">
             {sortedReviews.map((r) => (
-              <div key={r.id} className="rounded-xl bg-surface-2 p-4 space-y-2">
+              <div key={r.id} className="rounded-[14px] bg-surface-2 p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="font-bold text-sm">{r.title}</div>
                   <button
@@ -190,7 +190,7 @@ export function ModelReviewsSection({
                   </button>
                 </div>
                 <p className="text-xs text-muted">{r.body}</p>
-                <div className="text-[11px] text-muted flex flex-wrap gap-3">
+                <div className="text-xs text-muted flex flex-wrap gap-3">
                   <span>By {r.userName}</span>
                   <span>{r.ownershipMonths} months owned</span>
                   <span>{r.kmDriven.toLocaleString("en-IN")} km driven</span>
@@ -248,7 +248,7 @@ export function ModelReviewsSection({
             <p className="text-success font-semibold">Review submitted for moderation! It will appear once approved.</p>
           )}
           {revError && <p className="text-danger font-semibold">{revError}</p>}
-          <button type="submit" className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 font-bold">
+          <button type="submit" className="rounded-lg bg-cobalt text-white px-5 py-2.5 font-bold">
             Submit Review
           </button>
         </form>

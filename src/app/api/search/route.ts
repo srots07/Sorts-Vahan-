@@ -3,7 +3,7 @@ import { fuzzyScore } from "@/lib/search-fuzzy";
 import { getActiveBrands, getCatalogModels, getLiveArticles, type CatalogModel } from "@/lib/catalog";
 import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
-function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "TRUCK" | "AUTO") {
+function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS") {
   return models
     .filter((m) => m.type === type)
     .map((m) => ({
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
 
   const q = (req.nextUrl.searchParams.get("q") || "").trim().slice(0, 80);
   if (!q) {
-    return NextResponse.json({ cars: [], bikes: [], trucks: [], autos: [], brands: [], news: [] });
+    return NextResponse.json({ cars: [], bikes: [], trucks: [], autos: [], buses: [], brands: [], news: [] });
   }
 
   // Served from the data cache — typing no longer hits the database per keystroke.
@@ -71,6 +71,7 @@ export async function GET(req: NextRequest) {
       bikes: scoreModels(q, models, "BIKE"),
       trucks: scoreModels(q, models, "TRUCK"),
       autos: scoreModels(q, models, "AUTO"),
+      buses: scoreModels(q, models, "BUS"),
       brands: scoredBrands,
       news: scoredNews,
     },

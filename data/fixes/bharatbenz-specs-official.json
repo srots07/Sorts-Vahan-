@@ -1,0 +1,4044 @@
+{
+ "1117R": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1117r-67",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "For 3360 - 171L/160L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "Performance"
+   ],
+   "Maximum Gradeability (%)": [
+    "37.60%",
+    "37.60%",
+    "37.60%",
+    "37.60%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "80 kmph",
+    "80 kmph",
+    "80 kmph",
+    "*"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Sychromesh gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 3.6"
+   ],
+   "Rear Axle": [
+    "DANA S 130,DANA S 130,DANA S 130,DANA S 130"
+   ],
+   "Rear Axle Ratio": [
+    "4.56,4.56,4.56,4.56",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "228 x 80 x 6,228 x 80 x 6,228 x 80 x 6,228 x 80 x 6"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring,Multileaf Spring,Multileaf Spring,Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring,Multileaf Spring,Multileaf Spring,Multileaf Spring",
+    "Anti-Roll Bar",
+    "Standard*",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line Non - ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 325 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "11120 kgs",
+    "11120 kgs",
+    "11120 kgs",
+    "11120 kgs",
+    "Dimensions (mm): All Dimensions are"
+   ],
+   "Wheel Base (mm):": [
+    "3360",
+    "3760",
+    "4250",
+    "4800"
+   ],
+   "Loading Span (mm):": [
+    "4580",
+    "5185",
+    "6150",
+    "6395"
+   ],
+   "Overall Length (mm):": [
+    "6380",
+    "6985",
+    "7950",
+    "8250"
+   ],
+   "Overall Width (mm):": [
+    "2205",
+    "2205",
+    "2205",
+    "2205"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2420",
+    "2420",
+    "2420",
+    "2420"
+   ],
+   "Ground Clearance (mm):": [
+    "205",
+    "205",
+    "205",
+    "205",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "1217C": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1217c-77",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1500 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "171L/ 160L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/ 36L",
+    "Performance",
+    "TCD (m)",
+    "12.2 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "38.71%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "*",
+    "For select variants. For latest information, please contact the nearest dealership",
+    "Best suited usage",
+    "Poultry"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "362"
+   ],
+   "Front Axle": [
+    "IF 5.0"
+   ],
+   "Rear Axle": [
+    "DANA S 145"
+   ],
+   "Rear Axle Ratio": [
+    "6.33",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "230 x 80 x 7"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "Standard*",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 360 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah/ 100Ah (HAP)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "13000 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3160"
+   ],
+   "Loading Span (mm):": [
+    "6.5 Box"
+   ],
+   "Overall Length (mm):": [
+    "5435"
+   ],
+   "Overall Width (mm):": [
+    "2135"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2420"
+   ],
+   "Ground Clearance (mm):": [
+    "245",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "1217R": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1217r-68",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "For 3360 - 171L/160L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L"
+   ],
+   "Maximum Gradeability (%)": [
+    "6.33 RAR - 44.2% ; 4.56 RAR - 30.2%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "80 kmph",
+    "80 kmph",
+    "*",
+    "For latest information, please contact the nearest dealership"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Actuated",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 5"
+   ],
+   "Rear Axle": [
+    "DANA S 145"
+   ],
+   "Rear Axle Ratio": [
+    "4.56 (S), 6.33 (O)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "228 x 80 x 6"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "NA",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line Non - ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 360 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "11990 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3360",
+    "3760",
+    "4250",
+    "4800",
+    "5050"
+   ],
+   "Loading Span (mm):": [
+    "4580",
+    "5275",
+    "6230",
+    "6780",
+    "7495"
+   ],
+   "Overall Length (mm):": [
+    "6380",
+    "7075",
+    "8030",
+    "8580",
+    "9295"
+   ],
+   "Overall Width (mm):": [
+    "2420",
+    "2420",
+    "2420",
+    "2420",
+    "2420"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2500",
+    "2500",
+    "2500",
+    "2500",
+    "2500"
+   ],
+   "Ground Clearance (mm):": [
+    "245",
+    "245",
+    "245",
+    "245",
+    "245"
+   ]
+  }
+ },
+ "1217RE": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1217re-69",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "For 3360 - 171L/160L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L"
+   ],
+   "Maximum Gradeability (%)": [
+    "6.33 RAR - 39.2% ; 4.56 RAR - 27%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "70 kmph",
+    "70 kmph",
+    "70 kmph",
+    "70 kmph",
+    "70 kmph"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Actuated",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 5"
+   ],
+   "Rear Axle": [
+    "DANA S 145"
+   ],
+   "Rear Axle Ratio": [
+    "4.56 (S), 6.33 (O)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "228 x 80 x 6"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "NA",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 360 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah/100Ah(HAP)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "13000 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3360",
+    "3760",
+    "4250",
+    "4800",
+    "5050"
+   ],
+   "Loading Span (mm):": [
+    "4580",
+    "5275",
+    "6230",
+    "6780",
+    "7495"
+   ],
+   "Overall Length (mm):": [
+    "6380",
+    "7075",
+    "8030",
+    "8580",
+    "9295"
+   ],
+   "Overall Width (mm):": [
+    "2420",
+    "2420",
+    "2420",
+    "2420",
+    "2420"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2500",
+    "2500",
+    "2500",
+    "2500",
+    "2500"
+   ],
+   "Ground Clearance (mm):": [
+    "245",
+    "245",
+    "245",
+    "245",
+    "245"
+   ]
+  }
+ },
+ "1417R": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1417r-70",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "For 3360 - 171L/160L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L"
+   ],
+   "Maximum Gradeability (%)": [
+    "6.33 RAR - 38.6% ; 4.56 RAR - 25.4%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "70kmph for Radial Tyres 80kmph for Tubeless Tyres",
+    "*",
+    "For latest information, please contact the nearest dealership",
+    "Best suited usage",
+    "Poultry"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G85 - 6F+1R, Mechanical, Synchromesh gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Actuated",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 5.0"
+   ],
+   "Rear Axle": [
+    "DANA - S145"
+   ],
+   "Rear Axle Ratio": [
+    "4.56 (S), 6.33 (O)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "230 x 80 x 7"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "NA",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot operated, Dual line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 360 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah/100Ah(HAP)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "14",
+    "050 kg",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3360",
+    "3760",
+    "4250",
+    "4800",
+    "5050"
+   ],
+   "Loading Span (mm):": [
+    "4580",
+    "5275",
+    "6230",
+    "6780",
+    "7495"
+   ],
+   "Overall Length (mm):": [
+    "6380",
+    "7075",
+    "8030",
+    "8580",
+    "9295"
+   ],
+   "Overall Width (mm):": [
+    "2240",
+    "2240",
+    "2240",
+    "2240",
+    "2240"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2475",
+    "2475",
+    "2475",
+    "2475",
+    "2475"
+   ],
+   "Ground Clearance (mm):": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ]
+  }
+ },
+ "1417RE": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1417re-71",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "For 3360 - 171L/160L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L"
+   ],
+   "Maximum Gradeability (%)": [
+    "6.33 RAR - 36.2% ; 4.56 RAR - 25%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "70 kmph",
+    "70 kmph",
+    "70 kmph",
+    "70 kmph",
+    "70 kmph"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G85 - 6F+1R, Mechanical, Synchromesh gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Actuated",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 5.0"
+   ],
+   "Rear Axle": [
+    "DANA - S145"
+   ],
+   "Rear Axle Ratio": [
+    "4.56 (S), 6.33 (O)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "230 x 80 x 7"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "NA",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot operated, Dual line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 360 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah/100Ah(HAP)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "14500 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3360",
+    "3760",
+    "4250",
+    "4800",
+    "5050"
+   ],
+   "Loading Span (mm):": [
+    "4580",
+    "5275",
+    "6230",
+    "6780",
+    "7495"
+   ],
+   "Overall Length (mm):": [
+    "6380",
+    "7075",
+    "8030",
+    "8580",
+    "9295"
+   ],
+   "Overall Width (mm):": [
+    "2240",
+    "2240",
+    "2240",
+    "2240",
+    "2240"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2475",
+    "2475",
+    "2475",
+    "2475",
+    "2475"
+   ],
+   "Ground Clearance (mm):": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ]
+  }
+ },
+ "1617R": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1617r-72",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "215L/200L",
+    "215L/200L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "Performance",
+    "TCD (m)"
+   ],
+   "Maximum Gradeability (%)": [
+    "RAR 5.57 - 24% & 6.17 RAR - 26.8%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "80 kmph",
+    "80 kmph",
+    "*",
+    "For select variants. For latest information, please contact the nearest dealership"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 6.0"
+   ],
+   "Rear Axle": [
+    "MS 145"
+   ],
+   "Rear Axle Ratio": [
+    "5.57 (S), 6.17 (O)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "272 x 70 x 6"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "Standard*",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah/100Ah(HAP)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "16200 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5100",
+    "5900",
+    "6700"
+   ],
+   "Loading Span (mm):": [
+    "6185",
+    "7400",
+    "9580"
+   ],
+   "Overall Length (mm):": [
+    "8600",
+    "9815",
+    "11995"
+   ],
+   "Overall Width (mm):": [
+    "2457",
+    "2457",
+    "2457"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2600",
+    "2600",
+    "2600"
+   ],
+   "Ground Clearance (mm):": [
+    "270",
+    "270",
+    "270",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "1617RD": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1617rd-86",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "Standard: 200L",
+    "Dual tank optional in 5050WB & 6800WB (200L+ 200L)"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "36L",
+    "36L",
+    "Performance",
+    "TCD (m)",
+    "12.8"
+   ],
+   "Maximum Gradeability (%)": [
+    "5.57 (RAR): 25% / 6.17 (RAR): 28%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "75kmph & 80kmph for suitable application",
+    "60kmph",
+    "*",
+    "For select variants. For latest information, please contact the nearest dealership",
+    "Best suited usage"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 6.0"
+   ],
+   "Rear Axle": [
+    "MS 145"
+   ],
+   "Rear Axle Ratio": [
+    "5.57 (Standard), 6.17 (Optional)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "230 x 75 x 7"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Standard*",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah /100Ah(for High Altitude Pack)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "15900kg",
+    "15950kg",
+    "16140kg",
+    "16190kg with suitable tyres . 15995kg",
+    "Dimensions (mm): All Dimensions are"
+   ],
+   "Wheel Base (mm):": [
+    "3760",
+    "4250",
+    "4800",
+    "5050",
+    "6800"
+   ],
+   "Loading Span (mm):": [
+    "5295",
+    "6205",
+    "6600",
+    "7315",
+    "9875"
+   ],
+   "Overall Length (mm):": [
+    "7020",
+    "7975",
+    "8525",
+    "9240",
+    "11800"
+   ],
+   "Overall Width (mm):": [
+    "2360",
+    "2360",
+    "2360",
+    "2360",
+    "2360"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2520",
+    "2520",
+    "2520",
+    "2520",
+    "2520"
+   ],
+   "Ground Clearance (mm):": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ]
+  }
+ },
+ "1917R": {
+  "url": "https://www.bharatbenz.com/trucks/mdt-specifications-1917r-73",
+  "specs": {
+   "Engine Model": [
+    "4D34i"
+   ],
+   "Maximum Power - (kW)": [
+    "125 kW @ 2500 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "520 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "215L/200L",
+    "215L/200L",
+    "215L/200L",
+    "760L/710L (Dual Tank)"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "43L/36L",
+    "Performance"
+   ],
+   "Maximum Gradeability (%)": [
+    "5.57 RAR - 21.2%",
+    "6.17 RAR - 23.6%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph & 60 kmph for tankers",
+    "*",
+    "For select variants. For latest information, please contact the nearest dealership",
+    "Best suited usage",
+    "Poultry"
+   ],
+   "No. of Cylinders, cc": [
+    "4, 3900"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "362, 3.6"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "MS 145"
+   ],
+   "Rear Axle Ratio": [
+    "5.57 (S) 6.17 (O)",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "274 x 70 x 7"
+   ],
+   "Front Suspension": [
+    "Multileaf Spring"
+   ],
+   "Rear Suspension": [
+    "Multileaf Spring",
+    "Anti-Roll Bar",
+    "Standard*",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Spring Actuated with Hand Brake Valve @ Cab",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hyraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "75Ah/100Ah(HAP)",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "18500 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5100",
+    "5900",
+    "5900",
+    "6700"
+   ],
+   "Loading Span (mm):": [
+    "6185",
+    "6985",
+    "7400",
+    "9580"
+   ],
+   "Overall Length (mm):": [
+    "8600",
+    "9400",
+    "9815",
+    "11995"
+   ],
+   "Overall Width (mm):": [
+    "2457",
+    "2457",
+    "2457",
+    "2457"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2600",
+    "2600",
+    "2600",
+    "2600"
+   ],
+   "Ground Clearance (mm):": [
+    "275",
+    "275",
+    "275",
+    "275",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "2826R": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-r-specifications-2826r-90",
+  "specs": {
+   "Engine Model": [
+    "6D26 BSVI OBD-II"
+   ],
+   "Maximum Power (kW)": [
+    "250hp (186kW) @ 2300 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "950 Nm @ 1000-1800 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "380/355 ; 200/185"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/51",
+    "Performance",
+    "TCD (m)",
+    "18.7"
+   ],
+   "Maximum Gradeability (%)": [
+    "26.1"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 ; 60",
+    "Best suited usage",
+    "Poultry",
+    "Egg transportation",
+    "Livestock transportation"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 6700",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "New G85, 6S + 1R &amp; Manual - Synchromesh with OD",
+    "Clutch Type",
+    "Single dry plate - Organic",
+    "Clutch Dia(mm)",
+    "395"
+   ],
+   "Front Axle": [
+    "IF 7.0 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "RS440 (Single reduction fully floating)"
+   ],
+   "Rear Axle Ratio": [
+    "5.875",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "Parabolic leaf spring"
+   ],
+   "Rear Suspension": [
+    "Balancer type",
+    "Anti-Roll Bar",
+    "Front - Standard fitment ; F&amp;R - Standard fitment",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual line drum brakes with ABS",
+    "Front Brake Size (mm)",
+    "410/180",
+    "Rear Brake Size (mm)",
+    "410/180"
+   ],
+   "Steering Type": [
+    "Tilt &amp; telescopic 4 spoke steering wheels with hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12V x 2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "28000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5175",
+    "Loading Span (ft/mm)",
+    "24/7305"
+   ],
+   "Overall Length (mm):": [
+    "9890"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2850"
+   ],
+   "Ground Clearance (mm):": [
+    "225",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "3526R": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-r-specifications-3526r-91",
+  "specs": {
+   "Engine Model": [
+    "6D26 BSVI OBD-II"
+   ],
+   "Maximum Power (kW)": [
+    "250hp (186kW) @ 2300 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "950 Nm @ 1000-1800 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "380/355"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/51",
+    "Performance",
+    "TCD (m)",
+    "21.6"
+   ],
+   "Maximum Gradeability (%)": [
+    "20.5"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80",
+    "Best suited usage",
+    "Milk",
+    "Tanker",
+    "Reefer"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 6700",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "New G85, 6S + 1R & Manual - Synchromesh with OD",
+    "Clutch Type",
+    "Single dry plate - Organic",
+    "Clutch Dia(mm)",
+    "395"
+   ],
+   "Front Axle": [
+    "IF 7.0 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "RS440 (Single reduction fully floating)"
+   ],
+   "Rear Axle Ratio": [
+    "5.875",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "Parabolic leaf spring"
+   ],
+   "Rear Suspension": [
+    "Balancer type",
+    "Anti-Roll Bar",
+    "Front - Standard fitment",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual line drum brakes with ABS",
+    "Front Brake Size (mm)",
+    "410/180",
+    "Rear Brake Size (mm)",
+    "410/180"
+   ],
+   "Steering Type": [
+    "Tilt & telescopic 4 spoke steering wheels with hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12V x 2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "35000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5775",
+    "Loading Span (ft/mm)",
+    "25.9/7905"
+   ],
+   "Overall Length (mm):": [
+    "10490"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2960"
+   ],
+   "Ground Clearance (mm):": [
+    "210",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "3832R": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-r-specifications-3832r-92",
+  "specs": {
+   "Engine Model": [
+    "6D26 BSVI OBD-II"
+   ],
+   "Maximum Power (kW)": [
+    "306 hp (228kW) @ 2300 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "1200 Nm @ 1200 - 1500 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "330 / 310"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60 / 51",
+    "Performance",
+    "TCD (m)",
+    "22.7"
+   ],
+   "Maximum Gradeability (%)": [
+    "33.7"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 ; 60",
+    "Best suited usage",
+    "Milk",
+    "Tanker",
+    "Reefer"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 6700",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131, 9F + 1R & Manual - Synchromesh",
+    "Clutch Type",
+    "Single dry plate - Organic",
+    "Clutch Dia(mm)",
+    "395"
+   ],
+   "Front Axle": [
+    "Twin steer - IF 7.0 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "ELAC controlled dual tyre lift axle + RS440 drive axle (Single reduction fully floating)"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "Parabolic leaf spring"
+   ],
+   "Rear Suspension": [
+    "Semi elliptic multi spring",
+    "Anti-Roll Bar",
+    "F&R - Standard fitment",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual line drum brakes with ABS",
+    "Front Brake Size (mm)",
+    "410/180",
+    "Rear Brake Size (mm)",
+    "410/220"
+   ],
+   "Steering Type": [
+    "Tilt & telescopic 4 spoke steering wheels with hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12V x 2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "38000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5900",
+    "Loading Span (ft/mm)",
+    "26.9/8190"
+   ],
+   "Overall Length (mm):": [
+    "10435"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2930"
+   ],
+   "Ground Clearance (mm):": [
+    "170",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4232R": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-r-specifications-4232r-93",
+  "specs": {
+   "Engine Model": [
+    "6D26 BSVI OBD-II"
+   ],
+   "Maximum Power (kW)": [
+    "306 hp (228kW) @ 2300 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "1200 Nm @ 1200 - 1500 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "380 / 355"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/51",
+    "Performance",
+    "TCD (m)",
+    "24"
+   ],
+   "Maximum Gradeability (%)": [
+    "30.1"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80",
+    "Best suited usage",
+    "Milk",
+    "Tanker",
+    "Reefer"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 6700",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131, 9 speed &amp; Manual - Synchromesh",
+    "Clutch Type",
+    "Single dry plate - Organic",
+    "Clutch Dia(mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "Twin steer - IF 7.0 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "RS440 drive axle (Single reduction fully floating)"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "Parabolic leaf spring"
+   ],
+   "Rear Suspension": [
+    "Balancer type",
+    "Anti-Roll Bar",
+    "F&amp;R - Standard fitment",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual line drum brakes with ABS",
+    "Front Brake Size (mm)",
+    "410/180",
+    "Rear Brake Size (mm)",
+    "410/180"
+   ],
+   "Steering Type": [
+    "Tilt &amp; telescopic 4 spoke steering wheels with hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12V x 2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "42000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "6575",
+    "Loading Span (ft/mm)",
+    "24.1/7335"
+   ],
+   "Overall Length (mm):": [
+    "9920"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2940"
+   ],
+   "Ground Clearance (mm):": [
+    "220",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4832R": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-r-specifications-4832r-95",
+  "specs": {
+   "Engine Model": [
+    "6D26 BSVI OBD-II"
+   ],
+   "Maximum Power (kW)": [
+    "306 hp (228kW) @ 2300 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "1200 Nm @ 1200 - 1500 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "330/310"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/51",
+    "Performance",
+    "TCD (m)",
+    "24"
+   ],
+   "Maximum Gradeability (%)": [
+    "26.3"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80",
+    "Best suited usage",
+    "Milk",
+    "Tanker",
+    "Reefer"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 6700",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131, 9 speed & Manual - Synchromesh",
+    "Clutch Type",
+    "Single dry plate - Organic",
+    "Clutch Dia(mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "Twin steer - IF 7.0 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "ELAC controlled dual tyre lift axle + RS440 drive axle (Single reduction fully floating)"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "Parabolic leaf spring"
+   ],
+   "Rear Suspension": [
+    "Parabolic Bogie with Bolster",
+    "Anti-Roll Bar",
+    "F&R - Standard fitment",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual line drum brakes with ABS",
+    "Front Brake Size (mm)",
+    "&",
+    "Type",
+    "410/180"
+   ],
+   "Steering Type": [
+    "Tilt & telescopic 4 spoke steering wheels with hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12V x 2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "47500",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "6575",
+    "Loading Span (ft/mm)",
+    "28.2/8600"
+   ],
+   "Overall Length (mm):": [
+    "11185"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2985"
+   ],
+   "Ground Clearance (mm):": [
+    "180",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "2823RT": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-2823rt-63",
+  "specs": {
+   "Engine Model": [
+    "OM926"
+   ],
+   "Maximum Power (kW)": [
+    "180kW @ 2200rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "850Nm @ 1200-1600rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "330L/310L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/51L",
+    "Performance",
+    "TCD (m)",
+    "18.7"
+   ],
+   "Maximum Gradeability (%)": [
+    "21.20%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "Best suited usage",
+    "No Data Available",
+    "Specifications",
+    "Expand All"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single plate, Dry type",
+    "Clutch Dia,",
+    "Wear"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IRT390-11"
+   ],
+   "Rear Axle Ratio": [
+    "5.375",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)",
+    "284 x 70 x 8"
+   ],
+   "Front Suspension": [
+    "Parabolic"
+   ],
+   "Rear Suspension": [
+    "Balancer",
+    "Anti-Roll Bar",
+    "Standard on front & first rear axle",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm)",
+    "&"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120 Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "28000 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "4275"
+   ],
+   "Overall Length (mm):": [
+    "7335"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2960"
+   ],
+   "Ground Clearance (mm):": [
+    "247",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "3523RT": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-3523rt-64",
+  "specs": {
+   "Engine Model": [
+    "OM926"
+   ],
+   "Maximum Power (kW)": [
+    "180kW @ 2200 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "850Nm @ 1200 -1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "330L/310L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/51L",
+    "Performance",
+    "TCD (m)",
+    "21.6"
+   ],
+   "Maximum Gradeability (%)": [
+    "19.20%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "Best suited usage",
+    "No Data Available",
+    "Specifications",
+    "Expand All"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G85, 6F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single plate, Dry type",
+    "Clutch Dia,",
+    "Wear"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440+ ; IT-10"
+   ],
+   "Rear Axle Ratio": [
+    "5.875",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)",
+    "284 x 70 x 8"
+   ],
+   "Front Suspension": [
+    "Parabolic"
+   ],
+   "Rear Suspension": [
+    "Balancer",
+    "Anti-Roll Bar",
+    "Standard on front & first rear axle",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm)",
+    "&"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "35000 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5775"
+   ],
+   "Overall Length (mm):": [
+    "8835"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2965"
+   ],
+   "Ground Clearance (mm):": [
+    "230",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4228RT": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-4228rt-65",
+  "specs": {
+   "Engine Model": [
+    "OM926"
+   ],
+   "Maximum Power (kW)": [
+    "210kW @ 2200 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "1100Nm @ 1200 -1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "330L/310L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/51L",
+    "Performance",
+    "TCD (m)",
+    "24"
+   ],
+   "Maximum Gradeability (%)": [
+    "32.30%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "Best suited usage",
+    "No Data Available",
+    "Specifications",
+    "Expand All"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single plate, Dry type",
+    "Clutch Dia,",
+    "Wear"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IRT390-11 ; Single tyre lift axle"
+   ],
+   "Rear Axle Ratio": [
+    "4.778",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)",
+    "284 x 70 x 8"
+   ],
+   "Front Suspension": [
+    "Parabolic"
+   ],
+   "Rear Suspension": [
+    "Balancer",
+    "Anti-Roll Bar",
+    "Standard on front & first rear axle",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm)",
+    "&"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "42000 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "6575"
+   ],
+   "Overall Length (mm):": [
+    "9635"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2955"
+   ],
+   "Ground Clearance (mm):": [
+    "247",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4828RT": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-4828rt-66",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power (kW)": [
+    "210 (281 HP) @ 2,200 rpm"
+   ],
+   "Maximum Torque (Nm)": [
+    "1100 @ 1200-1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "280/260"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/51",
+    "Performance",
+    "TCD (m)",
+    "23"
+   ],
+   "Maximum Gradeability (%)": [
+    "31"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Dry sand"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131HD, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia,",
+    "Wear"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "RT440-11 with inter axle lock; Dual tyre lift axle"
+   ],
+   "Rear Axle Ratio": [
+    "4.778",
+    "Chassis Frame & Suspension",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "4-leaf Parabolic"
+   ],
+   "Rear Suspension": [
+    "Bogie Suspension with Bolster",
+    "Anti-Roll Bar",
+    "Both Front & Rear; Inverted in Rear",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm)",
+    "&"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted (Telescopic & Tilt type)",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120 Ah",
+    "Voltage",
+    "24 V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "47500",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "6975"
+   ],
+   "Overall Length (mm):": [
+    "10932"
+   ],
+   "Overall Width (mm):": [
+    "2580"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "3500"
+   ],
+   "Ground Clearance (mm):": [
+    "170",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "1926C": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-1926c-76",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "191kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "900Nm @ 1200 - 1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60 / 51",
+    "Performance",
+    "TCD (m)",
+    "13.5 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "41%(G85) / 53.9%(G131)"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Road construction"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "Improved G85, 6F+1R, Mechanical, Synchromesh Gears ; G131, 9F+1R, Mechanical Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "395, 3.5"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440-11"
+   ],
+   "Rear Axle Ratio": [
+    "5.875",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical Leaf Spring",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Rear: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "18500 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6185"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2960"
+   ],
+   "Ground Clearance (mm):": [
+    "265",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "330 / 310"
+   ]
+  }
+ },
+ "2826C": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2826c-75",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "191kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "900Nm @ 1200 - 1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60 / 51",
+    "Performance",
+    "TCD (m)",
+    "15.4 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "40.30%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Mining"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "430, 4.5"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IRT 440-11 with Inter-axle & Inter-wheel Diff Lock / IRT390-11 in (RMC Chassis)"
+   ],
+   "Rear Axle Ratio": [
+    "4.778",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bogie Suspension",
+    "Anti-Roll Bar",
+    "Front StandardRear RA2 Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "28000 kgs Radial & Nylon Tyre; 27600 kgs Mining Tyre",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "4275"
+   ],
+   "Overall Length (mm):": [
+    "7185 / 7485 (RMC Chassis)"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2960"
+   ],
+   "Ground Clearance (mm):": [
+    "247 / 290 (RMC Chassis)",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "280 / 260"
+   ]
+  }
+ },
+ "2828C HX": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2828c-hx-31",
+  "specs": {
+   "Engine Model": [
+    "OM 926 BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "281hp (210 KW) @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1100 Nm @ 1200 -1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "51",
+    "Performance",
+    "TCD (m)",
+    "15.5"
+   ],
+   "Maximum Gradeability (%)": [
+    "50"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Mining"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131 | G131HD (O), 9F+1R, Manual, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.0 with Unitized Bearing"
+   ],
+   "Rear Axle": [
+    "IRT 440-11 with Inter-Axle & Inter-Wheel Diff Lock"
+   ],
+   "Rear Axle Ratio": [
+    "4.778",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 X 70 X 9"
+   ],
+   "Front Suspension": [
+    "Improved Parabolic Type Leaf Spring with Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bolster Bogie Suspension with Shock Absorbers",
+    "Anti-Roll Bar",
+    "Front & Rear Axle 2",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatic - Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted (Tilt and Telescopic)",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "28000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "4575"
+   ],
+   "Overall Length (mm):": [
+    "8380"
+   ],
+   "Overall Width (mm):": [
+    "2590"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "3260"
+   ],
+   "Ground Clearance (mm):": [
+    "247",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "260"
+   ]
+  }
+ },
+ "3532C HX": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-3532c-hx-104",
+  "specs": {
+   "Engine Model": [
+    "OM 926 BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "316hp (236 KW) @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 -1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "51",
+    "Performance",
+    "TCD (m)",
+    "19.5"
+   ],
+   "Maximum Gradeability (%)": [
+    "54"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Sand/ M-sand"
+   ],
+   "No. of Cylinders, cc": [
+    "6,7200",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131HD, 9F+1R, Manual, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.0 with Unitized Bearing"
+   ],
+   "Rear Axle": [
+    "IRT 440-11 with Inter-Axle & Inter-Wheel Diff Lock"
+   ],
+   "Rear Axle Ratio": [
+    "4.778",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Improved Parabolic Type Leaf Spring with LC Bar and Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bolster Bogie Suspension with Shock Absorbers",
+    "Anti-Roll Bar",
+    "Front & Rear Axle 2",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatic - Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted (Tilt and Telescopic)",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "35000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5175"
+   ],
+   "Overall Length (mm):": [
+    "9015"
+   ],
+   "Overall Width (mm):": [
+    "2550"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "3800"
+   ],
+   "Ground Clearance (mm):": [
+    "247",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "260"
+   ]
+  }
+ },
+ "2828CH": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2828ch-89",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "210 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1100Nm @ 1200 -1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "43L/ 36L",
+    "Performance",
+    "TCD (m)",
+    "16.2 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "60.80%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60 kmph",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Mining"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "430, 3.5"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "MT 610 Hub Reduction"
+   ],
+   "Rear Axle Ratio": [
+    "5.39",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bogie Suspension",
+    "Anti-Roll Bar",
+    "Front: Standard / Rear RA2: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "27600 kgs",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "4275"
+   ],
+   "Overall Length (mm):": [
+    "7185"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2995"
+   ],
+   "Ground Clearance (mm):": [
+    "331",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "215L/ 200L"
+   ]
+  }
+ },
+ "2832CM Torqshift": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2832cm-torqshift-98",
+  "specs": {
+   "Engine Model": [
+    "OM926 BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "316hp (236kW) @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "36",
+    "Performance",
+    "TCD (m)",
+    "16.2"
+   ],
+   "Maximum Gradeability (%)": [
+    "83"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Construction",
+    "Irrigation Canal project",
+    "Blue metal/ Gravel"
+   ],
+   "No. of Cylinders, cc": [
+    "6 , 7200",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "TORQSHIFT, 12F + 4R",
+    "Clutch Type",
+    "Single Dry Plate - Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF10 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "MT36 (Hub reduction)"
+   ],
+   "Rear Axle Ratio": [
+    "6.18",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "4 Leaf Parabolic Leaf Spring"
+   ],
+   "Rear Suspension": [
+    "Tandem, Multi Leaf Bogie",
+    "Anti-Roll Bar",
+    "Front & Rear - Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual Line with ABS & Hill Hold Assist",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum",
+    "Rear Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted (Tilt and Telescopic)",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "28000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "4275"
+   ],
+   "Overall Length (mm):": [
+    "8185"
+   ],
+   "Overall Width (mm):": [
+    "2540"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "3835"
+   ],
+   "Ground Clearance (mm):": [
+    "349",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "260"
+   ]
+  }
+ },
+ "3532CM Torqshift": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-3532cm-torqshift-99",
+  "specs": {
+   "Engine Model": [
+    "OM926 BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "316hp (236kW) @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "36",
+    "Performance",
+    "TCD (m)",
+    "19.5"
+   ],
+   "Maximum Gradeability (%)": [
+    "59"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Construction",
+    "Mining",
+    "Road construction"
+   ],
+   "No. of Cylinders, cc": [
+    "6 , 7200",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "TORQSHIFT, 12F + 4R",
+    "Clutch Type",
+    "Single Dry Plate - Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.5 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "MT36 (Hub reduction)"
+   ],
+   "Rear Axle Ratio": [
+    "6.18",
+    "Differential Lock",
+    "Yes",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)"
+   ],
+   "Front Suspension": [
+    "4 Leaf Parabolic Leaf Spring"
+   ],
+   "Rear Suspension": [
+    "Tandem, Multi Leaf Bogie",
+    "Anti-Roll Bar",
+    "Front & Rear - Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual Line with ABS & Hill Hold Assist",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum",
+    "Rear Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted (Tilt and Telescopic)",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "35000 kg",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "5175"
+   ],
+   "Overall Length (mm):": [
+    "9015"
+   ],
+   "Overall Width (mm):": [
+    "2550"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "3800"
+   ],
+   "Ground Clearance (mm):": [
+    "359",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "310"
+   ]
+  }
+ },
+ "2828C RMC": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2828c-rmc-97",
+  "specs": {
+   "Engine Model": [
+    "OM 926 BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "280hp (210kW)@ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1100Nm@ 1200 -1600 rpm"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/ 50",
+    "Performance",
+    "TCD (m)",
+    "16.12"
+   ],
+   "Maximum Gradeability (%)": [
+    "60"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Construction",
+    "Blue metal/ Gravel",
+    "Road construction"
+   ],
+   "No. of Cylinders, cc": [
+    "6,7200",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131, 9F + 1 R & Manual - Synchromesh",
+    "Clutch Type",
+    "Single Dry Plate",
+    "Clutch Dia, Wear (mm)",
+    "430, 4.5"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IRT 390-11 Single Reduction with Diff Lock"
+   ],
+   "Rear Axle Ratio": [
+    "5.375",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 X 70 X 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bogie Suspension",
+    "Anti-Roll Bar",
+    "Front & Rear: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "410, drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted (Telescopic And Tilt Type)",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "28000",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "4575"
+   ],
+   "Overall Length (mm):": [
+    "9475"
+   ],
+   "Overall Width (mm):": [
+    "2600"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "3830"
+   ],
+   "Ground Clearance (mm):": [
+    "290",
+    "Fuel Tank",
+    "Filling Capacity (L)",
+    "280 / 260"
+   ]
+  }
+ },
+ "4023T": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4023t-38",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "180 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "850 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/ 430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/ 51L",
+    "Performance",
+    "TCD (m)",
+    "12.8 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "26.3% (4.778 RAR)",
+    "25.9% (4.3 RAR)"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Liquid/Gas transport"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "395, 3.9 mm"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440-11"
+   ],
+   "Rear Axle Ratio": [
+    "4.778 - Standard Variant",
+    "4.3 - Car Carrier Variant",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "39500 kgs - Tandem Axle With Mechanical Suspension",
+    "37200 kgs - Car Carrier Trailers",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3300"
+   ],
+   "Overall Length (mm):": [
+    "5780"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2960"
+   ],
+   "Ground Clearance (mm):": [
+    "237",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4028T": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4028t-56",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "210 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1100 Nm @ 1200 -1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/ 430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/ 51L",
+    "Performance",
+    "TCD (m)",
+    "13.1 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "30.50%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "395, 3.9 mm"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440-11"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "39500 kgs - Tandem Axle With mechanical Suspension",
+    "41500 kgs - Tandem Axle With Air Suspension",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6065"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2975"
+   ],
+   "Ground Clearance (mm):": [
+    "304",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4628T 4x2": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4628t-4x2-85",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "210 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1100 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/51L",
+    "Performance",
+    "TCD (m)",
+    "13.1 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "18.70%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "430, 4.5 mm"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440 (Single Reduction Axle)"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "45500 kgs With Suitable Three Axle Trailer – Mechanical Suspension On All Three Trailer Axles",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6063"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2920"
+   ],
+   "Ground Clearance (mm):": [
+    "304",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "5528T 4x2": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5528t-4x2-78",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "210 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1100 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/51L",
+    "Performance",
+    "TCD (m)",
+    "13.1 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "22.60%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "430, 4.5 mm"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440 (Single Reduction Axle)"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "55000 kgs with suitable three axle trailer with air suspension on all three axles",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6065"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2975"
+   ],
+   "Ground Clearance (mm):": [
+    "304",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "4032T Torqshift": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4032t-torqshift-83",
+  "specs": {
+   "Engine Model": [
+    "OM 926, BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "320 hp (236kW) @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/ 430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/ 51L",
+    "Performance",
+    "TCD (m)",
+    "13.1"
+   ],
+   "Maximum Gradeability (%)": [
+    "37"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "TORQSHIFT, 12F + 4R",
+    "Clutch Type",
+    "Single Dry Plate - Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR 440"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Leaf Spring"
+   ],
+   "Rear Suspension": [
+    "2 Stage Semi Elliptical",
+    "Anti-Roll Bar",
+    "Front",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "410x220"
+   ],
+   "Steering Type": [
+    "Tilt & Telescopic 4-spoke steering wheel with Hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12Vx2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6063"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2975"
+   ],
+   "Ground Clearance (mm):": [
+    "230",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "5032T": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5032t-82",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "236 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/ 430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/ 51L",
+    "Performance",
+    "TCD (m)",
+    "13.1 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "31.40%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "430, 4.5 mm"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "MT36 610 (Hub Reduction)"
+   ],
+   "Rear Axle Ratio": [
+    "4.55",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Rear: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "50000 kgs with Suitable Three Axle Trailer - One Individual Axle & One Tandem Axle With Mechanical Suspension On All Three Axles",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6065"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2975"
+   ],
+   "Ground Clearance (mm):": [
+    "304",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "5432T": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5432t-81",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "236 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/ 430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/ 51L",
+    "Performance",
+    "TCD (m)",
+    "13.1 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "28.80%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6, 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Hydraulic Control",
+    "Clutch Dia, Wear (mm)",
+    "430, 4.5 mm"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "MT36 610 (Hub Reduction)"
+   ],
+   "Rear Axle Ratio": [
+    "4.55",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Foot Operated, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "Ø 410 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "54000 kgs with Suitable Three Axle Trailer - One Individual Axle & One Tandem Axle With Air Suspension On All Three Axles",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6065"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2975"
+   ],
+   "Ground Clearance (mm):": [
+    "304",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "5532T 4x2 Torqshift": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-4x2-torqshift-80",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "236 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/51L",
+    "Performance",
+    "TCD (m)",
+    "13.1 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "26.90%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6 ; 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "TORQSHIFT 12F + 4R",
+    "Clutch Type",
+    "Single Dry Plate, Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IR440"
+   ],
+   "Rear Axle Ratio": [
+    "4.3",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Semi-Elliptical With Auxiliary Springs",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "410 x 220 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "55000 kg with Suitable Three Axle Trailer - Air Suspension On All Three Trailer Axles",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3600"
+   ],
+   "Overall Length (mm):": [
+    "6065"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2975"
+   ],
+   "Ground Clearance (mm):": [
+    "304",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "5532T 6x4 Torqshift": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-6x4-torqshift-79",
+  "specs": {
+   "Engine Model": [
+    "OM 926"
+   ],
+   "Maximum Power - (kW)": [
+    "236 kW @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @ 1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455L/ 430L"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60L/ 51L",
+    "Performance",
+    "TCD (m)",
+    "16.7 m"
+   ],
+   "Maximum Gradeability (%)": [
+    "28.90%"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "80 kmph",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6 ; 7200"
+   ],
+   "Emission Standard": [
+    "Bharat Stage VI - OBD-2",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "TORQSHIFT 12F + 4R",
+    "Clutch Type",
+    "Single Dry Plate, Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.0"
+   ],
+   "Rear Axle": [
+    "IRT390"
+   ],
+   "Rear Axle Ratio": [
+    "4.778",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bogie Suspension",
+    "Anti-Roll Bar",
+    "Front: Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic, Dual Line with ABS",
+    "Parking Brake",
+    "Pneumatically Operated Hand Control Valve",
+    "Front Brake Size (mm) & Type",
+    "410 x 220 drum"
+   ],
+   "Steering Type": [
+    "Hydraulic Power Assisted",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "24V",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Gross Vehicle Weight - (kg)": [
+    "55000 kgs with Suitable Three Axle Trailer",
+    "Dimensions (mm): All Dimensions are",
+    "for CBC"
+   ],
+   "Wheel Base (mm):": [
+    "3975"
+   ],
+   "Overall Length (mm):": [
+    "6935"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2910"
+   ],
+   "Ground Clearance (mm):": [
+    "255",
+    "Fuel Tank"
+   ]
+  }
+ },
+ "5532T HR": {
+  "url": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-hr-102",
+  "specs": {
+   "Engine Model": [
+    "OM 926, BSVI OBD-II"
+   ],
+   "Maximum Power - (kW)": [
+    "320 hp (236kW) @ 2200 rpm"
+   ],
+   "Maximum Torque - (Nm)": [
+    "1250 Nm @1200 - 1600 rpm"
+   ],
+   "Fuel Tank / Filling Capacity (L)": [
+    "455/ 430"
+   ],
+   "Adblue Tank / Filling Capacity (L)": [
+    "60/ 51",
+    "Performance",
+    "TCD (m)",
+    "16.7"
+   ],
+   "Maximum Gradeability (%)": [
+    "36.7"
+   ],
+   "Maximum Geared Speed (kmph)": [
+    "60",
+    "Best suited usage",
+    "Milk",
+    "Reefer",
+    "Auto carriers"
+   ],
+   "No. of Cylinders, cc": [
+    "6,7200",
+    "Gearbox"
+   ],
+   "Gear Box Model & Type": [
+    "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+    "Clutch Type",
+    "Single Dry Plate, Organic",
+    "Clutch Dia, Wear (mm)",
+    "430"
+   ],
+   "Front Axle": [
+    "IF 7.0 (Forged - Reverse Elliot)"
+   ],
+   "Rear Axle": [
+    "MT36 610"
+   ],
+   "Rear Axle Ratio": [
+    "6.18",
+    "Chassis Frame, Suspension & Tyres",
+    "Frame Section (D x W x T) (mm)",
+    "288 x 70 x 9"
+   ],
+   "Front Suspension": [
+    "Parabolic Type Leaf Spring with 2 Hydraulic Shock Absorbers"
+   ],
+   "Rear Suspension": [
+    "Bogie Suspension",
+    "Anti-Roll Bar",
+    "Front Standard",
+    "Brakes"
+   ],
+   "Service Brake": [
+    "Pneumatic - Dual Line drum brakes with ABS",
+    "Auxillary Brake",
+    "Exhaust Brake",
+    "Front Brake Size (mm)",
+    "410/220"
+   ],
+   "Steering Type": [
+    "Tilt &amp;amp;amp;amp; Telescopic 4-spoke steering wheel with Hydraulic power assistance",
+    "Electricals"
+   ],
+   "Battery Capacity": [
+    "120Ah",
+    "Voltage",
+    "12V x 2",
+    "Tyres",
+    "Pattern & Size"
+   ],
+   "Wheel Base (mm):": [
+    "3975"
+   ],
+   "Overall Length (mm):": [
+    "6935"
+   ],
+   "Overall Width (mm):": [
+    "2490"
+   ],
+   "Overall Height (mm) (Cabin):": [
+    "2950"
+   ],
+   "Ground Clearance (mm):": [
+    "209",
+    "Fuel Tank"
+   ]
+  }
+ }
+}

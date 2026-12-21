@@ -91,19 +91,19 @@ export function PersonalRails() {
           <Rail label="Recommended for you">
             {data.recommended.map((c) => (
               <div key={c.id} className="snap-start shrink-0 w-[78vw] sm:w-[280px]">
-                <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
+                <TiltCard className="h-full rounded-[14px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
                   <Link href={c.href} className="block">
                     <div className="card-media relative aspect-[16/10] overflow-hidden">
                       <ModelThumb image={c.image} brandLogo={c.brandLogo} brandName={c.brandName} alt={`${c.brandName} ${c.name}`} sizes="(min-width:640px) 280px, 78vw" />
                     </div>
                     <div className="px-4 pt-3">
-                      <div className="text-[11px] font-semibold text-muted">{c.brandName}</div>
+                      <div className="text-xs font-semibold text-muted">{c.brandName}</div>
                       <div className="font-display font-bold text-base truncate">{c.name}</div>
                       <div className="mt-1 font-semibold text-sm tabular-nums">
                         {c.priceBasis === "NONE" ? t("priceComingSoon") : formatPriceRange(c.priceMin, c.priceMax)}
-                        {c.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">{t("exShowroomLower")}</span>}
+                        {c.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-xs font-medium text-muted">{t("exShowroomLower")}</span>}
                       </div>
-                      {c.priceNote && <div className="text-[11px] text-warning font-medium">{c.priceNote}</div>}
+                      {c.priceNote && <div className="text-xs text-warning font-medium">{c.priceNote}</div>}
                     </div>
                   </Link>
                   <div className="px-4 pb-4 pt-2">

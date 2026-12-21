@@ -17,6 +17,7 @@ const LISTING_PATHS = [
   "/new-bikes",
   "/new-trucks",
   "/new-autos",
+  "/new-buses",
   "/upcoming-cars",
   "/upcoming-bikes",
   "/upcoming-trucks",

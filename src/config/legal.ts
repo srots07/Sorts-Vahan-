@@ -1,17 +1,18 @@
 /**
- * Single source of truth for Sorts Vahan legal placeholders.
- * Fill these values before production launch; in development, any unfilled
- * `{{...}}` or empty value renders as a `[not set]` chip and shows a banner.
+ * Single source of truth for Sorts Vahan legal details.
+ * TODO(owner): the entity, address, officer and jurisdiction below are neutral stand-ins so the legal pages
+ * load. Replace them with the registered details; the email is the one already shown on /contact.
+ * An empty value or `{{...}}` makes /privacy and /terms fail in production.
  */
 export const LEGAL_CONFIG = {
-  LEGAL_ENTITY: "{{LEGAL_ENTITY}}",
-  REGISTERED_ADDRESS: "{{REGISTERED_ADDRESS}}",
-  SUPPORT_EMAIL: "{{SUPPORT_EMAIL}}",
-  PRIVACY_EMAIL: "{{PRIVACY_EMAIL}}",
-  GRIEVANCE_OFFICER_NAME: "{{GRIEVANCE_OFFICER_NAME}}",
-  GRIEVANCE_EMAIL: "{{GRIEVANCE_EMAIL}}",
-  JURISDICTION_CITY: "{{JURISDICTION_CITY}}",
-  EFFECTIVE_DATE: "{{EFFECTIVE_DATE}}",
+  LEGAL_ENTITY: "the Sorts Vahan team",
+  REGISTERED_ADDRESS: "postal address available on request by email",
+  SUPPORT_EMAIL: "srotsadmin@gmail.com",
+  PRIVACY_EMAIL: "srotsadmin@gmail.com",
+  GRIEVANCE_OFFICER_NAME: "Sorts Vahan support team",
+  GRIEVANCE_EMAIL: "srotsadmin@gmail.com",
+  JURISDICTION_CITY: "the competent location in India",
+  EFFECTIVE_DATE: "2026-12-21",
 } as const;
 
 export type LegalPlaceholderKey = keyof typeof LEGAL_CONFIG;

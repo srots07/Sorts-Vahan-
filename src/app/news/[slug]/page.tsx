@@ -1,3 +1,4 @@
+import { absoluteUrl, pageMeta, SITE_NAME } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Clock, Eye } from "lucide-react";
@@ -11,10 +12,14 @@ import { videoEmbed } from "@/lib/validation";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = await getLiveArticleBySlug(slug);
-  return {
-    title: article?.title || "Article",
-    description: article?.summary || "",
-  };
+  if (!article) return {};
+  return pageMeta({
+    title: article.title,
+    description: article.summary,
+    path: `/news/${slug}`,
+    image: article.coverUrl,
+    type: "article",
+  });
 }
 
 /** Simple safe renderer for editorial markdown blocks (## headings, - bullets, paragraphs). */
@@ -76,7 +81,9 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
     headline: article.title,
     datePublished: article.publishAt,
     author: { "@type": "Person", name: article.author.name },
-    image: [article.coverUrl],
+    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/logo.png") } },
+    mainEntityOfPage: absoluteUrl(`/news/${slug}`),
+    image: [absoluteUrl(article.coverUrl)],
   };
 
   return (
@@ -112,7 +119,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           </div>
 
           {video ? (
-            <div className="aspect-video rounded-[16px] overflow-hidden border border-border bg-black">
+            <div className="aspect-video rounded-[14px] overflow-hidden border border-border bg-black">
               {video.kind === "file" ? (
                 <video src={video.src} controls preload="metadata" poster={article.coverUrl} className="w-full h-full" />
               ) : (
@@ -128,7 +135,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
               )}
             </div>
           ) : (
-            <div className="rounded-[16px] overflow-hidden border border-border bg-surface-2">
+            <div className="rounded-[14px] overflow-hidden border border-border bg-surface-2">
               <SmartImage
                 priority
                 width={1200}
@@ -151,7 +158,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
         {/* Right Sticky Newsroom Sidebar */}
         <aside className="space-y-6 lg:sticky lg:top-24">
           {sidebarAd && <AdSlot ad={sidebarAd} page={`/news/${slug}`} citySlug={currentCity.slug} />}
-          <div className="rounded-[18px] border border-border bg-surface p-5 space-y-3">
+          <div className="rounded-[14px] border border-border bg-surface p-5 space-y-3">
             <h2 className="font-display font-bold text-base">Latest Automobile News</h2>
             <ul className="divide-y divide-border">
               {latestSidebar.map((item) => {
@@ -167,7 +174,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                       <p className="text-xs font-semibold leading-snug text-foreground group-hover:text-accent transition-colors">
                         {item.title}
                       </p>
-                      <span className="text-[10px] text-muted mt-1 block">
+                      <span className="text-xs text-muted mt-1 block">
                         {new Date(item.publishAtMs).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                       </span>
                     </Link>
@@ -177,13 +184,14 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             </ul>
           </div>
 
-          <div className="rounded-[18px] border border-border bg-surface p-5 space-y-3">
+          <div className="rounded-[14px] border border-border bg-surface p-5 space-y-3">
             <h2 className="font-display font-bold text-base">Explore Vehicles</h2>
             <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-              <Link href="/new-cars" className="rounded-[10px] bg-surface-2 border border-border px-3 py-2 hover:border-accent">New Cars</Link>
-              <Link href="/new-bikes" className="rounded-[10px] bg-surface-2 border border-border px-3 py-2 hover:border-accent">New Bikes</Link>
-              <Link href="/new-trucks" className="rounded-[10px] bg-surface-2 border border-border px-3 py-2 hover:border-accent">Trucks</Link>
-              <Link href="/new-autos" className="rounded-[10px] bg-surface-2 border border-border px-3 py-2 hover:border-accent">Auto (3-Wheel)</Link>
+              <Link href="/new-cars" className="rounded-lg bg-surface-2 border border-border px-3 py-2 hover:border-accent">New Cars</Link>
+              <Link href="/new-bikes" className="rounded-lg bg-surface-2 border border-border px-3 py-2 hover:border-accent">New Bikes</Link>
+              <Link href="/new-trucks" className="rounded-lg bg-surface-2 border border-border px-3 py-2 hover:border-accent">Trucks</Link>
+              <Link href="/new-autos" className="rounded-lg bg-surface-2 border border-border px-3 py-2 hover:border-accent">Auto (3-Wheel)</Link>
+              <Link href="/new-buses" className="rounded-lg bg-surface-2 border border-border px-3 py-2 hover:border-accent">Buses</Link>
             </div>
           </div>
         </aside>

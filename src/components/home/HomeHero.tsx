@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -24,26 +24,40 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+/** Background video is ~6 MB: skipped when the user has asked to save data or is on a slow connection. */
+const noopSubscribe = () => () => {};
+function allowVideoNow() {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const slow = conn?.saveData || /(^|-)2g$|^3g$/.test(conn?.effectiveType ?? "");
+  return !slow;
+}
+function useAllowVideo() {
+  return useSyncExternalStore(noopSubscribe, allowVideoNow, () => false);
+}
+
 /** One banner: art-directed <picture> (mobile/desktop), optional muted loop video, text + CTA. */
 function Slide({ slide, first, playVideo }: { slide: HeroSlideView; first: boolean; playVideo: boolean }) {
   const eager = first ? ({ loading: "eager", fetchPriority: "high" } as const) : ({ loading: "lazy" } as const);
-  const videoSrc = slide.videoUrl || (first ? "/brand/hero-bg.mp4" : null);
+  const allowVideo = useAllowVideo();
+  const videoSrc = allowVideo ? slide.videoUrl : null;
   return (
     <>
-      <picture>
-        {slide.imageMobile && <source media="(max-width: 767px)" srcSet={slide.imageMobile} />}
-        <img src={slide.imageDesktop} alt={slide.alt} decoding="async" {...eager} className="absolute inset-0 h-full w-full object-cover object-center" />
-      </picture>
+      {slide.imageDesktop && (
+        <picture>
+          {slide.imageMobile && <source media="(max-width: 767px)" srcSet={slide.imageMobile} />}
+          <img src={slide.imageDesktop} alt={slide.alt} decoding="async" {...eager} className="absolute inset-0 h-full w-full object-cover object-center" />
+        </picture>
+      )}
       {videoSrc && playVideo && (
         <video
           className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
           src={videoSrc}
-          poster={slide.imageDesktop}
+          poster={slide.imageDesktop || undefined}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
         />
       )}
@@ -87,7 +101,7 @@ function HeroBanner({ slides }: { slides: HeroSlideView[] }) {
 
   return (
     <div
-      className="relative aspect-[16/9] sm:aspect-[16/8] md:aspect-auto md:h-[460px] lg:h-[520px] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#0B1B4D] isolate"
+      className="relative aspect-[16/9] sm:aspect-[16/8] md:aspect-auto md:h-[460px] lg:h-[520px] rounded-[14px] sm:rounded-[14px] overflow-hidden bg-[#0B1B4D] isolate"
       role={n > 1 ? "region" : undefined}
       aria-roledescription={n > 1 ? "carousel" : undefined}
       aria-label={n > 1 ? "Featured" : undefined}
@@ -143,7 +157,7 @@ function HeroBanner({ slides }: { slides: HeroSlideView[] }) {
 type VehicleCardOption = {
   id: string;
   label: string;
-  category: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  category: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   href: string;
   body?: string;
   image: string;
@@ -153,16 +167,17 @@ type VehicleCardOption = {
 };
 
 const VEHICLE_CARDS: Array<VehicleCardOption & { labelKey: string }> = [
-  { id: "bikes", label: "Bikes", labelKey: "bikes", category: "BIKE", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png", contain: true, zoom: 1.08 },
-  { id: "cars", label: "Cars", labelKey: "cars", category: "CAR", href: "/new-cars", image: "/brand/vehicle-types/cars.png", contain: true, zoom: 1.12 },
-  { id: "pickup", label: "Pickup", labelKey: "pickup", category: "TRUCK", href: "/new-trucks/pickup", body: "Pickup", image: "/brand/vehicle-types/pickup.png", contain: true, zoom: 1.38 },
-  { id: "mini-truck", label: "Mini Truck", labelKey: "miniTruckLabel", category: "TRUCK", href: "/new-trucks/mini-trucks", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png", contain: true, zoom: 1.28 },
-  { id: "trucks", label: "Trucks", labelKey: "trucks", category: "TRUCK", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png", contain: true, zoom: 1.48 },
-  { id: "tipper", label: "Tipper", labelKey: "tipper", category: "TRUCK", href: "/new-trucks/tipper", body: "Tipper", image: "/brand/vehicle-types/tipper.png", contain: true, zoom: 1.36 },
-  { id: "trailer", label: "Trailer", labelKey: "trailerLabel", category: "TRUCK", href: "/new-trucks/trailers", body: "Trailer", image: "/brand/vehicle-types/trailer.png", contain: true, zoom: 1.48 },
-  { id: "three-wheeler", label: "Auto Goods Carrier", labelKey: "threeWheelers", category: "AUTO", href: "/new-autos/goods-carrier", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png", contain: true, zoom: 1.1 },
-  { id: "auto-rickshaw", label: "Auto Rickshaw", labelKey: "autoRickshaw", category: "AUTO", href: "/new-autos/passenger", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png", contain: true, zoom: 1.1 },
-  { id: "e-rickshaw", label: "EV Auto Rickshaw", labelKey: "eRickshaw", category: "AUTO", href: "/new-autos/electric", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png", contain: true, zoom: 1.1 },
+  { id: "bikes", label: "Bikes", labelKey: "bikes", category: "BIKE", href: "/new-bikes", image: "/brand/vehicle-types/bikes.png?v=2", contain: true, zoom: 1.08 },
+  { id: "cars", label: "Cars", labelKey: "cars", category: "CAR", href: "/new-cars", image: "/brand/vehicle-types/cars.png?v=2", contain: true, zoom: 1.12 },
+  { id: "pickup", label: "Pickup", labelKey: "pickup", category: "TRUCK", href: "/new-trucks/pickup", body: "Pickup", image: "/brand/vehicle-types/pickup.png?v=2", contain: true, zoom: 1.18 },
+  { id: "mini-truck", label: "Mini Truck", labelKey: "miniTruckLabel", category: "TRUCK", href: "/new-trucks/mini-trucks", body: "Mini Truck", image: "/brand/vehicle-types/mini-truck.png?v=2", contain: true, zoom: 1.12 },
+  { id: "trucks", label: "Trucks", labelKey: "trucks", category: "TRUCK", href: "/new-trucks", image: "/brand/vehicle-types/trucks.png?v=2", contain: true, zoom: 1.18 },
+  { id: "tipper", label: "Tipper", labelKey: "tipper", category: "TRUCK", href: "/new-trucks/tipper", body: "Tipper", image: "/brand/vehicle-types/tipper.png?v=2", contain: true, zoom: 1.1 },
+  { id: "trailer", label: "Trailer", labelKey: "trailerLabel", category: "TRUCK", href: "/new-trucks/trailers", body: "Trailer", image: "/brand/vehicle-types/trailer.png?v=2", contain: true, zoom: 1.18 },
+  { id: "bus", label: "Bus", labelKey: "buses", category: "BUS", href: "/new-buses", image: "/brand/vehicle-types/bus.png?v=2", contain: true, zoom: 1.08 },
+  { id: "three-wheeler", label: "Auto Goods Carrier", labelKey: "threeWheelers", category: "AUTO", href: "/new-autos/goods-carrier", body: "Auto Goods Carrier", image: "/brand/vehicle-types/auto-goods.png?v=2", contain: true, zoom: 1.1 },
+  { id: "auto-rickshaw", label: "Auto Rickshaw", labelKey: "autoRickshaw", category: "AUTO", href: "/new-autos/passenger", body: "Auto Rickshaw", image: "/brand/vehicle-types/auto-rickshaw.png?v=2", contain: true, zoom: 1.1 },
+  { id: "e-rickshaw", label: "EV Auto Rickshaw", labelKey: "eRickshaw", category: "AUTO", href: "/new-autos/electric", body: "EV Auto Rickshaw", image: "/brand/vehicle-types/ev-auto-rickshaw.png?v=2", contain: true, zoom: 1.1 },
 ];
 
 export function HomeHero({ slides, title }: { slides: HeroSlideView[]; title: string }) {
@@ -178,7 +193,7 @@ export function HomeHero({ slides, title }: { slides: HeroSlideView[]; title: st
       {/* SEARCH CARD — overlaps the hero gently on mobile so artwork remains visible, and ~50% on desktop */}
       <section
         aria-labelledby="find-ride"
-        className="relative z-20 mx-auto sm:mx-4 -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[20px] sm:rounded-[24px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
+        className="relative z-20 mx-auto sm:mx-4 -mt-4 sm:-mt-12 md:-mt-[136px] rounded-[14px] sm:rounded-[14px] bg-surface border border-border shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
@@ -195,11 +210,11 @@ export function HomeHero({ slides, title }: { slides: HeroSlideView[]; title: st
           <CityLink />
         </div>
 
-        {/* 10-card slanted vehicle-type selector: one row on desktop, a swipeable row on phones and tablets */}
+        {/* 11-card vehicle-type selector: one row on desktop, a swipeable row on phones and tablets */}
         <div className="relative">
         <div
           aria-label="Explore by Vehicle Type"
-          className="flex lg:grid lg:grid-cols-10 gap-2 overflow-x-auto no-scrollbar px-1.5 py-1 pr-8 lg:pr-1.5 snap-x"
+          className="flex lg:grid lg:grid-cols-11 gap-2 overflow-x-auto no-scrollbar px-1.5 py-1 pr-8 lg:pr-1.5 snap-x"
         >
           {VEHICLE_CARDS.map((card) => {
             const active = card.id === selectedId;
@@ -209,13 +224,13 @@ export function HomeHero({ slides, title }: { slides: HeroSlideView[]; title: st
                 href={card.href}
                 onMouseEnter={() => setSelectedId(card.id)}
                 onFocus={() => setSelectedId(card.id)}
-                className={`group relative h-[112px] sm:h-[128px] w-[126px] sm:w-[136px] lg:w-auto shrink-0 snap-start -skew-x-[10deg] rounded-[14px] overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-accent ${
+                className={`group relative h-[112px] sm:h-[128px] w-[126px] sm:w-[136px] lg:w-auto shrink-0 snap-start rounded-[14px] overflow-hidden transition-all focus-visible:outline-2 focus-visible:outline-accent ${
                   active
-                    ? "bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#3730A3] shadow-[0_12px_24px_-8px_rgba(91,33,182,0.55)] ring-2 ring-[#7C3AED]/45"
+                    ? "bg-cobalt shadow-lg ring-2 ring-cobalt/40"
                     : "bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-border/60 hover:border-accent/50"
                 }`}
               >
-                <div className={`absolute inset-0 skew-x-[10deg] ${card.contain ? "px-1.5 pt-1.5 pb-7" : "scale-[1.18]"}`}>
+                <div className={`absolute inset-0 ${card.contain ? "px-1.5 pt-1.5 pb-7" : "scale-[1.18]"}`}>
                   <div
                     className="absolute inset-0 origin-center transition-transform duration-300 [transform:scale(var(--vt-zoom))] group-hover:[transform:scale(calc(var(--vt-zoom)*1.05))]"
                     style={{ ["--vt-zoom" as string]: String(card.zoom ?? 1) }}
@@ -236,12 +251,12 @@ export function HomeHero({ slides, title }: { slides: HeroSlideView[]; title: st
                 <div
                   className={`absolute inset-0 ${
                     active
-                      ? "bg-gradient-to-t from-[#3B0764]/95 via-[#5B21B6]/35 to-transparent"
+                      ? "bg-gradient-to-t from-[#0B1B4D]/95 via-[#1B3FC4]/30 to-transparent"
                       : "bg-gradient-to-t from-black/85 via-black/25 to-transparent"
                   }`}
                   aria-hidden="true"
                 />
-                <span className="absolute inset-x-1.5 bottom-1.5 skew-x-[10deg] text-center text-[11px] sm:text-xs font-bold leading-tight text-white drop-shadow-sm">
+                <span className="absolute inset-x-1.5 bottom-1.5 text-center text-xs sm:text-xs font-bold leading-tight text-white drop-shadow-sm">
                   {t(card.labelKey)}
                 </span>
               </Link>

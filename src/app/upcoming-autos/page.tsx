@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getListingPageData } from "@/lib/listing-data";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Upcoming Auto Rickshaws & 3-Wheelers — Expected Prices",
-  description: "Explore upcoming electric auto rickshaws and cargo 3-wheelers launching in India.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Upcoming Auto Rickshaws & 3-Wheelers: Expected Prices",
+  description: "Upcoming electric auto rickshaws and cargo 3-wheelers launching in India.",
+  path: "/upcoming-autos",
+});
 
 export default async function UpcomingAutosPage() {
   const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({

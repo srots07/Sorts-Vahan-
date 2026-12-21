@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getCatalogModels } from "@/lib/catalog";
 import { Scale, ArrowRight } from "lucide-react";
 import { CompareLandingBuilder } from "@/components/CompareModelPicker";
+
+export const metadata: Metadata = pageMeta({
+  title: "Compare Cars, Bikes, Trucks, Autos & Buses Side by Side",
+  description: "Compare vehicles side by side on price, mileage, engine, dimensions and features before you buy.",
+  path: "/compare",
+});
 
 export default async function CompareLandingPage() {
   const catalog = await getCatalogModels();
@@ -10,6 +18,8 @@ export default async function CompareLandingPage() {
   const bikes = launched.filter((m) => m.type === "BIKE").slice(0, 12);
   const trucks = launched.filter((m) => m.type === "TRUCK").slice(0, 12);
   const autos = launched.filter((m) => m.type === "AUTO").slice(0, 12);
+
+  const buses = launched.filter((m) => m.type === "BUS").slice(0, 12);
 
   // Build live popular duels dynamically from launched cars & bikes so both Cars and Bikes always appear.
   const evCars = cars.filter((c) => c.fuels.some((f) => f.toLowerCase() === "electric"));
@@ -36,6 +46,7 @@ export default async function CompareLandingPage() {
     makeDuel("Popular Scooters", scooters, 2),
     makeDuel("Popular Commercial Trucks", trucks, 3),
     makeDuel("Popular Auto & EV 3-Wheelers", autos, 3),
+    makeDuel("Popular Buses", buses, 3),
   ].filter((p) => p.ok);
 
   return (
@@ -73,7 +84,7 @@ export default async function CompareLandingPage() {
             className="rounded-[14px] border border-border bg-surface p-5 hover:border-cobalt transition flex items-center justify-between gap-4"
           >
             <div>
-              <span className="text-[11px] font-bold uppercase text-coral">{p.tag}</span>
+              <span className="text-xs font-bold uppercase text-coral">{p.tag}</span>
               <h2 className="font-display font-bold text-lg mt-1">{p.title}</h2>
             </div>
             <ArrowRight className="w-5 h-5 text-cobalt shrink-0" />

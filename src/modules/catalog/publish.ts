@@ -97,4 +97,4 @@ export async function publishModels(
 }
 
 /** Public pages that list models; revalidated after a publish. */
-export const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/new-autos", "/electric", "/scooters", "/upcoming-cars", "/upcoming-bikes", "/upcoming-trucks", "/upcoming-autos", "/just-launched", "/search"];
+export const LISTING_PATHS = ["/", "/new-cars", "/new-bikes", "/new-trucks", "/new-autos", "/electric", "/scooters", "/upcoming-cars", "/upcoming-bikes", "/upcoming-trucks", "/upcoming-autos", "/new-buses", "/upcoming-buses", "/just-launched", "/search"];

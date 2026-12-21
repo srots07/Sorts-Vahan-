@@ -1,6 +1,6 @@
 # Auto catalogue: completeness report
 
-Generated 2026-12-18 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
+Generated 2026-12-20 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
 
 Live autos: 12. Upcoming autos: 2. Published variants: 22.
 

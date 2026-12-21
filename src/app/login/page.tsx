@@ -113,7 +113,7 @@ function LoginForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-[10px] bg-surface-2 border border-border text-xs font-semibold">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-surface-2 border border-border text-xs font-semibold">
           <button
             type="button"
             onClick={() => { setMode("password"); setError(""); }}
@@ -141,7 +141,7 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+                className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
               />
             </div>
             <div>
@@ -158,7 +158,7 @@ function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full h-11 pl-3.5 pr-10 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+                  className="w-full h-11 pl-3.5 pr-10 rounded-lg bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
                 />
                 <button
                   type="button"
@@ -171,7 +171,7 @@ function LoginForm() {
               </div>
             </div>
             {requires2fa && (
-              <div className="p-3 rounded-[10px] bg-cobalt/10 border border-cobalt/30 space-y-1.5">
+              <div className="p-3 rounded-lg bg-cobalt/10 border border-cobalt/30 space-y-1.5">
                 <label className="block text-xs font-bold text-cobalt">Authenticator 2FA Code</label>
                 <input
                   type="text"
@@ -188,7 +188,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
+              className="w-full h-11 rounded-lg bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
             >
               {loading ? "Signing in..." : requires2fa ? "Verify 2FA & Sign in" : "Sign in"}
             </button>
@@ -204,13 +204,13 @@ function LoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="flex-1 h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border"
+                  className="flex-1 h-11 px-3.5 rounded-lg bg-surface-2 border border-border"
                 />
                 <button
                   type="button"
                   disabled={loading || !email}
                   onClick={sendOtpCode}
-                  className="px-4 h-11 rounded-[10px] bg-surface-2 border border-border font-semibold text-xs hover:bg-surface disabled:opacity-50"
+                  className="px-4 h-11 rounded-lg bg-surface-2 border border-border font-semibold text-xs hover:bg-surface disabled:opacity-50"
                 >
                   {otpSent ? "Resend" : "Send Code"}
                 </button>
@@ -228,10 +228,10 @@ function LoginForm() {
                   value={emailCode}
                   onChange={(e) => setEmailCode(e.target.value)}
                   placeholder="Enter 6-digit code"
-                  className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border tracking-widest font-mono"
+                  className="w-full h-11 px-3 rounded-lg bg-surface-2 border border-border tracking-widest font-mono"
                 />
                 {devCodeHint && (
-                  <p className="text-[11px] text-amber-600 font-mono">Dev OTP code: {devCodeHint}</p>
+                  <p className="text-xs text-amber-600 font-mono">Dev OTP code: {devCodeHint}</p>
                 )}
               </div>
             )}
@@ -242,7 +242,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
+                className="w-full h-11 rounded-lg bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
               >
                 {loading ? "Verifying..." : "Verify & Sign in"}
               </button>
@@ -262,7 +262,7 @@ function LoginForm() {
             // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- /api/auth/google is an API route (OAuth redirect), not a page
             window.location.href = "/api/auth/google";
           }}
-          className="flex items-center justify-center gap-2.5 w-full h-11 rounded-[10px] border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
+          className="flex items-center justify-center gap-2.5 w-full h-11 rounded-lg border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
         >
           <GoogleIcon />
           <span>Google</span>

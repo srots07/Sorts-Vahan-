@@ -34,7 +34,7 @@ export interface OnRoadBreakup {
  */
 export function calculateOnRoadPrice(
   exShowroom: number,
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO",
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS",
   fuel: string,
   state: string,
   rules: OnRoadRuleInput[]
@@ -62,9 +62,9 @@ export function calculateOnRoadPrice(
     );
 
   // Sensible fallback if no explicit slab matches
-  const defaultRtoPct = isEv ? (type === "CAR" ? 2 : 0) : type === "CAR" ? 10 : type === "TRUCK" ? 7.5 : type === "AUTO" ? 5.5 : 8;
-  const defaultInsPct = type === "CAR" ? 4.2 : type === "TRUCK" ? 3.8 : type === "AUTO" ? 4.0 : 5.5;
-  const defaultFixed = type === "CAR" ? 2500 : type === "TRUCK" ? 2650 : type === "AUTO" ? 1850 : 1200;
+  const defaultRtoPct = isEv ? (type === "CAR" ? 2 : 0) : type === "CAR" ? 10 : type === "TRUCK" || type === "BUS" ? 7.5 : type === "AUTO" ? 5.5 : 8;
+  const defaultInsPct = type === "CAR" ? 4.2 : type === "TRUCK" || type === "BUS" ? 3.8 : type === "AUTO" ? 4.0 : 5.5;
+  const defaultFixed = type === "CAR" ? 2500 : type === "TRUCK" || type === "BUS" ? 2650 : type === "AUTO" ? 1850 : 1200;
 
   const rtoPct = matched?.rtoPct ?? defaultRtoPct;
   const insurancePct = matched?.insurancePct ?? defaultInsPct;

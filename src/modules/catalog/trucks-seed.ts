@@ -209,14 +209,6 @@ const TRUCK_BRANDS: Array<{
     logo: "/brand-logos/trucks/man.png?v=2",
   },
   {
-    name: "AMW",
-    slug: "amw",
-    type: "TRUCK",
-    country: "India",
-    about: "Asia MotorWorks commercial vehicle brand specializing in heavy-duty tippers, tractor-trailers, and haulage trucks.",
-    logo: "/brand-logos/trucks/amw.png?v=2",
-  },
-  {
     name: "Montra",
     slug: "montra",
     type: "TRUCK",
@@ -439,14 +431,6 @@ const TRUCK_BRANDS: Array<{
     country: "India",
     about: "Electric commercial tipper and heavy-duty EV truck manufacturer.",
     logo: "/brand-logos/trucks/hexall.png?v=2",
-  },
-  {
-    name: "BEML",
-    slug: "beml",
-    type: "TRUCK",
-    country: "India",
-    about: "Heavy-duty mining dumpers, defense trucks, and tractor-trailers.",
-    logo: "/brand-logos/trucks/beml.png?v=2",
   },
 ];
 

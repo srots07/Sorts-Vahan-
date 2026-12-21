@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getActiveBrands, getBrandBySlug, getCities, getDealers } from "@/lib/catalog";
 import { MapPin, Phone, Clock } from "lucide-react";
+
+export async function generateMetadata({ params }: { params: Promise<{ brand: string; city: string }> }): Promise<Metadata> {
+  const { brand: brandSlug, city: citySlug } = await params;
+  const [brand, cities, dealers] = await Promise.all([getBrandBySlug(brandSlug), getCities(), getDealers()]);
+  const city = cities.find((c) => c.slug === citySlug);
+  if (!brand || !city) return { robots: { index: false, follow: true } };
+  return pageMeta({
+    title: `${brand.name} Showrooms & Dealers in ${city.name}`,
+    description: `${brand.name} dealers in ${city.name} with addresses, phone numbers and opening hours.`,
+    path: `/dealers/${brand.slug}/${city.slug}`,
+    noindex: !dealers.some((d) => d.brandId === brand.id && d.cityId === city.id),
+  });
+}
 
 export default async function DealersPage({
   params,
@@ -56,7 +71,7 @@ export default async function DealersPage({
         ) : (
           dealers.map((d) => (
             <div key={d.id} className="rounded-[14px] border border-border bg-surface p-5 space-y-2.5">
-              <span className="text-[11px] font-bold uppercase text-coral">{d.brand.name}</span>
+              <span className="text-xs font-bold uppercase text-coral">{d.brand.name}</span>
               <h2 className="font-display font-bold text-lg">{d.name}</h2>
               <p className="text-xs text-muted flex items-start gap-1.5">
                 <MapPin className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />

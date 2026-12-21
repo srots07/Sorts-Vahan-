@@ -31,7 +31,8 @@ export async function getListingPageData(opts: {
 
   const models = allModels.filter(
     (m) =>
-      (!effectiveType || m.type === effectiveType) &&
+      // with a category, matchesCommercialCategory decides the type (it also admits car pickups)
+      (opts.category ? true : !effectiveType || m.type === effectiveType) &&
       (!opts.status || m.status === opts.status) &&
       (!opts.onlyScooters || m.bodyType.toLowerCase().includes("scooter")) &&
       (!opts.brandSlug || m.brand.slug === opts.brandSlug) &&

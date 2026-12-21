@@ -51,7 +51,7 @@ export function ModelSidebar({
           <p className="text-xs text-muted">Showrooms available across {currentCity.name}. Request a callback for nearest branch.</p>
         ) : (
           dealers.slice(0, 3).map((d) => (
-            <div key={d.id} className="rounded-xl bg-surface-2 p-3 text-xs space-y-1">
+            <div key={d.id} className="rounded-[14px] bg-surface-2 p-3 text-xs space-y-1">
               <div className="font-bold">{d.name}</div>
               <div className="text-muted flex items-start gap-1">
                 <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5 text-coral" />
@@ -66,7 +66,7 @@ export function ModelSidebar({
       </div>
 
       {/* Price in Other Cities */}
-      <div className="rounded-[18px] border border-border bg-surface p-5 space-y-3">
+      <div className="rounded-[14px] border border-border bg-surface p-5 space-y-3">
         <h3 className="font-display font-bold text-base">{modelName} {t("priceInOtherCities")}</h3>
         <table className="w-full text-xs">
           <thead>

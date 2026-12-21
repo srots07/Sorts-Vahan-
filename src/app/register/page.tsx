@@ -75,7 +75,7 @@ export default function RegisterPage() {
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="First name"
-                className="w-full h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+                className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
               />
             </div>
             <div>
@@ -86,7 +86,7 @@ export default function RegisterPage() {
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Last name"
-                className="w-full h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+                className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
               />
             </div>
           </div>
@@ -99,10 +99,10 @@ export default function RegisterPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
-            className="w-full h-11 px-3.5 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
           />
 
-          <div className="flex items-center h-11 rounded-[10px] bg-surface-2 border border-border overflow-hidden focus-within:ring-2 focus-within:ring-cobalt/35">
+          <div className="flex items-center h-11 rounded-lg bg-surface-2 border border-border overflow-hidden focus-within:ring-2 focus-within:ring-cobalt/35">
             <span className="px-3 text-xs font-semibold text-muted border-r border-border h-full flex items-center bg-surface/50">
               +91
             </span>
@@ -130,7 +130,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full h-11 pl-3.5 pr-10 rounded-[10px] bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
+                className="w-full h-11 pl-3.5 pr-10 rounded-lg bg-surface-2 border border-border focus:outline-none focus:ring-2 focus:ring-cobalt/35"
               />
               <button
                 type="button"
@@ -157,7 +157,7 @@ export default function RegisterPage() {
                     }`}
                   />
                 ))}
-                <span className="text-[11px] text-muted ml-1">
+                <span className="text-xs text-muted ml-1">
                   {pwScore === 3 ? "Strong" : pwScore === 2 ? "Fair" : "Weak"}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60 transition-opacity"
+            className="w-full h-11 rounded-lg bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60 transition-opacity"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
@@ -206,13 +206,13 @@ export default function RegisterPage() {
             // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- /api/auth/google is an API route (OAuth redirect), not a page
             window.location.href = "/api/auth/google";
           }}
-          className="flex items-center justify-center gap-2.5 w-full h-11 rounded-[10px] border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
+          className="flex items-center justify-center gap-2.5 w-full h-11 rounded-lg border border-border bg-surface-2 hover:bg-surface font-semibold text-sm text-foreground transition-colors"
         >
           <GoogleIcon />
           <span>Google</span>
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-muted">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-muted">
           <ShieldCheck className="w-3.5 h-3.5 text-success" />
           <span>SMS verification activates after TRAI DLT approval · India DPDP Secured</span>
         </div>

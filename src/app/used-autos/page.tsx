@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getUsedPageData } from "@/lib/used-listings";
 import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Used Auto Rickshaws & 3-Wheelers",
-  description: "Browse verified pre-owned auto rickshaws, cargo 3-wheelers, and EV autos across India.",
-};
+  description: "Browse verified pre-owned auto rickshaws, cargo 3-wheelers and EV autos across India.",
+  path: "/used-autos",
+});
 
 export default async function UsedAutosPage() {
   const { currentCity, features, listings, options } = await getUsedPageData("AUTO");
