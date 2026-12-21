@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta({
+  title: "New Trucks in India: Prices, Payload & Specs",
+  description: "Compare new commercial trucks, pickups, tippers and trailers in India by price, payload and mileage.",
+  path: "/new-trucks",
+});
 
 export default async function NewTrucksPage() {
   const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([

@@ -2,12 +2,10 @@
 
 import { useEffect } from "react";
 
-const MAX_TILT = 6; // degrees
-
 /**
  * Page-wide behaviour attached once via event delegation, so cards and images stay plain
  * server-rendered HTML (no per-card hydration):
- *  - [data-tilt] cards: hover lift + subtle CSS perspective tilt (max 6°), mouse only, off under reduced motion.
+ *  - [data-tilt] cards: small hover lift, mouse only, off under reduced motion.
  *  - broken <img>: hidden so the container's placeholder background shows instead of alt text.
  */
 export function PageEnhancers() {
@@ -21,10 +19,7 @@ export function PageEnhancers() {
       if (current && current !== el) current.style.transform = "";
       current = el;
       if (!el) return;
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(900px) translateY(-4px) rotateX(${(-y * MAX_TILT).toFixed(2)}deg) rotateY(${(x * MAX_TILT).toFixed(2)}deg)`;
+      el.style.transform = "translateY(-4px)";
     };
     const onLeaveDoc = () => {
       if (current) current.style.transform = "";

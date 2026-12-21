@@ -1,7 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { ChargingStationClient } from "@/components/VehicleToolsExtra";
 
-export const metadata: Metadata = { title: "Charging stations" };
+export const metadata: Metadata = pageMeta({
+  title: "EV Charging Stations in India",
+  description: "Find electric vehicle charging stations near you.",
+  path: "/charging-stations",
+});
 
 export default async function ChargingStationsPage() {
   return (

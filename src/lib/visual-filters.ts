@@ -22,11 +22,14 @@ function bodyTypeImage(file: string): string {
 export function getBodyVisualMeta(
   bodyType: string,
   locale: Locale = "en",
-  vehicleType?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | string | null,
+  vehicleType?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" | string | null,
 ): VisualBodyMeta {
   const hi = locale === "hi";
   const b = bodyType.trim().toLowerCase();
   const isCar = vehicleType === "CAR";
+  if (vehicleType === "BUS" || /\bbus\b/.test(b)) {
+    return { hint: hi ? "स्कूल, स्टाफ, सिटी और इंटरसिटी यात्री" : "School, staff, city & intercity seating", image: `${vehicleTypeImage("bus.png")}?v=2` };
+  }
   if (b.includes("compact suv") || b.includes("micro suv")) return { hint: hi ? "शहर के लिए ऊँचाई · 5 सीट" : "Easy city height · 5 seats", image: vehicleTypeImage("cars.png") };
   // SUV Coupe before plain SUV so it does not inherit the 5–7 seat SUV hint.
   if (b.includes("suv coupe") || (b.includes("coupe") && b.includes("suv"))) {

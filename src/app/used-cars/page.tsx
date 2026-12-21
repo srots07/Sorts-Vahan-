@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getUsedPageData } from "@/lib/used-listings";
 import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Used Cars",
   description: "Browse and submit verified used cars across India.",
-};
+  path: "/used-cars",
+});
 
 export default async function UsedCarsPage() {
   const { currentCity, features, listings, options } = await getUsedPageData("CAR");

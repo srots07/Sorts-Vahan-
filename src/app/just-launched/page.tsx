@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getListingPageData } from "@/lib/listing-data";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta({
+  title: "Just Launched Vehicles in India",
+  description: "The newest cars, bikes and commercial vehicles launched in India, with prices and specifications.",
+  path: "/just-launched",
+});
 
 export default async function JustLaunchedPage() {
   const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({

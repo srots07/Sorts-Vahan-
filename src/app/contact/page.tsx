@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { InfoPage } from "@/components/info/InfoPage";
 import { ContactForm } from "@/components/info/ContactForm";
 
-export const metadata = { title: "Contact" };
+export const metadata: Metadata = pageMeta({
+  title: "Contact Us",
+  description: "Contact Sorts Vahan about your account, enquiries, partnerships or incorrect price and specification data.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

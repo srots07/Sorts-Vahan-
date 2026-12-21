@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta({
+  title: "Scooters in India: Prices, Mileage & Electric Range",
+  description: "Compare petrol and electric scooters in India by on-road price, mileage, range and features.",
+  path: "/scooters",
+});
 
 export default async function ScootersPage() {
   const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([

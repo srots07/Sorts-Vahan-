@@ -12,7 +12,7 @@ type Suggestion = { id: string; label: string; meta: string; href: string };
  * Category-aware autocomplete (combobox + listbox, ↑/↓/Enter/Esc).
  * Backed by the cached /api/search; the fetcher can be swapped for Meilisearch.
  */
-export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "TRUCK" | "AUTO" }) {
+export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" }) {
   const router = useRouter();
   const { locale } = useLocale();
   const listId = useId();
@@ -45,15 +45,16 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
           ...(d.bikes ?? []),
           ...(d.trucks ?? []),
           ...(d.autos ?? []),
-        ] as Array<{ id: string; name: string; slug: string; brandSlug: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; price: number }>;
+          ...(d.buses ?? []),
+        ] as Array<{ id: string; name: string; slug: string; brandSlug: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"; price: number }>;
         // Prioritize models matching the active category card, then include all other matching vehicles
         const prioritized = [
           ...allModels.filter((m) => m.type === category),
           ...allModels.filter((m) => m.type !== category),
         ];
-        const brands = (d.brands ?? []) as Array<{ id: string; name: string; slug: string; types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO"> }>;
-        const typeLabel = (t: "CAR" | "BIKE" | "TRUCK" | "AUTO") =>
-          t === "CAR" ? "Car" : t === "BIKE" ? "Bike" : t === "TRUCK" ? "Truck" : "Auto";
+        const brands = (d.brands ?? []) as Array<{ id: string; name: string; slug: string; types: Array<"CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"> }>;
+        const typeLabel = (t: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS") =>
+          t === "CAR" ? "Car" : t === "BIKE" ? "Bike" : t === "TRUCK" ? "Truck" : t === "BUS" ? "Bus" : "Auto";
         setItems(
           [
             ...prioritized.map((m) => ({
@@ -101,6 +102,8 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
             ? "/new-trucks"
             : category === "AUTO"
               ? "/new-autos"
+              : category === "BUS"
+                ? "/new-buses"
               : "/new-bikes"
     );
   };
@@ -131,6 +134,8 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
                 ? "Search trucks or brands"
                 : category === "AUTO"
                   ? "Search auto rickshaws or brands"
+                  : category === "BUS"
+                    ? "Search buses or brands"
                   : "Search bikes, scooters or brands"
           }
           value={q}
@@ -162,11 +167,15 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
                     ? "खोजें जैसे Tata Ace"
                     : category === "AUTO"
                       ? "खोजें जैसे Bajaj RE"
+                      : category === "BUS"
+                        ? "खोजें जैसे Starbus"
                       : "खोजें जैसे Classic 350"
                 : category === "CAR"
                   ? "कार, ब्रांड या मॉडल खोजें, जैसे Creta, Tata Nexon"
                   : category === "TRUCK"
                     ? "ट्रक, ब्रांड या मॉडल खोजें, जैसे Tata Ace, Bolero Pickup"
+                    : category === "BUS"
+                      ? "बस या ब्रांड खोजें, जैसे Tata Starbus"
                     : category === "AUTO"
                       ? "ऑटो या ब्रांड खोजें, जैसे Bajaj RE, Mahindra Treo"
                       : "बाइक, स्कूटर या ब्रांड खोजें, जैसे Classic 350, Ather"
@@ -177,11 +186,15 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
                     ? "Search e.g. Tata Ace"
                     : category === "AUTO"
                       ? "Search e.g. Bajaj RE"
+                      : category === "BUS"
+                        ? "Search e.g. Starbus"
                       : "Search e.g. Classic 350"
                 : category === "CAR"
                   ? "Type a vehicle, brand, model, or variant, e.g. Creta, Tata Nexon"
                   : category === "TRUCK"
                     ? "Type a vehicle, brand, model, or variant, e.g. Tata Ace, Mahindra Bolero Pickup"
+                    : category === "BUS"
+                      ? "Type a bus or brand, e.g. Tata Starbus"
                     : category === "AUTO"
                       ? "Type an auto or brand, e.g. Bajaj RE, Mahindra Treo, Piaggio Ape"
                       : "Type a vehicle, brand, model, or variant, e.g. Classic 350, Ather"
@@ -192,7 +205,7 @@ export function SearchAutocomplete({ category }: { category: "CAR" | "BIKE" | "T
           <Search className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
         {showList && (
-          <ul id={listId} role="listbox" className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-[18px] bg-surface border border-border shadow-2xl py-1.5 max-h-72 overflow-y-auto">
+          <ul id={listId} role="listbox" className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-[14px] bg-surface border border-border shadow-2xl py-1.5 max-h-72 overflow-y-auto">
             {items.map((s, i) => (
               <li
                 key={s.id}

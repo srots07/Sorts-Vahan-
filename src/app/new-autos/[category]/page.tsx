@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getListingPageData } from "@/lib/listing-data";
@@ -12,10 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const cat = COMMERCIAL_CATEGORIES[category as CommercialCategorySlug];
   if (!cat || !AUTO_SLUGS.includes(cat.slug)) return {};
-  return {
-    title: `${cat.label} — Prices, Specs & Range`,
+  return pageMeta({
+    title: `${cat.label}: Prices, Specs & Range`,
     description: cat.descriptionTemplate.replace("{city}", "India"),
-  };
+    path: `/new-autos/${cat.slug}`,
+  });
 }
 
 export default async function AutoCategoryPage({ params }: { params: Promise<{ category: string }> }) {

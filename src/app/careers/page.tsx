@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { InfoPage } from "@/components/info/InfoPage";
 
-export const metadata = { title: "Careers" };
+export const metadata: Metadata = pageMeta({
+  title: "Careers",
+  description: "Careers at Sorts Vahan.",
+  path: "/careers",
+  noindex: true, // no open roles listed yet: too thin to index
+});
 
 export default function CareersPage() {
   return (

@@ -4,7 +4,7 @@ import type { LegalDoc } from "./types";
 const rawPrivacy: LegalDoc = {
   kind: "privacy",
   title: "Privacy policy",
-  lastUpdated: "2026-11-30",
+  lastUpdated: "2026-12-20",
   effectiveDate: LEGAL_CONFIG.EFFECTIVE_DATE,
   intro: interpolateLegalText(
     'This Privacy policy explains how {{LEGAL_ENTITY}} ("Sorts Vahan", "we", "us") collects, uses, shares and protects your personal data when you use the Sorts Vahan website and any apps or services we offer under the Sorts Vahan name (the "Platform"), and the rights you have. We handle personal data in line with the Digital Personal Data Protection Act, 2023, the rules made under it, and the Information Technology Act, 2000. Under that law, we are the "Data Fiduciary" for the personal data described here.',
@@ -148,6 +148,10 @@ const rawPrivacy: LegalDoc = {
             "**Analytics** — understanding how visitors use the Platform so we can improve it.",
             "**Advertising** — showing ads that are more relevant to you and measuring how they perform.",
           ],
+        },
+        {
+          type: "p",
+          text: "**Google advertising.** Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites. Google's advertising cookies let it and its partners show you ads based on those visits. You can turn off personalised advertising in Google Ads Settings (https://adssettings.google.com) or at https://www.aboutads.info, and you can read how Google uses data from sites that use its services at https://policies.google.com/technologies/partner-sites. Until you allow advertising cookies, we ask Google for non-personalised ads and do not allow advertising storage.",
         },
         {
           type: "p",

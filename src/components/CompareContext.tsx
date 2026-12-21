@@ -11,7 +11,7 @@ export interface CompareItem {
   brandSlug: string;
   name: string;
   brandName: string;
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   image: string;
   price: number;
 }
@@ -111,7 +111,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       )}
 
       {items.length > 0 && !hideFloatingBar && (
-        <div className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-3xl rounded-2xl border border-border bg-surface/95 backdrop-blur shadow-2xl px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
+        <div className="fixed bottom-20 md:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-3xl rounded-[14px] border border-border bg-surface/95 backdrop-blur shadow-2xl px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar [touch-action:pan-x_pan-y] min-w-0">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt shrink-0">
               <Scale className="w-4 h-4" />
@@ -144,7 +144,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
             </button>
             <Link
               href={compareHref}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold px-4 py-2 transition"
+              className="inline-flex items-center gap-1.5 rounded-[14px] bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold px-4 py-2 transition"
             >
               Compare Now <ArrowRight className="w-3.5 h-3.5" />
             </Link>

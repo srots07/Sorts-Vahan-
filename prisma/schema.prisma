@@ -13,6 +13,7 @@ enum VehicleType {
   BIKE
   TRUCK
   AUTO
+  BUS
 }
 
 enum ModelStatus {

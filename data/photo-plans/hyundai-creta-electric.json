@@ -1,0 +1,23 @@
+{ "brand": "Hyundai", "slug": "creta-electric", "dir": "C:/Users/<you>/Downloads/missing thing/New folder (6)",
+  "photos": [
+    { "file": "exterior-image-165.avif", "kind": "OVERVIEW", "alt": "front view on the road" },
+    { "file": "front-left-side-47.avif", "kind": "EXTERIOR", "alt": "front left side" },
+    { "file": "side-view-(left)-90.avif", "kind": "EXTERIOR", "alt": "side view (left)" },
+    { "file": "rear-right-side-48.avif", "kind": "EXTERIOR", "alt": "rear right side" },
+    { "file": "rear-view-119.avif", "kind": "EXTERIOR", "alt": "rear view" },
+    { "file": "Atlas-White_c6c6c6.avif", "kind": "EXTERIOR", "alt": "Atlas White", "colour": "Atlas White" },
+    { "file": "Atlas-White-with-Titanium-Black-Roof_c2c2c2.avif", "kind": "EXTERIOR", "alt": "Atlas White with Titanium Black Roof", "colour": "Atlas White with Titanium Black Roof" },
+    { "file": "Fiery-Red_6d0206.avif", "kind": "EXTERIOR", "alt": "Fiery Red", "colour": "Fiery Red" },
+    { "file": "Golden-Bronze_ada196.avif", "kind": "EXTERIOR", "alt": "Golden Bronze", "colour": "Golden Bronze" },
+    { "file": "Starry-Night_072148.avif", "kind": "EXTERIOR", "alt": "Starry Night", "colour": "Starry Night" },
+    { "file": "Titanium-Black_0f0f10.avif", "kind": "EXTERIOR", "alt": "Titanium Black", "colour": "Abyss Black Pearl" },
+    { "file": "Titanium-Black-matte---Knight_0c0c0d.avif", "kind": "EXTERIOR", "alt": "Titanium Black Matte (Knight)", "colour": "Titanium Black Matte" },
+    { "file": "Ecotronic-Grey_2a2c2c.avif", "kind": "EXTERIOR", "alt": "Ecotronic Grey", "colour": "Ecotronic Grey", "newColourHex": "#3A3D3F" },
+    { "file": "dashboard-59.avif", "kind": "DASHBOARD", "alt": "dashboard" },
+    { "file": "steering-wheel-54.avif", "kind": "INTERIOR", "alt": "steering wheel" },
+    { "file": "passenger-cabin-view-132.avif", "kind": "SEATS", "alt": "front seats" },
+    { "file": "rear-seats-with-arm-rest-193.avif", "kind": "SEATS", "alt": "rear seats with armrest" },
+    { "file": "rear-head-rest-273.avif", "kind": "SEATS", "alt": "rear headrest" },
+    { "file": "boot-(open)-122.avif", "kind": "BOOT", "alt": "boot with luggage" },
+    { "file": "seats-(turned-over)-113.avif", "kind": "BOOT", "alt": "boot with seats folded" }
+  ] }

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
@@ -6,10 +7,11 @@ import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Auto Rickshaws & 3-Wheelers — Prices, Range & Mileage",
-  description: COMMERCIAL_CATEGORIES.autos.descriptionTemplate.replace("{city}", "India"),
-};
+export const metadata: Metadata = pageMeta({
+  title: "Auto Rickshaws & 3-Wheelers: Prices, Range & Mileage",
+  description: "Compare passenger and cargo auto rickshaws, CNG and electric 3-wheelers with prices, range and mileage.",
+  path: "/new-autos",
+});
 
 export default async function NewAutosPage() {
   const cat = COMMERCIAL_CATEGORIES.autos;

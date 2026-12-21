@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { getListingPageData } from "@/lib/listing-data";
@@ -6,6 +8,12 @@ import { ListingClient } from "@/components/ListingClient";
 import { EvSubsidyChecker } from "@/components/EvSubsidyChecker";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta({
+  title: "Electric Vehicles in India: EV Prices & Range",
+  description: "Explore electric cars, scooters, bikes and commercial EVs in India with prices, range and charging details.",
+  path: "/electric",
+});
 
 export default async function ElectricHubPage() {
   const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([
@@ -18,7 +26,24 @@ export default async function ElectricHubPage() {
 
   return (
     <div>
-      <div className="mx-auto max-w-7xl px-4 pt-8 space-y-6">
+      <ListingClient
+        title={locale === "hi" ? `${currentCity.name} में इलेक्ट्रिक वाहन (EV)` : `Electric Vehicles in ${currentCity.name}`}
+        subtitle={
+          locale === "hi"
+            ? "रेंज और राज्य सब्सिडी के साथ ज़ीरो-उत्सर्जन ईवी कारें, बाइक्स, स्कूटर, ट्रक और 3-व्हीलर।"
+            : "Zero-emission EV cars, bikes, scooters, commercial trucks, and EV 3-wheelers with range and state subsidies."
+        }
+        items={items}
+        brands={brands}
+        mode="ALL"
+        typeTabs={items.some((i) => i.type === "BUS") ? ["CAR", "BIKE", "AUTO", "BUS"] : ["CAR", "BIKE", "AUTO"]}
+        topAd={topAd}
+      inlineAd={inlineAd}
+      bottomAd={bottomAd}
+        pagePath="/electric"
+        citySlug={currentCity.slug}
+      />
+      <div className="mx-auto max-w-7xl px-4 pb-10 space-y-6">
         <section className="flex flex-col gap-4 rounded-[14px] border border-cobalt/30 bg-cobalt/5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-cobalt" aria-hidden="true" />
@@ -37,23 +62,6 @@ export default async function ElectricHubPage() {
         </section>
         <EvSubsidyChecker />
       </div>
-      <ListingClient
-        title={locale === "hi" ? `${currentCity.name} में इलेक्ट्रिक वाहन (EV)` : `Electric Vehicles in ${currentCity.name}`}
-        subtitle={
-          locale === "hi"
-            ? "रेंज और राज्य सब्सिडी के साथ ज़ीरो-उत्सर्जन ईवी कारें, बाइक्स, स्कूटर, ट्रक और 3-व्हीलर।"
-            : "Zero-emission EV cars, bikes, scooters, commercial trucks, and EV 3-wheelers with range and state subsidies."
-        }
-        items={items}
-        brands={brands}
-        mode="ALL"
-        typeTabs={["CAR", "BIKE", "AUTO"]}
-        topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-        pagePath="/electric"
-        citySlug={currentCity.slug}
-      />
     </div>
   );
 }

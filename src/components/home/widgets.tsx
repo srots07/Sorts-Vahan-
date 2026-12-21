@@ -43,7 +43,7 @@ export function BreakupSheet({
 
   return (
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-md rounded-t-[24px] sm:rounded-[24px] bg-surface border border-border p-6 shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-md rounded-t-[24px] sm:rounded-[14px] bg-surface border border-border p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 id={titleId} className="font-display font-bold text-lg">{title}</h2>
@@ -79,7 +79,7 @@ export function BreakupSheet({
             </dd>
           </div>
         </dl>
-        <p className="mt-3 text-[11px] text-muted">Indicative. Final price depends on variant, accessories and dealer charges.</p>
+        <p className="mt-3 text-xs text-muted">Indicative. Final price depends on variant, accessories and dealer charges.</p>
       </div>
     </div>
   );
@@ -244,7 +244,7 @@ export function Countdown({ target }: { target: number }) {
     };
   }, [target]);
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft text-accent px-2.5 py-1 text-[11px] font-bold tabular-nums min-w-[92px]" aria-live="off">
+    <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft text-accent px-2.5 py-1 text-xs font-bold tabular-nums min-w-[92px]" aria-live="off">
       <Clock className="w-3 h-3" aria-hidden="true" /> {text ?? "Launching soon"}
     </span>
   );

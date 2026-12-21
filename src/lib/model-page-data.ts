@@ -12,10 +12,11 @@ export const loadModelPage = cache(async (segment: string, modelSlug: string, ci
   const isBikeSeg = segment.endsWith("-bikes");
   const isTruckSeg = segment.endsWith("-trucks");
   const isAutoSeg = segment.endsWith("-autos");
-  if (!isCarSeg && !isBikeSeg && !isTruckSeg && !isAutoSeg) notFound();
+  const isBusSeg = segment.endsWith("-buses");
+  if (!isCarSeg && !isBikeSeg && !isTruckSeg && !isAutoSeg && !isBusSeg) notFound();
 
-  const brandSlug = segment.replace(/-(cars|bikes|trucks|autos)$/, "");
-  const expectedType = isCarSeg ? "CAR" : isTruckSeg ? "TRUCK" : isAutoSeg ? "AUTO" : "BIKE";
+  const brandSlug = segment.replace(/-(cars|bikes|trucks|autos|buses)$/, "");
+  const expectedType = isCarSeg ? "CAR" : isTruckSeg ? "TRUCK" : isAutoSeg ? "AUTO" : isBusSeg ? "BUS" : "BIKE";
 
   const [{ cities, currentCity: cookieCity }, ctx, strippedModel, wholeModel, catalog, allDealers, articles] = await Promise.all([
     getCitiesAndCurrent(),

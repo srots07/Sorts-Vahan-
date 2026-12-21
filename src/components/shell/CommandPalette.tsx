@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Bike, Car, Truck, CornerDownLeft, Newspaper, Search, Tag, X, Zap } from "lucide-react";
+import { Bus, ArrowRight, Bike, Car, Truck, CornerDownLeft, Newspaper, Search, Tag, X, Zap } from "lucide-react";
 import { formatINR, getBrandUrl, getModelUrl } from "@/lib/utils";
 import { primaryBrandType } from "@/modules/catalog/brand-types";
 
@@ -18,6 +18,7 @@ type SearchResponse = {
   bikes: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   trucks?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   autos?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
+  buses?: Array<{ id: string; name: string; slug: string; brandSlug: string; price: number }>;
   brands: Array<{ id: string; name: string; slug: string; types: string[] }>;
   news: Array<{ id: string; title: string; slug: string; kind: string }>;
 };
@@ -27,6 +28,7 @@ const QUICK_LINKS: Item[] = [
   { id: "q-bikes", group: "Quick links", label: "New bikes", href: "/new-bikes" },
   { id: "q-trucks", group: "Quick links", label: "New trucks", href: "/new-trucks" },
   { id: "q-autos", group: "Quick links", label: "Auto (3-Wheel)", href: "/new-autos" },
+  { id: "q-buses", group: "Quick links", label: "Buses", href: "/new-buses" },
   { id: "q-ev", group: "Quick links", label: "Electric vehicles", href: "/electric" },
   { id: "q-upcoming", group: "Quick links", label: "Upcoming cars", href: "/upcoming-cars" },
   { id: "q-compare", group: "Quick links", label: "Compare vehicles", href: "/compare" },
@@ -38,6 +40,7 @@ const GROUP_ICONS: Record<string, React.ComponentType<{ className?: string }>> =
   Bikes: Bike,
   Trucks: Truck,
   Autos: Truck,
+  Buses: Bus,
   Brands: Tag,
   News: Newspaper,
   "Quick links": Zap,
@@ -53,13 +56,14 @@ async function searchCatalogue(q: string, signal: AbortSignal): Promise<Item[]> 
     ...d.bikes.map((b) => ({ id: b.id, group: "Bikes", label: b.name, meta: b.price ? `From ${formatINR(b.price)}` : undefined, href: getModelUrl("BIKE", b.brandSlug, b.slug) })),
     ...(d.trucks ?? []).map((t) => ({ id: t.id, group: "Trucks", label: t.name, meta: t.price ? `From ${formatINR(t.price)}` : undefined, href: getModelUrl("TRUCK", t.brandSlug, t.slug) })),
     ...(d.autos ?? []).map((a) => ({ id: a.id, group: "Autos", label: a.name, meta: a.price ? `From ${formatINR(a.price)}` : undefined, href: getModelUrl("AUTO", a.brandSlug, a.slug) })),
+    ...(d.buses ?? []).map((a) => ({ id: a.id, group: "Buses", label: a.name, meta: a.price ? `From ${formatINR(a.price)}` : undefined, href: getModelUrl("BUS", a.brandSlug, a.slug) })),
     ...d.brands.map((b) => {
       const brandType = primaryBrandType(b);
       return {
         id: b.id,
         group: "Brands",
         label: b.name,
-        meta: brandType === "BIKE" ? "Bikes" : brandType === "TRUCK" ? "Trucks" : brandType === "AUTO" ? "Autos" : "Cars",
+        meta: brandType === "BIKE" ? "Bikes" : brandType === "TRUCK" ? "Trucks" : brandType === "AUTO" ? "Autos" : brandType === "BUS" ? "Buses" : "Cars",
         href: getBrandUrl(brandType, b.slug),
       };
     }),
@@ -150,7 +154,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   let index = -1;
   return (
     <div className="fixed inset-0 z-[90] bg-black/60 flex items-start justify-center p-3 sm:pt-[12vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label="Search Sorts Vahan" className="w-full max-w-xl rounded-[24px] bg-surface border border-border shadow-2xl overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-label="Search Sorts Vahan" className="w-full max-w-xl rounded-[14px] bg-surface border border-border shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-4 border-b border-border">
           <Search className="w-5 h-5 text-muted shrink-0" aria-hidden="true" />
           <input
@@ -193,7 +197,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             const Icon = GROUP_ICONS[group] ?? Search;
             return (
               <div key={group} role="group" aria-label={group} className="py-1">
-                <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
+                <div className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
                   <Icon className="w-3.5 h-3.5" /> {group}
                 </div>
                 {list.map((it) => {
@@ -224,7 +228,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             );
           })}
         </div>
-        <div className="hidden sm:flex items-center gap-4 px-4 py-2.5 border-t border-border text-[11px] text-muted">
+        <div className="hidden sm:flex items-center gap-4 px-4 py-2.5 border-t border-border text-xs text-muted">
           <span>↑↓ to navigate</span>
           <span>↵ to open</span>
           <span>Esc to close</span>

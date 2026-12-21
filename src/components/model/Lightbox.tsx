@@ -177,7 +177,7 @@ export function Lightbox({
                 setZoomClamped(1);
                 onIndex(i);
               }}
-              className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-[10px] border-2 transition ${i === wrap(index, photos.length) ? "border-white" : "border-transparent opacity-60 hover:opacity-100"}`}
+              className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition ${i === wrap(index, photos.length) ? "border-white" : "border-transparent opacity-60 hover:opacity-100"}`}
             >
               <SmartImage src={p.url} alt="" fill sizes="80px" className="object-cover" />
             </button>

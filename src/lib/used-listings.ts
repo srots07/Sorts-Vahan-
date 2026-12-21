@@ -12,6 +12,7 @@ const BASE_BODY_TYPES: Record<VehicleType, readonly string[]> = {
   BIKE: BIKE_BODY_STYLES,
   TRUCK: ["Mini Truck", "Pickup Truck", "Commercial Truck", "Tipper", "Trailer", "Tractor Trailer"],
   AUTO: ["Auto Rickshaw", "EV Auto Rickshaw", "E Rickshaw", "Auto Goods Carrier"],
+  BUS: ["School Bus", "Staff Bus", "City Bus", "Intercity Bus", "Mini Bus", "Bus Chassis"],
 };
 
 /** Case-insensitive de-duplication that keeps the first spelling seen, then sorts. */

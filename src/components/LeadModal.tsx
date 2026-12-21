@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { trackLeadConversion } from "@/components/GoogleAdsScripts";
 import { X, CheckCircle2, ShieldCheck } from "lucide-react";
 
 type Kind = "OFFER" | "TEST_DRIVE" | "ONROAD" | "LOAN";
@@ -108,6 +109,7 @@ export function LeadModal({
         source,
         otpToken: token,
       });
+      trackLeadConversion();
       setStep("done");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong");
@@ -116,7 +118,7 @@ export function LeadModal({
     }
   };
 
-  const input = "w-full h-11 px-3 rounded-[12px] bg-surface-2 border border-border text-sm text-foreground";
+  const input = "w-full h-11 px-3 rounded-[14px] bg-surface-2 border border-border text-sm text-foreground";
 
   return (
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -125,7 +127,7 @@ export function LeadModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full sm:max-w-md rounded-t-[24px] sm:rounded-[24px] border border-border bg-surface p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto"
+        className="w-full sm:max-w-md rounded-t-[24px] sm:rounded-[14px] border border-border bg-surface p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto"
       >
         <button onClick={onClose} className="absolute top-4 right-4 p-2 rounded-full hover:bg-surface-2" aria-label="Close">
           <X className="w-5 h-5" />
@@ -199,7 +201,7 @@ export function LeadModal({
                 </label>
               </>
             ) : (
-              <div className="p-3 rounded-[12px] bg-accent-soft border border-border space-y-2">
+              <div className="p-3 rounded-[14px] bg-accent-soft border border-border space-y-2">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-accent">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" /> Enter the 6-digit code sent to +91 {phone}
                 </div>
@@ -213,8 +215,8 @@ export function LeadModal({
                   aria-label="One-time code"
                   className={`${input} tracking-[0.4em] font-semibold`}
                 />
-                {devCode && <p className="text-[11px] text-muted">Development mode — code: <strong>{devCode}</strong></p>}
-                <div className="flex justify-between text-[11px]">
+                {devCode && <p className="text-xs text-muted">Development mode — code: <strong>{devCode}</strong></p>}
+                <div className="flex justify-between text-xs">
                   <button type="button" className="text-accent font-semibold" onClick={() => setStep("details")}>
                     Change number
                   </button>
@@ -238,7 +240,7 @@ export function LeadModal({
             >
               {loading ? "Please wait…" : step === "details" ? "Send OTP" : "Verify & submit"}
             </button>
-            <p className="text-[11px] text-muted text-center leading-relaxed">
+            <p className="text-xs text-muted text-center leading-relaxed">
               By submitting, you agree to share these details with the selected dealer/manufacturer so they can contact you. See our{" "}
               <Link href="/privacy" className="text-cobalt font-semibold hover:underline" onClick={onClose}>
                 Privacy policy

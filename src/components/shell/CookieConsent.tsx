@@ -72,7 +72,7 @@ export function CookieConsent() {
       setOpen(true);
     };
     window.addEventListener("sv:open-cookie-settings", onOpen);
-    return () => window.removeEventListener("sv:cookie-consent-changed", onOpen);
+    return () => window.removeEventListener("sv:open-cookie-settings", onOpen);
   }, []);
 
   useEffect(() => {
@@ -96,7 +96,9 @@ export function CookieConsent() {
       data-cookie-banner
       role="dialog"
       aria-label="Cookie preferences"
-      className="no-print fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-2xl space-y-3"
+      className={`no-print fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto border-t border-border bg-surface px-4 py-3 shadow-2xl ${
+        customising ? "space-y-3" : "lg:flex lg:items-center lg:justify-center lg:gap-6"
+      }`}
     >
       <div className="space-y-1">
         <h2 className="font-display font-bold text-sm text-foreground">Cookie preferences</h2>
@@ -109,7 +111,7 @@ export function CookieConsent() {
       </div>
 
       {customising && (
-        <div className="space-y-2 rounded-xl border border-border bg-surface-2 p-3 text-xs">
+        <div className="space-y-2 rounded-[14px] border border-border bg-surface-2 p-3 text-xs">
           <label className="flex items-center justify-between gap-3">
             <div>
               <span className="font-semibold text-foreground block">Essential</span>
@@ -134,7 +136,7 @@ export function CookieConsent() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-end gap-2 text-xs">
+      <div className="mt-2 lg:mt-0 flex flex-wrap items-center justify-end gap-2 text-xs shrink-0">
         <button
           type="button"
           onClick={() => setCustomising((v) => !v)}

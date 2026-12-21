@@ -1,0 +1,23 @@
+[
+ {
+  "variantId": "cmxnawbm30007gazgm1ecorq8",
+  "specs": {
+   "seating": 2,
+   "gstRatePct": 18
+  }
+ },
+ {
+  "variantId": "cmxnawbv9000agazgq5u7euoq",
+  "specs": {
+   "seating": 2,
+   "gstRatePct": 18
+  }
+ },
+ {
+  "variantId": "cmxnawcbs000ggazge3qf6spl",
+  "specs": {
+   "seating": 2,
+   "gstRatePct": 18
+  }
+ }
+]

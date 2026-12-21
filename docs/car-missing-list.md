@@ -1,10 +1,10 @@
 # Car catalogue: completeness report
 
-Generated 2026-12-19 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
+Generated 2026-12-20 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
 
 Live cars: 287. Upcoming cars: 6. Published variants: 849.
 
-**Overall quality score: 84%** (live 84%, upcoming 61%).
+**Overall quality score: 85%** (live 85%, upcoming 61%).
 
 ## How the score works
 
@@ -25,8 +25,8 @@ Each car is scored only on fields that apply to it, then the categories are aver
 |---|---|
 | variants | 99% |
 | specs | 99% |
-| colours | 63% |
-| photos | 77% |
+| colours | 64% |
+| photos | 80% |
 | price | 100% |
 | source | 67% |
 
@@ -34,20 +34,20 @@ Each car is scored only on fields that apply to it, then the categories are aver
 
 | Gap | Cars |
 |---|---|
-| colours without OEM code | 229 |
+| colours without OEM code | 231 |
 | not fully source-verified | 179 |
-| fewer than 4 interior photos | 125 |
+| fewer than 4 interior photos | 116 |
 | only 1 variant (check if more are sold) | 96 |
-| fewer than 8 exterior photos | 68 |
-| colours without photo | 64 |
+| colours without photo | 61 |
+| fewer than 8 exterior photos | 57 |
 | no colours | 15 |
 | missing spec: mileage | 14 |
-| NO PHOTOS | 8 |
 | missing spec: dimensions | 7 |
 | missing spec: seating | 3 |
 | placeholder variant names (Base/Top/Standard) | 2 |
 | missing spec: power | 1 |
 | missing spec: torque | 1 |
+| NO PHOTOS | 0 |
 | variants without price | 0 |
 | missing spec: engine cc | 0 |
 | missing spec: battery | 0 |
@@ -64,11 +64,10 @@ Each car is scored only on fields that apply to it, then the categories are aver
 | Leapmotor | 2 | **67%** | 0% | 0% | 0% | 100% | 100% | 0% |
 | Honda | 5 | **73%** | 100% | 100% | 39% | 48% | 100% | 50% |
 | Jaguar | 6 | **78%** | 100% | 100% | 50% | 67% | 100% | 53% |
-| Hyundai | 13 | **79%** | 100% | 100% | 62% | 14% | 100% | 100% |
 | Mini | 6 | **80%** | 100% | 100% | 50% | 81% | 100% | 50% |
-| Ferrari | 8 | **80%** | 100% | 100% | 46% | 61% | 100% | 75% |
 | Skoda | 6 | **81%** | 100% | 100% | 60% | 92% | 100% | 42% |
 | Lotus | 3 | **82%** | 100% | 100% | 56% | 69% | 100% | 67% |
+| Ferrari | 8 | **82%** | 100% | 100% | 48% | 69% | 100% | 75% |
 | BMW | 25 | **82%** | 94% | 92% | 67% | 91% | 100% | 50% |
 | McLaren | 3 | **82%** | 100% | 100% | 67% | 27% | 100% | 100% |
 | Audi | 9 | **83%** | 100% | 100% | 63% | 94% | 100% | 39% |
@@ -83,13 +82,14 @@ Each car is scored only on fields that apply to it, then the categories are aver
 | Lexus | 6 | **85%** | 100% | 100% | 67% | 85% | 100% | 58% |
 | Kia | 11 | **86%** | 100% | 100% | 64% | 94% | 100% | 56% |
 | MG | 11 | **86%** | 100% | 98% | 64% | 98% | 100% | 55% |
-| Tata | 17 | **86%** | 100% | 100% | 58% | 87% | 100% | 74% |
 | Renault | 4 | **87%** | 100% | 100% | 67% | 97% | 100% | 56% |
 | Lamborghini | 3 | **87%** | 100% | 100% | 67% | 88% | 100% | 67% |
 | Aston Martin | 4 | **88%** | 100% | 100% | 58% | 67% | 100% | 100% |
+| Tata | 17 | **88%** | 100% | 100% | 59% | 93% | 100% | 74% |
 | Maserati | 7 | **88%** | 100% | 100% | 61% | 64% | 100% | 100% |
 | Mahindra | 14 | **88%** | 100% | 100% | 66% | 99% | 100% | 61% |
 | Bentley | 5 | **89%** | 100% | 100% | 69% | 63% | 100% | 100% |
+| Hyundai | 13 | **93%** | 100% | 100% | 78% | 77% | 100% | 100% |
 | Tesla | 1 | **96%** | 100% | 100% | 100% | 75% | 100% | 100% |
 | Denza | 2 | **97%** | 100% | 100% | 85% | 100% | 100% | 100% |
 | Jeep | 4 | **98%** | 100% | 100% | 99% | 91% | 100% | 100% |
@@ -100,7 +100,7 @@ Each car is scored only on fields that apply to it, then the categories are aver
 
 ## Complete cars (100%)
 
-BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Citroen C3, Citroen C5 Aircross, Citroen eC3, Jeep Grand Cherokee, Jeep Meridian, Land Rover Defender, Land Rover Discovery, Land Rover Range Rover Evoque, Land Rover Range Rover Sport, Land Rover Range Rover Velar, Maserati GT2 Stradale, Maserati GranTurismo, Maserati Grecale, Mercedes-Benz E-Class, Mercedes-Benz GLC, Mercedes-Benz GLE Coupé, Volvo EC40, Volvo EX30, Volvo EX40, Volvo EX90
+BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Citroen C3, Citroen C5 Aircross, Citroen eC3, Hyundai Ioniq 5, Jeep Grand Cherokee, Jeep Meridian, Land Rover Defender, Land Rover Discovery, Land Rover Range Rover Evoque, Land Rover Range Rover Sport, Land Rover Range Rover Velar, Maserati GT2 Stradale, Maserati GranTurismo, Maserati Grecale, Mercedes-Benz E-Class, Mercedes-Benz GLC, Mercedes-Benz GLE Coupé, Volvo EC40, Volvo EX30, Volvo EX40, Volvo EX90
 
 ## Live cars
 
@@ -160,7 +160,7 @@ BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Cit
 | Citroen | [eC3](/citroen-cars/ec3) | **100%** | 100% | 100% | 100% | 100% | 100% | 100% | 10/4 | 3 | 3 | – |
 | Denza | [D9](/denza-cars/d9) | **99%** | 100% | 100% | 92% | 100% | 100% | 100% | 11/7 | 4 | 1 | 1 colour without OEM code |
 | Denza | [Z9 GT](/denza-cars/z9-gt) | **96%** | 100% | 100% | 78% | 100% | 100% | 100% | 9/7 | 3 | 1 | 2 colours without OEM code |
-| Ferrari | [12Cilindri](/ferrari-cars/12cilindri) | **64%** | 100% | 100% | 33% | 0% | 100% | 50% | 0/0 | 12 | 2 | NO PHOTOS; 2/2 variants unverified; 12 colours without photo; 12 colours without OEM code |
+| Ferrari | [12Cilindri](/ferrari-cars/12cilindri) | **77%** | 100% | 100% | 50% | 63% | 100% | 50% | 11/1 | 14 | 2 | 1/4 interior photos; 2/2 variants unverified; 7 colours without photo; 14 colours without OEM code |
 | Ferrari | [12Cilindri Spider](/ferrari-cars/12cilindri-spider) | **94%** | 100% | 100% | 67% | 100% | 100% | 100% | 13/6 | 7 | 1 | 7 colours without OEM code |
 | Ferrari | [296 GTB](/ferrari-cars/296-gtb) | **84%** | 100% | 100% | 67% | 88% | 100% | 50% | 37/3 | 28 | 2 | 3/4 interior photos; 2/2 variants unverified; 28 colours without OEM code |
 | Ferrari | [296 GTS](/ferrari-cars/296-gts) | **73%** | 100% | 100% | 33% | 6% | 100% | 100% | 1/0 | 9 | 1 | 1/8 exterior photos; no interior photos; 9 colours without photo; 9 colours without OEM code |
@@ -181,19 +181,19 @@ BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Cit
 | Honda | [City](/honda-cars/city) | **72%** | 100% | 100% | 33% | 50% | 100% | 50% | 9/0 | 6 | 4 | no interior photos; 4/4 variants unverified; 6 colours without photo; 6 colours without OEM code |
 | Honda | [Elevate](/honda-cars/elevate) | **72%** | 100% | 100% | 33% | 50% | 100% | 50% | 9/0 | 7 | 6 | no interior photos; 6/6 variants unverified; 7 colours without photo; 7 colours without OEM code |
 | Honda | [ZR-V](/honda-cars/zr-v) | **71%** | 100% | 100% | 33% | 44% | 100% | 50% | 7/0 | 4 | 1 | 7/8 exterior photos; no interior photos; 1/1 variants unverified; 4 colours without photo; 4 colours without OEM code |
-| Hyundai | [Alcazar](/hyundai-cars/alcazar) | **76%** | 100% | 100% | 54% | 0% | 100% | 100% | 0/0 | 8 | 15 | NO PHOTOS; 8 colours without photo; 3 colours without OEM code |
+| Hyundai | [Alcazar](/hyundai-cars/alcazar) | **96%** | 100% | 100% | 78% | 100% | 100% | 100% | 12/11 | 9 | 15 | 2 colours without photo; 4 colours without OEM code |
 | Hyundai | [Aura](/hyundai-cars/aura) | **83%** | 100% | 100% | 67% | 31% | 100% | 100% | 5/0 | 6 | 8 | 5/8 exterior photos; no interior photos; 6 colours without photo |
-| Hyundai | [Creta](/hyundai-cars/creta) | **79%** | 100% | 100% | 67% | 6% | 100% | 100% | 1/0 | 4 | 25 | 1/8 exterior photos; no interior photos; 4 colours without photo |
-| Hyundai | [Creta Electric](/hyundai-cars/creta-electric) | **76%** | 100% | 100% | 56% | 0% | 100% | 100% | 0/0 | 12 | 10 | NO PHOTOS; 12 colours without photo; 4 colours without OEM code |
-| Hyundai | [Creta N Line](/hyundai-cars/creta-n-line) | **76%** | 100% | 100% | 56% | 0% | 100% | 100% | 0/0 | 6 | 2 | NO PHOTOS; 6 colours without photo; 2 colours without OEM code |
+| Hyundai | [Creta](/hyundai-cars/creta) | **96%** | 100% | 100% | 77% | 100% | 100% | 100% | 17/5 | 10 | 25 | 1 colour without photo; 6 colours without OEM code |
+| Hyundai | [Creta Electric](/hyundai-cars/creta-electric) | **96%** | 100% | 100% | 74% | 100% | 100% | 100% | 13/7 | 13 | 10 | 5 colours without photo; 5 colours without OEM code |
+| Hyundai | [Creta N Line](/hyundai-cars/creta-n-line) | **98%** | 100% | 100% | 89% | 100% | 100% | 100% | 9/6 | 6 | 2 | 2 colours without OEM code |
 | Hyundai | [Exter](/hyundai-cars/exter) | **78%** | 100% | 100% | 58% | 13% | 100% | 100% | 2/0 | 8 | 15 | 2/8 exterior photos; no interior photos; 8 colours without photo; 2 colours without OEM code |
-| Hyundai | [Grand i10 Nios](/hyundai-cars/grand-i10-nios) | **81%** | 100% | 100% | 67% | 19% | 100% | 100% | 1/1 | 8 | 15 | 1/8 exterior photos; 1/4 interior photos; 8 colours without photo |
-| Hyundai | [Ioniq 5](/hyundai-cars/ioniq-5) | **78%** | 100% | 100% | 67% | 0% | 100% | 100% | 0/0 | 4 | 1 | NO PHOTOS; 4 colours without photo |
+| Hyundai | [Grand i10 Nios](/hyundai-cars/grand-i10-nios) | **97%** | 100% | 100% | 83% | 100% | 100% | 100% | 11/8 | 10 | 15 | 3 colours without photo; 2 colours without OEM code |
+| Hyundai | [Ioniq 5](/hyundai-cars/ioniq-5) | **100%** | 100% | 100% | 100% | 100% | 100% | 100% | 16/4 | 4 | 1 | – |
 | Hyundai | [Venue](/hyundai-cars/venue) | **84%** | 100% | 100% | 63% | 44% | 100% | 100% | 5/1 | 8 | 23 | 5/8 exterior photos; 1/4 interior photos; 8 colours without photo; 1 colour without OEM code |
 | Hyundai | [Venue N Line](/hyundai-cars/venue-n-line) | **85%** | 100% | 100% | 67% | 44% | 100% | 100% | 5/1 | 8 | 3 | 5/8 exterior photos; 1/4 interior photos; 8 colours without photo |
-| Hyundai | [Verna](/hyundai-cars/verna) | **76%** | 100% | 100% | 57% | 0% | 100% | 100% | 0/0 | 7 | 12 | NO PHOTOS; 7 colours without photo; 2 colours without OEM code |
-| Hyundai | [i20](/hyundai-cars/i20) | **83%** | 100% | 100% | 67% | 31% | 100% | 100% | 5/0 | 9 | 12 | 5/8 exterior photos; no interior photos; 9 colours without photo |
-| Hyundai | [i20 N Line](/hyundai-cars/i20-n-line) | **78%** | 100% | 100% | 67% | 0% | 100% | 100% | 0/0 | 6 | 3 | NO PHOTOS; 6 colours without photo |
+| Hyundai | [Verna](/hyundai-cars/verna) | **96%** | 100% | 100% | 73% | 100% | 100% | 100% | 10/4 | 10 | 12 | 3 colours without photo; 5 colours without OEM code |
+| Hyundai | [i20](/hyundai-cars/i20) | **98%** | 100% | 100% | 89% | 100% | 100% | 100% | 8/4 | 9 | 12 | 3 colours without photo |
+| Hyundai | [i20 N Line](/hyundai-cars/i20-n-line) | **96%** | 100% | 100% | 100% | 75% | 100% | 100% | 13/2 | 6 | 3 | 2/4 interior photos |
 | Isuzu | [D-Max V-Cross](/isuzu-cars/d-max-v-cross) | **65%** | 100% | 100% | 33% | 6% | 100% | 50% | 1/0 | 7 | 2 | 1/8 exterior photos; no interior photos; 2/2 variants unverified; 7 colours without photo; 7 colours without OEM code |
 | Isuzu | [Hi-Lander](/isuzu-cars/hi-lander) | **65%** | 100% | 100% | 33% | 6% | 100% | 50% | 1/0 | 6 | 2 | 1/8 exterior photos; no interior photos; 2/2 variants unverified; 6 colours without photo; 6 colours without OEM code |
 | Isuzu | [MU-X](/isuzu-cars/mu-x) | **65%** | 100% | 100% | 33% | 6% | 100% | 50% | 1/0 | 6 | 2 | 1/8 exterior photos; no interior photos; 2/2 variants unverified; 6 colours without photo; 6 colours without OEM code |
@@ -348,7 +348,7 @@ BYD Seal, BYD eMax 7, Bentley Bentayga, Bentley Flying Spur, Citroen Basalt, Cit
 | Skoda | [Octavia RS](/skoda-cars/octavia-rs) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 16/7 | 3 | 1 | 1/1 variants unverified; 3 colours without OEM code |
 | Skoda | [Slavia](/skoda-cars/slavia) | **72%** | 100% | 100% | 33% | 50% | 100% | 50% | 15/0 | 9 | 2 | no interior photos; 2/2 variants unverified; 9 colours without photo; 9 colours without OEM code |
 | Tata | [Altroz](/tata-cars/altroz) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 8/4 | 5 | 2 | 2/2 variants unverified; 5 colours without OEM code |
-| Tata | [Curvv](/tata-cars/curvv) | **72%** | 100% | 100% | 33% | 0% | 100% | 100% | 0/0 | 7 | 2 | NO PHOTOS; 7 colours without photo; 7 colours without OEM code |
+| Tata | [Curvv](/tata-cars/curvv) | **92%** | 100% | 100% | 50% | 100% | 100% | 100% | 10/5 | 8 | 2 | 4 colours without photo; 8 colours without OEM code |
 | Tata | [Curvv EV](/tata-cars/curvv-ev) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 10/6 | 6 | 2 | 2/2 variants unverified; 6 colours without OEM code |
 | Tata | [Harrier](/tata-cars/harrier) | **94%** | 100% | 100% | 67% | 100% | 100% | 100% | 26/4 | 15 | 2 | 15 colours without OEM code |
 | Tata | [Harrier EV](/tata-cars/harrier-ev) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 20/5 | 6 | 2 | 2/2 variants unverified; 6 colours without OEM code |

@@ -3,7 +3,7 @@ import React from "react";
 export function SortsVahanLogo({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 sm:gap-2.5 rounded-xl dark:bg-white dark:px-2 sm:dark:px-2.5 dark:py-0.5 sm:dark:py-1 transition-colors whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-1.5 sm:gap-2.5 rounded-[14px] dark:bg-white dark:px-2 sm:dark:px-2.5 dark:py-0.5 sm:dark:py-1 transition-colors whitespace-nowrap ${className}`}
     >
       <svg
         width="34"

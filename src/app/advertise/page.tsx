@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { InfoPage } from "@/components/info/InfoPage";
 import { ContactForm } from "@/components/info/ContactForm";
 
-export const metadata = { title: "Advertise with us" };
+export const metadata: Metadata = pageMeta({
+  title: "Advertise With Us",
+  description: "Reach in-market vehicle buyers with clearly labelled sponsored placements on Sorts Vahan.",
+  path: "/advertise",
+});
 
 export default function AdvertisePage() {
   return (

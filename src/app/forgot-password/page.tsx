@@ -76,14 +76,14 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+                className="w-full h-11 px-3 rounded-lg bg-surface-2 border border-border"
               />
             </div>
             {error && <p className="text-xs font-semibold text-danger">{error}</p>}
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
+              className="w-full h-11 rounded-lg bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
             >
               {loading ? "Sending code..." : "Send Reset Code"}
             </button>
@@ -103,7 +103,7 @@ export default function ForgotPasswordPage() {
                 maxLength={6}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border font-mono tracking-widest"
+                className="w-full h-11 px-3 rounded-lg bg-surface-2 border border-border font-mono tracking-widest"
               />
             </div>
             <div>
@@ -115,7 +115,7 @@ export default function ForgotPasswordPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
-                className="w-full h-11 px-3 rounded-[10px] bg-surface-2 border border-border"
+                className="w-full h-11 px-3 rounded-lg bg-surface-2 border border-border"
               />
             </div>
             {error && <p className="text-xs font-semibold text-danger">{error}</p>}
@@ -123,7 +123,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-[10px] bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
+              className="w-full h-11 rounded-lg bg-cobalt text-white font-semibold hover:opacity-95 disabled:opacity-60"
             >
               {loading ? "Updating..." : "Update Password"}
             </button>

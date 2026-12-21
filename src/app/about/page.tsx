@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { InfoPage } from "@/components/info/InfoPage";
 
-export const metadata = { title: "About us" };
+export const metadata: Metadata = pageMeta({
+  title: "About Us",
+  description: "What Sorts Vahan does and how we present vehicle prices and specifications.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

@@ -17,8 +17,8 @@
   --violet: #5A12D4;
   --cyan: #00C2F0;
   --navy: #0B1B4D;
-  --coral: #5A12D4;
-  --coral-hover: #480EB0;
+  --coral: #1B3FC4;
+  --coral-hover: #1532A1;
   --success: #14A05A;
   --warning: #F5A623;
   --danger: #D62839;
@@ -39,8 +39,8 @@
   --cobalt: #3B62F6;
   --cobalt-hover: #5778FF;
   --violet: #7B3FE4;
-  --coral: #7B3FE4;
-  --coral-hover: #8F59EE;
+  --coral: #3B62F6;
+  --coral-hover: #5778FF;
   --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
@@ -138,7 +138,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .bg-cta {
-  background-image: linear-gradient(100deg, #5A12D4 0%, #1B3FC4 100%);
+  background-color: var(--cobalt);
 }
 
 /* Hide scrollbars on rails but keep them scrollable */

@@ -7,6 +7,7 @@
     "build": "node scripts/db/guard-build.mjs && prisma migrate deploy && next build",
     "postinstall": "prisma generate",
     "start": "next start",
+    "seo:check": "node scripts/seo-check.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit -p .",
     "ci": "node --env-file-if-exists=.env scripts/ci.mjs",
@@ -31,7 +32,8 @@
     "test:e2e:admin-2fa": "node --import tsx --env-file=.env scripts/e2e/admin-2fa.e2e.mjs",
     "photos:upload": "tsx --env-file=.env --tsconfig tsconfig.json scripts/upload-photos.ts",
     "report:cars": "tsx --env-file=.env scripts/vehicle-completeness-report.ts CAR",
-    "report:catalogue": "tsx --env-file=.env scripts/vehicle-completeness-report.ts"
+    "report:catalogue": "tsx --env-file=.env scripts/vehicle-completeness-report.ts",
+    "photos:attach": "tsx --env-file=.env --tsconfig tsconfig.json scripts/attach-photos.ts"
   },
   "engines": {
     "node": ">=20.12"

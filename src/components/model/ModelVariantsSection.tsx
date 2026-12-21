@@ -1,5 +1,6 @@
 "use client";
 
+import { isPublicSpec, specLabel } from "@/lib/spec-labels";
 import React, { useMemo, useState } from "react";
 import { Check, Columns3, Minus } from "lucide-react";
 import { formatINR } from "@/lib/utils";
@@ -34,7 +35,7 @@ const FEATURE_LABELS: Record<string, string> = {
 };
 
 const humanizeKey = (k: string) =>
-  FEATURE_LABELS[k] ?? k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+  FEATURE_LABELS[k] ?? specLabel(k);
 
 export function ModelVariantsSection({
   brandName,
@@ -55,6 +56,7 @@ export function ModelVariantsSection({
   const [fuelFilter, setFuelFilter] = useState("ALL");
   const [transFilter, setTransFilter] = useState("ALL");
   const [compareMode, setCompareMode] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const [diffOnly, setDiffOnly] = useState(true);
 
   const filteredVariants = useMemo(
@@ -68,6 +70,8 @@ export function ModelVariantsSection({
   );
 
   const comparedVariants = filteredVariants.slice(0, 5);
+  // The selected trim stays listed while the table is collapsed.
+  const tableRows = showAll ? filteredVariants : filteredVariants.filter((v, i) => i < 5 || v.id === selectedVariantId);
 
   const comparisonRows = useMemo(() => {
     if (comparedVariants.length < 2) return [];
@@ -99,6 +103,7 @@ export function ModelVariantsSection({
     }
 
     for (const k of specKeys) {
+      if (!isPublicSpec(k)) continue;
       const vals = comparedVariants.map((v) => {
         const raw = v.specs?.[k];
         return raw === undefined || raw === null || raw === "" ? "—" : String(raw);
@@ -199,7 +204,7 @@ export function ModelVariantsSection({
             </label>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-border">
+          <div className="overflow-x-auto rounded-[14px] border border-border">
             <table className="w-full text-left text-xs min-w-[560px]">
               <thead className="bg-surface-2 border-b border-border">
                 <tr>
@@ -213,10 +218,10 @@ export function ModelVariantsSection({
                       >
                         {v.name}
                       </button>
-                      <div className="text-[11px] font-bold text-cobalt tabular-nums mt-0.5">
+                      <div className="text-xs font-bold text-cobalt tabular-nums mt-0.5">
                         {v.onRoad.onRoadTotal !== null ? formatINR(v.onRoad.onRoadTotal) : formatINR(v.onRoad.exShowroom)}
                       </div>
-                      <div className="text-[10px] font-normal text-muted">
+                      <div className="text-xs font-normal text-muted">
                         {v.fuel} · {v.transmission}
                       </div>
                     </th>
@@ -279,7 +284,7 @@ export function ModelVariantsSection({
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60">
-              {filteredVariants.map((v) => {
+              {tableRows.map((v) => {
                 const active = v.id === selectedVariantId;
                 return (
                   <tr key={v.id} className={active ? "bg-accent-soft/40" : "hover:bg-surface-2/60"}>
@@ -306,6 +311,11 @@ export function ModelVariantsSection({
               })}
             </tbody>
           </table>
+          {filteredVariants.length > 5 && (
+            <button type="button" onClick={() => setShowAll((x) => !x)} aria-expanded={showAll} className="mt-3 w-full rounded-lg border border-border bg-surface-2 py-2.5 text-xs font-bold hover:border-accent">
+              {showAll ? t("showFewerVariants") : `${t("showAllVariants")} (${filteredVariants.length})`}
+            </button>
+          )}
         </div>
       )}
     </section>

@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
-import { env } from "@/lib/env";
+import { siteUrl } from "@/lib/seo";
 
-/** /robots.txt — keep private and API routes out of search engines and point crawlers at the sitemap. */
+/**
+ * /robots.txt — keep private and API routes out of search engines and point crawlers at the sitemap.
+ * Sign-in pages are not listed: they carry `noindex`, which Google only sees if it may fetch them.
+ */
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/account", "/api/", "/login", "/register", "/forgot-password"] }],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/account", "/api/"] }],
+    sitemap: `${siteUrl()}/sitemap.xml`,
   };
 }

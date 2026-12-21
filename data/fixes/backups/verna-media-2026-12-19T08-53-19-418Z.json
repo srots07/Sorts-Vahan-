@@ -1,0 +1,75 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxtcs3pw0001gam0oak4wn4f",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Atlas White",
+   "hex": "#F5F5F2",
+   "hex2": null,
+   "oemCode": "SAW",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs3ux0003gam0wl1ts6je",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Starry Night",
+   "hex": "#1C2A45",
+   "hex2": null,
+   "oemCode": "UB7",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs3xg0005gam06qaa1g0x",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Titan Grey",
+   "hex": "#595E65",
+   "hex2": null,
+   "oemCode": "R4G",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs3zz0007gam0sev5shky",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Titanium Black",
+   "hex": "#14161A",
+   "hex2": null,
+   "oemCode": "A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs42m0009gam08op8q9yc",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Classy Blue",
+   "hex": "#284B7A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs45b000bgam0xxkod6dq",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Titan Grey Matte",
+   "hex": "#585D63",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs47v000dgam0d5d627tz",
+   "modelId": "cmx3d3bzb002tgav06za8xeyh",
+   "name": "Atlas White with Abyss Black Roof",
+   "hex": "#F5F5F2",
+   "hex2": "#14161A",
+   "oemCode": "SAW/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

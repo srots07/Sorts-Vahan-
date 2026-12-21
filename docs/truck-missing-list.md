@@ -1,10 +1,10 @@
 # Truck catalogue: completeness report
 
-Generated 2026-12-18 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
+Generated 2026-12-20 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
 
 Live trucks: 25. Upcoming trucks: 2. Published variants: 44.
 
-**Overall quality score: 59%** (live 58%, upcoming 67%).
+**Overall quality score: 64%** (live 63%, upcoming 67%).
 
 ## How the score works
 
@@ -23,23 +23,23 @@ Each truck is scored only on fields that apply to it, then the categories are av
 
 | Category | Score |
 |---|---|
-| variants | 76% |
-| specs | 85% |
+| variants | 88% |
+| specs | 87% |
 | photos | 38% |
 | price | 96% |
-| source | 0% |
+| source | 11% |
 
 ## Live trucks: gaps
 
 | Gap | Trucks |
 |---|---|
-| not fully source-verified | 25 |
 | fewer than 4 exterior photos | 23 |
-| placeholder variant names (Base/Top/Standard) | 5 |
+| not fully source-verified | 22 |
 | only 1 variant (check if more are sold) | 5 |
-| missing spec: mileage | 5 |
 | missing spec: GVW | 5 |
 | missing spec: payload | 5 |
+| placeholder variant names (Base/Top/Standard) | 2 |
+| missing spec: mileage | 2 |
 | variants without price | 1 |
 | missing spec: engine cc | 1 |
 | NO PHOTOS | 0 |
@@ -52,12 +52,12 @@ Each truck is scored only on fields that apply to it, then the categories are av
 
 | Brand | Trucks | Score | Variants | Specs | Photos | Price | Source |
 |---|---|---|---|---|---|---|---|
-| Isuzu | 3 | **35%** | 0% | 50% | 25% | 100% | 0% |
 | Tata | 8 | **54%** | 71% | 76% | 38% | 88% | 0% |
 | Mahindra | 4 | **63%** | 75% | 88% | 50% | 100% | 0% |
 | BharatBenz | 4 | **65%** | 100% | 100% | 25% | 100% | 0% |
 | Eicher | 2 | **65%** | 100% | 100% | 25% | 100% | 0% |
 | Ashok Leyland | 5 | **65%** | 100% | 100% | 40% | 100% | 0% |
+| Isuzu | 3 | **78%** | 100% | 67% | 25% | 100% | 100% |
 | Maruti Suzuki | 1 | **80%** | 100% | 100% | 100% | 100% | 0% |
 
 ## Complete trucks (100%)
@@ -78,9 +78,9 @@ None yet.
 | BharatBenz | [5528TT](/bharatbenz-trucks/bharatbenz-5528tt) | **65%** | 100% | 100% | 25% | 100% | 0% | 1/0 | 0 | 1 | 1/4 exterior photos; not verified; 1/1 variants unverified |
 | Eicher | [Pro 2049](/eicher-trucks/pro-2049) | **65%** | 100% | 100% | 25% | 100% | 0% | 1/0 | 1 | 2 | 1/4 exterior photos; not verified; 2/2 variants unverified |
 | Eicher | [Pro 3015](/eicher-trucks/pro-3015) | **65%** | 100% | 100% | 25% | 100% | 0% | 1/0 | 1 | 2 | 1/4 exterior photos; not verified; 2/2 variants unverified |
-| Isuzu | [D-MAX](/isuzu-trucks/d-max) | **35%** | 0% | 50% | 25% | 100% | 0% | 1/0 | 0 | 2 | 1/4 exterior photos; not verified; 2/2 variants unverified; placeholder variant names (Base/Top/Standard); specs: mileage, GVW, payload |
-| Isuzu | [S-CAB](/isuzu-trucks/s-cab) | **35%** | 0% | 50% | 25% | 100% | 0% | 1/0 | 4 | 2 | 1/4 exterior photos; not verified; 2/2 variants unverified; placeholder variant names (Base/Top/Standard); specs: mileage, GVW, payload |
-| Isuzu | [S-CAB Z](/isuzu-trucks/s-cab-z) | **35%** | 0% | 50% | 25% | 100% | 0% | 1/0 | 4 | 1 | 1/4 exterior photos; not verified; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); specs: mileage, GVW, payload |
+| Isuzu | [D-MAX](/isuzu-trucks/d-max) | **78%** | 100% | 67% | 25% | 100% | 100% | 1/0 | 0 | 2 | 1/4 exterior photos; specs: GVW, payload |
+| Isuzu | [S-CAB](/isuzu-trucks/s-cab) | **78%** | 100% | 67% | 25% | 100% | 100% | 1/0 | 4 | 2 | 1/4 exterior photos; specs: GVW, payload |
+| Isuzu | [S-CAB Z](/isuzu-trucks/s-cab-z) | **78%** | 100% | 67% | 25% | 100% | 100% | 1/0 | 4 | 1 | 1/4 exterior photos; specs: GVW, payload |
 | Mahindra | [Bolero Camper](/mahindra-trucks/bolero-camper) | **40%** | 0% | 50% | 50% | 100% | 0% | 2/0 | 0 | 2 | 2/4 exterior photos; not verified; 2/2 variants unverified; placeholder variant names (Base/Top/Standard); specs: mileage, GVW, payload |
 | Mahindra | [Bolero Pik-Up](/mahindra-trucks/bolero-pik-up) | **80%** | 100% | 100% | 100% | 100% | 0% | 8/3 | 2 | 2 | not verified; 2/2 variants unverified |
 | Mahindra | [Jeeto](/mahindra-trucks/jeeto) | **65%** | 100% | 100% | 25% | 100% | 0% | 1/0 | 1 | 2 | 1/4 exterior photos; not verified; 2/2 variants unverified |

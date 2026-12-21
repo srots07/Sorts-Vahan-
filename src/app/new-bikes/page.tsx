@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getListingPageData } from "@/lib/listing-data";
 import { getSelectedLocale } from "@/lib/city";
 import { ListingClient } from "@/components/ListingClient";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMeta({
+  title: "New Bikes in India: Prices, Mileage & Specs",
+  description: "Browse new motorcycles and scooters in India with city-wise on-road prices, mileage, variants and specifications.",
+  path: "/new-bikes",
+});
 
 export default async function NewBikesPage() {
   const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([

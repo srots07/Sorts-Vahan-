@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { isPublicSpec, specLabel, specValue, specWinners } from "@/lib/spec-labels";
 import { Share2, Trophy, Check, X } from "lucide-react";
 import { formatINR, getModelUrl } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
@@ -19,7 +20,7 @@ interface CompareVehicle {
   brandSlug: string;
   brandLogo?: string | null;
   bodyType?: string;
-  type: "CAR" | "BIKE" | "TRUCK" | "AUTO";
+  type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
   image: string;
   /** null when on-road pricing is not available for the selected state. */
   onRoadPrice: number | null;
@@ -48,7 +49,7 @@ export function CompareTableClient({
   const currentSlugs = vehicles.map((v) => `${v.brandSlug}-${v.slug}`);
   const vehicleType = vehicles[0]?.type ?? null;
 
-  const syncCompareTray = (list: Array<{ id: string; slug: string; brandSlug: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO"; image: string; price: number }>) => {
+  const syncCompareTray = (list: Array<{ id: string; slug: string; brandSlug: string; name: string; brandName: string; type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"; image: string; price: number }>) => {
     setItemsList(list);
   };
 
@@ -103,7 +104,7 @@ export function CompareTableClient({
 
   const allKeys = Array.from(
     new Set(vehicles.flatMap((v) => Object.keys(v.specs)))
-  ).filter((k) => vehicles.some((v) => v.specs[k] !== undefined && v.specs[k] !== 0));
+  ).filter((k) => isPublicSpec(k) && vehicles.some((v) => v.specs[k] !== undefined && v.specs[k] !== 0));
 
   const visibleKeys = diffOnly
     ? allKeys.filter((k) => new Set(vehicles.map((v) => String(v.specs[k] ?? ""))).size > 1)
@@ -127,11 +128,12 @@ export function CompareTableClient({
 
   const effValue = (v: CompareVehicle) => Number(v.specs.mileageArai ?? v.specs.mileage ?? v.specs.rangeKm ?? 0);
   const maxEff = Math.max(...vehicles.map(effValue));
-  const bestEffVehicle = maxEff > 0 ? vehicles.find((v) => effValue(v) === maxEff) ?? null : null;
+  const sameUnit = new Set(vehicles.map((v) => Boolean(v.specs.rangeKm))).size === 1;
+  const bestEffVehicle = sameUnit && vehicles.every((v) => effValue(v) > 0) ? vehicles.find((v) => effValue(v) === maxEff) ?? null : null;
 
   const payloadValue = (v: CompareVehicle) => Number(v.specs.payloadKg ?? 0);
   const maxPayload = Math.max(...vehicles.map(payloadValue));
-  const bestPayloadVehicle = (vehicleType === "TRUCK" || vehicleType === "AUTO") && maxPayload > 0
+  const bestPayloadVehicle = (vehicleType === "TRUCK" || vehicleType === "AUTO" || vehicleType === "BUS") && maxPayload > 0
     ? vehicles.find((v) => payloadValue(v) === maxPayload) ?? null
     : null;
 
@@ -145,7 +147,7 @@ export function CompareTableClient({
         <div className={`grid grid-cols-1 gap-4 ${bestPayloadVehicle ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
           {bestPriceVehicle && (
             <div className="rounded-[14px] border border-success/30 bg-success/5 p-4 space-y-1">
-              <div className="text-[11px] font-bold uppercase text-success flex items-center gap-1">
+              <div className="text-xs font-bold uppercase text-success flex items-center gap-1">
                 <Trophy className="w-3.5 h-3.5" /> {t("bestValue")}
               </div>
               <div className="font-display font-bold text-sm">{bestPriceVehicle.brandName} {bestPriceVehicle.name}</div>
@@ -154,7 +156,7 @@ export function CompareTableClient({
           )}
           {bestPayloadVehicle && (
             <div className="rounded-[14px] border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-1">
-              <div className="text-[11px] font-bold uppercase text-emerald-500 flex items-center gap-1">
+              <div className="text-xs font-bold uppercase text-emerald-500 flex items-center gap-1">
                 <Trophy className="w-3.5 h-3.5" /> {t("highestPayload")}
               </div>
               <div className="font-display font-bold text-sm">{bestPayloadVehicle.brandName} {bestPayloadVehicle.name}</div>
@@ -163,7 +165,7 @@ export function CompareTableClient({
           )}
           {bestEffVehicle && (
             <div className="rounded-[14px] border border-cobalt/30 bg-cobalt/5 p-4 space-y-1">
-              <div className="text-[11px] font-bold uppercase text-cobalt flex items-center gap-1">
+              <div className="text-xs font-bold uppercase text-cobalt flex items-center gap-1">
                 <Trophy className="w-3.5 h-3.5" /> {t("bestMileageRange")}
               </div>
               <div className="font-display font-bold text-sm">{bestEffVehicle.brandName} {bestEffVehicle.name}</div>
@@ -174,7 +176,7 @@ export function CompareTableClient({
           )}
           {bestScoreVehicle && (
             <div className="rounded-[14px] border border-warning/40 bg-warning/10 p-4 space-y-1">
-              <div className="text-[11px] font-bold uppercase text-warning flex items-center gap-1">
+              <div className="text-xs font-bold uppercase text-warning flex items-center gap-1">
                 <Trophy className="w-3.5 h-3.5" /> {t("highestExpertScore")}
               </div>
               <div className="font-display font-bold text-sm">{bestScoreVehicle.brandName} {bestScoreVehicle.name}</div>
@@ -203,7 +205,7 @@ export function CompareTableClient({
                 selectedSlugs={currentSlugs}
                 vehicleType={vehicleType}
                 onSelect={handleAddVehicle}
-                placeholder={`+ ${vehicleType === "BIKE" ? t("bikes") : vehicleType === "TRUCK" ? t("trucks") : vehicleType === "AUTO" ? t("autoThreeWheel") : t("cars")} (${vehicles.length}/4)`}
+                placeholder={`+ ${vehicleType === "BIKE" ? t("bikes") : vehicleType === "TRUCK" ? t("trucks") : vehicleType === "AUTO" ? t("autoThreeWheel") : vehicleType === "BUS" ? t("buses") : t("cars")} (${vehicles.length}/4)`}
               />
             </div>
           )}
@@ -212,7 +214,7 @@ export function CompareTableClient({
         <button
           type="button"
           onClick={copyShareLink}
-          className="inline-flex items-center gap-1.5 rounded-[10px] border border-border bg-surface px-4 py-2 text-xs font-bold hover:bg-surface-2"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-4 py-2 text-xs font-bold hover:bg-surface-2"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Share2 className="w-3.5 h-3.5" />}
           {copied ? t("linkCopied") : t("shareComparison")}
@@ -220,12 +222,12 @@ export function CompareTableClient({
       </div>
 
       <div className="overflow-x-auto rounded-[14px] border border-border bg-surface">
-        <table className="w-full text-left text-xs min-w-[640px]">
+        <table className="w-full text-left text-xs sm:min-w-[640px]">
           <thead className="sticky top-0 bg-surface border-b border-border">
             <tr>
-              <th className="p-4 w-44 text-muted uppercase">{t("specification")}</th>
+              <th className="sticky left-0 z-20 bg-surface p-2.5 sm:p-4 w-24 sm:w-44 text-muted uppercase">{t("specification")}</th>
               {vehicles.map((v) => (
-                <th key={v.id} className="p-4 align-top relative">
+                <th key={v.id} className="min-w-[128px] p-2.5 sm:p-4 align-top relative">
                   <button
                     type="button"
                     onClick={() => handleRemoveVehicle(v)}
@@ -236,7 +238,7 @@ export function CompareTableClient({
                     <X className="w-3.5 h-3.5" />
                   </button>
                   <Link href={getModelUrl(v.type, v.brandSlug, v.slug)} className="block group space-y-2 pr-4">
-                    <div className="relative w-full h-28 rounded-lg overflow-hidden bg-surface-2">
+                    <div className="relative w-full aspect-[16/10] max-w-[280px] rounded-lg overflow-hidden bg-surface-2">
                       <ModelThumb
                         image={v.image}
                         brandLogo={v.brandLogo}
@@ -247,10 +249,10 @@ export function CompareTableClient({
                         sizes="300px"
                       />
                     </div>
-                    <div className="text-[11px] text-muted font-semibold">{v.brandName}</div>
+                    <div className="text-xs text-muted font-semibold">{v.brandName}</div>
                     <div className="font-display font-bold text-sm group-hover:text-cobalt">{v.name}</div>
                     <div className="text-cobalt font-bold">{v.onRoadPrice !== null ? formatINR(v.onRoadPrice) : formatINR(v.exShowroomPrice)}</div>
-                    <div className="text-[10px] text-muted font-normal">{v.onRoadPrice !== null ? `On-road ${cityName}` : "Ex-showroom · on-road not available"}</div>
+                    <div className="text-xs text-muted font-normal">{v.onRoadPrice !== null ? `On-road ${cityName}` : "Ex-showroom · on-road not available"}</div>
                   </Link>
                 </th>
               ))}
@@ -258,42 +260,38 @@ export function CompareTableClient({
           </thead>
           <tbody className="divide-y divide-border/60">
             <tr>
-              <td className="p-3.5 font-semibold text-muted">{t("exShowroom")}</td>
+              <td className="sticky left-0 bg-surface p-2.5 sm:p-3.5 font-semibold text-muted">{t("exShowroom")}</td>
               {vehicles.map((v) => (
                 <td key={v.id} className="p-3.5 font-semibold">{formatINR(v.exShowroomPrice)}</td>
               ))}
             </tr>
             <tr>
-              <td className="p-3.5 font-semibold text-muted">{t("fuelTransmission")}</td>
+              <td className="sticky left-0 bg-surface p-2.5 sm:p-3.5 font-semibold text-muted">{t("fuelTransmission")}</td>
               {vehicles.map((v) => (
                 <td key={v.id} className="p-3.5">{translateFuel(locale, v.fuel)} · {v.transmission}</td>
               ))}
             </tr>
+            {maxScore > 0 && (
             <tr>
-              <td className="p-3.5 font-semibold text-muted">{t("expertScoreLabel")}</td>
+              <td className="sticky left-0 bg-surface p-2.5 sm:p-3.5 font-semibold text-muted">{t("expertScoreLabel")}</td>
               {vehicles.map((v) => (
                 <td key={v.id} className="p-3.5 font-bold text-cobalt">{v.expertScore ? `${v.expertScore}/10` : "—"}</td>
               ))}
             </tr>
+            )}
             {visibleKeys.map((key) => {
-              const numericVals = vehicles.map((v) =>
-                typeof v.specs[key] === "number" ? (v.specs[key] as number) : -Infinity
-              );
-              const maxVal = Math.max(...numericVals);
-              const hasWinner = Number.isFinite(maxVal) && maxVal > 0 && new Set(numericVals).size > 1;
+              const winners = specWinners(key, vehicles.map((v) => v.specs[key]));
 
               return (
                 <tr key={key} className="hover:bg-surface-2/40">
-                  <td className="p-3.5 font-semibold text-muted capitalize">
-                    {key.replace(/([A-Z])/g, " $1")}
-                  </td>
+                  <td className="sticky left-0 bg-surface p-2.5 sm:p-3.5 font-semibold text-muted">{specLabel(key)}</td>
                   {vehicles.map((v, idx) => {
                     const val = v.specs[key];
-                    const isWinner = hasWinner && numericVals[idx] === maxVal;
+                    const isWinner = winners.includes(idx);
                     return (
                       <td key={v.id} className={`p-3.5 ${isWinner ? "font-bold text-success" : ""}`}>
                         <span className="inline-flex items-center gap-1">
-                          {val !== undefined && val !== 0 ? String(val) : "—"}
+                          {specValue(val)}
                           {isWinner && <Trophy className="w-3.5 h-3.5 text-warning" />}
                         </span>
                       </td>

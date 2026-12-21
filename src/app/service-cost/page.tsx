@@ -1,7 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { ServiceCostClient } from "@/components/VehicleToolsExtra";
 
-export const metadata: Metadata = { title: "Service-cost estimates" };
+export const metadata: Metadata = pageMeta({
+  title: "Vehicle Service Cost Estimates",
+  description: "Estimate scheduled service and maintenance costs for your vehicle.",
+  path: "/service-cost",
+});
 
 export default async function ServiceCostPage() {
   return (

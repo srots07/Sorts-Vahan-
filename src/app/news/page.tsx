@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getLiveArticles } from "@/lib/catalog";
 import { PlayCircle, Clock, Eye } from "lucide-react";
@@ -5,11 +6,6 @@ import { SmartImage } from "@/components/SmartImage";
 import type { Metadata } from "next";
 
 export const revalidate = 60;
-
-export const metadata: Metadata = {
-  title: "Automobile News Live — Launches, Reviews & Industry Updates",
-  description: "Live automobile news, EV launches, commercial truck updates, 3-wheeler industry insights, and expert reviews.",
-};
 
 function articleHref(a: { kind: string; slug: string }) {
   return a.kind === "EXPERT_REVIEW"
@@ -22,6 +18,12 @@ function articleHref(a: { kind: string; slug: string }) {
 function formatDate(ms: number) {
   return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
+
+export const metadata: Metadata = pageMeta({
+  title: "Automobile News Live: Launches, Reviews & Industry Updates",
+  description: "Live automobile news, EV launches, commercial truck updates, 3-wheeler industry insights and expert reviews.",
+  path: "/news",
+});
 
 export default async function NewsHubPage({
   searchParams,
@@ -71,7 +73,7 @@ export default async function NewsHubPage({
       </div>
 
       {articles.length === 0 ? (
-        <div className="rounded-[18px] border border-border bg-surface p-12 text-center space-y-2">
+        <div className="rounded-[14px] border border-border bg-surface p-12 text-center space-y-2">
           <p className="font-display font-bold text-lg">No stories published in this category yet</p>
           <p className="text-sm text-muted">Check back soon for the latest automobile news and reviews.</p>
         </div>
@@ -79,10 +81,10 @@ export default async function NewsHubPage({
         <>
           {/* CarWale-inspired Top Newsroom Split: Lead Story (Left) + Headlines Feed (Right) */}
           {lead && (
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-[20px] border border-border bg-surface p-5 sm:p-6 shadow-sm">
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-[14px] border border-border bg-surface p-5 sm:p-6 shadow-sm">
               <Link href={articleHref(lead)} className="lg:col-span-7 group space-y-3 block">
                 <div className="flex items-center gap-2 text-xs text-muted">
-                  <span className="rounded-full bg-accent-soft text-accent px-2.5 py-0.5 font-bold uppercase text-[10px]">
+                  <span className="rounded-full bg-accent-soft text-accent px-2.5 py-0.5 font-bold uppercase text-xs">
                     {lead.kind.replace("_", " ")}
                   </span>
                   <span>{formatDate(lead.publishAtMs)}</span>
@@ -126,7 +128,7 @@ export default async function NewsHubPage({
                           <p className="text-sm font-semibold leading-snug text-foreground group-hover:text-accent transition-colors">
                             {h.title}
                           </p>
-                          <div className="mt-1 flex items-center gap-2 text-[11px] text-muted">
+                          <div className="mt-1 flex items-center gap-2 text-xs text-muted">
                             <span className="uppercase font-bold text-coral">{h.kind.replace("_", " ")}</span>
                             <span>•</span>
                             <span>{formatDate(h.publishAtMs)}</span>
@@ -147,7 +149,7 @@ export default async function NewsHubPage({
                 <Link
                   key={a.id}
                   href={articleHref(a)}
-                  className="rounded-[16px] border border-border bg-surface overflow-hidden hover:shadow-lg transition flex flex-col group"
+                  className="rounded-[14px] border border-border bg-surface overflow-hidden hover:shadow-lg transition flex flex-col group"
                 >
                   <div className="relative aspect-[16/9] bg-surface-2">
                     <SmartImage width={640} height={360} sizes="(min-width:768px) 33vw, 100vw" src={a.coverUrl} alt={a.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -159,11 +161,11 @@ export default async function NewsHubPage({
                   </div>
                   <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-coral">{a.kind.replace("_", " ")}</span>
+                      <span className="text-xs font-bold uppercase text-coral">{a.kind.replace("_", " ")}</span>
                       <h2 className="font-display font-bold text-base mt-1 line-clamp-2 group-hover:text-accent">{a.title}</h2>
                       <p className="text-xs text-muted mt-1 line-clamp-2">{a.summary}</p>
                     </div>
-                    <div className="text-[11px] text-muted pt-2 border-t border-border/50 flex justify-between">
+                    <div className="text-xs text-muted pt-2 border-t border-border/50 flex justify-between">
                       <span>{a.authorName}</span>
                       <span>{formatDate(a.publishAtMs)}</span>
                     </div>

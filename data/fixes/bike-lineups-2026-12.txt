@@ -1,0 +1,203 @@
+# Delhi ex-showroom prices and variant line-ups from https://www.autocarindia.com/bikes/<path>/price-in-delhi, read 2026-12-21.
+# slug|page date|path|Name=rupees;NewName<OldName=rupees;...|replace
+# A missing name is added. "replace" hides (DRAFT) our variants that are not listed.
+#
+# ---- line-ups for Ampere to Kawasaki KLX230R S
+magnus|15 Dec 2026|ampere/magnus|G Max<Standard=102999
+pulsar-125|15 Dec 2026|bajaj/pulsar-125|Standard Single Seat LCD<Single Seat=92990;Standard Single Seat TFT=99291;Premium Split Seat TFT=104318;Standard Split Seat TFT=104318|replace
+pulsar-150|15 Dec 2026|bajaj/pulsar-150|SD Single Seat=115233;TD Single Seat=122183;TD Split Seat<Standard=128650|replace
+pulsar-n160|14 Dec 2026|bajaj/pulsar-n160|SD USD Single Seat<Single-Channel ABS=122106;TD USD Single Seat=125104;TD USD Split Seat=131771;S USD Single Seat=133511;SS USD Split Seat<Dual-Channel ABS USD Fork=142585|replace
+pulsar-n250|14 Dec 2026|bajaj/pulsar-n250|Standard=159406
+pulsar-ns125|10 Dec 2026|bajaj/pulsar-ns125|LED BT=93792;LED BT ABS=98400
+pulsar-ns200|15 Dec 2026|bajaj/pulsar-ns200|SC<Standard=138302;DC USD=148603|replace
+apache-rtr-160|19 Nov 2026|tvs/apache-rtr-160|RM Drum (Black Edition)=113140;RM Disc BT=121690;Dual Channel ABS=126040;Anniversary Edition=126650
+activa|15 Dec 2026|honda-bikes/activa-6g|Anniversary Edition=85339
+iqube|15 Dec 2026|tvs/iqube|MillionR Edition=152251;ST 5.3 kWh (Android Auto)=189544
+monster|07 Dec 2026|ducati/monster-937|Dark=1350000
+hypermotard-v2|16 Dec 2026|ducati/hypermotard-v2|SP=2078000
+x440|07 Dec 2026|harley-davidson/x440|Vivid<Standard=235000;S=260000
+destini-110|19 Nov 2026|hero-motocorp/destini-110|ZX=82700
+destini-125|07 Dec 2026|hero-motocorp/destini-125|ZX=88447;ZX+=89119
+glamour|15 Dec 2026|hero-motocorp/glamour|Drum Brake<Standard=83813;Disc Brake=87501|replace
+glamour-x|15 Dec 2026|hero-motocorp/glamour-x|Drum<125=86567;Disc=95786|replace
+karizma-xmr|17 Dec 2026|hero-motocorp/karizma-xmr|Top<Standard=186644;Combat Edition=188257|replace
+passion-plus|15 Dec 2026|hero-motocorp/passion-plus|Drum Brake<Standard=80328;125 Million Edition=80574;Disc=84128|replace
+pleasure-plus|23 Nov 2026|hero-motocorp/pleasureplus|LX=69766
+super-splendor|02 Dec 2026|hero-motocorp/super-splendor|Drum Brake<XTEC=84448;Disc Brake=88044;XTEC 2.0 Drum<XTEC 2.0=86500;XTEC 2.0 Disc=90000|replace
+xoom-110|30 Nov 2026|hero-motocorp/xoom|VX<LX=73551;ZX=79233;Combat=79786|replace
+xoom-125|02 Dec 2026|hero-motocorp/xoom-125|ZX=86725
+xpulse-200-4v|15 Dec 2026|hero-motocorp/xpulse-200-4v|Standard=148227;Pro=160211
+xtreme-125r|25 Nov 2026|hero-motocorp/xtreme-125r|IBS=91500;ABS<Disc=95700;ABS Single Seat=95700;Dual Channel ABS=108300;Stealth Edition=116250|replace
+xtreme-160r|19 Nov 2026|hero-motocorp/xtreme-160r|Single Disc<2V=113956;Double Disc<4V=120473|replace
+xtreme-250r|17 Dec 2026|hero-motocorp/xtreme-250r|Carbon=198000
+activa-125|15 Dec 2026|honda-bikes/activa-125|Anniversary Edition=89656;DLX<STD=90803;H-Smart=95247|replace
+activa-e|03 Dec 2026|honda-bikes/activa-e|RoadSync Duo=152028
+cb500|07 Dec 2026|honda-bikes/cb500|Alloy<Standard=275000;Spoke=299900;Spoke with Stripes=301900|replace
+dio|15 Dec 2026|honda-bikes/dio|DLX=82362
+dio-125|15 Dec 2026|honda-bikes/dio-125|X-Edition=88133;Smart=92208
+livo|02 Dec 2026|honda-bikes/livo|Disc=82647
+sp-125|14 Dec 2026|honda-bikes/sp-125|DLX=96866
+sxr-gt|19 Nov 2026|aprilia/sxr-gt-125|SXR GT 125 hp-e=111000;SXR GT 175 hp-e=131000
+r-1300-gs|15 Dec 2026|bmw-bikes/r-1300-gs|Light White<Racing Red=2350000;Style Triple Black + Adaptive<Style Triple Black=2490000;Style GS Trophy + Adaptive<Style GS Trophy=2518000;Style GS Trophy + Adaptive + Autoclutch<Style GS Trophy + Auto Shift=2598000;Option 719 + Adaptive=2731000;Option 719 + Adaptive + Autoclutch<Option 719 + Auto Shift=2811000|replace
+bgauss-ruv-350|19 Nov 2026|bgauss/ruv-350|i EX=114990
+ce-02|07 Dec 2026|bmw-bikes/ce-02|Highline=499900
+#
+# ---- Kawasaki onwards
+klx450r|09 Dec 2026|kawasaki/klx450r|Standard=961000
+kx112|07 Dec 2026|kawasaki/kx112|Standard=450000
+kx450|09 Dec 2026|kawasaki/kx450|Standard=992000
+kx85|19 Nov 2026|kawasaki/kx85|Standard=388000
+ninja-1100sx|16 Dec 2026|kawasaki/ninja-1100sx|Standard=1442000
+ninja-650|09 Dec 2026|kawasaki/ninja-650|Standard=791000
+ninja-zx-10r|15 Dec 2026|kawasaki/ninja-zx-10r|Standard=2079000
+ninja-zx-6r|07 Dec 2026|kawasaki/ninja-zx-6r|Standard=1249000
+versys-1100|15 Dec 2026|kawasaki/versys-1100|Standard=1379000
+versys-650|15 Dec 2026|kawasaki/versys-650|Standard=863000
+versys-x-300|15 Dec 2026|kawasaki/versys-x-300|Standard=349000
+vulcan-s|09 Dec 2026|kawasaki/vulcan-s|Standard=813000
+w175|15 Dec 2026|kawasaki/w175|Standard=121000
+z1100|15 Dec 2026|kawasaki/z1100|Standard=1279000
+z300|07 Dec 2026|kawasaki/z300|Standard=324000
+z650|15 Dec 2026|kawasaki/z650|Standard=726000
+z650-s|15 Dec 2026|kawasaki/z650-s|Standard=759000
+z650rs|09 Dec 2026|kawasaki/z650rs|Standard=783000
+z900|15 Dec 2026|kawasaki/z900|Standard=999000
+keeway-hypevolt-r|17 Dec 2026|keeway/hypevolt-r|Standard=199000
+keeway-sr-125|19 Nov 2026|keeway/sr-125|Standard=129000
+sr-250|03 Dec 2026|keeway/sr-250|Standard=159000
+v302c|07 Dec 2026|keeway/v302c|Standard=449000
+kinetic-dx|03 Dec 2026|kinetic/dx|DX 2.6=111499;DX 3.1=118599
+kinetic-dx-plus|03 Dec 2026|kinetic/dxplus|DX+ 2.6=121174;DX+ 3.1=127650
+1390-super-duke-r|03 Dec 2026|ktm/1390-super-duke-r|Standard=2295800
+160-duke|17 Dec 2026|ktm/160-duke|Standard=183655
+200-duke|03 Dec 2026|ktm/200-duke|Standard=205588
+250-adventure|14 Dec 2026|ktm/250-adventure|Standard=247546
+250-duke|03 Dec 2026|ktm/250-duke-gen-3|Standard=226767
+ktm-250-sx-f|09 Dec 2026|ktm/250-sx-f|Standard=958000
+390-adventure|14 Dec 2026|ktm/390-adventure|Standard=282546
+ktm-390-adventure-r|19 Nov 2026|ktm/390-adventure-r|Standard=377915
+ktm-390-adventure-s|19 Nov 2026|ktm/390-adventure-s|Standard=396744
+ktm-390-adventure-x|05 Nov 2026|ktm/390-adventure-x|Standard=343250
+390-duke|07 Dec 2026|ktm/390-duke-gen-3|Standard=284116
+ktm-390-duke-r|05 Nov 2026|ktm/390-duke-r|Standard=345293
+390-enduro-r|05 Nov 2026|ktm/390-enduro-r|Standard=339227
+ktm-450-sx-f|09 Dec 2026|ktm/450-sx-f|Standard=1025100
+ktm-50-sx|07 Dec 2026|ktm/50-sx|Standard=475000
+ktm-65-sx|07 Dec 2026|ktm/65-sx|Standard=546500
+ktm-85-sx|07 Dec 2026|ktm/85-sx|Standard=669000
+rc-160|17 Dec 2026|ktm/rc-160|Standard=200311
+rc-200|23 Nov 2026|ktm/rc-200|Standard=232507;GP Edition=232507
+aera|17 Dec 2026|matter/aera|AERA 5000=181308;AERA 5000+=193826
+seiemmezzo-str|07 Dec 2026|moto-morini/seiemmezzo|Standard=439000
+seiemmezzo-scr|07 Dec 2026|moto-morini/seiemmezzo|Standard=482000
+x-cape-650|07 Dec 2026|moto-morini/x-cape|Standard=640000
+x-cape-650x|07 Dec 2026|moto-morini/x-cape|Standard=670000
+okinawa-ipraise-plus|19 Nov 2026|okinawa/ipraiseplus|Standard=122955
+okinawa-okhi-90|03 Dec 2026|okinawa/okhi-90|Standard=149991
+okinawa-praisepro|15 Dec 2026|okinawa/praise|Standard=84443
+roadster-x|19 Nov 2026|ola-electric/roadster-x|2.5 kWh=104999;3.5 kWh=114999;4.5 kWh=129999
+roadster-x-plus|03 Dec 2026|ola-electric/roadster-xplus|4.5 kWh=134999;9.1 kWh=189999
+s1-pro|03 Dec 2026|ola-electric/s1-pro|S1 Pro 3 kWh=129999;S1 Pro 4 kWh=149999;S1 Pro Plus 4 kWh=159999;S1 Pro Plus 5.2 kWh=174999
+s1-x|19 Nov 2026|ola-electric/s1x|S1 X 2 kWh=89999;S1 X 3 kWh=103999;S1 X 4 kWh=119999;S1 X Plus 4 kWh=124999;S1 X Plus 5.2 kWh=149999
+s1-z|19 Nov 2026|ola-electric/s1-z|3.1 kWh=79999;5.1 kWh=99999
+src-250|03 Dec 2026|qj-motor/src-250|Standard=137000
+src-500|15 Dec 2026|qj-motor/src-500|Standard=210000
+srk-400|19 Nov 2026|qj-motor/srk-400|Standard=399000
+srv-300|07 Dec 2026|qj-motor/srv-300|Standard=303000
+rv-blazex|15 Dec 2026|revolt/rv-blazex|Standard=119990
+rv1|15 Dec 2026|revolt/rv1|RV1=99999;RV1+=104990
+rv400|15 Dec 2026|revolt/rv-400|BRZ=129950;RV400=139950
+revolt-rvx|15 Dec 2026|revolt/rvx|Standard=129990
+one|17 Dec 2026|simple-energy/simple-one|Standard=194999
+simple-ultra|07 Dec 2026|simple-energy/simple-ultra|Standard=234999
+simple-wave|03 Dec 2026|simple-energy/simple-wave|Wave S EBN 2.2 kWh=109999;Wave S EBN 2.7 kWh=139999;Wave S TFT=149999;Wave EBN=159999;Wave TFT=174999;Wave Plus=189999
+bear-650|15 Dec 2026|royal-enfield/bear-650|Base=371675;Mid=377161;Top=384834;Special=393601
+bullet-350|17 Dec 2026|royal-enfield/2023-bullet-350|Military=165656;Battalion Black=167900;Standard=191739;Black Gold=209572
+bullet-650|17 Nov 2026|royal-enfield/bullet-650|Standard=364856
+classic-350|15 Dec 2026|royal-enfield/classic-350|Heritage Redditch (Single ABS)=187434;Heritage Classic=193668;Heritage Premium=198040;Signals (Dual-Channel ABS)=209684;Dark Stealth Black (Alloys)=218423;Chrome (Dual-Channel ABS)=223275|replace
+classic-650|15 Dec 2026|royal-enfield/classic-650-twin|Hotrod=367592;Standard=372427;Black Chrome=382097;Hypershift=425589
+continental-gt-650|15 Dec 2026|royal-enfield/continental-gt-650|Standard=353105;Blacked Out=375245;Chrome=381885
+goan-classic-350|15 Dec 2026|royal-enfield/goan-classic-350|Single Tone=219787;Dual Tone=222593
+guerrilla-450|15 Dec 2026|royal-enfield/guerrilla-450|Apex=249194;Dash=249194;Flash=272479
+interceptor-650|15 Dec 2026|royal-enfield/interceptor-650|Standard=337909;Custom=346836;Blacked Out=357987;Chrome=369137
+meteor-350|17 Dec 2026|royal-enfield/meteor-350|Fireball=195762;Stellar=203419;Aurora=206290;Supernova=215882
+scram-440|15 Dec 2026|royal-enfield/scram-440|Trail=223131;Force=230641
+shotgun-650|15 Dec 2026|royal-enfield/shotgun-650|Custom=394076;Custom Pro=405814
+super-meteor-650|15 Dec 2026|royal-enfield/super-meteor-650|Astral=398975;Interstellar=415667;Celestial=489860
+access-125|14 Dec 2026|suzuki/access-125|Standard Drum=83086;Special Edition Disc=89428;Ride Connect Disc Alloy=91627;Ride Connect TFT=93877;Ride Connect ABS Edition=98432;Ride Connect TFT ABS Edition=104000
+avenis-125|15 Dec 2026|suzuki/avenis|Standard Edition=84293;Special Edition=86677
+burgman-street-125|15 Dec 2026|suzuki/burgman-street-125|Ride Connect=101944;Ride Connect TFT=113220
+burgman-street-ex|15 Dec 2026|suzuki/burgman-street-ex|EX=107902
+e-access|17 Dec 2026|suzuki/e-access|Standard=188490
+gixxer|15 Dec 2026|suzuki/gixxer|Standard=137221
+gixxer-250|17 Dec 2026|suzuki/gixxer-250|Standard=181517;Special Edition=181976
+gixxer-sf|15 Dec 2026|suzuki/gixxer-sf|Standard=139929;Special Edition=140390
+gsx-8r|09 Dec 2026|suzuki/gsx-8r|Standard=988551
+v-strom-800de|07 Dec 2026|suzuki/v-strom-800de|Standard=1100763
+v-strom-sx|17 Dec 2026|suzuki/v-strom-sx|Standard=198018
+gixxer-sf-250|17 Dec 2026|suzuki/gixxer-sf-250|Standard=189768;Special Edition=190227;Flex Fuel (E85)=198476
+hayabusa|15 Dec 2026|suzuki/hayabusa|Standard=1899000;Special Edition=1990000
+triumph-bonneville-bobber|07 Dec 2026|triumph/bonneville-bobber|Standard=1351600
+triumph-bonneville-speedmaster|07 Dec 2026|triumph/bonneville-speedmaster|Standard=1351600
+triumph-bonneville-t100|15 Dec 2026|triumph/bonneville-t100|Standard=969000
+bonneville-t120|07 Dec 2026|triumph/bonneville-t120|Standard=1217000;Black=1217000
+bonneville-t40|15 Dec 2026|triumph/bonneville-t40|Black=279999;Standard=279999
+daytona-660|15 Dec 2026|triumph/daytona-660|Standard=999000
+rocket-3|15 Dec 2026|triumph/rocket-3-storm|R<Standard=2403100;GT=2467200|replace
+scrambler-400-x|15 Dec 2026|triumph/scrambler-400-x|Standard=264978
+triumph-scrambler-400-xc|07 Dec 2026|triumph/scrambler-400-xc|Standard=299333
+scrambler-900|15 Dec 2026|triumph/scrambler-900|Standard=1024700
+speed-400|15 Dec 2026|triumph/speed-400|Standard=239877
+speed-t4|15 Dec 2026|triumph/speed-t4|Standard=208971
+speed-twin-1200|16 Dec 2026|triumph/speed-twin-1200|Standard=1383800;RS=1677600;Cafe Racer Edition=1799000;TFC=2099000
+speed-twin-900|09 Dec 2026|triumph/speed-twin-900|Standard=971300
+street-triple|07 Dec 2026|triumph/street-triple|765 R=1086300;765 RS=1292800;765 RX=1390600;798 RS=1439000
+thruxton-400|15 Dec 2026|triumph/thruxton-400|Standard=275335
+tiger-1200|07 Dec 2026|triumph/tiger-1200|Rally Pro<Standard=2079000;GT Explorer=2089000;GT Pro=2099000;Rally Explorer=2349000|replace
+tiger-900|16 Dec 2026|triumph/tiger-900|GT<Standard=1475000;Alpine Edition=1535000;Desert Edition=1605000;GT Pro=1695000;Rally Pro=1795000|replace
+triumph-tracker-400|07 Dec 2026|triumph/tracker-400|Standard=249253
+trident-660|15 Dec 2026|triumph/trident-660|Standard=899000
+apache-rr-310|07 Dec 2026|tvs/apache-rr310|Base without QuickShifter<Standard=262240;Base=278190;Anniversary Edition=315390|replace
+apache-rtr-160-4v|14 Dec 2026|tvs/apache-rtr-160-4v|RM Disc Black Edition<Standard=119890;Single Channel ABS=126890;Dual Channel ABS USD=132740;Anniversary Edition=139340;USD TFT=139440|replace
+apache-rtr-200-4v|14 Dec 2026|tvs/apache-rtr-200-4v|Anniversary Edition<Standard=149590;TFT Map Mirroring=149990|replace
+apache-rtr-310|07 Dec 2026|tvs/apache-rtr-310|Arsenal Black without QuickShifter<Standard=225240;Arsenal Black=246990;Fury Yellow=246990;Black Diamond Edition=248990;Fiery Red=251990;Sepang Blue=252990;Anniversary Edition=297290|replace
+jupiter|25 Nov 2026|tvs/jupiter|Drum=73400;Drum Alloy=78000;Drum SXC=82100;Disc SXC<SmartXonnect Disc=84750;Special Edition=86900|replace
+jupiter-125|15 Dec 2026|tvs/jupiter-125|Drum Alloy=83000;Disc=86910;DT SXC=90550;SmartXonnect=91235;ABS SXC=96900
+ntorq-125|15 Dec 2026|tvs/ntorq-125|Disc<Standard=83350;Race Edition=88800;Super Squad Edition=92400;Race XP=94500;XT=101500|replace
+ntorq-150|15 Dec 2026|tvs/ntorq-150|Standard=112300;TFT=121300
+orbiter|15 Dec 2026|tvs/orbiter|V1=88250;V2=104900
+radeon|15 Dec 2026|tvs/radeon|Base<Standard=67100;Digi Drum=70100;Digi Disc=73100|replace
+raider-125|15 Dec 2026|tvs/raider-125|Drum<Standard=84460;Single Seat=90070;iGO=94620;Split Seat=94620;SSE=96370;SXC DD=100330;TFT DD=103170|replace
+ronin|14 Dec 2026|tvs/ronin|Base Lightning Black<Standard=126690;Base Magma Red=128990;Agonda Edition=130990;Mid Glacier Silver=148040;Mid Charcoal Ember=149340;Top Midnight Blue=160140;Top Nimbus Grey=160140|replace
+sport|15 Dec 2026|tvs/sport|Self Start Alloy<Standard=55500;Self Start Plus Alloy=57500|replace
+xl100|19 Nov 2026|tvs/xl-100|Heavy Duty<Standard=45350;Heavy Duty i-Touchstart=56960;Win Edition=59680;Comfort i-Touchstart=59980;HD Alloy=61360|replace
+f77-mach-2|05 Nov 2026|ultraviolette-automotive/f77-mach-2|Original<Standard=309000;Recon=424000|replace
+f77-superstreet|05 Nov 2026|ultraviolette-automotive/f77-superstreet|Original<Standard=309000;Recon=424000|replace
+x-47-venom|27 Nov 2026|ultraviolette-automotive/x-47-venom|Standard=265000;Plus=315000;Recon=375000;Recon Plus=399000
+vespa-125|17 Dec 2026|vespa/125|Standard=125679;Tech=180931;Qala=180931
+vespa-150|17 Dec 2026|vespa/150|Standard=139526;Qala=193374;Tech=193374
+vespa-s-125|17 Dec 2026|vespa/s|Standard=129261;S Tech=184512
+vespa-s-150|15 Dec 2026|vespa/s|Standard=142602
+vespa-zx-125|25 Nov 2026|vespa/zx-125|Standard=113482
+v2|19 Nov 2026|vida/v2|Plus=104990;Pro=110000
+vx2|14 Dec 2026|vida/vx2|Go=74490;Go 3.4 kWh=81990;Plus=92990;Plus 4.4 kWh=113990
+aerox-155|15 Dec 2026|yamaha/aerox-155|Standard=144530;Version S=147550
+ec-06|17 Dec 2026|yamaha/ec-06|Standard=167600
+fascino-125|26 Nov 2026|yamaha/fascino-125|Drum=77980;Disc=90070;Fascino S=97530
+fz-rave|04 Dec 2026|yamaha/fz-rave|Standard=122600
+fz-fi|04 Dec 2026|yamaha/fz-fi|Standard=113600
+fz-x|04 Dec 2026|yamaha/fz-x|Standard=123910
+fz-s-fi|15 Dec 2026|yamaha/fz-s-fi|Standard / Bluetooth=129880
+fz-s-fi-hybrid|04 Dec 2026|yamaha/fz-s-fi-hybrid|Hybrid=137200
+fz-x-hybrid|04 Dec 2026|yamaha/fz-x-hybrid|Hybrid=142510
+mt-15|17 Dec 2026|yamaha/mt-15-v2|Standard=164410
+r15-v4|17 Dec 2026|yamaha/yzf-r15-v4|Standard=173050;Quickshifter=177700
+rayzr-125|15 Dec 2026|yamaha/ray-zr-125|Drum=77730;Disc=85530
+xsr-155|14 Dec 2026|yamaha/xsr-155|Standard=149990
+adventure|15 Dec 2026|yezdi/adventure|Standard=204950;Tubeless=229969
+roadster|17 Dec 2026|yezdi/roadster|Standard=196950
+scrambler|17 Dec 2026|yezdi/scrambler|Standard=199950
+zontes-350r|07 Dec 2026|zontes/350r|Standard=257000
+zontes-350t|07 Dec 2026|zontes/350t|Standard=275000;ADV=299000
+zontes-350x|15 Dec 2026|zontes/350x|Standard=237000
+zontes-gk350|15 Dec 2026|zontes/gk350|Standard=322000

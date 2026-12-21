@@ -24,7 +24,7 @@ export function CommercialRoiCalculator({
   batteryKwh,
 }: {
   modelName: string;
-  vehicleType: "TRUCK" | "AUTO";
+  vehicleType: "TRUCK" | "AUTO" | "BUS";
   onRoadPrice: number;
   fuel: string;
   claimedMileage?: number | null;
@@ -88,7 +88,7 @@ export function CommercialRoiCalculator({
     <section className="rounded-[14px] border border-border bg-surface p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 text-[11px] font-bold uppercase">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 text-xs font-bold uppercase">
             <TrendingUp className="w-3 h-3" /> {t("commercialRoiBadge")}
           </span>
           <h2 className="font-display font-bold text-xl mt-1">
@@ -100,7 +100,7 @@ export function CommercialRoiCalculator({
         </div>
 
         <div className="text-right">
-          <div className="text-[11px] uppercase font-bold text-muted">{t("estMonthlyNetProfit")}</div>
+          <div className="text-xs uppercase font-bold text-muted">{t("estMonthlyNetProfit")}</div>
           <div className={`font-display font-extrabold text-2xl tabular-nums ${stats.monthlyNetProfit >= 0 ? "text-success" : "text-danger"}`}>
             {stats.monthlyNetProfit >= 0 ? "" : "−"}
             {formatINR(Math.abs(stats.monthlyNetProfit))}
@@ -110,7 +110,7 @@ export function CommercialRoiCalculator({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-        <div className="rounded-xl bg-surface-2 p-3.5 space-y-1.5">
+        <div className="rounded-[14px] bg-surface-2 p-3.5 space-y-1.5">
           <div className="flex justify-between font-bold">
             <span>Daily Gross Earnings</span>
             <span className="text-cobalt tabular-nums">{formatINR(dailyEarning)}/day</span>
@@ -127,7 +127,7 @@ export function CommercialRoiCalculator({
           />
         </div>
 
-        <div className="rounded-xl bg-surface-2 p-3.5 space-y-1.5">
+        <div className="rounded-[14px] bg-surface-2 p-3.5 space-y-1.5">
           <div className="flex justify-between font-bold">
             <span>Daily Running</span>
             <span className="text-cobalt tabular-nums">{dailyKm} km ({workingDays}d/mo)</span>
@@ -144,7 +144,7 @@ export function CommercialRoiCalculator({
           />
         </div>
 
-        <div className="rounded-xl bg-surface-2 p-3.5 space-y-1.5">
+        <div className="rounded-[14px] bg-surface-2 p-3.5 space-y-1.5">
           <div className="flex justify-between font-bold">
             <span>Upkeep / Driver / Tolls</span>
             <span className="text-cobalt tabular-nums">{formatINR(monthlyUpkeep)}/mo</span>
@@ -161,7 +161,7 @@ export function CommercialRoiCalculator({
           />
         </div>
 
-        <div className="rounded-xl bg-surface-2 p-3.5 space-y-1.5">
+        <div className="rounded-[14px] bg-surface-2 p-3.5 space-y-1.5">
           <div className="flex justify-between font-bold">
             <span>Down Payment ({downPct}%)</span>
             <span className="text-cobalt tabular-nums">{formatINR(stats.downPayment)}</span>
@@ -178,7 +178,7 @@ export function CommercialRoiCalculator({
           />
         </div>
 
-        <div className="rounded-xl bg-surface-2 p-3.5 space-y-1.5">
+        <div className="rounded-[14px] bg-surface-2 p-3.5 space-y-1.5">
           <div className="flex justify-between font-bold">
             <span>Working Days / Month</span>
             <span className="text-cobalt tabular-nums">{workingDays} days</span>
@@ -195,7 +195,7 @@ export function CommercialRoiCalculator({
           />
         </div>
 
-        <div className="rounded-xl bg-surface-2 p-3.5 space-y-1.5">
+        <div className="rounded-[14px] bg-surface-2 p-3.5 space-y-1.5">
           <div className="flex justify-between font-bold">
             <span>Loan Tenure (@10.5%)</span>
             <span className="text-cobalt tabular-nums">{tenureMonths} mo</span>
@@ -214,21 +214,21 @@ export function CommercialRoiCalculator({
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div className="rounded-xl border border-border p-3">
+        <div className="rounded-[14px] border border-border p-3">
           <div className="text-muted font-semibold flex items-center gap-1">
             <IndianRupee className="w-3.5 h-3.5 text-success" /> Monthly Revenue
           </div>
           <div className="font-display font-bold text-base mt-1 tabular-nums">{formatINR(stats.monthlyRevenue)}</div>
         </div>
-        <div className="rounded-xl border border-border p-3">
+        <div className="rounded-[14px] border border-border p-3">
           <div className="text-muted font-semibold">Est. Loan EMI</div>
           <div className="font-display font-bold text-base mt-1 tabular-nums">{formatINR(stats.emi)}</div>
         </div>
-        <div className="rounded-xl border border-border p-3">
+        <div className="rounded-[14px] border border-border p-3">
           <div className="text-muted font-semibold">{fuelKey === "electric" ? "Charging" : "Fuel"} ({stats.monthlyKm} km)</div>
           <div className="font-display font-bold text-base mt-1 tabular-nums">{formatINR(stats.monthlyEnergy)}</div>
         </div>
-        <div className="rounded-xl border border-border p-3">
+        <div className="rounded-[14px] border border-border p-3">
           <div className="text-muted font-semibold flex items-center gap-1">
             <Calculator className="w-3.5 h-3.5 text-cobalt" /> On-Road Payback
           </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Newspaper, PlayCircle, Scale, TrendingUp, Zap } from "lucide-react";
+import { PlayCircle, Scale, TrendingUp, Zap } from "lucide-react";
 import { getHomeContext, getTrendingModels, type HomeCard } from "@/lib/home-data";
 import { getActiveBrands, getLiveArticles, type ArticleListItem, type CatalogModel } from "@/lib/catalog";
 import type { AdPlacement } from "@prisma/client";
@@ -26,7 +26,6 @@ export async function HomeAdBanner({
 }) {
   const { city } = await getHomeContext();
   const ad = await getTargetedAd(placement, { citySlug: city.slug });
-  if (!ad) return null;
   return <AdSlot ad={ad} page="/" citySlug={city.slug} variant="banner" />;
 }
 
@@ -37,7 +36,7 @@ function articleHref(a: { kind: string; slug: string }) {
 }
 
 function EmptyRail({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-[18px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted">{children}</p>;
+  return <p className="rounded-[14px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted">{children}</p>;
 }
 
 /* ================================================================== */
@@ -45,14 +44,11 @@ function EmptyRail({ children }: { children: React.ReactNode }) {
 /* ================================================================== */
 
 export async function PersonalPanel({ locale }: { locale: Locale }) {
-  const [{ city, card }, trending, articles, ad] = await Promise.all([
+  const [{ city, card }, trending, ad] = await Promise.all([
     getHomeContext(),
     getTrendingModels(12),
-    getLiveArticles(),
     (async () => getTargetedAd("HOME_RAIL", { citySlug: (await getHomeContext()).city.slug }))(),
   ]);
-  const news = articles.filter((a) => a.kind === "NEWS").slice(0, 3);
-
   return (
     <Panel labelledBy="personal-title" className="space-y-7">
       <h2 id="personal-title" className="sr-only">
@@ -71,34 +67,6 @@ export async function PersonalPanel({ locale }: { locale: Locale }) {
         </Rail>
       </div>
 
-      <div className="space-y-3">
-        <GroupTitle icon={<Newspaper className="w-4 h-4 text-accent" aria-hidden="true" />}>{t(locale, "trendingNews")}</GroupTitle>
-        <Rail label="Trending news">
-          {news.map((a) => (
-            <div key={a.id} className="snap-start shrink-0 w-[78vw] sm:w-[280px]">
-              <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden">
-                <Link href={articleHref(a)} className="flex h-full flex-col">
-                  <div className="card-media aspect-[16/9] overflow-hidden">
-                    <SmartImage src={a.coverUrl} alt="" width={560} height={315} sizes="(min-width:640px) 280px, 78vw" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="p-4 space-y-1.5">
-                    <h4 className="font-display font-bold text-sm leading-snug line-clamp-2">{a.title}</h4>
-                    <p className="text-[11px] text-muted">{fmtDate(a.publishAtMs)}</p>
-                  </div>
-                </Link>
-              </TiltCard>
-            </div>
-          ))}
-          <div className="snap-start shrink-0 w-[60vw] sm:w-[200px]">
-            <Link href="/news" className="h-full min-h-[220px] rounded-[18px] border border-border bg-surface-2/60 flex flex-col items-center justify-center gap-2 text-sm font-bold text-accent hover:border-accent">
-              <span className="h-12 w-12 rounded-full bg-accent-soft inline-flex items-center justify-center">
-                <ArrowRight className="w-5 h-5" aria-hidden="true" />
-              </span>
-              {t(locale, "viewAllNews")}
-            </Link>
-          </div>
-        </Rail>
-      </div>
     </Panel>
   );
 }
@@ -114,10 +82,11 @@ function inRange(m: CatalogModel, min: number, max: number | null) {
 
 function BudgetGroupBlock({ group, models, card }: { group: BudgetGroup; models: CatalogModel[]; card: (m: CatalogModel) => HomeCard }) {
   const pillTabs = (rangeModels: CatalogModel[], key: string): TabItem[] =>
-    group.pills.map((p) => {
-      const cards = rangeModels.filter((m) => matchesRule(m, p.match)).slice(0, 8).map(card);
-      return { id: `${key}-${p.label}`, label: p.label, content: <CardRail label={`${group.label} · ${p.label}`} cards={cards} /> };
-    });
+    group.pills
+      .map((p) => ({ label: p.label, cards: rangeModels.filter((m) => matchesRule(m, p.match)).slice(0, 8).map(card) }))
+      .filter((p) => p.cards.length > 0)
+      .sort((a, b) => b.cards.length - a.cards.length)
+      .map((p) => ({ id: `${key}-${p.label}`, label: p.label, content: <CardRail label={`${group.label} · ${p.label}`} cards={p.cards} /> }));
 
   const forRange = (r: BudgetGroup["ranges"][number]) => models.filter((m) => inRange(m, r.min, r.max));
 
@@ -153,6 +122,17 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
   );
   const truckModels = launched.filter((m) => m.type === "TRUCK");
   const autoModels = launched.filter((m) => m.type === "AUTO");
+  const busModels = launched.filter((m) => m.type === "BUS");
+  const busPane = (
+    <div className="space-y-3">
+      <div className="flex justify-end">
+        <Link href="/new-buses" className="text-xs font-semibold text-accent hover:underline">
+          View all buses →
+        </Link>
+      </div>
+      <CardRail label={t(locale, "buses")} cards={busModels.map(card)} />
+    </div>
+  );
   const truckPane = (
     <div className="space-y-8">
       {[
@@ -205,6 +185,8 @@ export async function PopularByBudget({ locale }: { locale: Locale }) {
           { id: "BIKE", label: t(locale, "bikes"), content: pane("BIKE") },
           { id: "TRUCK", label: t(locale, "trucks"), content: truckPane },
           { id: "AUTO", label: t(locale, "autoThreeWheel"), content: autoPane },
+          // Appears once the catalogue has at least one launched bus.
+          ...(busModels.length > 0 ? [{ id: "BUS", label: t(locale, "buses"), content: busPane }] : []),
         ]}
       />
     </Panel>
@@ -259,7 +241,9 @@ export async function UpcomingSection({ locale }: { locale: Locale }) {
         headerSlot={<SectionTitle id="upcoming-title">{t(locale, "upcomingLaunched")}</SectionTitle>}
         items={[
           { id: "upcoming", label: `${t(locale, "upcoming")} (${upcoming.length})`, content: <CardRail label="Upcoming" cards={upcoming} footer="upcoming" /> },
-          { id: "launched", label: `${t(locale, "justLaunched")} (${launched.length})`, content: <CardRail label="Just launched" cards={launched} footer="launched" /> },
+          ...(launched.length
+            ? [{ id: "launched", label: `${t(locale, "justLaunched")} (${launched.length})`, content: <CardRail label="Just launched" cards={launched} footer="launched" /> }]
+            : []),
         ]}
       />
     </Panel>
@@ -284,6 +268,8 @@ export async function FuelSection({ locale }: { locale: Locale }) {
     { id: "ev-bikes", label: hi ? "इलेक्ट्रिक बाइक्स" : "Electric bikes", list: launched.filter((m) => m.type === "BIKE" && has(m, "electric") && !isScooter(m)) },
     { id: "ev-autos", label: hi ? "इलेक्ट्रिक ऑटो" : "Electric autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "electric")) },
     { id: "cng-autos", label: hi ? "सीएनजी ऑटो" : "CNG autos", list: launched.filter((m) => m.type === "AUTO" && has(m, "cng")) },
+    { id: "ev-buses", label: hi ? "इलेक्ट्रिक बसें" : "Electric buses", list: launched.filter((m) => m.type === "BUS" && has(m, "electric")) },
+    { id: "cng-buses", label: hi ? "सीएनजी बसें" : "CNG buses", list: launched.filter((m) => m.type === "BUS" && has(m, "cng")) },
   ].filter((g) => g.list.length > 0); // a fuel tab appears as soon as the catalogue has a model for it
 
   if (groups.length === 0) return null;
@@ -311,7 +297,7 @@ export async function FuelSection({ locale }: { locale: Locale }) {
 
 function comparePairs(catalog: CatalogModel[]) {
   const pairs: Array<[CatalogModel, CatalogModel]> = [];
-  for (const [type, want] of [["CAR", 3], ["BIKE", 2], ["TRUCK", 1], ["AUTO", 1]] as const) {
+  for (const [type, want] of [["CAR", 3], ["BIKE", 2], ["TRUCK", 1], ["AUTO", 1], ["BUS", 1]] as const) {
     const byBody = new Map<string, CatalogModel[]>();
     for (const m of catalog) {
       if (m.type !== type || m.status !== "LAUNCHED" || m.variants.length === 0) continue;
@@ -339,7 +325,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
       <Rail label="Popular comparisons">
         {pairs.map(([a, b]) => (
           <div key={`${a.id}-${b.id}`} className="snap-start shrink-0 w-[84vw] sm:w-[340px]">
-            <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
+            <TiltCard className="h-full rounded-[14px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
               <div className="relative grid grid-cols-2 gap-px bg-border">
                 {[a, b].map((m) => (
                   <div key={m.id} className="card-media aspect-[4/3] overflow-hidden bg-surface-2">
@@ -353,7 +339,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
               <div className="p-4 grid grid-cols-2 gap-3 text-sm">
                 {[a, b].map((m) => (
                   <div key={m.id}>
-                    <div className="text-[11px] text-muted">{m.brand.name}</div>
+                    <div className="text-xs text-muted">{m.brand.name}</div>
                     <div className="font-display font-bold leading-tight">{m.name}</div>
                   </div>
                 ))}
@@ -370,7 +356,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
           </div>
         ))}
         <div className="snap-start shrink-0 w-[70vw] sm:w-[240px]">
-          <Link href="/compare" className="h-full min-h-[260px] rounded-[18px] border border-dashed border-border flex flex-col items-center justify-center gap-3 text-center p-6 hover:border-accent">
+          <Link href="/compare" className="h-full min-h-[260px] rounded-[14px] border border-dashed border-border flex flex-col items-center justify-center gap-3 text-center p-6 hover:border-accent">
             <span className="h-14 w-14 rounded-full bg-accent-soft text-accent inline-flex items-center justify-center">
               <Scale className="w-6 h-6" aria-hidden="true" />
             </span>
@@ -389,7 +375,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
 
 export async function BrandsSection({ locale }: { locale: Locale }) {
   const brands = await getActiveBrands();
-  const grid = (type: "CAR" | "BIKE" | "TRUCK" | "AUTO") => {
+  const grid = (type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS") => {
     const list = brands.filter((b) => b.types.includes(type));
     const tile = (b: (typeof list)[number]) => {
       const href = getBrandUrl(type, b.slug);
@@ -397,7 +383,7 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
       <li key={b.id}>
         <Link href={href} className="group flex flex-col items-center gap-2 text-center">
           {/* White tile keeps every uploaded logo legible in dark mode */}
-          <span className="w-full aspect-[4/3] rounded-[18px] bg-white border border-border flex items-center justify-center p-3 sm:p-4 overflow-hidden transition group-hover:shadow-lg group-hover:-translate-y-0.5">
+          <span className="w-full aspect-[4/3] rounded-[14px] bg-white border border-border flex items-center justify-center p-3 sm:p-4 overflow-hidden transition group-hover:shadow-lg group-hover:-translate-y-0.5">
             <SmartImage logo src={b.logo} alt="" width={120} height={90} className="max-h-full max-w-full w-auto h-auto object-contain" />
           </span>
           <span className="text-xs sm:text-sm font-semibold group-hover:text-accent">{b.name}</span>
@@ -433,6 +419,7 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
           { id: "BIKE", label: t(locale, "bikes"), content: grid("BIKE") },
           { id: "TRUCK", label: t(locale, "trucks"), content: grid("TRUCK") },
           { id: "AUTO", label: t(locale, "autoThreeWheel"), content: grid("AUTO") },
+          ...(brands.some((b) => b.types.includes("BUS")) ? [{ id: "BUS", label: t(locale, "buses"), content: grid("BUS") }] : []),
         ]}
       />
     </Panel>
@@ -448,7 +435,7 @@ export async function OnRoadBanner({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="onroad-title"
-      className="reveal cv-auto relative overflow-hidden rounded-[24px] p-6 sm:p-8 text-white"
+      className="reveal cv-auto relative overflow-hidden rounded-[14px] p-6 sm:p-8 text-white"
       style={{ backgroundImage: "linear-gradient(100deg,#0B1B4D 0%,#1B3FC4 55%,#5A12D4 100%)" }}
     >
       <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan/25 blur-3xl" aria-hidden="true" />
@@ -475,7 +462,7 @@ function UpdateCard({ a }: { a: ArticleListItem }) {
   const minutes = a.durationSec ? `${Math.floor(a.durationSec / 60)}:${String(a.durationSec % 60).padStart(2, "0")}` : null;
   return (
     <div className="snap-start shrink-0 w-[78vw] sm:w-[300px]">
-      <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden">
+      <TiltCard className="h-full rounded-[14px] border border-border bg-surface-2/60 overflow-hidden">
         <Link href={articleHref(a)} className="flex h-full flex-col">
           <div className="card-media relative aspect-[16/9] overflow-hidden">
             <SmartImage src={a.coverUrl} alt="" width={600} height={338} sizes="(min-width:640px) 300px, 78vw" className="w-full h-full object-cover" />
@@ -484,13 +471,13 @@ function UpdateCard({ a }: { a: ArticleListItem }) {
                 <span className="absolute inset-0 flex items-center justify-center bg-black/25" aria-hidden="true">
                   <PlayCircle className="w-12 h-12 text-white drop-shadow" />
                 </span>
-                {minutes && <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">{minutes}</span>}
+                {minutes && <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-1.5 py-0.5 text-xs font-semibold text-white tabular-nums">{minutes}</span>}
               </>
             )}
           </div>
           <div className="p-4 space-y-2 flex-1 flex flex-col">
             <h3 className="font-display font-bold text-sm leading-snug line-clamp-2">{a.title}</h3>
-            <p className="mt-auto text-[11px] text-muted flex flex-wrap gap-x-2">
+            <p className="mt-auto text-xs text-muted flex flex-wrap gap-x-2">
               <span>{a.authorName}</span>
               <span aria-hidden="true">·</span>
               <time dateTime={new Date(a.publishAtMs).toISOString()}>{fmtDate(a.publishAtMs)}</time>

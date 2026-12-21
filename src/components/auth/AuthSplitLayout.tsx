@@ -65,7 +65,7 @@ export function AuthSplitLayout({ children }: { children: React.ReactNode }) {
 
           {/* Top Bar */}
           <div className="relative z-10 flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center gap-2 bg-white/95 rounded-xl px-3 py-1.5 shadow-sm">
+            <Link href="/" className="inline-flex items-center gap-2 bg-white/95 rounded-[14px] px-3 py-1.5 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/logo.png" alt="Sorts Vahan" className="h-6 w-auto" />
             </Link>

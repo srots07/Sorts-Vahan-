@@ -66,7 +66,7 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
   return (
     <div className="space-y-5">
       {!enabled && <div className="rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">Preview mode: station search is disabled until a verified provider and data source are enabled.</div>}
-      <section className="rounded-[18px] border border-border bg-surface p-5">
+      <section className="rounded-[14px] border border-border bg-surface p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
           <label className="text-xs font-semibold">PIN code
             <input disabled={!enabled} value={pin} onChange={(e) => {
@@ -76,7 +76,7 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
               setStations([]);
               setHasSearched(false);
               setMessage("");
-            }} inputMode="numeric" placeholder="Enter 6-digit PIN" className="mt-1 h-11 w-full rounded-[12px] border border-border bg-surface-2 px-3 text-sm disabled:opacity-60" />
+            }} inputMode="numeric" placeholder="Enter 6-digit PIN" className="mt-1 h-11 w-full rounded-[14px] border border-border bg-surface-2 px-3 text-sm disabled:opacity-60" />
           </label>
           <button type="button" onClick={locate} disabled={!enabled || loading} className="h-11 rounded-full border border-border px-5 text-sm font-semibold disabled:opacity-50">
             {loading ? "Locating…" : "Use my location"}
@@ -87,7 +87,7 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
         </div>
         {message && <p className="mt-3 text-xs text-muted">{message}</p>}
         {hasSearched && stations.length === 0 && (
-          <div className="mt-4 rounded-[12px] border border-dashed border-border p-6 text-center">
+          <div className="mt-4 rounded-[14px] border border-dashed border-border p-6 text-center">
             <MapPin className="mx-auto h-5 w-5 text-muted" />
             <p className="mt-2 text-sm font-semibold">No mapped charging stations found within 25 km.</p>
             <p className="mt-1 text-xs text-muted">This area may have chargers that are not listed in OpenStreetMap.</p>
@@ -118,14 +118,14 @@ export function ChargingStationClient({ enabled = true }: { enabled?: boolean })
             ))}
           </div>
         )}
-        {hasSearched && <p className="mt-3 text-[11px] text-muted">Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap contributors</a> (ODbL). Community-mapped; verify station availability before travelling.</p>}
+        {hasSearched && <p className="mt-3 text-xs text-muted">Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap contributors</a> (ODbL). Community-mapped; verify station availability before travelling.</p>}
       </section>
     </div>
   );
 }
 
 export function ServiceCostClient({ enabled = true }: { enabled?: boolean }) {
-  const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK" | "AUTO">("CAR");
+  const [type, setType] = useState<"CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS">("CAR");
   const [age, setAge] = useState(5);
   const [km, setKm] = useState(50000);
   const annual = useMemo(() => {
@@ -135,17 +135,17 @@ export function ServiceCostClient({ enabled = true }: { enabled?: boolean }) {
     return Math.round(base * usageFactor * ageFactor);
   }, [type, age, km]);
 
-  const input = "mt-1 h-10 w-full rounded-[10px] border border-border bg-surface-2 px-3 text-sm";
+  const input = "mt-1 h-10 w-full rounded-lg border border-border bg-surface-2 px-3 text-sm";
   return (
     <div className="space-y-4">
       {!enabled && <div className="rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">Preview mode: service-cost estimates are disabled until approved model and labour data are enabled.</div>}
     <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-      <section className="rounded-[18px] border border-border bg-surface p-5">
+      <section className="rounded-[14px] border border-border bg-surface p-5">
         <div className="flex items-center gap-2"><Wrench className="h-5 w-5 text-cobalt" /><h2 className="font-display text-xl font-bold">Service-cost estimate</h2></div>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <label className="text-xs font-semibold">Vehicle type
             <select disabled={!enabled} value={type} onChange={(e) => setType(e.target.value as typeof type)} className={`${input} disabled:opacity-60`}>
-              <option value="CAR">Car</option><option value="BIKE">Bike / scooter</option><option value="TRUCK">Truck / commercial</option><option value="AUTO">Auto rickshaw / 3-wheeler</option>
+              <option value="CAR">Car</option><option value="BIKE">Bike / scooter</option><option value="TRUCK">Truck / commercial</option><option value="AUTO">Auto rickshaw / 3-wheeler</option><option value="BUS">Bus</option>
             </select>
           </label>
           <label className="text-xs font-semibold">Vehicle age (years)
@@ -156,7 +156,7 @@ export function ServiceCostClient({ enabled = true }: { enabled?: boolean }) {
           </label>
         </div>
       </section>
-      <aside className="rounded-[18px] border border-border bg-surface p-5 space-y-3">
+      <aside className="rounded-[14px] border border-border bg-surface p-5 space-y-3">
         <h3 className="font-display text-lg font-bold">Indicative annual cost</h3>
         <div className="text-3xl font-extrabold text-cobalt">{formatINR(annual)}</div>
         <p className="text-xs text-muted">Includes routine service and wear items. Excludes tyres, accident repair, insurance and major battery/engine work.</p>
@@ -166,13 +166,15 @@ export function ServiceCostClient({ enabled = true }: { enabled?: boolean }) {
   );
 }
 
-export function InsuranceComparisonClient({ variants, states, enabled = true }: {
+export function InsuranceComparisonClient({ variants, states, defaultState, enabled = true }: {
   variants: Array<{ id: string; label: string }>;
   states: Array<{ code: string; name: string }>;
+  /** State of the visitor's selected city. */
+  defaultState?: string;
   enabled?: boolean;
 }) {
   const [variantId, setVariantId] = useState(variants[0]?.id ?? "");
-  const [stateCode, setStateCode] = useState(states[0]?.code ?? "DL");
+  const [stateCode, setStateCode] = useState(states.find((s) => s.code === defaultState)?.code ?? states[0]?.code ?? "DL");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [quotes, setQuotes] = useState<Array<{ plan: string; total: number | null; status: string }>>([]);
@@ -202,11 +204,11 @@ export function InsuranceComparisonClient({ variants, states, enabled = true }: 
     }
   };
 
-  const input = "h-10 w-full rounded-[10px] border border-border bg-surface-2 px-3 text-sm";
+  const input = "h-10 w-full rounded-lg border border-border bg-surface-2 px-3 text-sm";
   return (
     <div className="space-y-4">
       {!enabled && <div className="rounded-[14px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">Preview mode: insurance comparisons are visible but provider calls are disabled until the provider is enabled.</div>}
-      <section className="grid gap-3 rounded-[18px] border border-border bg-surface p-5 sm:grid-cols-[1fr_220px_auto] sm:items-end">
+      <section className="grid gap-3 rounded-[14px] border border-border bg-surface p-5 sm:grid-cols-[1fr_220px_auto] sm:items-end">
         <label className="text-xs font-semibold">Vehicle & variant
           <select disabled={!enabled} value={variantId} onChange={(e) => setVariantId(e.target.value)} className={input + " mt-1 disabled:opacity-60"}><option value="">Select a variant</option>{variants.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}</select>
         </label>
@@ -224,7 +226,7 @@ export function InsuranceComparisonClient({ variants, states, enabled = true }: 
             <div key={q.plan} className="rounded-[14px] border border-border bg-surface p-4">
               <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-cobalt" /><h3 className="font-bold">{q.plan}</h3></div>
               <div className="mt-3 text-xl font-extrabold">{q.total ? formatINR(q.total) : "Unavailable"}</div>
-              <div className="mt-1 text-[11px] text-muted">{q.status === "ESTIMATE" ? "Labelled estimate" : q.status === "QUOTE" ? "Provider quote" : "No verified rate"}</div>
+              <div className="mt-1 text-xs text-muted">{q.status === "ESTIMATE" ? "Labelled estimate" : q.status === "QUOTE" ? "Provider quote" : "No verified rate"}</div>
             </div>
           ))}
         </div>

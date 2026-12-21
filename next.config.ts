@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const isProduction = process.env.NODE_ENV === "production";
 
+// Google does not support a fixed host allowlist for AdSense, so these directives open to https: only
+// when an ad ID is configured.
+const hasGoogleAds = !!(process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim());
+
 const CSP = [
   "default-src 'self'",
   // Next.js injects inline bootstrap scripts, so 'unsafe-inline' is required without a nonce.
@@ -16,7 +20,9 @@ const CSP = [
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://accounts.google.com",
-].join("; ");
+]
+  .map((directive) => (hasGoogleAds && /^(script|img|connect|frame|style|font)-src /.test(directive) ? `${directive} https:` : directive))
+  .join("; ");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

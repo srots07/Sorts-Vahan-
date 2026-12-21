@@ -19,7 +19,7 @@ export function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`reveal cv-auto rounded-[24px] bg-surface border border-border p-4 sm:p-6 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`reveal cv-auto rounded-[14px] bg-surface border border-border p-4 sm:p-6 ${className}`}>
       {children}
     </section>
   );
@@ -66,21 +66,21 @@ export function VehicleCard({
   locale?: Locale;
 }) {
   return (
-    <TiltCard className="h-full rounded-[18px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
+    <TiltCard className="h-full rounded-[14px] border border-border bg-surface-2/60 overflow-hidden flex flex-col">
       <Link href={card.href} className="block">
         <div className="card-media relative aspect-[16/10] overflow-hidden bg-surface-2">
           <ModelThumb image={card.image} brandLogo={card.brandLogo} brandName={card.brandName} alt={`${card.brandName} ${card.name}`} sizes="(min-width:640px) 300px, 78vw" priority={priority} />
           {badge && <div className="absolute top-2.5 left-2.5">{badge}</div>}
         </div>
         <div className="px-4 pt-3">
-          <div className="text-[11px] font-semibold text-muted">{card.brandName}</div>
+          <div className="text-xs font-semibold text-muted">{card.brandName}</div>
           <div className="font-display font-bold text-base leading-tight truncate">{card.name}</div>
           <div className="mt-1 font-semibold text-sm tabular-nums">
             {card.priceBasis === "NONE" ? t(locale, "priceComingSoon") : formatPriceRange(card.priceMin, card.priceMax)}
-            {card.priceBasis === "EXPECTED" && <span className="ml-1 text-[11px] font-medium text-muted">{t(locale, "expected")}</span>}
-            {card.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-[11px] font-medium text-muted">{t(locale, "exShowroomLower")}</span>}
+            {card.priceBasis === "EXPECTED" && <span className="ml-1 text-xs font-medium text-muted">{t(locale, "expected")}</span>}
+            {card.priceBasis === "EX_SHOWROOM" && <span className="ml-1 text-xs font-medium text-muted">{t(locale, "exShowroomLower")}</span>}
           </div>
-          {card.priceNote && <div className="text-[11px] text-warning font-medium">{card.priceNote}</div>}
+          {card.priceNote && <div className="text-xs text-warning font-medium">{card.priceNote}</div>}
         </div>
       </Link>
       {footer && <div className="px-4 pb-4 pt-2 mt-auto">{footer}</div>}
@@ -108,7 +108,7 @@ export function ThumbPill({ href, image, name, badge }: { href: string; image: s
 /** Neutral "Ad" badge for sponsored items. */
 export function AdBadge() {
   return (
-    <span className="rounded-md bg-surface border border-border px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-muted" aria-label="Advertisement">
+    <span className="rounded-md bg-surface border border-border px-1.5 py-px text-xs font-bold uppercase tracking-wide text-muted" aria-label="Advertisement">
       Ad
     </span>
   );
@@ -122,7 +122,7 @@ export function CardRailSkeleton({ count = 4, title = true }: { count?: number; 
       {title && <div className="skeleton h-7 w-56 rounded-full mb-4" />}
       <div className="flex gap-4 overflow-hidden py-2">
         {Array.from({ length: count }, (_, i) => (
-          <div key={i} className="shrink-0 w-[68vw] sm:w-[260px] rounded-[18px] border border-border overflow-hidden">
+          <div key={i} className="shrink-0 w-[68vw] sm:w-[260px] rounded-[14px] border border-border overflow-hidden">
             <div className="skeleton aspect-[16/10]" />
             <div className="p-4 space-y-2">
               <div className="skeleton h-3 w-16 rounded" />
@@ -149,7 +149,7 @@ export function PillRailSkeleton({ count = 6 }: { count?: number }) {
 
 export function PanelSkeleton({ height = 420 }: { height?: number }) {
   return (
-    <div className="rounded-[24px] border border-border bg-surface p-6" style={{ minHeight: height }} aria-hidden="true">
+    <div className="rounded-[14px] border border-border bg-surface p-6" style={{ minHeight: height }} aria-hidden="true">
       <CardRailSkeleton />
     </div>
   );

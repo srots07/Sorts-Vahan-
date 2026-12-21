@@ -5,6 +5,7 @@ import type { ModelStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requirePermission, requireStaffSession } from "@/lib/rbac";
 import { revalidateCatalog } from "@/lib/catalog";
+import { refreshPriceText } from "@/lib/price-text";
 import { HttpError, errorResponse } from "@/lib/http-error";
 import { imageRef } from "@/lib/validation";
 import { getBrandUrl, slugify } from "@/lib/utils";
@@ -16,7 +17,7 @@ const MODEL_STATUSES = ["DRAFT", "RUMOURED", "UPCOMING", "LAUNCHED", "DISCONTINU
 
 const CreateModelSchema = z.object({
   brandId: z.string().min(1),
-  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]),
+  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BUS"]),
   name: z.string().trim().min(2),
   bodyType: z.string().trim().min(2),
   segment: z.string().trim().min(2),
@@ -53,6 +54,7 @@ const LISTING_PATHS = [
   "/new-bikes",
   "/new-trucks",
   "/new-autos",
+  "/new-buses",
   "/upcoming-cars",
   "/upcoming-bikes",
   "/upcoming-trucks",
@@ -67,7 +69,7 @@ function refreshModel(model?: { slug: string; type: string; brand: { slug: strin
   revalidateCatalog("models");
   for (const p of LISTING_PATHS) revalidatePath(p);
   if (model) {
-    const modelType = model.type === "CAR" || model.type === "TRUCK" || model.type === "AUTO" ? model.type : "BIKE";
+    const modelType = model.type === "CAR" || model.type === "TRUCK" || model.type === "AUTO" || model.type === "BUS" ? model.type : "BIKE";
     const seg = getBrandUrl(modelType, model.brand.slug);
     revalidatePath(seg);
     revalidatePath(`${seg}/${model.slug}`);
@@ -186,7 +188,7 @@ export async function PATCH(req: NextRequest) {
     const ids = Array.from(new Set(updates.map((u) => u.variantId)));
     const variants = await prisma.variant.findMany({
       where: { id: { in: ids }, model: { deletedAt: null } },
-      select: { id: true, name: true, exShowroomPrice: true, model: { select: { name: true, brand: { select: { name: true } } } } },
+      select: { id: true, modelId: true, name: true, exShowroomPrice: true, model: { select: { name: true, brand: { select: { name: true } } } } },
     });
     const byId = new Map(variants.map((v) => [v.id, v]));
     const diffs = updates
@@ -206,6 +208,7 @@ export async function PATCH(req: NextRequest) {
         await setAllIndiaExShowroom(tx, { variantId: d.variantId, rupees: d.newPrice, source: "Admin bulk price upload", updatedBy: session.email });
       });
     }
+    for (const modelId of new Set(diffs.map((d) => byId.get(d.variantId)!.modelId))) await refreshPriceText(prisma, modelId);
 
     await prisma.auditLog.create({
       data: { userId: session.userId, action: "BULK_PRICE_UPDATE", entity: "Variant", entityId: "bulk", diff: { updatedCount: diffs.length, unknown: unknown.length } },
@@ -250,12 +253,13 @@ export async function PUT(req: NextRequest) {
 
     let priceChanged = false;
     if (typeof exShowroomPrice === "number" && exShowroomPrice > 0) {
-      const baseVariant = await prisma.variant.findFirst({ where: { modelId: id }, orderBy: { exShowroomPrice: "asc" } });
+      const baseVariant = await prisma.variant.findFirst({ where: { modelId: id, status: "PUBLISHED" }, orderBy: { exShowroomPrice: "asc" } });
       if (baseVariant && baseVariant.exShowroomPrice !== exShowroomPrice) {
         await prisma.$transaction(async (tx) => {
           await tx.variant.update({ where: { id: baseVariant.id }, data: { exShowroomPrice } });
           await tx.priceHistory.create({ data: { variantId: baseVariant.id, oldPrice: baseVariant.exShowroomPrice, newPrice: exShowroomPrice, changedBy: session.email } });
           await setAllIndiaExShowroom(tx, { variantId: baseVariant.id, rupees: exShowroomPrice, source: "Admin quick edit", updatedBy: session.email });
+          await refreshPriceText(tx, id);
         });
         priceChanged = true;
       }

@@ -1,0 +1,36 @@
+{
+ "source": "Copied from sibling variants with the same engine",
+ "variants": [
+  {
+   "id": "cmxnawbm30007gazgm1ecorq8",
+   "brand": "Hero MotoCorp",
+   "set": {
+    "engineCc": 97,
+    "powerBhp": 7.91,
+    "torqueNm": 8.05
+   },
+   "label": "Splendor Plus / Special Edition"
+  },
+  {
+   "id": "cmxnawbv9000agazgq5u7euoq",
+   "brand": "Hero MotoCorp",
+   "set": {
+    "engineCc": 97,
+    "powerBhp": 7.91,
+    "torqueNm": 8.05
+   },
+   "label": "Splendor Plus / 125 Million Edition"
+  },
+  {
+   "id": "cmxnawcbs000ggazge3qf6spl",
+   "brand": "Hero MotoCorp",
+   "set": {
+    "engineCc": 97,
+    "powerBhp": 7.91,
+    "torqueNm": 8.05
+   },
+   "label": "Splendor Plus / Flex Fuel"
+  }
+ ],
+ "colours": []
+}

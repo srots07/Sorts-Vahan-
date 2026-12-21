@@ -20,9 +20,9 @@ export type HeroSlideView = {
 /** Shown when no slide is live, so the hero never renders empty. */
 export const DEFAULT_HERO_SLIDE: HeroSlideView = {
   id: "default",
-  imageDesktop: "/brand/hero-banner.jpg",
+  imageDesktop: "",
   imageMobile: null,
-  videoUrl: null,
+  videoUrl: "/brand/hero-bg.mp4",
   alt: "Sorts Vahan — cars & bikes",
   headline: null,
   subheadline: null,

@@ -88,7 +88,7 @@ const AD_PLACEMENTS = [...LIVE_AD_PLACEMENTS];
 /** "2026-11-30T10:00:00.000Z" → "2026-11-30" for <input type="date">. */
 const toDateInput = (iso: string) => iso.slice(0, 10);
 
-type TabId = "overview" | "cars" | "bikes" | "trucks" | "autos" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
+type TabId = "overview" | "cars" | "bikes" | "trucks" | "autos" | "buses" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
 
 interface AdminUsedListingRow {
   id: string;
@@ -183,7 +183,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const setMsg = (text: string) => setNotice(text ? { text, ok: true } : null);
   const setErr = (text: string) => setNotice({ text, ok: false });
   const onNotice = useCallback((text: string, ok: boolean) => setNotice({ text, ok }), []);
-  const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE" | "TRUCK" | "AUTO">("CAR");
+  const [wizardInitialType, setWizardInitialType] = useState<"CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS">("CAR");
   // Bumped on every open so the wizard remounts with fresh state (no data left over from the last model).
   const [wizardKey, setWizardKey] = useState(0);
 
@@ -195,6 +195,7 @@ export function AdminDashboardClient(props: AdminProps) {
     bikes: can("vehicles.view") || can("vehicles.edit"),
     trucks: can("vehicles.view") || can("vehicles.edit"),
     autos: can("vehicles.view") || can("vehicles.edit"),
+    buses: can("vehicles.view") || can("vehicles.edit"),
     brands: can("vehicles.view") || can("vehicles.edit"),
     content: can("content.manage"),
     ads: can("ads.manage"),
@@ -210,6 +211,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const bikeModels = props.models.filter((m) => m.type === "BIKE");
   const truckModels = props.models.filter((m) => m.type === "TRUCK");
   const autoModels = props.models.filter((m) => m.type === "AUTO");
+  const busModels = props.models.filter((m) => m.type === "BUS");
   const carBrands = props.brands.filter((b) => b.types.includes("CAR"));
   const bikeBrands = props.brands.filter((b) => b.types.includes("BIKE"));
 
@@ -359,7 +361,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const [aLink, setALink] = useState("/offers");
   const [aImage, setAImage] = useState("/brand/hero-banner.jpg");
   const [aPlacement, setAPlacement] = useState("LISTING_INLINE");
-  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK" | "AUTO">("ALL");
+  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS">("ALL");
   const [aTargetCity, setATargetCity] = useState("all");
   const [aStart, setAStart] = useState("");
   const [aEnd, setAEnd] = useState("");
@@ -811,6 +813,7 @@ export function AdminDashboardClient(props: AdminProps) {
             { id: "bikes", label: `Bikes & Scooters (${bikeModels.length})`, icon: Bike },
             { id: "trucks", label: `Trucks (${truckModels.length})`, icon: Truck },
             { id: "autos", label: `Autos (${autoModels.length})`, icon: Truck },
+            { id: "buses", label: `Buses (${busModels.length})`, icon: Truck },
             { id: "brands", label: `Brands (${props.brands.length})`, icon: Building2 },
             { id: "content", label: `News & Reviews (${props.articles.length})`, icon: Newspaper },
             { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
@@ -893,11 +896,12 @@ export function AdminDashboardClient(props: AdminProps) {
       )}
 
       {/* Separate Cars Tab, Bikes Tab, Trucks Tab & Autos Tab */}
-      {(tab === "cars" || tab === "bikes" || tab === "trucks" || tab === "autos") && (() => {
+      {(tab === "cars" || tab === "bikes" || tab === "trucks" || tab === "autos" || tab === "buses") && (() => {
         const isCar = tab === "cars";
         const isTruck = tab === "trucks";
         const isAuto = tab === "autos";
-        const activeList = isCar ? carModels : isTruck ? truckModels : isAuto ? autoModels : bikeModels;
+        const isBus = tab === "buses";
+        const activeList = isCar ? carModels : isTruck ? truckModels : isAuto ? autoModels : isBus ? busModels : bikeModels;
         const brandNames = Array.from(new Set(activeList.map((m) => m.brandName))).sort((a, b) => a.localeCompare(b));
         const visibleModels = activeList.filter((m) => {
           if (modelStatusFilter !== "ALL" && m.status !== modelStatusFilter) return false;
@@ -926,7 +930,9 @@ export function AdminDashboardClient(props: AdminProps) {
                       ? "Commercial Trucks Catalogue (Mini Trucks, Pickups, LCVs, Tippers, Trailers)"
                       : isAuto
                         ? "Auto & 3-Wheelers Catalogue (Passenger, Cargo, EV Autos)"
-                        : "Bikes & Scooters Catalogue (Motorcycles, Scooters, EVs)"}
+                        : isBus
+                          ? "Buses Catalogue (School, Staff, City, Coach, Electric)"
+                          : "Bikes & Scooters Catalogue (Motorcycles, Scooters, EVs)"}
                 </h2>
                 <p className="text-xs text-muted">
                   {isCar
@@ -935,7 +941,9 @@ export function AdminDashboardClient(props: AdminProps) {
                       ? "Manage commercial vehicles with truck brands, GVW, payload, wheelbase, and variants."
                       : isAuto
                         ? "Manage 3-wheelers with auto brands, battery kWh, range, payload, and variants."
-                        : "Manage two-wheelers with bike-only brands, cc displacement, seat height, ABS, and variants."}
+                        : isBus
+                          ? "Manage buses with bus brands, seating capacity, GVW, and variants."
+                          : "Manage two-wheelers with bike-only brands, cc displacement, seat height, ABS, and variants."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -951,15 +959,15 @@ export function AdminDashboardClient(props: AdminProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    setWizardInitialType(isCar ? "CAR" : isTruck ? "TRUCK" : isAuto ? "AUTO" : "BIKE");
+                    setWizardInitialType(isCar ? "CAR" : isTruck ? "TRUCK" : isAuto ? "AUTO" : isBus ? "BUS" : "BIKE");
                     setWizardEditId(null);
                     setWizardKey((k) => k + 1);
                     setWizardOpen(true);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : isTruck ? "bg-emerald-600 hover:bg-emerald-700" : isAuto ? "bg-amber-600 hover:bg-amber-700" : "bg-coral hover:bg-coral-hover"
+                  className={`inline-flex items-center gap-1.5 rounded-[10px] text-white px-5 py-2.5 text-xs font-bold ${isCar ? "bg-cobalt hover:bg-cobalt-hover" : isTruck ? "bg-emerald-600 hover:bg-emerald-700" : isAuto ? "bg-amber-600 hover:bg-amber-700" : isBus ? "bg-sky-600 hover:bg-sky-700" : "bg-coral hover:bg-coral-hover"
                     }`}
                 >
-                  <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : isTruck ? "Truck" : isAuto ? "Auto (3-Wheel)" : "Bike / Scooter"}
+                  <Plus className="w-4 h-4" /> Add New {isCar ? "Car" : isTruck ? "Truck" : isAuto ? "Auto (3-Wheel)" : isBus ? "Bus" : "Bike / Scooter"}
                 </button>
               </div>
             </div>
@@ -1036,7 +1044,9 @@ export function AdminDashboardClient(props: AdminProps) {
                       ? `All Trucks (${truckModels.length})`
                       : isAuto
                         ? `All Autos & 3-Wheelers (${autoModels.length})`
-                        : `All Bikes & Scooters (${bikeModels.length})`}
+                        : isBus
+                          ? `All Buses (${busModels.length})`
+                          : `All Bikes & Scooters (${bikeModels.length})`}
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                   <input

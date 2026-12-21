@@ -5,7 +5,7 @@ import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit
 import { getSetting } from "@/lib/settings";
 
 const CreateUsedSchema = z.object({
-  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]),
+  type: z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BUS"]),
   sellerType: z.enum(["INDIVIDUAL", "DEALER"]).default("INDIVIDUAL"),
   brandName: z.string().trim().min(2).max(60),
   modelName: z.string().trim().min(2).max(80),
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
 
   const type = req.nextUrl.searchParams.get("type");
   const city = req.nextUrl.searchParams.get("city");
-  const validType = type && ["CAR", "BIKE", "TRUCK", "AUTO"].includes(type) ? (type as "CAR" | "BIKE" | "TRUCK" | "AUTO") : undefined;
+  const validType = type && ["CAR", "BIKE", "TRUCK", "AUTO", "BUS"].includes(type) ? (type as "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS") : undefined;
 
   const listings = await prisma.usedVehicleListing.findMany({
     where: {

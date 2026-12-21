@@ -9,7 +9,7 @@ import { imageRef } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 
 const BrandTypes = z
-  .array(z.enum(["CAR", "BIKE", "TRUCK", "AUTO"]))
+  .array(z.enum(["CAR", "BIKE", "TRUCK", "AUTO", "BUS"]))
   .min(1, "Pick at least one vehicle type")
   .transform((t) => [...new Set(t)]);
 
@@ -38,6 +38,7 @@ function refreshBrands() {
   revalidatePath("/new-bikes");
   revalidatePath("/new-trucks");
   revalidatePath("/new-autos");
+  revalidatePath("/new-buses");
 }
 
 export async function POST(req: NextRequest) {

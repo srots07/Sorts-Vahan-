@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
@@ -90,12 +93,13 @@ const CAR_SEATING_OPTIONS = [
 /** Fixed fuel chips for pickup / commercial truck listings. */
 const TRUCK_FUEL_OPTIONS = ["Electric", "Petrol", "Diesel", "CNG"] as const;
 
-type VehicleKind = "CAR" | "BIKE" | "TRUCK" | "AUTO";
+type VehicleKind = "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS";
 const KIND_LABEL: Record<VehicleKind, { en: string; hi: string }> = {
   CAR: { en: "Car", hi: "कार" },
   BIKE: { en: "Bike", hi: "बाइक" },
   AUTO: { en: "Auto", hi: "ऑटो" },
   TRUCK: { en: "Truck", hi: "ट्रक" },
+  BUS: { en: "Bus", hi: "बस" },
 };
 /** Body types sold as EVs in India, shown on the electric page even before a model of that body exists. */
 const EV_BODY_TYPES: Record<VehicleKind, string[]> = {
@@ -103,9 +107,11 @@ const EV_BODY_TYPES: Record<VehicleKind, string[]> = {
   BIKE: ["Scooter", "Maxi Scooter", "Moped", "Commuter", "Street / Naked", "Sports"],
   AUTO: ["EV Auto Rickshaw", "E Rickshaw", "Auto Goods Carrier"],
   TRUCK: ["Mini Truck", "Pickup Truck", "Commercial Truck"],
+  BUS: ["City Bus", "Staff Bus / Mini Bus", "School Bus", "Coach / Intercity Bus", "Bus Chassis"],
 };
 
 export function ListingClient({
+  lead,
   title,
   subtitle,
   items: allItems,
@@ -119,11 +125,13 @@ export function ListingClient({
   citySlug,
   initialMaxBudget,
 }: {
+  /** Shown to the left of the heading, e.g. a brand logo. */
+  lead?: React.ReactNode;
   title: string;
   subtitle: string;
   items: ListingItem[];
   brands: Array<{ id: string; name: string; logo?: string | null }>;
-  mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL";
+  mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" | "ALL";
   /** Electric page: vehicle-type tabs; body types and brands follow the chosen type, and only brands with listed models show. */
   typeTabs?: VehicleKind[];
   topAd?: AdData | null;
@@ -142,7 +150,7 @@ export function ListingClient({
     return t && typeTabs?.includes(t) ? t : "all";
   });
   // With tabs, a chosen type behaves exactly like that type's own listing page.
-  const mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "ALL" = typeTabs && typeFilter !== "all" ? typeFilter : baseMode;
+  const mode: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS" | "ALL" = typeTabs && typeFilter !== "all" ? typeFilter : baseMode;
   const items = useMemo(
     () => (typeTabs && typeFilter !== "all" ? allItems.filter((i) => i.type === typeFilter) : allItems),
     [allItems, typeFilter, typeTabs]
@@ -178,7 +186,7 @@ export function ListingClient({
   const [seatingFilter, setSeatingFilter] = useState(() => params.get("seating") || "all");
   const [featureFilters, setFeatureFilters] = useState<string[]>([]);
   const [maxMonthlyEmi, setMaxMonthlyEmi] = useState<number | null>(null);
-  const sliderMin = mode === "BIKE" ? 75000 : mode === "AUTO" ? 100000 : mode === "TRUCK" ? 250000 : 500000;
+  const sliderMin = mode === "BIKE" ? 75000 : mode === "AUTO" ? 100000 : mode === "BUS" ? 1500000 : mode === "TRUCK" ? 250000 : 500000;
   const sliderMax = mode === "BIKE" ? 1500000 : mode === "AUTO" ? 800000 : 8000000;
   const sliderStep = mode === "BIKE" || mode === "AUTO" ? 25000 : 100000;
   const [maxBudget, setMaxBudget] = useState(initialMaxBudget ?? sliderMax);
@@ -350,7 +358,7 @@ export function ListingClient({
       <div className={`space-y-4 ${expanded ? "" : "max-h-96 overflow-y-auto pr-1"}`}>
         {bodyGroups.map((g) => (
           <div key={g.kind}>
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-muted">
+            <div className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
               {locale === "hi" ? KIND_LABEL[g.kind].hi : KIND_LABEL[g.kind].en} · {typeCounts[g.kind] ?? 0}
             </div>
             {renderBodyCards(g.list, g.kind, expanded, false)}
@@ -372,7 +380,7 @@ export function ListingClient({
         const meta = getBodyVisualMeta(bt, locale, kind);
         const bikeIcon = kind === "BIKE" ? getBikeStyleIcon(bt) : null;
         const carIcon = kind === "CAR" ? getCarStyleIcon(bt) : null;
-        const truckIcon = kind === "TRUCK" || kind === "AUTO" ? meta.image ?? null : null;
+        const truckIcon = kind === "TRUCK" || kind === "AUTO" || kind === "BUS" ? meta.image ?? null : null;
         const photoIcon = carIcon || truckIcon;
         const matchCount = (kind === "ALL" ? items : allItems.filter((i) => i.type === kind)).filter((i) =>
           matchesBodyAlias(i.bodyType, bt, i.fuels)
@@ -396,7 +404,7 @@ export function ListingClient({
             }`}
           >
             {matchCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 z-[1] inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-cobalt text-white text-[10px] font-bold shadow-sm">
+              <span className="absolute top-1.5 right-1.5 z-[1] inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-cobalt text-white text-xs font-bold shadow-sm">
                 {matchCount}
               </span>
             )}
@@ -416,13 +424,13 @@ export function ListingClient({
               )}
             </div>
             <span
-              className={`w-full rounded-md px-1.5 py-1 text-[11px] font-bold leading-tight line-clamp-1 ${
+              className={`w-full rounded-md px-1.5 py-1 text-xs font-bold leading-tight line-clamp-1 ${
                 active ? "bg-accent/15 text-accent" : "bg-rose-500/10 text-cobalt dark:bg-white/10 dark:text-foreground"
               }`}
             >
               {translateBody(locale, bt)}
             </span>
-            <span className="text-[9.5px] text-muted leading-tight line-clamp-1 min-h-[1.1em]">{meta.hint}</span>
+            <span className="text-xs text-muted leading-tight line-clamp-1 min-h-[1.1em]">{meta.hint}</span>
           </button>
         );
       })}
@@ -445,7 +453,7 @@ export function ListingClient({
             type="button"
             aria-pressed={active}
             onClick={() => setBrandFilter(active ? "all" : b.id)}
-            className={`flex items-center rounded-[12px] text-left border transition ${
+            className={`flex items-center rounded-[14px] text-left border transition ${
               expanded ? "gap-3 px-3 py-2.5" : "gap-2 px-2 py-1.5"
             } ${
               active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
@@ -469,7 +477,7 @@ export function ListingClient({
             )}
             <span className={`${expanded ? "text-sm" : "text-xs"} font-semibold truncate`}>{b.name}</span>
             {"count" in b && typeof b.count === "number" && (
-              <span className="ml-auto shrink-0 rounded-full bg-cobalt/10 px-2 py-0.5 text-[10px] font-bold text-cobalt">{b.count}</span>
+              <span className="ml-auto shrink-0 rounded-full bg-cobalt/10 px-2 py-0.5 text-xs font-bold text-cobalt">{b.count}</span>
             )}
           </button>
         );
@@ -517,7 +525,7 @@ export function ListingClient({
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-xs font-bold uppercase text-muted">{t("maxMonthlyEmi")}</span>
           {maxMonthlyEmi !== null && (
-            <button type="button" onClick={() => setMaxMonthlyEmi(null)} className="text-[11px] font-semibold text-accent hover:underline">
+            <button type="button" onClick={() => setMaxMonthlyEmi(null)} className="text-xs font-semibold text-accent hover:underline">
               {t("any")}
             </button>
           )}
@@ -531,7 +539,7 @@ export function ListingClient({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setMaxMonthlyEmi(on ? null : cap)}
-                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                   on ? "bg-accent-soft text-accent border-accent" : "bg-surface-2 border-border hover:border-accent/50"
                 }`}
               >
@@ -548,7 +556,7 @@ export function ListingClient({
             {mode === "BIKE" ? t("bodyStyle") : t("bodyType")}
           </span>
           {bodyFilter !== "all" && (
-            <button type="button" onClick={() => setBodyFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
+            <button type="button" onClick={() => setBodyFilter("all")} className="text-xs font-semibold text-accent hover:underline">
               {t("any")}
             </button>
           )}
@@ -560,7 +568,7 @@ export function ListingClient({
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-bold uppercase text-muted">{t("fuel")}</span>
           {fuelFilter !== "all" && (
-            <button type="button" onClick={() => setFuelFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
+            <button type="button" onClick={() => setFuelFilter("all")} className="text-xs font-semibold text-accent hover:underline">
               {t("any")}
             </button>
           )}
@@ -574,7 +582,7 @@ export function ListingClient({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFuelFilter(active ? "all" : f)}
-                className={`flex items-center justify-center rounded-[10px] px-3 py-2 text-center border transition ${
+                className={`flex items-center justify-center rounded-lg px-3 py-2 text-center border transition ${
                   active ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface-2/60 hover:border-accent/50"
                 }`}
               >
@@ -589,7 +597,7 @@ export function ListingClient({
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-bold uppercase text-muted">{t("brandFilter")}</span>
           {brandFilter !== "all" && (
-            <button type="button" onClick={() => setBrandFilter("all")} className="text-[11px] font-semibold text-accent hover:underline">
+            <button type="button" onClick={() => setBrandFilter("all")} className="text-xs font-semibold text-accent hover:underline">
               {t("any")}
             </button>
           )}
@@ -602,7 +610,7 @@ export function ListingClient({
         <select
           value={transFilter}
           onChange={(e) => setTransFilter(e.target.value)}
-          className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
+          className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border text-xs"
         >
           <option value="all">All Transmissions</option>
           {mode === "BIKE" ? (
@@ -625,7 +633,7 @@ export function ListingClient({
             <button
               type="button"
               onClick={() => setSeatingFilter("all")}
-              className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                 seatingFilter === "all" ? "bg-accent text-white border-accent" : "bg-surface-2 border-border"
               }`}
             >
@@ -636,7 +644,7 @@ export function ListingClient({
                 key={opt.id}
                 type="button"
                 onClick={() => setSeatingFilter(seatingFilter === opt.id ? "all" : opt.id)}
-                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                   seatingFilter === opt.id ? "bg-accent text-white border-accent" : "bg-surface-2 border-border hover:border-accent/50"
                 }`}
               >
@@ -647,7 +655,7 @@ export function ListingClient({
         </div>
       )}
 
-      {mode === "TRUCK" || mode === "AUTO" ? (
+      {mode === "TRUCK" || mode === "AUTO" || mode === "BUS" ? (
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-bold uppercase text-muted mb-1.5">GVW / Tonnage</label>
@@ -657,7 +665,7 @@ export function ListingClient({
                   key={b.id}
                   type="button"
                   onClick={() => setGvwFilter(b.id)}
-                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                     gvwFilter === b.id ? "bg-emerald-600 text-white border-emerald-600" : "bg-surface-2 border-border"
                   }`}
                 >
@@ -675,7 +683,7 @@ export function ListingClient({
                   key={b.id}
                   type="button"
                   onClick={() => setPayloadFilter(b.id)}
-                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                     payloadFilter === b.id ? "bg-cobalt text-white border-cobalt" : "bg-surface-2 border-border"
                   }`}
                 >
@@ -691,7 +699,7 @@ export function ListingClient({
               <select
                 value={axleFilter}
                 onChange={(e) => setAxleFilter(e.target.value)}
-                className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
+                className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border text-xs"
               >
                 <option value="all">All Axles</option>
                 {axleOptions.map((ax) => (
@@ -707,7 +715,7 @@ export function ListingClient({
               <select
                 value={seatingFilter}
                 onChange={(e) => setSeatingFilter(e.target.value)}
-                className="w-full h-10 px-3 rounded-[10px] bg-surface-2 border border-border text-xs"
+                className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border text-xs"
               >
                 <option value="all">Any Seating</option>
                 {seatingOptions.map((s) => (
@@ -728,7 +736,7 @@ export function ListingClient({
                   key={feat.key}
                   type="button"
                   onClick={() => toggleFeature(feat.key)}
-                  className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                     active ? "bg-cobalt text-white border-cobalt" : "bg-surface-2 border-border hover:border-cobalt/50"
                   }`}
                 >
@@ -749,7 +757,7 @@ export function ListingClient({
                 key={b.id}
                 type="button"
                 onClick={() => setCcFilter(b.id)}
-                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition ${
                   ccFilter === b.id ? "bg-coral text-white border-coral" : "bg-surface-2 border-border"
                 }`}
               >
@@ -765,16 +773,19 @@ export function ListingClient({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
-        <div>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl">{title}</h1>
-          <p className="text-sm text-muted mt-1">{subtitle}</p>
+        <div className="flex items-center gap-4 min-w-0">
+          {lead}
+          <div className="min-w-0">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl">{title}</h1>
+            <p className="text-sm text-muted mt-1">{subtitle}</p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => setActivePopup("brand")}
-            className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[10px] border text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border text-xs font-semibold transition ${
               brandFilter !== "all"
                 ? "border-accent bg-accent-soft text-accent"
                 : "border-border bg-surface hover:border-accent/50"
@@ -787,7 +798,7 @@ export function ListingClient({
           <button
             type="button"
             onClick={() => setActivePopup("body")}
-            className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[10px] border text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border text-xs font-semibold transition ${
               bodyFilter !== "all"
                 ? "border-accent bg-accent-soft text-accent"
                 : "border-border bg-surface hover:border-accent/50"
@@ -806,7 +817,7 @@ export function ListingClient({
           <button
             type="button"
             onClick={() => setActivePopup("all")}
-            className={`inline-flex items-center gap-2 h-10 px-4 rounded-[10px] border text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-2 h-10 px-4 rounded-lg border text-xs font-semibold transition ${
               activeFilterCount > 0
                 ? "border-accent bg-accent-soft text-accent"
                 : "border-border bg-surface hover:border-accent/50"
@@ -815,7 +826,7 @@ export function ListingClient({
             <SlidersHorizontal className="w-4 h-4" />
             <span>{t("filters")}</span>
             {activeFilterCount > 0 && (
-              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-bold">
+              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-xs font-bold">
                 {activeFilterCount}
               </span>
             )}
@@ -825,7 +836,7 @@ export function ListingClient({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             aria-label="Sort vehicles"
-            className="h-10 px-3 rounded-[10px] bg-surface border border-border text-xs font-semibold"
+            className="h-10 px-3 rounded-lg bg-surface border border-border text-xs font-semibold"
           >
             <option value="popularity">{t("sortPopularity")}</option>
             <option value="price-asc">{t("sortPriceAsc")}</option>
@@ -854,7 +865,7 @@ export function ListingClient({
                 }`}
               >
                 {label}
-                <span className={`rounded-full px-2 py-0.5 text-[11px] ${on ? "bg-white/20" : "bg-surface-2 text-muted"}`}>{n}</span>
+                <span className={`rounded-full px-2 py-0.5 text-xs ${on ? "bg-white/20" : "bg-surface-2 text-muted"}`}>{n}</span>
               </button>
             );
           })}
@@ -868,13 +879,33 @@ export function ListingClient({
           {t("showingModels")} {visible.length} {t("ofModels")} {filtered.length} {t("modelsSuffix")}
         </div>
 
-        {filtered.length === 0 ? (
+        {allItems.length === 0 ? (
+          <div className="rounded-[14px] border border-border bg-surface p-12 text-center space-y-3">
+            {mode === "BUS" && (
+              <Image src="/brand/vehicle-types/bus.png?v=2" alt="" width={640} height={352} unoptimized className="mx-auto w-full max-w-md h-auto" />
+            )}
+            <p className="font-display font-bold text-lg">
+              {locale === "hi" ? "वाहन जल्द जोड़े जाएंगे" : "No models added here yet"}
+            </p>
+            <p className="text-sm text-muted">
+              {locale === "hi" ? "तब तक दूसरे वाहन देखें।" : "We are still adding this range. Browse other vehicles in the meantime."}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Link href="/new-trucks" className="rounded-lg bg-cobalt text-white px-5 py-2.5 text-xs font-semibold">
+                {locale === "hi" ? "ट्रक देखें" : "See trucks"}
+              </Link>
+              <Link href="/new-cars" className="rounded-lg border border-border px-5 py-2.5 text-xs font-semibold hover:border-accent">
+                {locale === "hi" ? "कारें देखें" : "See cars"}
+              </Link>
+            </div>
+          </div>
+        ) : filtered.length === 0 ? (
           <div className="rounded-[14px] border border-border bg-surface p-12 text-center space-y-3">
             <p className="font-display font-bold text-lg">{t("noVehiclesMatch")}</p>
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-[10px] bg-cobalt text-white px-5 py-2.5 text-xs font-semibold"
+              className="rounded-lg bg-cobalt text-white px-5 py-2.5 text-xs font-semibold"
             >
               {t("resetFilters")}
             </button>
@@ -903,7 +934,7 @@ export function ListingClient({
             <button
               type="button"
               onClick={() => setVisibleCount((c) => c + 12)}
-              className="rounded-[10px] border border-border bg-surface hover:bg-surface-2 px-6 py-3 text-xs font-bold transition"
+              className="rounded-lg border border-border bg-surface hover:bg-surface-2 px-6 py-3 text-xs font-bold transition"
             >
               {t("loadMoreModels")} ({filtered.length - visibleCount} {t("remaining")})
             </button>
@@ -934,7 +965,7 @@ export function ListingClient({
             }
             className={`w-full ${
               activePopup === "all" ? "max-w-lg" : activePopup === "brand" ? "max-w-4xl" : "max-w-2xl"
-            } max-h-[88vh] bg-surface rounded-[18px] border border-border shadow-2xl flex flex-col overflow-hidden`}
+            } max-h-[88vh] bg-surface rounded-[14px] border border-border shadow-2xl flex flex-col overflow-hidden`}
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
               <div className="flex items-center gap-2">
@@ -986,7 +1017,7 @@ export function ListingClient({
               <button
                 type="button"
                 onClick={() => setActivePopup(null)}
-                className="w-full h-11 rounded-[10px] bg-cobalt text-white text-xs font-bold hover:opacity-95 transition"
+                className="w-full h-11 rounded-lg bg-cobalt text-white text-xs font-bold hover:opacity-95 transition"
               >
                 {t("applyFilters")} ({filtered.length})
               </button>

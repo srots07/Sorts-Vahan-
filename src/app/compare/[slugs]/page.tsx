@@ -1,8 +1,27 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCatalogModels } from "@/lib/catalog";
 import { getCitiesAndCurrent, getOnRoadRules, quoteBreakup } from "@/lib/queries";
 import { CompareTableClient } from "@/components/CompareTableClient";
 import { SaveComparisonButton } from "@/components/SaveComparisonButton";
+
+export async function generateMetadata({ params }: { params: Promise<{ slugs: string }> }): Promise<Metadata> {
+  const { slugs } = await params;
+  const parts = slugs.split("-vs-").slice(0, 4);
+  const models = await getCatalogModels();
+  const matched = parts
+    .map((p) => models.find((m) => `${m.brand.slug}-${m.slug}` === p || m.slug === p))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  if (matched.length < 2) return {};
+  const names = matched.map((m) => `${m.brand.name} ${m.name}`).join(" vs ");
+  return pageMeta({
+    title: `${names}: Price & Specs Comparison`,
+    description: `Compare ${names} on price, mileage, engine, dimensions and features.`,
+    path: `/compare/${matched.map((m) => `${m.brand.slug}-${m.slug}`).sort().join("-vs-")}`,
+    noindex: matched.some((m) => m.isSample),
+  });
+}
 
 export default async function CompareSlugsPage({
   params,

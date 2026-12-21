@@ -11,7 +11,14 @@ export type CommercialCategorySlug =
   | "autos"
   | "passenger"
   | "goods-carrier"
-  | "electric";
+  | "electric"
+  | "buses"
+  | "school-bus"
+  | "staff-bus"
+  | "city-bus"
+  | "coach"
+  | "electric-bus"
+  | "chassis";
 
 export interface CommercialCategoryConfig {
   slug: CommercialCategorySlug;
@@ -144,13 +151,86 @@ export const COMMERCIAL_CATEGORIES: Record<CommercialCategorySlug, CommercialCat
     onlyElectric: true,
     cardSpecs: ["fuel", "battery", "range"],
   },
+  buses: {
+    slug: "buses",
+    type: "BUS",
+    label: "Buses",
+    titleTemplate: "Buses in {city}",
+    descriptionTemplate: "Compare school, staff, city, intercity and electric buses with seating, engine and prices in {city}.",
+    href: "/new-buses",
+    bodyTypes: [],
+    cardSpecs: ["fuel", "seating", "power"],
+  },
+  "school-bus": {
+    slug: "school-bus",
+    type: "BUS",
+    label: "School Bus",
+    titleTemplate: "School Buses in {city}",
+    descriptionTemplate: "Compare school buses with seating capacity, safety features and prices in {city}.",
+    href: "/new-buses/school-bus",
+    bodyTypes: ["School Bus"],
+    cardSpecs: ["fuel", "seating", "power"],
+  },
+  "staff-bus": {
+    slug: "staff-bus",
+    type: "BUS",
+    label: "Staff Bus",
+    titleTemplate: "Staff Buses in {city}",
+    descriptionTemplate: "Compare staff and employee transport buses with seating, comfort and prices in {city}.",
+    href: "/new-buses/staff-bus",
+    bodyTypes: ["Staff Bus", "Mini Bus"],
+    cardSpecs: ["fuel", "seating", "power"],
+  },
+  "city-bus": {
+    slug: "city-bus",
+    type: "BUS",
+    label: "City Bus",
+    titleTemplate: "City Buses in {city}",
+    descriptionTemplate: "Compare city and stage-carriage passenger buses with seating and prices in {city}.",
+    href: "/new-buses/city-bus",
+    bodyTypes: ["City Bus"],
+    cardSpecs: ["fuel", "seating", "power"],
+  },
+  coach: {
+    slug: "coach",
+    type: "BUS",
+    label: "Intercity Coach",
+    titleTemplate: "Intercity Coaches in {city}",
+    descriptionTemplate: "Compare intercity and luxury coaches with seating, sleeper options and prices in {city}.",
+    href: "/new-buses/coach",
+    bodyTypes: ["Coach", "Intercity Bus"],
+    cardSpecs: ["fuel", "seating", "power"],
+  },
+  chassis: {
+    slug: "chassis",
+    type: "BUS",
+    label: "Bus Chassis",
+    titleTemplate: "Bus Chassis in {city}",
+    descriptionTemplate: "Compare bus chassis for custom body building, with engine, wheelbase, GVW and prices in {city}.",
+    href: "/new-buses/chassis",
+    bodyTypes: ["Bus Chassis"],
+    cardSpecs: ["fuel", "power", "gvw"],
+  },
+  "electric-bus": {
+    slug: "electric-bus",
+    type: "BUS",
+    label: "Electric Bus",
+    titleTemplate: "Electric Buses in {city}",
+    descriptionTemplate: "Compare electric buses with battery capacity, range, seating and prices in {city}.",
+    href: "/new-buses/electric-bus",
+    bodyTypes: [],
+    onlyElectric: true,
+    cardSpecs: ["fuel", "battery", "range"],
+  },
 };
 
 export function matchesCommercialCategory(
   model: { type: string; bodyType: string; gvwKg?: number; fuels?: string[] },
   cat: CommercialCategoryConfig
 ): boolean {
-  if (model.type !== cat.type) return false;
+  // Lifestyle pickups (Hilux, V-Cross, Hi-Lander) are listed as cars; show them on the pickup truck page too.
+  const carPickup = cat.slug === "pickup" && model.type === "CAR" && model.bodyType.trim().toLowerCase() === "pickup";
+  if (model.type !== cat.type && !carPickup) return false;
   if (cat.onlyElectric && !(model.fuels ?? []).some((f) => f.toLowerCase() === "electric")) {
     return false;
   }

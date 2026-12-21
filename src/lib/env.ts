@@ -76,7 +76,13 @@ const EnvSchema = z
     GOOGLE_CLIENT_SECRET: optional,
 
     // Public site URL (sitemap, absolute links)
-    NEXT_PUBLIC_SITE_URL: optionalUrl.transform((v) => v ?? "http://localhost:3000"),
+    // On Vercel an unset value falls back to the production domain, so the sitemap never lists localhost.
+    NEXT_PUBLIC_SITE_URL: optionalUrl.transform(
+      (v) => v ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+    ),
+
+    // Google Search Console "HTML tag" verification token (the content="..." value only).
+    GOOGLE_SITE_VERIFICATION: optional,
 
     // Admin allowlist (comma-separated emails). When set, only these emails can access /admin & /api/admin/*.
     ADMIN_EMAILS: optional,

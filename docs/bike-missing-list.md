@@ -1,6 +1,6 @@
 # Bike catalogue: completeness report
 
-Generated 2026-12-18 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
+Generated 2026-12-20 from the database by `npm run report:catalogue` ([scripts/vehicle-completeness-report.ts](../scripts/vehicle-completeness-report.ts)). Summary of all types: [catalogue-quality.md](catalogue-quality.md).
 
 Live bikes: 392. Upcoming bikes: 18. Published variants: 604.
 
@@ -40,7 +40,7 @@ Each bike is scored only on fields that apply to it, then the categories are ave
 | placeholder variant names (Base/Top/Standard) | 286 |
 | only 1 variant (check if more are sold) | 277 |
 | fewer than 6 exterior photos | 228 |
-| NO PHOTOS | 199 |
+| NO PHOTOS | 200 |
 | missing spec: kerb weight | 45 |
 | missing spec: power | 38 |
 | missing spec: battery | 23 |
@@ -72,7 +72,7 @@ Each bike is scored only on fields that apply to it, then the categories are ave
 | Triumph | 21 | **48%** | 7% | 99% | 33% | 0% | 100% | 50% |
 | Kinetic Green | 3 | **49%** | 50% | 58% | 33% | 0% | 100% | 50% |
 | Simple Energy | 3 | **49%** | 56% | 53% | 33% | 0% | 100% | 50% |
-| TVS | 18 | **52%** | 28% | 99% | 33% | 3% | 100% | 50% |
+| TVS | 18 | **52%** | 28% | 99% | 33% | 2% | 100% | 50% |
 | Revolt | 4 | **52%** | 50% | 81% | 33% | 0% | 100% | 50% |
 | Yezdi | 3 | **53%** | 33% | 100% | 33% | 0% | 100% | 50% |
 | Vespa | 5 | **53%** | 37% | 100% | 33% | 0% | 100% | 50% |
@@ -134,9 +134,9 @@ None yet.
 | Aprilia | [Tuono 660](/aprilia-bikes/tuono-660) | **68%** | 0% | 100% | 56% | 100% | 100% | 50% | 10/0 | 3 | 1 | 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 1 colour without photo; 3 colours without OEM code |
 | Ather | [450 Apex](/ather-bikes/450-apex) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 6/0 | 1 | 1 | 1/1 variants unverified; 1 colour without OEM code |
 | Ather | [450S](/ather-bikes/450s) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 7/0 | 5 | 2 | 2/2 variants unverified; 5 colours without OEM code |
-| Ather | [450X](/ather-bikes/450x) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 11/0 | 7 | 2 | 2/2 variants unverified; 7 colours without OEM code |
+| Ather | [450X](/ather-bikes/450x) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 10/0 | 7 | 2 | 2/2 variants unverified; 7 colours without OEM code |
 | Ather | [Konarc](/ather-bikes/konarc) | **77%** | 100% | 50% | 60% | 100% | 100% | 50% | 17/0 | 5 | 3 | 3/3 variants unverified; specs: power, kerb weight; 1 colour without photo; 5 colours without OEM code |
-| Ather | [Rizta](/ather-bikes/rizta) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 17/0 | 6 | 4 | 4/4 variants unverified; 6 colours without OEM code |
+| Ather | [Rizta](/ather-bikes/rizta) | **86%** | 100% | 100% | 67% | 100% | 100% | 50% | 16/0 | 6 | 4 | 4/4 variants unverified; 6 colours without OEM code |
 | Avore | [EX1](/avore-bikes/avore-ex1) | **65%** | 0% | 75% | 67% | 100% | 100% | 50% | 11/0 | 3 | 1 | 1/1 variants unverified; placeholder variant names (Base/Top/Standard); specs: kerb weight; 3 colours without OEM code |
 | Avore | [EX2](/avore-bikes/avore-ex2) | **63%** | 0% | 75% | 56% | 100% | 100% | 50% | 11/0 | 3 | 1 | 1/1 variants unverified; placeholder variant names (Base/Top/Standard); specs: kerb weight; 1 colour without photo; 3 colours without OEM code |
 | Avore | [EX2S](/avore-bikes/avore-ex2s) | **64%** | 0% | 75% | 58% | 100% | 100% | 50% | 15/0 | 4 | 1 | 1/1 variants unverified; placeholder variant names (Base/Top/Standard); specs: kerb weight; 1 colour without photo; 4 colours without OEM code |
@@ -446,7 +446,7 @@ None yet.
 | TVS | [Star City+](/tvs-bikes/star-city-plus) | **47%** | 0% | 100% | 33% | 0% | 100% | 50% | 0/0 | 4 | 1 | NO PHOTOS; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 4 colours without photo; 4 colours without OEM code |
 | TVS | [XL100](/tvs-bikes/xl100) | **47%** | 0% | 100% | 33% | 0% | 100% | 50% | 0/0 | 4 | 1 | NO PHOTOS; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 4 colours without photo; 4 colours without OEM code |
 | TVS | [Zest 110](/tvs-bikes/zest-110) | **47%** | 0% | 100% | 33% | 0% | 100% | 50% | 0/0 | 4 | 1 | NO PHOTOS; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 4 colours without photo; 4 colours without OEM code |
-| TVS | [iQube](/tvs-bikes/iqube) | **67%** | 100% | 100% | 33% | 17% | 100% | 50% | 1/0 | 3 | 5 | 1/6 exterior photos; 5/5 variants unverified; 3 colours without photo; 3 colours without OEM code |
+| TVS | [iQube](/tvs-bikes/iqube) | **64%** | 100% | 100% | 33% | 0% | 100% | 50% | 0/0 | 3 | 5 | NO PHOTOS; 5/5 variants unverified; 3 colours without photo; 3 colours without OEM code |
 | Triumph | [Bonneville Bobber](/triumph-bikes/triumph-bonneville-bobber) | **47%** | 0% | 100% | 33% | 0% | 100% | 50% | 0/0 | 2 | 1 | NO PHOTOS; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 2 colours without photo; 2 colours without OEM code |
 | Triumph | [Bonneville Speedmaster](/triumph-bikes/triumph-bonneville-speedmaster) | **47%** | 0% | 100% | 33% | 0% | 100% | 50% | 0/0 | 2 | 1 | NO PHOTOS; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 2 colours without photo; 2 colours without OEM code |
 | Triumph | [Bonneville T100](/triumph-bikes/triumph-bonneville-t100) | **47%** | 0% | 100% | 33% | 0% | 100% | 50% | 0/0 | 2 | 1 | NO PHOTOS; 1/1 variants unverified; placeholder variant names (Base/Top/Standard); 2 colours without photo; 2 colours without OEM code |
