@@ -122,12 +122,14 @@ export function computeModelPriceRange(
   ctx: PricingCtx,
   extras: VehicleExtras
 ): PriceRange | null {
-  if (variants.length === 0) return null;
   const now = new Date();
   const priceOf = (v: VariantForPricing) =>
     ctx.ds?.exShowroom
       ? resolveExShowroom(ctx.ds, v.id, stateCode, now, v.exShowroomPrice, extras.cityId ?? null)?.pricePaise ?? v.exShowroomPrice * 100
       : v.exShowroomPrice * 100;
+  // A ₹0 price means "not known yet": leave such variants out instead of quoting an on-road price built on ₹0.
+  variants = variants.filter((v) => priceOf(v) > 0);
+  if (variants.length === 0) return null;
   let minV = variants[0];
   let maxV = variants[0];
   let minEx = priceOf(minV);
