@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwu7pik0002gabcbm64wz6l",
+   "modelId": "cmxwu7pij0001gabcl5p27psg",
+   "name": "Ultra Blue",
+   "hex": "#0533D5",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwu7pik0003gabct5cgwoc0",
+   "modelId": "cmxwu7pij0001gabcl5p27psg",
+   "name": "Stable Grey",
+   "hex": "#000000",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwu7pik0004gabcihulwm5p",
+   "modelId": "cmxwu7pij0001gabcl5p27psg",
+   "name": "Casablanca White",
+   "hex": "#808080",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwu7pik0005gabcomlv6iin",
+   "modelId": "cmxwu7pij0001gabcl5p27psg",
+   "name": "Irish Cream",
+   "hex": "#FFFDD0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
