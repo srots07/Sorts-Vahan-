@@ -1,0 +1,37 @@
+{
+ "media": [
+  {
+   "id": "cmxx6z49f0001ga6089d2y0zc",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "articleId": null,
+   "colourId": "cmxx32q440001gaoksck7alq7",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/f3767000-2a70-4899-a8db-c352b070fe22-volvofmlng.jpg",
+   "alt": "Volvo Trucks FM LNG ",
+   "order": 0,
+   "createdAt": "2026-12-21T11:28:47.187Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx2atxd0002gak8yji69r3k",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "name": "Teal",
+   "hex": "#2BB5A8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxx32q440001gaoksck7alq7",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "name": "Light Blue",
+   "hex": "#6FB7E0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

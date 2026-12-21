@@ -1,0 +1,240 @@
+[
+ {
+  "updated": "cmx0q3bb400j3ga6sixv5k7yw",
+  "before": {
+   "id": "cmx0q3bb400j3ga6sixv5k7yw",
+   "component": "ROAD_TAX",
+   "stateCode": "HP",
+   "vehicleType": "CAR",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.03,
+    "type": "percent"
+   },
+   "label": "Himachal Pradesh car road tax",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "updated": "cmx0q3bb400j4ga6sxferr37g",
+  "before": {
+   "id": "cmx0q3bb400j4ga6sxferr37g",
+   "component": "ROAD_TAX",
+   "stateCode": "HP",
+   "vehicleType": "BIKE",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.03,
+    "type": "percent"
+   },
+   "label": "Himachal Pradesh two-wheeler road tax",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "created": "cmxxfnauq0000gaywzelwx5g3"
+ },
+ {
+  "created": "cmxxfnbbf0001gaywjyscye1v"
+ },
+ {
+  "updated": "cmx0q3bb400jbga6s74rgjbcg",
+  "before": {
+   "id": "cmx0q3bb400jbga6s74rgjbcg",
+   "component": "ROAD_TAX",
+   "stateCode": "JK",
+   "vehicleType": "CAR",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.09,
+    "type": "percent"
+   },
+   "label": "Jammu & Kashmir car road tax",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "updated": "cmx0q3bb400jcga6sru3qcl1p",
+  "before": {
+   "id": "cmx0q3bb400jcga6sru3qcl1p",
+   "component": "ROAD_TAX",
+   "stateCode": "JK",
+   "vehicleType": "BIKE",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.08,
+    "type": "percent"
+   },
+   "label": "Jammu & Kashmir two-wheeler road tax",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "updated": "cmx0q3bb500jkga6syx8gz0nf",
+  "before": {
+   "id": "cmx0q3bb500jkga6syx8gz0nf",
+   "component": "ROAD_TAX",
+   "stateCode": "PY",
+   "vehicleType": "BIKE",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.06,
+    "type": "percent"
+   },
+   "label": "Puducherry two-wheeler road tax",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "updated": "cmx0q3bb600k3ga6szho1whn5",
+  "before": {
+   "id": "cmx0q3bb600k3ga6szho1whn5",
+   "component": "ROAD_TAX",
+   "stateCode": "NL",
+   "vehicleType": "CAR",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.06,
+    "type": "percent"
+   },
+   "label": "North-East (others) car road tax (pack note: Manipur/Meghalaya/Mizoram/Nagaland/Tripura/Arunachal/Sikkim — set per state",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "updated": "cmx0q3bb600k4ga6ss4jo22c2",
+  "before": {
+   "id": "cmx0q3bb600k4ga6ss4jo22c2",
+   "component": "ROAD_TAX",
+   "stateCode": "NL",
+   "vehicleType": "BIKE",
+   "fuels": [],
+   "usage": "PRIVATE",
+   "conditions": {},
+   "calc": {
+    "base": "EX_SHOWROOM",
+    "rate": 0.05,
+    "type": "percent"
+   },
+   "label": "North-East (others) two-wheeler road tax (pack note: Manipur/Meghalaya/Mizoram/Nagaland/Tripura/Arunachal/Sikkim — set p",
+   "effectiveFrom": "2026-11-28T00:00:00.000Z",
+   "effectiveTo": null,
+   "priority": 10,
+   "sourceTitle": "Sorts Vahan data pack (Nov 2026): approximate public road-tax table, verify against a real quote",
+   "sourceUrl": null,
+   "notificationNo": null,
+   "isSample": false,
+   "status": "DRAFT",
+   "createdBy": "import:data-pack",
+   "verifiedBy": null,
+   "verifiedAt": null,
+   "createdAt": "2026-11-28T18:07:31.836Z",
+   "updatedAt": "2026-11-28T18:07:31.836Z"
+  }
+ },
+ {
+  "created": "cmxxfncn00002gaywgzmtdm1j"
+ },
+ {
+  "created": "cmxxfncrm0003gaywox4lqzcu"
+ },
+ {
+  "created": "cmxxfncyf0004gaywen4pzoby"
+ },
+ {
+  "created": "cmxxfnd2z0005gayw3b0898ak"
+ },
+ {
+  "created": "cmxxfnd9t0006gayw0c10yrtt"
+ }
+]

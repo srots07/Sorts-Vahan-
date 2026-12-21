@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxwtilsd0001gawwmg7l8cmg",
+   "modelId": "cmxwti5k7000mgay0xymnrupa",
+   "articleId": null,
+   "colourId": "cmxwti5k7000ngay05pji9955",
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/5d77ae66-c635-434c-9dee-395577f50f1b-bharatbenz1017staffbus.png",
+   "alt": "BharatBenz 1017 Staff Bus front three-quarter",
+   "order": 0,
+   "createdAt": "2026-12-21T05:12:01.741Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwti5k7000ngay05pji9955",
+   "modelId": "cmxwti5k7000mgay0xymnrupa",
+   "name": "White",
+   "hex": "#FFFFFF",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

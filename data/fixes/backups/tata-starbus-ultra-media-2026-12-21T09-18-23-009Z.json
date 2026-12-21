@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxwy8eq70001gae0ds1kltz5",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "articleId": null,
+   "colourId": "cmxwy815q000agaakpxgoapa0",
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d53061c7-d6c2-4adf-beb9-8b87ef470085-tatastarbusultra.jpg",
+   "alt": "Tata Starbus Ultra Tata Starbus Ultra front three-quarter",
+   "order": 0,
+   "createdAt": "2026-12-21T07:24:04.112Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwy815q000agaakpxgoapa0",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

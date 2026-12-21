@@ -1,0 +1,485 @@
+{
+ "updated": [
+  {
+   "slug": "volvo-fh",
+   "before": {
+    "name": "FH",
+    "bodyType": "Trailer",
+    "segment": "HCV long-haul tractor",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Volvo FH long-haul tractor. Price on request.",
+    "pros": [
+     "HCV long-haul tractor"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "montra-rhino",
+   "before": {
+    "name": "Rhino",
+    "bodyType": "Tipper",
+    "segment": "Electric heavy truck",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Montra Electric Rhino electric heavy truck. Price on request.",
+    "pros": [
+     "Electric heavy truck"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "mahindra-new-blazo-range",
+   "before": {
+    "name": "New BLAZO Range",
+    "bodyType": "Commercial Truck",
+    "segment": "HCV truck range",
+    "status": "UPCOMING",
+    "launchDate": null,
+    "summary": "Mahindra Truck and Bus's new BLAZO heavy truck range, promoted as coming in 2026. Launch date not confirmed.",
+    "pros": [
+     "HCV truck range"
+    ],
+    "cons": [
+     "Not on sale yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as UPCOMING; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "euler-storm-ev",
+   "before": {
+    "name": "Storm EV",
+    "bodyType": "Mini Truck",
+    "segment": "Electric 4-wheeler mini truck",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Euler Storm EV electric 4-wheeler mini truck. Price on request.",
+    "pros": [
+     "Electric 4-wheeler mini truck"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "mahindra-blazo-x-28",
+   "before": {
+    "name": "Blazo X 28",
+    "bodyType": "Commercial Truck",
+    "segment": "HCV rigid truck (28T GVW)",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Mahindra Blazo X 28, a 6x4 heavy rigid truck for long-haul cargo. Price on request.",
+    "pros": [
+     "FuelSmart diesel engine"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+   }
+  },
+  {
+   "slug": "mahindra-blazo-x-35",
+   "before": {
+    "name": "Blazo X 35",
+    "bodyType": "Tipper",
+    "segment": "HCV tipper (35T GVW)",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Mahindra Blazo X 35 8x4 heavy tipper. Price on request.",
+    "pros": [
+     "HCV tipper (35T GVW)"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:38:59.476Z"
+   }
+  },
+  {
+   "slug": "mahindra-furio",
+   "before": {
+    "name": "Furio",
+    "bodyType": "Commercial Truck",
+    "segment": "ICV truck range",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Mahindra Furio intermediate commercial truck range. Price on request.",
+    "pros": [
+     "ICV truck range"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "mahindra-supro-profit-truck",
+   "before": {
+    "name": "Supro Profit Truck",
+    "bodyType": "Mini Truck",
+    "segment": "Small commercial vehicle",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Mahindra Supro Profit Truck small commercial vehicle. Price on request.",
+    "pros": [
+     "Small commercial vehicle"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "mahindra-bolero-maxx-pik-up",
+   "before": {
+    "name": "Bolero Maxx Pik-Up",
+    "bodyType": "Pickup",
+    "segment": "Light pickup",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Mahindra Bolero Maxx Pik-Up light commercial pickup. Price on request.",
+    "pros": [
+     "Light pickup"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "ashok-leyland-dost-twin-fuel",
+   "before": {
+    "name": "Dost Twin Fuel",
+    "bodyType": "Mini Truck",
+    "segment": "Small commercial vehicle",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Ashok Leyland Dost Twin Fuel, small commercial vehicle (45 hp, 105 Nm, 2,555 kg GVW). Price on request from dealers.",
+    "pros": [
+     "Official specs: 45 hp, 105 Nm, 2,555 kg GVW"
+    ],
+    "cons": [
+     "No public price"
+    ],
+    "dataSource": "Official site https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-twin-fuel (Dec 2026); listed as LAUNCHED; fuel CNG",
+    "lastVerifiedAt": "2026-12-21T05:31:36.999Z"
+   }
+  },
+  {
+   "slug": "ashok-leyland-dost-plus-xl-twin-fuel",
+   "before": {
+    "name": "Dost+ XL Twin Fuel",
+    "bodyType": "Mini Truck",
+    "segment": "Small commercial vehicle",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Ashok Leyland Dost+ XL Twin Fuel, small commercial vehicle (58 hp, 160 Nm, 2,915 kg GVW). Price on request from dealers.",
+    "pros": [
+     "Official specs: 58 hp, 160 Nm, 2,915 kg GVW"
+    ],
+    "cons": [
+     "No public price"
+    ],
+    "dataSource": "Official site https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl-twin-fuel (Dec 2026); listed as LAUNCHED; fuel CNG",
+    "lastVerifiedAt": "2026-12-21T05:31:37.214Z"
+   }
+  },
+  {
+   "slug": "sml-isuzu-sartaj",
+   "before": {
+    "name": "Sartaj",
+    "bodyType": "Commercial Truck",
+    "segment": "Light commercial truck",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "SML Isuzu Sartaj light commercial truck. Price on request.",
+    "pros": [
+     "Light commercial truck"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "sml-isuzu-prestige",
+   "before": {
+    "name": "Prestige",
+    "bodyType": "Commercial Truck",
+    "segment": "Light commercial truck",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "SML Isuzu Prestige GS light commercial truck. Price on request.",
+    "pros": [
+     "Light commercial truck"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "volvo-fmx",
+   "before": {
+    "name": "FMX",
+    "bodyType": "Tipper",
+    "segment": "HCV construction / mining tipper",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Volvo FMX heavy construction and mining truck. Price on request.",
+    "pros": [
+     "HCV construction / mining tipper"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+   }
+  },
+  {
+   "slug": "volvo-fm-lng",
+   "before": {
+    "name": "FM LNG",
+    "bodyType": "Trailer",
+    "segment": "HCV gas-powered tractor (LNG)",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Volvo FM gas-powered (LNG) 4x2 tractor head. Price on request.",
+    "pros": [
+     "Runs on LNG, lower emissions"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel LNG",
+    "lastVerifiedAt": "2026-12-21T09:17:55.480Z"
+   }
+  },
+  {
+   "slug": "force-kargo-king",
+   "before": {
+    "name": "Kargo King",
+    "bodyType": "Pickup",
+    "segment": "Light pickup truck",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Force Kargo King, a light diesel pickup truck. Price on request.",
+    "pros": [
+     "Tough ladder-frame pickup",
+     "Large flat deck"
+    ],
+    "cons": [
+     "Price not published"
+    ],
+    "dataSource": "Specs: Force Motors; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T07:49:55.891Z"
+   }
+  },
+  {
+   "slug": "maruti-eeco-cargo",
+   "before": {
+    "name": "Eeco Cargo",
+    "bodyType": "Mini Truck",
+    "segment": "Small cargo van",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Maruti Suzuki Eeco Cargo small panel van. Price on request.",
+    "pros": [
+     "Low running cost, CNG option"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Petrol",
+    "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+   }
+  },
+  {
+   "slug": "tata-intra-v10",
+   "before": {
+    "name": "Intra V10",
+    "bodyType": "Pickup",
+    "segment": "Small pickup",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Tata Intra V10 small diesel pickup. Price on request.",
+    "pros": [
+     "Small pickup"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Diesel",
+    "lastVerifiedAt": "2026-12-21T09:38:59.476Z"
+   }
+  },
+  {
+   "slug": "prima-5530-s",
+   "before": {
+    "name": "Prima 5530.S",
+    "bodyType": "Trailer",
+    "segment": "Heavy Tractor Trailer",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Heavy-duty 4x2 tractor-trailer powered by Cummins 6.7L diesel for long-haul container and flatbed logistics.",
+    "pros": [
+     "300 HP Cummins engine",
+     "55T GCW heavy haulage",
+     "Prima AC sleeper cabin"
+    ],
+    "cons": [
+     "Higher initial fleet outlay"
+    ],
+    "dataSource": "Sorts Vahan Commercial Seed",
+    "lastVerifiedAt": null
+   }
+  },
+  {
+   "slug": "euler-turbo-ev-1000",
+   "before": {
+    "name": "Turbo EV 1000",
+    "bodyType": "Mini Truck",
+    "segment": "1 t electric mini truck",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "Euler Turbo EV 1000 electric mini truck with about 1 tonne payload. Price on request.",
+    "pros": [
+     "Battery-electric, low running cost",
+     "Fast-charging support"
+    ],
+    "cons": [
+     "Price not published"
+    ],
+    "dataSource": "Specs: Euler Motors; listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": "2026-12-21T07:49:55.891Z"
+   }
+  },
+  {
+   "slug": "osm-m1ka",
+   "before": {
+    "name": "M1KA 3.5T",
+    "bodyType": "Commercial Truck",
+    "segment": "Electric light commercial truck (3.5T)",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "OSM M1KA 3.5-tonne electric light truck with a box body. Price on request.",
+    "pros": [
+     "100% electric box truck"
+    ],
+    "cons": [
+     "Price not published here yet"
+    ],
+    "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+   }
+  },
+  {
+   "slug": "eka-1-5t",
+   "before": {
+    "name": "EKA 1.5T",
+    "bodyType": "Mini Truck",
+    "segment": "1.5 t electric small commercial vehicle",
+    "status": "LAUNCHED",
+    "launchDate": null,
+    "summary": "EKA 1.5T electric small commercial vehicle for city delivery, offered with a box body. Price on request.",
+    "pros": [
+     "Battery-electric city delivery",
+     "Closed box body option"
+    ],
+    "cons": [
+     "Price not published"
+    ],
+    "dataSource": "Specs: EKA Mobility; listed as LAUNCHED; fuel Electric",
+    "lastVerifiedAt": "2026-12-21T07:49:55.891Z"
+   }
+  }
+ ],
+ "deleted": {
+  "id": "cmxx713h40074ga7sy7ao8lqu",
+  "brandId": "cmx66nkqi0003tpr07oc3nf7o",
+  "type": "TRUCK",
+  "name": "Pro 7000 Series",
+  "slug": "eicher-pro-7000",
+  "bodyType": "Commercial Truck",
+  "segment": "HCV truck range",
+  "status": "LAUNCHED",
+  "launchDate": null,
+  "expectedPriceMin": null,
+  "expectedPriceMax": null,
+  "heroFeatured": false,
+  "popularity": 25,
+  "expertScore": null,
+  "expertScores": null,
+  "summary": "Eicher Pro 7000 Series heavy commercial trucks. Price on request.",
+  "pros": [
+   "HCV truck range"
+  ],
+  "cons": [
+   "Price not published here yet"
+  ],
+  "verdict": null,
+  "spin360Frames": [],
+  "brochureUrl": null,
+  "seoTitle": null,
+  "seoDesc": null,
+  "seoKeywords": [],
+  "modelYear": null,
+  "generation": null,
+  "description": null,
+  "seating": null,
+  "showroomChannel": null,
+  "dimensions": null,
+  "chassis": null,
+  "sectionReviews": null,
+  "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+  "lastVerifiedAt": "2026-12-21T09:33:35.496Z",
+  "isSample": false,
+  "deletedAt": null,
+  "createdAt": "2026-12-21T11:30:19.481Z",
+  "updatedAt": "2026-12-21T11:30:19.481Z",
+  "variants": [],
+  "media": [],
+  "colours": [
+   {
+    "id": "cmxx713pi0076ga7s4rxbzcgj",
+    "modelId": "cmxx713h40074ga7sy7ao8lqu",
+    "name": "White",
+    "hex": "#F4F4F4",
+    "hex2": null,
+    "oemCode": null,
+    "imageUrl": null,
+    "priceDelta": 0
+   }
+  ]
+ }
+}

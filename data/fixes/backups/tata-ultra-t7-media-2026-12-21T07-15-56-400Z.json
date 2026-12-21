@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwxxoia000bgaf04nri9kj0",
+   "modelId": "cmxwxxoia000agaf00mchf5hg",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwxxoia000cgaf0qrccdjwa",
+   "modelId": "cmxwxxoia000agaf00mchf5hg",
+   "name": "Blue",
+   "hex": "#2E4A7A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

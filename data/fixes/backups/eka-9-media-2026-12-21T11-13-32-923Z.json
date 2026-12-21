@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxwz5ugj0001ga8c316nm8jm",
+   "modelId": "cmxwz5p090004ga2ostwct8ok",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+   "alt": "EKA EKA 9 EKA 9 and EKA 12 electric buses",
+   "order": 0,
+   "createdAt": "2026-12-21T07:50:04.147Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwz5p090005ga2ocefjimvl",
+   "modelId": "cmxwz5p090004ga2ostwct8ok",
+   "name": "Grey / Teal",
+   "hex": "#4A5560",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

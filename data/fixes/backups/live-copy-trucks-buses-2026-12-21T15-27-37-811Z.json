@@ -1,0 +1,62 @@
+{
+ "created": {
+  "brands": [],
+  "models": [],
+  "colours": [],
+  "variants": [
+   "cmxxfhbvt0001ga0oz8ls7tgh",
+   "cmxxfhcke0004ga0otple4rev",
+   "cmxxfhcr10007ga0o6f9f8fs8",
+   "cmxxfhgf2000aga0oc2psoiwj",
+   "cmxxfhglu000dga0oz52teyvp",
+   "cmxxfi5w3000gga0okw5zii54",
+   "cmxxfi65z000jga0ojkpfkqp3",
+   "cmxxfi70z000mga0ojb1uf27t",
+   "cmxxfi77q000pga0oszku87vz"
+  ],
+  "prices": [
+   "cmxxfhc4k0002ga0ommt3ysn9",
+   "cmxxfhcoq0005ga0ogc6u9e5r",
+   "cmxxfhcvd0008ga0o75n9x0rz",
+   "cmxxfhgjm000bga0og3wyvwzw",
+   "cmxxfhgsh000ega0ofbk3sogf",
+   "cmxxfi63g000hga0o5ysuxhd4",
+   "cmxxfi6bd000kga0osbktefo1",
+   "cmxxfi75i000nga0olri0h96j",
+   "cmxxfi7c8000qga0o30iiac7p"
+  ],
+  "media": []
+ },
+ "updatedBrandTypes": [
+  {
+   "slug": "jbm-auto",
+   "before": [
+    "BUS"
+   ],
+   "after": [
+    "BUS",
+    "TRUCK"
+   ]
+  },
+  {
+   "slug": "yc-electric",
+   "before": [
+    "AUTO"
+   ],
+   "after": [
+    "AUTO",
+    "TRUCK"
+   ]
+  },
+  {
+   "slug": "olectra-greentech",
+   "before": [
+    "BUS"
+   ],
+   "after": [
+    "BUS",
+    "TRUCK"
+   ]
+  }
+ ]
+}

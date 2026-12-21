@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxx6x9vp0001ga0s05pp8saa",
+   "modelId": "cmxwzhbe10001gargt0o9dhtt",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/7f59ddca-dcc5-432e-a033-51f196247747-mahindrablazox28.jpg",
+   "alt": "Mahindra Blazo X 28 ",
+   "order": 0,
+   "createdAt": "2026-12-21T11:27:21.157Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwzhbe10002gargvkleq3d1",
+   "modelId": "cmxwzhbe10001gargt0o9dhtt",
+   "name": "Green",
+   "hex": "#1E8C5A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwy5ns0000ugakoffq04zqe",
+   "modelId": "cmxwy5nrz000tgakoqcxqxafo",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwy5ns0000vgakoihc92tob",
+   "modelId": "cmxwy5nrz000tgakoqcxqxafo",
+   "name": "Yellow",
+   "hex": "#F2C200",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxx2x3u3001ngab4ltofilri",
+   "modelId": "cmxx2x3u3001mgab4ervys9y6",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxx6nn1w0001gam4bcrfcpy8",
+   "modelId": "cmxx2x3u3001mgab4ervys9y6",
+   "name": "School Yellow",
+   "hex": "#F2B705",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxx2x5hj0025gab43xiayyek",
+   "modelId": "cmxx2x5hj0024gab4x6f3ycf3",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxx6gbp10001gan8oamzsrww",
+   "modelId": "cmxx2x5hj0024gab4x6f3ycf3",
+   "name": "Grey / Teal",
+   "hex": "#3A4650",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

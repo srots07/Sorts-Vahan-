@@ -1,0 +1,38 @@
+{
+ "media": [
+  {
+   "id": "cmxswp94706sngakot3icsssi",
+   "modelId": "cmxswfu7203t0gafoh28qlh1l",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/915a3447-0580-4ad1-adb2-54543e13d859-yodha-pickup.avif",
+   "alt": "Tata Yodha Pickup front left side",
+   "order": 1,
+   "createdAt": "2026-12-18T11:30:06.055Z"
+  },
+  {
+   "id": "cmxswp94106slgakoazbkuzdt",
+   "modelId": "cmxswfu7203t0gafoh28qlh1l",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/02967359-5ff5-4324-be2c-f61dcf8e92f9-yodha-pickup.avif",
+   "alt": "Tata Yodha Pickup rear left view",
+   "order": 2,
+   "createdAt": "2026-12-18T11:30:06.050Z"
+  },
+  {
+   "id": "cmxswp96s06spgako4kk37bnp",
+   "modelId": "cmxswfu7203t0gafoh28qlh1l",
+   "articleId": null,
+   "colourId": null,
+   "kind": "ENGINE",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/48f06012-ec15-4609-b370-7378a9b0454f-yodha-pickup.avif",
+   "alt": "Tata Yodha Pickup engine",
+   "order": 3,
+   "createdAt": "2026-12-18T11:30:06.087Z"
+  }
+ ],
+ "colours": []
+}

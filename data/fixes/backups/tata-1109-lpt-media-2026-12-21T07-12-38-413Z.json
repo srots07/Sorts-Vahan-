@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwxtma90002ga0ksqmc6tsz",
+   "modelId": "cmxwxtma90001ga0kkk8yc1eg",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwxtma90003ga0k4lx48jvf",
+   "modelId": "cmxwxtma90001ga0kkk8yc1eg",
+   "name": "Orange",
+   "hex": "#E0502A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

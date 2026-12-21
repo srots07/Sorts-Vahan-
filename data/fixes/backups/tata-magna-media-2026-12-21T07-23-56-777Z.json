@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwy80yc0006gaakqzoxz690",
+   "modelId": "cmxwy80yc0005gaakd9663tut",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwy80yc0007gaak4akbyz3y",
+   "modelId": "cmxwy80yc0005gaakd9663tut",
+   "name": "Black / Gold",
+   "hex": "#2B2B2B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

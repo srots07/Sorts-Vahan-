@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwxmjgw0002gazsrms0za5g",
+   "modelId": "cmxwxmjgw0001gazs9gdkn5c9",
+   "name": "Champagne Gold",
+   "hex": "#A89A86",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwxmjgw0003gazs6zn7ljxr",
+   "modelId": "cmxwxmjgw0001gazs9gdkn5c9",
+   "name": "Silver",
+   "hex": "#8E9599",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

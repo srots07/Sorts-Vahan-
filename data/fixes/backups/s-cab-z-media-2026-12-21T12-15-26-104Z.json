@@ -1,0 +1,57 @@
+{
+ "media": [
+  {
+   "id": "cmxswkupm01xrgakovrnzdu56",
+   "modelId": "cmxswbtwk018pgafogp6swmlj",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/e306518e-3c20-4246-81e7-d04cc1155bc3-s-cab-z.jpg",
+   "alt": "Isuzu S-CAB Z interior",
+   "order": 1,
+   "createdAt": "2026-12-18T11:26:40.763Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxswbuau018ugafook7yvpjp",
+   "modelId": "cmxswbtwk018pgafogp6swmlj",
+   "name": "Cosmic Black Mica",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxswbuc2018wgafo243o1696",
+   "modelId": "cmxswbtwk018pgafogp6swmlj",
+   "name": "Galena Grey Metallic",
+   "hex": "#6B6E73",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxswbuda018ygafopisdw74h",
+   "modelId": "cmxswbtwk018pgafogp6swmlj",
+   "name": "Titanium Silver Metallic",
+   "hex": "#B8BCC0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxswbueh0190gafofxhocgpy",
+   "modelId": "cmxswbtwk018pgafogp6swmlj",
+   "name": "Splash White",
+   "hex": "#F2F2F0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

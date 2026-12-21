@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxx4yhfl0001gaxc16x1om7o",
+   "modelId": "cmxx2x0ui000pgab4d8bh9isn",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+   "alt": "Ashok Leyland 12m FE Intercity ashok leyland 12m fe intercity bus",
+   "order": 0,
+   "createdAt": "2026-12-21T10:32:18.370Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx2x0ui000qgab47ie6o4zx",
+   "modelId": "cmxx2x0ui000pgab4d8bh9isn",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

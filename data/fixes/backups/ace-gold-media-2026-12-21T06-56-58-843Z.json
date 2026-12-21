@@ -1,0 +1,48 @@
+{
+ "media": [
+  {
+   "id": "cmxww6hkq0001gaf40i7gdv7b",
+   "modelId": "cmx66ocjx0007tpgksbu3yb32",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/893f265a-1699-47ee-b5cb-7dfee9509066-acegold.jpg",
+   "alt": "Tata Ace Gold Tata Ace Gold front three-quarter",
+   "order": 0,
+   "createdAt": "2026-12-21T06:26:35.258Z"
+  },
+  {
+   "id": "cmx67uw4c0009tpzgymfyp09i",
+   "modelId": "cmx66ocjx0007tpgksbu3yb32",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/trucks/ace-gold.jpg",
+   "alt": "Ace Gold Mini Truck (1835 kg GVW)",
+   "order": 1,
+   "createdAt": "2026-12-02T14:23:42.876Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmx66od6i0009tpgk17uoerx4",
+   "modelId": "cmx66ocjx0007tpgksbu3yb32",
+   "name": "Arctic White",
+   "hex": "#F8FAFC",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmx66odnm000btpgksizjhhu7",
+   "modelId": "cmx66ocjx0007tpgksbu3yb32",
+   "name": "Blazing Red",
+   "hex": "#DC2626",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
