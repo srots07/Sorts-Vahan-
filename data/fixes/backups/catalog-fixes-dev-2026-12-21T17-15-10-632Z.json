@@ -1,0 +1,632 @@
+{
+ "at": "2026-12-21T17:15:10.632Z",
+ "target": "dev",
+ "models": [
+  {
+   "before": {
+    "id": "cmx3d3bze005ngav01jeopnar",
+    "slug": "urbania",
+    "type": "CAR",
+    "brandId": "cmx3d3bjy000igav02f0ozqhp",
+    "bodyType": "Van",
+    "status": "LAUNCHED",
+    "expertScore": null
+   },
+   "data": {
+    "type": "BUS",
+    "brandId": "cmxaadz6w0005gav02dn9tl9g",
+    "bodyType": "Staff Bus"
+   }
+  },
+  {
+   "before": {
+    "id": "cmxswb4ha00xwgafoaj5l2gs1",
+    "slug": "monobus",
+    "type": "CAR",
+    "brandId": "cmx3d3bjy000igav02f0ozqhp",
+    "bodyType": "Van",
+    "status": "LAUNCHED",
+    "expertScore": null
+   },
+   "data": {
+    "type": "BUS",
+    "brandId": "cmxaadz6w0005gav02dn9tl9g",
+    "bodyType": "Staff Bus"
+   }
+  },
+  {
+   "before": {
+    "id": "cmxswb8cy00zggafo6txsj8ja",
+    "slug": "traveller",
+    "type": "CAR",
+    "brandId": "cmx3d3bjy000igav02f0ozqhp",
+    "bodyType": "Van",
+    "status": "LAUNCHED",
+    "expertScore": null
+   },
+   "data": {
+    "type": "BUS",
+    "brandId": "cmxaadz6w0005gav02dn9tl9g",
+    "bodyType": "Staff Bus"
+   }
+  },
+  {
+   "before": {
+    "id": "cmxswb3im00xggafom11a5m7j",
+    "slug": "e-traveller-smart-citibus",
+    "type": "CAR",
+    "brandId": "cmx3d3bjy000igav02f0ozqhp",
+    "bodyType": "Van",
+    "status": "DRAFT",
+    "expertScore": null
+   },
+   "data": {
+    "type": "BUS",
+    "brandId": "cmxaadz6w0005gav02dn9tl9g",
+    "bodyType": "City Bus"
+   }
+  },
+  {
+   "before": {
+    "id": "cmbem_5528lng_001",
+    "slug": "blue-energy-5528-lng",
+    "type": "TRUCK",
+    "brandId": "cmxm4irt3000jga6wgjuvx117",
+    "bodyType": "Trailer",
+    "status": "LAUNCHED",
+    "expertScore": null
+   },
+   "data": {
+    "status": "DRAFT"
+   }
+  },
+  {
+   "before": {
+    "id": "cmbem_5548eev_001",
+    "slug": "blue-energy-5548e-ev",
+    "type": "TRUCK",
+    "brandId": "cmxm4irt3000jga6wgjuvx117",
+    "bodyType": "Trailer",
+    "status": "LAUNCHED",
+    "expertScore": null
+   },
+   "data": {
+    "status": "DRAFT"
+   }
+  },
+  {
+   "before": {
+    "id": "cmbem_5528amt_001",
+    "slug": "blue-energy-5528a-lng-amt",
+    "type": "TRUCK",
+    "brandId": "cmxm4irt3000jga6wgjuvx117",
+    "bodyType": "Trailer",
+    "status": "LAUNCHED",
+    "expertScore": null
+   },
+   "data": {
+    "status": "DRAFT"
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qjc4002gtp3o2y1buvmv",
+    "slug": "super-carry",
+    "type": "TRUCK",
+    "brandId": "cmx66nkz40005tpr0snk8yeq3",
+    "bodyType": "Mini Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.7
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijavn000egai493vewin2",
+    "slug": "bharatbenz-2826c",
+    "type": "TRUCK",
+    "brandId": "cmx66nkw60004tpr0sl9l2zud",
+    "bodyType": "Tipper",
+    "status": "LAUNCHED",
+    "expertScore": 4.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijb5c000jgai4947i9lr0",
+    "slug": "avtr-2820",
+    "type": "TRUCK",
+    "brandId": "cmx66nkku0002tpr0gd29009f",
+    "bodyType": "Tipper",
+    "status": "LAUNCHED",
+    "expertScore": 4.4
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijbf7000ogai4hwu6km0e",
+    "slug": "re-compact",
+    "type": "AUTO",
+    "brandId": "cmx7iipes0000gae4qktpyvc9",
+    "bodyType": "Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijbrk000xgai44da7ob3b",
+    "slug": "ape-city-plus",
+    "type": "AUTO",
+    "brandId": "cmx7iiphk0001gae43uwniizp",
+    "bodyType": "Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.4
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66q7jv000qtp3oq1jggptd",
+    "slug": "407-gold-sfc",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.7
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qcor001ktp3o1b61t963",
+    "slug": "jeeto",
+    "type": "TRUCK",
+    "brandId": "cmx66nkfd0001tpr0s4wmdqgb",
+    "bodyType": "Mini Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.4
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qwjb0043tp3otkdx0on0",
+    "slug": "3528c",
+    "type": "TRUCK",
+    "brandId": "cmx66nkw60004tpr0sl9l2zud",
+    "bodyType": "Tipper",
+    "status": "LAUNCHED",
+    "expertScore": 8.8
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66ocjx0007tpgksbu3yb32",
+    "slug": "ace-gold",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Mini Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.8
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7iipqt0007gae465rv8y5p",
+    "slug": "prima-5530-s",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Trailer",
+    "status": "LAUNCHED",
+    "expertScore": 4.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ija880002gai4zrquyn3v",
+    "slug": "avtr-5525",
+    "type": "TRUCK",
+    "brandId": "cmx66nkku0002tpr0gd29009f",
+    "bodyType": "Trailer",
+    "status": "LAUNCHED",
+    "expertScore": 4.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijalt0009gai4n945ddl2",
+    "slug": "bharatbenz-5528tt",
+    "type": "TRUCK",
+    "brandId": "cmx66nkw60004tpr0sl9l2zud",
+    "bodyType": "Trailer",
+    "status": "LAUNCHED",
+    "expertScore": 4.7
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijc2h0014gai4fp1g97qc",
+    "slug": "tvs-king-deluxe",
+    "type": "AUTO",
+    "brandId": "cmx7iipk30003gae4rtuip7vj",
+    "bodyType": "Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.3
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijcdg001bgai4fhv7na4o",
+    "slug": "ape-xtra-ldx",
+    "type": "AUTO",
+    "brandId": "cmx7iiphk0001gae43uwniizp",
+    "bodyType": "Auto Goods Carrier",
+    "status": "LAUNCHED",
+    "expertScore": 4.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijcof001igai43dij33aj",
+    "slug": "bajaj-maxima-c",
+    "type": "AUTO",
+    "brandId": "cmx7iipes0000gae4qktpyvc9",
+    "bodyType": "Auto Goods Carrier",
+    "status": "LAUNCHED",
+    "expertScore": 4.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijczc001pgai4ndw1674r",
+    "slug": "mahindra-alfa-load",
+    "type": "AUTO",
+    "brandId": "cmx7iipit0002gae4vhqtvt6t",
+    "bodyType": "Auto Goods Carrier",
+    "status": "LAUNCHED",
+    "expertScore": 4.4
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijda9001wgai4f9d4lqdd",
+    "slug": "mahindra-treo",
+    "type": "AUTO",
+    "brandId": "cmx7iipit0002gae4vhqtvt6t",
+    "bodyType": "EV Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.7
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijdl20023gai4l1rrmi71",
+    "slug": "bajaj-re-e-tec-9",
+    "type": "AUTO",
+    "brandId": "cmx7iipes0000gae4qktpyvc9",
+    "bodyType": "EV Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijdur0028gai4v0erdffv",
+    "slug": "ape-e-city-fx-max",
+    "type": "AUTO",
+    "brandId": "cmx7iiphk0001gae43uwniizp",
+    "bodyType": "EV Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijee8002igai4wpvj0nir",
+    "slug": "tata-ace-ev-1000",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Mini Truck",
+    "status": "UPCOMING",
+    "expertScore": 4.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijemn002lgai4jc1c85bp",
+    "slug": "boss-1920-electric",
+    "type": "TRUCK",
+    "brandId": "cmx66nkku0002tpr0gd29009f",
+    "bodyType": "Commercial Truck",
+    "status": "UPCOMING",
+    "expertScore": 4.4
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijeuz002ogai4tvju8347",
+    "slug": "bajaj-maxima-xl-cargo-e-tec",
+    "type": "AUTO",
+    "brandId": "cmx7iipes0000gae4qktpyvc9",
+    "bodyType": "EV Auto Rickshaw",
+    "status": "UPCOMING",
+    "expertScore": 4.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ijf3c002rgai4bvkl0rq2",
+    "slug": "mahindra-treo-zor-grand",
+    "type": "AUTO",
+    "brandId": "cmx7iipit0002gae4vhqtvt6t",
+    "bodyType": "EV Auto Rickshaw",
+    "status": "UPCOMING",
+    "expertScore": 4.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66q9nk0010tp3o228jeo4u",
+    "slug": "709g-lpt",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.4
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx7ije4g002dgai4b22rbdoa",
+    "slug": "euler-hiload-ev",
+    "type": "AUTO",
+    "brandId": "cmxm55bsw000oga906rze3nu5",
+    "bodyType": "EV Auto Rickshaw",
+    "status": "LAUNCHED",
+    "expertScore": 4.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qbe6001atp3osi7h5ymk",
+    "slug": "1512-lpt",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qntj0032tp3o40q43u6c",
+    "slug": "ecomet-1615-he",
+    "type": "TRUCK",
+    "brandId": "cmx66nkku0002tpr0gd29009f",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.5
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qoz40039tp3oewf19p89",
+    "slug": "pro-2049",
+    "type": "TRUCK",
+    "brandId": "cmx66nkqi0003tpr07oc3nf7o",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qr67003jtp3oygd6e8ni",
+    "slug": "pro-3015",
+    "type": "TRUCK",
+    "brandId": "cmx66nkqi0003tpr07oc3nf7o",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.7
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qtzn003ttp3owll1pjpf",
+    "slug": "1617r",
+    "type": "TRUCK",
+    "brandId": "cmx66nkw60004tpr0sl9l2zud",
+    "bodyType": "Commercial Truck",
+    "status": "LAUNCHED",
+    "expertScore": 8.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66q4sa000gtp3of3kdxrsz",
+    "slug": "intra-v30",
+    "type": "TRUCK",
+    "brandId": "cmx66nk1e0000tpr01vgbawl9",
+    "bodyType": "Pickup",
+    "status": "LAUNCHED",
+    "expertScore": 8.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qed4001utp3orbj35986",
+    "slug": "bolero-pik-up",
+    "type": "TRUCK",
+    "brandId": "cmx66nkfd0001tpr0s4wmdqgb",
+    "bodyType": "Pickup",
+    "status": "LAUNCHED",
+    "expertScore": 9
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66ql59002qtp3oifb2e9he",
+    "slug": "dost-plus",
+    "type": "TRUCK",
+    "brandId": "cmx66nkku0002tpr0gd29009f",
+    "bodyType": "Pickup",
+    "status": "LAUNCHED",
+    "expertScore": 8.8
+   },
+   "data": {
+    "expertScore": null
+   }
+  },
+  {
+   "before": {
+    "id": "cmx66qgkb0026tp3oqikpcg2o",
+    "slug": "veero",
+    "type": "TRUCK",
+    "brandId": "cmx66nkfd0001tpr0s4wmdqgb",
+    "bodyType": "Pickup",
+    "status": "LAUNCHED",
+    "expertScore": 8.6
+   },
+   "data": {
+    "expertScore": null
+   }
+  }
+ ],
+ "brands": [
+  {
+   "before": {
+    "id": "cmxaadz6w0005gav02dn9tl9g",
+    "slug": "force-motors-trucks",
+    "types": [
+     "TRUCK"
+    ],
+    "isActive": true
+   },
+   "data": {
+    "types": [
+     "TRUCK",
+     "BUS"
+    ]
+   }
+  },
+  {
+   "before": {
+    "id": "cmxm63h080000gaf00srq66c9",
+    "slug": "force-motors-autos",
+    "types": [
+     "AUTO"
+    ],
+    "isActive": true
+   },
+   "data": {
+    "isActive": false
+   }
+  },
+  {
+   "before": {
+    "id": "cmxm4irt3000jga6wgjuvx117",
+    "slug": "blue-energy-motors",
+    "types": [
+     "TRUCK"
+    ],
+    "isActive": true
+   },
+   "data": {
+    "isActive": false
+   }
+  }
+ ]
+}

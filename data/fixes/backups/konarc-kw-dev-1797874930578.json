@@ -1,0 +1,29 @@
+[
+ {
+  "id": "cmxna5y0f0003gato78xahb0x",
+  "before": {
+   "rangeKm": 100,
+   "seating": 2,
+   "batteryKwh": 2.1,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxna5yf30006gatoagw0ohb1",
+  "before": {
+   "rangeKm": 125,
+   "seating": 2,
+   "batteryKwh": 2.7,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxna5ymf0009gatotevv2nxf",
+  "before": {
+   "rangeKm": 161,
+   "seating": 2,
+   "batteryKwh": 3.5,
+   "gstRatePct": 5
+  }
+ }
+]

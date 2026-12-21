@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxxjgk9s0001gazgj3ww3q9h",
+   "modelId": "cmx7ijczc001pgai4ndw1674r",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/46787e67-adcc-4772-bef5-2a6cdec48a89-mahindraalfaload.jpg",
+   "alt": "Mahindra Last Mile Alfa Load Mahindra Alfa Load front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:18:16.480Z"
+  },
+  {
+   "id": "cmx7ijd0k001qgai4udfy6n28",
+   "modelId": "cmx7ijczc001pgai4ndw1674r",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/auto-goods.png",
+   "alt": "Alfa Load exterior",
+   "order": 1,
+   "createdAt": "2026-12-03T12:10:26.853Z"
+  }
+ ],
+ "colours": []
+}

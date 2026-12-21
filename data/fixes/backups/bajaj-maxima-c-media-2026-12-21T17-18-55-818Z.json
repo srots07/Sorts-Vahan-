@@ -1,0 +1,38 @@
+{
+ "media": [
+  {
+   "id": "cmxxjgcm10001gasgihhooowc",
+   "modelId": "cmx7ijcof001igai43dij33aj",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/bba35346-dab4-4797-b7e4-92195dfc1e0e-bajajmaximac.jpg",
+   "alt": "Bajaj Auto Commercial Maxima C Bajaj Maxima C cargo front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:18:06.553Z"
+  },
+  {
+   "id": "cmxxjgd210003gasg4vwf1nvf",
+   "modelId": "cmx7ijcof001igai43dij33aj",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/bb418cd0-6bed-4675-a119-acdba61adeff-bajajmaximac.jpg",
+   "alt": "Bajaj Auto Commercial Maxima C Bajaj Maxima C cargo side view",
+   "order": 1,
+   "createdAt": "2026-12-21T17:18:07.129Z"
+  },
+  {
+   "id": "cmx7ijcpo001jgai4hp1zkm6c",
+   "modelId": "cmx7ijcof001igai43dij33aj",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/auto-goods.png",
+   "alt": "Maxima C exterior",
+   "order": 2,
+   "createdAt": "2026-12-03T12:10:26.460Z"
+  }
+ ],
+ "colours": []
+}
