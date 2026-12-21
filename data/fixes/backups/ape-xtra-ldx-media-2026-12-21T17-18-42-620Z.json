@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxxjg5w60001gazkp12ovlwq",
+   "modelId": "cmx7ijcdg001bgai4fhv7na4o",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/fc2f1d5d-8d36-4200-8d64-8baa36f63985-apextraldx.jpg",
+   "alt": "Piaggio Ape Ape Xtra LDX Piaggio Ape Xtra LDX front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:17:57.846Z"
+  },
+  {
+   "id": "cmx7ijcep001cgai4hkl7vgyc",
+   "modelId": "cmx7ijcdg001bgai4fhv7na4o",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/auto-goods.png",
+   "alt": "Ape Xtra LDX exterior",
+   "order": 1,
+   "createdAt": "2026-12-03T12:10:26.066Z"
+  }
+ ],
+ "colours": []
+}

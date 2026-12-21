@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxxjggvw0001gapgrah6ckxs",
+   "modelId": "cmx7ijeuz002ogai4tvju8347",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/5e8d6d8d-8e59-4dcf-9ea2-b0c302829117-bajajmaximaxlcargoetec.jpg",
+   "alt": "Bajaj Auto Commercial Maxima XL Cargo E-Tec Bajaj Maxima XL Cargo E-TEC 12.0 front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:18:12.093Z"
+  },
+  {
+   "id": "cmx7ijew8002pgai43q466thl",
+   "modelId": "cmx7ijeuz002ogai4tvju8347",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+   "alt": "Maxima XL Cargo E-Tec exterior",
+   "order": 1,
+   "createdAt": "2026-12-03T12:10:29.288Z"
+  }
+ ],
+ "colours": []
+}

@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxxjgmy60001gavs4b6vf698",
+   "modelId": "cmx7ijf3c002rgai4bvkl0rq2",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/188eea2a-d9aa-44b8-9a2f-69ae38a320e1-mahindratreozorgrand.jpg",
+   "alt": "Mahindra Last Mile Treo Zor Grand Mahindra Treo Zor Grand cargo front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:18:19.950Z"
+  },
+  {
+   "id": "cmx7ijf4l002sgai4a1ql77q5",
+   "modelId": "cmx7ijf3c002rgai4bvkl0rq2",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+   "alt": "Treo Zor Grand exterior",
+   "order": 1,
+   "createdAt": "2026-12-03T12:10:29.590Z"
+  }
+ ],
+ "colours": []
+}

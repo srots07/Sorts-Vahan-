@@ -1,0 +1,174 @@
+[
+ {
+  "slug": "avtr-5525",
+  "removed": [
+   {
+    "id": "cmx7ijaao0003gai4vt29nglx",
+    "modelId": "cmx7ija880002gai4zrquyn3v",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/trailer.png",
+    "alt": "AVTR 5525 exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:23.328Z"
+   }
+  ]
+ },
+ {
+  "slug": "avtr-5525",
+  "created": "cmxxk1jgp0000gal0qdpdepu5"
+ },
+ {
+  "slug": "re-compact",
+  "removed": [
+   {
+    "id": "cmx7ijbgh000pgai475ar7eck",
+    "modelId": "cmx7ijbf7000ogai4hwu6km0e",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/auto-rickshaw.png",
+    "alt": "RE Compact exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:24.834Z"
+   }
+  ]
+ },
+ {
+  "slug": "re-compact",
+  "created": "cmxxk1mvi0001gal0ex5yn972"
+ },
+ {
+  "slug": "re-compact",
+  "created": "cmxxk1n6s0002gal0bwtj5ax6"
+ },
+ {
+  "slug": "re-compact",
+  "created": "cmxxk1ni60003gal09rrdprgq"
+ },
+ {
+  "slug": "bajaj-maxima-c",
+  "removed": [
+   {
+    "id": "cmx7ijcpo001jgai4hp1zkm6c",
+    "modelId": "cmx7ijcof001igai43dij33aj",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/auto-goods.png",
+    "alt": "Maxima C exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:26.460Z"
+   }
+  ]
+ },
+ {
+  "slug": "bajaj-maxima-c",
+  "created": "cmxxk1q0z0004gal01dfgr6m6"
+ },
+ {
+  "slug": "bajaj-maxima-c",
+  "created": "cmxxk1qcb0005gal0m7ld360p"
+ },
+ {
+  "slug": "bajaj-maxima-xl-cargo-e-tec",
+  "removed": [
+   {
+    "id": "cmx7ijew8002pgai43q466thl",
+    "modelId": "cmx7ijeuz002ogai4tvju8347",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "Maxima XL Cargo E-Tec exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:29.288Z"
+   }
+  ]
+ },
+ {
+  "slug": "bajaj-maxima-xl-cargo-e-tec",
+  "created": "cmxxk1rhi0006gal03ticy0mn"
+ },
+ {
+  "slug": "ape-xtra-ldx",
+  "removed": [
+   {
+    "id": "cmx7ijcep001cgai4hkl7vgyc",
+    "modelId": "cmx7ijcdg001bgai4fhv7na4o",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/auto-goods.png",
+    "alt": "Ape Xtra LDX exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:26.066Z"
+   }
+  ]
+ },
+ {
+  "slug": "ape-xtra-ldx",
+  "created": "cmxxk1spu0007gal0m5iuryiv"
+ },
+ {
+  "slug": "prima-5530-s",
+  "removed": [
+   {
+    "id": "cmx7ij9wz0000gai4nz2zjtsm",
+    "modelId": "cmx7iipqt0007gae465rv8y5p",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/trailer.png",
+    "alt": "Prima 5530.S exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:22.836Z"
+   }
+  ]
+ },
+ {
+  "slug": "prima-5530-s",
+  "created": "cmxxk1u060008gal04a4kuxgx"
+ },
+ {
+  "slug": "mahindra-treo-zor-grand",
+  "removed": [
+   {
+    "id": "cmx7ijf4l002sgai4a1ql77q5",
+    "modelId": "cmx7ijf3c002rgai4bvkl0rq2",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "Treo Zor Grand exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:29.590Z"
+   }
+  ]
+ },
+ {
+  "slug": "mahindra-treo-zor-grand",
+  "created": "cmxxk1vd50009gal0httpz3we"
+ },
+ {
+  "slug": "mahindra-alfa-load",
+  "removed": [
+   {
+    "id": "cmx7ijd0k001qgai4udfy6n28",
+    "modelId": "cmx7ijczc001pgai4ndw1674r",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/auto-goods.png",
+    "alt": "Alfa Load exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:26.853Z"
+   }
+  ]
+ },
+ {
+  "slug": "mahindra-alfa-load",
+  "created": "cmxxk1wrd000agal0gxcl3dwr"
+ }
+]
