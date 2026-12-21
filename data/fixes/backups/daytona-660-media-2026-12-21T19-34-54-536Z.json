@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5iv70035gae0tsjc8qpe",
+   "modelId": "cmx3d3bzn00ebgav0ov9k2eoi",
+   "name": "Carnival Red / Sapphire Black",
+   "hex": "#b3191f",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5iv70036gae0qxctbyv2",
+   "modelId": "cmx3d3bzn00ebgav0ov9k2eoi",
+   "name": "Snowdonia White / Sapphire Black",
+   "hex": "#f2f2f0",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

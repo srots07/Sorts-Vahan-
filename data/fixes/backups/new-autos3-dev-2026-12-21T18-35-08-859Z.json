@@ -1,0 +1,168 @@
+[
+ {
+  "model": "cmxxm77cw0001gal0xq3fko8w",
+  "slug": "bajaj-riki-p4005",
+  "variants": [
+   "cmxxm77hj0003gal0kui3bh02"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmx7ijeuz002ogai4tvju8347",
+  "slug": "bajaj-maxima-xl-cargo-e-tec",
+  "variants": [
+   "cmxxm77zy0006gal0tdti8xuv"
+  ],
+  "existingBefore": {
+   "status": "UPCOMING",
+   "dataSource": "Sorts Vahan Commercial Seed"
+  }
+ },
+ {
+  "model": "cmxxm78bj0009gal00p7spj9w",
+  "slug": "bajaj-maxima-xl-cargo-e-tec-9",
+  "variants": [
+   "cmxxm78dv000bgal0whkx1lx6"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm78pe000egal09a9iph9b",
+  "slug": "ape-e-city",
+  "variants": [
+   "cmxxm78rr000ggal0c7prloy7"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm793c000jgal0ubwn6qrm",
+  "slug": "ape-e-xtra-fx",
+  "variants": [
+   "cmxxm795p000lgal0o9t5ur9u"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm79h7000ogal0qii665q3",
+  "slug": "mahindra-treo-zor",
+  "variants": [
+   "cmxxm79ji000qgal0wjn18iuo",
+   "cmxxm79o5000tgal08x2obvlr",
+   "cmxxm79sv000wgal02ybfwl3c"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmx7ijf3c002rgai4bvkl0rq2",
+  "slug": "mahindra-treo-zor-grand",
+  "variants": [
+   "cmxxm7a4h000zgal06u6budgp",
+   "cmxxm7a940012gal044zic21w",
+   "cmxxm7adt0015gal0p1nolhqx"
+  ],
+  "existingBefore": {
+   "status": "UPCOMING",
+   "dataSource": "Sorts Vahan Commercial Seed"
+  }
+ },
+ {
+  "model": "cmxxm7ap60018gal0a6c76n4p",
+  "slug": "mahindra-e-alfa-cargo",
+  "variants": [
+   "cmxxm7ari001agal09e8j652z"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7b36001dgal0xsl2wvcc",
+  "slug": "tvs-king-kargo-hd-ev",
+  "variants": [
+   "cmxxm7b5k001fgal0kjubnnmz"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7bh6001igal0g5kzl39t",
+  "slug": "atul-rik-plus",
+  "variants": [
+   "cmxxm7bjj001kgal006tfphh7"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7bv4001ngal0a3uwhyrh",
+  "slug": "atul-elite-cargo",
+  "variants": [
+   "cmxxm7bxh001pgal0yfmt69ka",
+   "cmxxm7c26001sgal0583axmbf"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxx2avej000jgak824o3eeo2",
+  "slug": "yc-electric-yatri",
+  "variants": [
+   "cmxxm7cdt001vgal0h48pkd71"
+  ],
+  "existingBefore": {
+   "status": "LAUNCHED",
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Electric"
+  }
+ },
+ {
+  "model": "cmxxm7cp5001ygal0m04qh6b0",
+  "slug": "yc-electric-yatri-super",
+  "variants": [
+   "cmxxm7crh0020gal0qj2c7l9r"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7d2z0023gal05trh26e4",
+  "slug": "yc-electric-e-loader",
+  "variants": [
+   "cmxxm7d5c0025gal0i4dgakpa"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7dgu0028gal0yqv6dmdr",
+  "slug": "eltra-city",
+  "variants": [
+   "cmxxm7dj6002agal0fgxj0li3"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7duo002dgal048kwef3e",
+  "slug": "kinetic-safar-shakti",
+  "variants": [
+   "cmxxm7dx1002fgal0kahpk1r8"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7e8m002igal0ms0fye2e",
+  "slug": "kinetic-safar-jumbo",
+  "variants": [
+   "cmxxm7eax002kgal0ufi5kbbe"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7emk002ngal0gms1fni0",
+  "slug": "lohia-narain-plus",
+  "variants": [
+   "cmxxm7eox002pgal0egqw93pt"
+  ],
+  "existingBefore": null
+ },
+ {
+  "model": "cmxxm7f0i002sgal0blzzs491",
+  "slug": "lohia-comfort-f2f-plus",
+  "variants": [
+   "cmxxm7f2u002ugal0putamvd9"
+  ],
+  "existingBefore": null
+ }
+]

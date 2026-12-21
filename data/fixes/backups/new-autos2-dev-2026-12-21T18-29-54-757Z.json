@@ -1,0 +1,75 @@
+[
+ {
+  "brandTypesBefore": {
+   "id": "cmx3d3bjy0022gav0isxfouqr",
+   "types": [
+    "BIKE",
+    "TRUCK",
+    "AUTO"
+   ]
+  }
+ },
+ {
+  "model": "cmxxm0lp90001ga801wmge2dr",
+  "slug": "kinetic-safar-smart",
+  "variants": [
+   "cmxxm0lu80003ga80dpsx3axc"
+  ]
+ },
+ {
+  "model": "cmxxm0m850006ga80s3gbdlf4",
+  "slug": "kinetic-super-dx",
+  "variants": [
+   "cmxxm0maf0008ga80cyeupasf"
+  ]
+ },
+ {
+  "model": "cmxxm0mko000bga80ysgaetiq",
+  "slug": "altigreen-neev-tez",
+  "variants": [
+   "cmxxm0mmx000dga80r0q6abmb"
+  ]
+ },
+ {
+  "model": "cmxxm0mw4000gga80o89nxm0d",
+  "slug": "altigreen-neev-high-deck",
+  "variants": [
+   "cmxxm0myf000iga808ay2afyk"
+  ]
+ },
+ {
+  "model": "cmxxm0n7j000lga80p1krmj4r",
+  "slug": "altigreen-neev-low-deck",
+  "variants": [
+   "cmxxm0na7000nga80nz5ztwfv"
+  ]
+ },
+ {
+  "model": "cmxxm0nj8000qga80pvdkrqba",
+  "slug": "lohia-humsafar-iaq",
+  "variants": [
+   "cmxxm0nlj000sga8009onzcle"
+  ]
+ },
+ {
+  "model": "cmxxm0nvg000vga80v2ui5wnv",
+  "slug": "montra-super-auto",
+  "variants": [
+   "cmxxm0nxp000xga80wxxb9r35"
+  ]
+ },
+ {
+  "model": "cmxxm0o8y0010ga80k1ja1ot7",
+  "slug": "omega-seiki-stream",
+  "variants": [
+   "cmxxm0ob80012ga80x8p8nsfg"
+  ]
+ },
+ {
+  "model": "cmxxm0oms0015ga80hbgk6cun",
+  "slug": "omega-seiki-rage-plus",
+  "variants": [
+   "cmxxm0op90017ga80mo1w5akz"
+  ]
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng36rn0019ga4s6igxzu98",
+   "modelId": "cmx3d3bzm00d0gav0m06cq8vb",
+   "name": "Metallic Mat Black / Bordeaux Red",
+   "hex": "#1A1A1A",
+   "hex2": "#6D1A2A",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng36rn001aga4ssa5ok3ka",
+   "modelId": "cmx3d3bzm00d0gav0m06cq8vb",
+   "name": "Metallic Mat Stellar Blue / Fibroin Gray",
+   "hex": "#2E4A7A",
+   "hex2": "#9AA0A6",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng36rn001bga4s9rkgueqj",
+   "modelId": "cmx3d3bzm00d0gav0m06cq8vb",
+   "name": "Pearl Grace White / Fibroin Gray",
+   "hex": "#F2F2EF",
+   "hex2": "#9AA0A6",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng36rn001cga4s7z8ckh42",
+   "modelId": "cmx3d3bzm00d0gav0m06cq8vb",
+   "name": "Pearl Jade Green / Fibroin Gray",
+   "hex": "#5F8F7A",
+   "hex2": "#9AA0A6",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

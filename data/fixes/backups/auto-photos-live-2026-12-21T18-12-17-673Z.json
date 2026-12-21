@@ -1,0 +1,422 @@
+[
+ {
+  "slug": "bajaj-re-e-tec-9",
+  "devRemoved": [
+   {
+    "id": "cmx7ijdmb0024gai4nyl30na5",
+    "modelId": "cmx7ijdl20023gai4l1rrmi71",
+    "articleId": null,
+    "colourId": null,
+    "kind": "EXTERIOR",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "RE E-Tec 9.0 exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:27.635Z"
+   }
+  ]
+ },
+ {
+  "slug": "bajaj-re-e-tec-9",
+  "removed": [
+   {
+    "id": "cmx7ijdmb0024gai4nyl30na5",
+    "modelId": "cmx7ijdl20023gai4l1rrmi71",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "RE E-Tec 9.0 exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:27.635Z"
+   }
+  ]
+ },
+ {
+  "slug": "bajaj-re-e-tec-9",
+  "created": "cmxxlcvpv0000ga98vq311s6v"
+ },
+ {
+  "slug": "ape-city-plus",
+  "devRemoved": [
+   {
+    "id": "cmx7ijbsu000ygai4067anusi",
+    "modelId": "cmx7ijbrk000xgai44da7ob3b",
+    "articleId": null,
+    "colourId": null,
+    "kind": "EXTERIOR",
+    "url": "/brand/vehicle-types/auto-rickshaw.png",
+    "alt": "Ape City+ exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:25.278Z"
+   }
+  ]
+ },
+ {
+  "slug": "ape-city-plus",
+  "removed": [
+   {
+    "id": "cmx7ijbsu000ygai4067anusi",
+    "modelId": "cmx7ijbrk000xgai44da7ob3b",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/auto-rickshaw.png",
+    "alt": "Ape City+ exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:25.278Z"
+   }
+  ]
+ },
+ {
+  "slug": "ape-city-plus",
+  "created": "cmxxlcx7e0001ga98wcjmbw3a"
+ },
+ {
+  "slug": "ape-e-city-fx-max",
+  "devRemoved": [
+   {
+    "id": "cmx7ijdw10029gai41hne20sd",
+    "modelId": "cmx7ijdur0028gai4v0erdffv",
+    "articleId": null,
+    "colourId": null,
+    "kind": "EXTERIOR",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "Ape E-City FX Max exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:27.985Z"
+   }
+  ]
+ },
+ {
+  "slug": "ape-e-city-fx-max",
+  "removed": [
+   {
+    "id": "cmx7ijdw10029gai41hne20sd",
+    "modelId": "cmx7ijdur0028gai4v0erdffv",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "Ape E-City FX Max exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:27.985Z"
+   }
+  ]
+ },
+ {
+  "slug": "ape-e-city-fx-max",
+  "created": "cmxxlcynz0002ga980mjqwc1y"
+ },
+ {
+  "slug": "mahindra-treo",
+  "devRemoved": [
+   {
+    "id": "cmx7ijdbj001xgai4chov8qet",
+    "modelId": "cmx7ijda9001wgai4f9d4lqdd",
+    "articleId": null,
+    "colourId": null,
+    "kind": "EXTERIOR",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "Treo exterior",
+    "order": 3,
+    "createdAt": "2026-12-03T12:10:27.247Z"
+   }
+  ]
+ },
+ {
+  "slug": "mahindra-treo",
+  "removed": [
+   {
+    "id": "cmx7ijdbj001xgai4chov8qet",
+    "modelId": "cmx7ijda9001wgai4f9d4lqdd",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "Treo exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:27.247Z"
+   }
+  ]
+ },
+ {
+  "slug": "mahindra-treo",
+  "created": "cmxxld0s50003ga9808dvuj49"
+ },
+ {
+  "slug": "mahindra-treo",
+  "created": "cmxxld12i0004ga98i7gk8vxa"
+ },
+ {
+  "slug": "mahindra-treo",
+  "created": "cmxxld1cx0005ga98vnb71zjj"
+ },
+ {
+  "slug": "tvs-king-deluxe",
+  "devRemoved": [
+   {
+    "id": "cmx7ijc3r0015gai4eq0xk3o7",
+    "modelId": "cmx7ijc2h0014gai4fp1g97qc",
+    "articleId": null,
+    "colourId": null,
+    "kind": "EXTERIOR",
+    "url": "/brand/vehicle-types/auto-rickshaw.png",
+    "alt": "King Deluxe exterior",
+    "order": 3,
+    "createdAt": "2026-12-03T12:10:25.671Z"
+   }
+  ]
+ },
+ {
+  "slug": "tvs-king-deluxe",
+  "removed": [
+   {
+    "id": "cmx7ijc3r0015gai4eq0xk3o7",
+    "modelId": "cmx7ijc2h0014gai4fp1g97qc",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/auto-rickshaw.png",
+    "alt": "King Deluxe exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:25.671Z"
+   }
+  ]
+ },
+ {
+  "slug": "tvs-king-deluxe",
+  "created": "cmxxld4030006ga98o383q441"
+ },
+ {
+  "slug": "tvs-king-deluxe",
+  "created": "cmxxld4ae0007ga9879h5umhb"
+ },
+ {
+  "slug": "tvs-king-deluxe",
+  "created": "cmxxld4ks0008ga98m8ji4iuy"
+ },
+ {
+  "slug": "euler-hiload-ev",
+  "devRemoved": [
+   {
+    "id": "cmx7ije5q002egai46r4gi2k9",
+    "modelId": "cmx7ije4g002dgai4b22rbdoa",
+    "articleId": null,
+    "colourId": null,
+    "kind": "EXTERIOR",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "HiLoad EV exterior",
+    "order": 2,
+    "createdAt": "2026-12-03T12:10:28.334Z"
+   }
+  ]
+ },
+ {
+  "slug": "euler-hiload-ev",
+  "removed": [
+   {
+    "id": "cmx7ije5q002egai46r4gi2k9",
+    "modelId": "cmx7ije4g002dgai4b22rbdoa",
+    "articleId": null,
+    "colourId": null,
+    "kind": "OVERVIEW",
+    "url": "/brand/vehicle-types/ev-auto-rickshaw.png",
+    "alt": "HiLoad EV exterior",
+    "order": 1,
+    "createdAt": "2026-12-03T12:10:28.334Z"
+   }
+  ]
+ },
+ {
+  "slug": "euler-hiload-ev",
+  "created": "cmxxld66v0009ga98p2hrzqm7"
+ },
+ {
+  "slug": "euler-hiload-ev",
+  "created": "cmxxld6jb000aga98he793lvi"
+ },
+ {
+  "slug": "eltra-city-xtra",
+  "removed": []
+ },
+ {
+  "slug": "eltra-city-xtra",
+  "created": "cmxxld93n000bga98l5zokj6e"
+ },
+ {
+  "slug": "eltra-city-xtra",
+  "created": "cmxxld9e2000cga98rhlf1jhd"
+ },
+ {
+  "slug": "eltra-city-xtra",
+  "created": "cmxxld9of000dga98jbo706pi"
+ },
+ {
+  "slug": "eltra-cargo",
+  "removed": []
+ },
+ {
+  "slug": "eltra-cargo",
+  "created": "cmxxldaxw000ega989rydmvn9"
+ },
+ {
+  "slug": "mahindra-alfa-load",
+  "removed": []
+ },
+ {
+  "slug": "mahindra-alfa-load",
+  "created": "cmxxldc8z000fga985w9brizd"
+ },
+ {
+  "slug": "bajaj-maxima-z",
+  "removed": []
+ },
+ {
+  "slug": "bajaj-maxima-z",
+  "created": "cmxxldemh000gga9816sr8zt6"
+ },
+ {
+  "slug": "bajaj-maxima-z",
+  "created": "cmxxldex1000hga98h32gkp41"
+ },
+ {
+  "slug": "bajaj-maxima-z",
+  "created": "cmxxldf7h000iga983hhvj4l9"
+ },
+ {
+  "slug": "bajaj-maxima-x-wide",
+  "removed": []
+ },
+ {
+  "slug": "bajaj-maxima-x-wide",
+  "created": "cmxxldgbr000jga987r0i457o"
+ },
+ {
+  "slug": "ape-dx",
+  "removed": []
+ },
+ {
+  "slug": "ape-dx",
+  "created": "cmxxldhlq000kga98dln6udxs"
+ },
+ {
+  "slug": "ape-nxt-plus",
+  "removed": []
+ },
+ {
+  "slug": "ape-nxt-plus",
+  "created": "cmxxldiqy000lga98z87vlhr8"
+ },
+ {
+  "slug": "ape-e-xtra-fx-max",
+  "removed": []
+ },
+ {
+  "slug": "ape-e-xtra-fx-max",
+  "created": "cmxxldkgn000mga98q5rkfyzw"
+ },
+ {
+  "slug": "ape-e-xtra-fx-max",
+  "created": "cmxxldkr3000nga98zaoj7l9o"
+ },
+ {
+  "slug": "mahindra-treo-yaari",
+  "removed": []
+ },
+ {
+  "slug": "mahindra-treo-yaari",
+  "created": "cmxxldlt5000oga98zko3sujh"
+ },
+ {
+  "slug": "mahindra-treo-plus",
+  "removed": []
+ },
+ {
+  "slug": "mahindra-treo-plus",
+  "created": "cmxxldogu000pga98vr9yd4ea"
+ },
+ {
+  "slug": "mahindra-treo-plus",
+  "created": "cmxxldor8000qga9838ix4p2h"
+ },
+ {
+  "slug": "mahindra-treo-plus",
+  "created": "cmxxldp1l000rga981xgtnf0l"
+ },
+ {
+  "slug": "mahindra-e-alfa-super",
+  "removed": []
+ },
+ {
+  "slug": "mahindra-e-alfa-super",
+  "created": "cmxxldqiu000sga98w19tk03p"
+ },
+ {
+  "slug": "mahindra-e-alfa-super",
+  "created": "cmxxldqtb000tga98b3q8hqva"
+ },
+ {
+  "slug": "tvs-king-duramax",
+  "removed": []
+ },
+ {
+  "slug": "tvs-king-duramax",
+  "created": "cmxxlds3j000uga984gn8ql9k"
+ },
+ {
+  "slug": "tvs-king-kargo",
+  "removed": []
+ },
+ {
+  "slug": "tvs-king-kargo",
+  "created": "cmxxldthc000vga983cwa91ks"
+ },
+ {
+  "slug": "tvs-king-ev-max",
+  "removed": []
+ },
+ {
+  "slug": "tvs-king-ev-max",
+  "created": "cmxxldvr8000wga98c3t24w91"
+ },
+ {
+  "slug": "tvs-king-ev-max",
+  "created": "cmxxldw1s000xga98w1vsqiem"
+ },
+ {
+  "slug": "tvs-king-ev-max",
+  "created": "cmxxldwc3000yga98xuqljavd"
+ },
+ {
+  "slug": "atul-gem-paxx",
+  "removed": []
+ },
+ {
+  "slug": "atul-gem-paxx",
+  "created": "cmxxldxff000zga98483cpwrw"
+ },
+ {
+  "slug": "atul-elite",
+  "removed": []
+ },
+ {
+  "slug": "atul-elite",
+  "created": "cmxxldyil0010ga98kd58w7w8"
+ },
+ {
+  "slug": "atul-shakti",
+  "removed": []
+ },
+ {
+  "slug": "atul-shakti",
+  "created": "cmxxldzt60011ga98ntwsgvfb"
+ },
+ {
+  "slug": "atul-rik",
+  "removed": []
+ },
+ {
+  "slug": "atul-rik",
+  "created": "cmxxle0w50012ga98xu2z7f4l"
+ }
+]

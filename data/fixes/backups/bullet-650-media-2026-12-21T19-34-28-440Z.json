@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzumq005ega20t97hfci5",
+   "modelId": "cmx3d3bzl00cagav0w4h32u5o",
+   "name": "Cannon Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzumq005fga200rngtnl1",
+   "modelId": "cmx3d3bzl00cagav0w4h32u5o",
+   "name": "Battleship Blue",
+   "hex": "#2A3F6B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

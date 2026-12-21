@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmx4z9qoo00grtp10ki67kmy4",
+   "modelId": "cmx3d3bzk00btgav0akt2qo4c",
+   "name": "Pearl White",
+   "hex": "#F8FAFC",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmx4z9qoo00gstp10d1raf0ab",
+   "modelId": "cmx3d3bzk00btgav0akt2qo4c",
+   "name": "Titanium Grey",
+   "hex": "#64748B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmx4z9qoo00gttp10n6j3dwn7",
+   "modelId": "cmx3d3bzk00btgav0akt2qo4c",
+   "name": "Copper Bronze Matte",
+   "hex": "#B45309",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

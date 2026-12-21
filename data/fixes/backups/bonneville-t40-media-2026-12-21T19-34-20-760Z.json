@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5i6v002ygae00x0bf5vf",
+   "modelId": "cmx3d3bzn00e9gav0eorh69ut",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5i6v002zgae0wk3hp3mw",
+   "modelId": "cmx3d3bzn00e9gav0eorh69ut",
+   "name": "Racing Green",
+   "hex": "#1c4a32",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

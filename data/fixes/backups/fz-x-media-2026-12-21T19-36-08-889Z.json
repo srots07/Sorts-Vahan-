@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngu9gx002ega70q2jqebib",
+   "modelId": "cmx3d3bzl00cegav0qtg1cjrf",
+   "name": "Matte Copper",
+   "hex": "#9A5B34",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngu9gx002fga706yyxfuoo",
+   "modelId": "cmx3d3bzl00cegav0qtg1cjrf",
+   "name": "Matte Black",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngu9gx002gga70a542ivvb",
+   "modelId": "cmx3d3bzl00cegav0qtg1cjrf",
+   "name": "Metallic Blue",
+   "hex": "#1F4FA8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

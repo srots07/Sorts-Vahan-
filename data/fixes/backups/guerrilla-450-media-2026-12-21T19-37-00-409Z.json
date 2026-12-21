@@ -1,0 +1,95 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzkxb002mga20z4296h9w",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Apex Red",
+   "hex": "#B22222",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxb002nga207455jbin",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Apex Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxb002oga20wunmzwit",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Apex Green",
+   "hex": "#3E5B3A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxc002pga20sd6pgpo3",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Twilight Blue",
+   "hex": "#2A3F6B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxc002qga20yci6drps",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Shadow Ash",
+   "hex": "#55595E",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxc002rga20cl2716fy",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Smoke Silver",
+   "hex": "#A8A9AD",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxc002sga20ueizwi6q",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Peix Bronze",
+   "hex": "#8C6239",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxc002tga20tf4xciqf",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Brava Blue",
+   "hex": "#2E6DB4",
+   "hex2": "#F2C200",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzkxc002uga20l6afel3v",
+   "modelId": "cmx3d3bzl00c3gav0ljq6xl9c",
+   "name": "Yellow Ribbon",
+   "hex": "#F2C200",
+   "hex2": "#55595E",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

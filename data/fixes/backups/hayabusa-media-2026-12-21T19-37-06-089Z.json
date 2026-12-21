@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnghpsl0000gam47sfifhoc",
+   "modelId": "cmx3d3bzl00cwgav0uqx3t1ek",
+   "name": "Candy Daring Red / Black",
+   "hex": "#9B111E",
+   "hex2": "#0E0E10",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnghpsl0001gam4fcdlqybx",
+   "modelId": "cmx3d3bzl00cwgav0uqx3t1ek",
+   "name": "Metallic Galaxy Gray / Gold",
+   "hex": "#4A4D52",
+   "hex2": "#C9A227",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnghpsl0002gam4bgfc6gkf",
+   "modelId": "cmx3d3bzl00cwgav0uqx3t1ek",
+   "name": "Pearl Vigor Blue / White",
+   "hex": "#1F4FA8",
+   "hex2": "#F2F2EF",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

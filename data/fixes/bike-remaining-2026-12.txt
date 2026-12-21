@@ -1,0 +1,58 @@
+# Ex-showroom prices for the bikes left unchecked, read 2026-12-22.
+# slug|page date|Autocar path or full URL|Name=rupees;NewName<OldName=rupees;...|replace
+# ---- Autocar India, Delhi
+shine-100|15 Dec 2026|honda-bikes/shine-100|STD=65642
+h-ness-cb350|17 Dec 2026|honda-bikes/cb350|Standard=195200;DLX=197900;Chrome=199900
+splendor-plus|15 Dec 2026|hero-motocorp/splendor-plus|Drum Brake=78912;i3S Alloy=80045;125 Million Edition=81666;Special Edition=81666;Flex Fuel=82910;XTEC Drum=81283;XTEC Disc=84326;XTEC 2.0 Drum=83414|replace
+hf-deluxe|15 Dec 2026|hero-motocorp/hf-deluxe|All Black<Standard=58977;Kick Cast=62777;Self Cast=67984;i3S Cast=69367;Pro=71470;Flex Fuel=72792|replace
+xtreme-250r|17 Dec 2026|hero-motocorp/xtreme-250r|Standard=184000;Carbon=198000
+avenis-125|15 Dec 2026|suzuki/avenis|Standard Edition=84293;Ride Connect=85942;Special Edition=86677
+zest-110|23 Nov 2026|tvs/scooty-zest-110|Gloss<Standard=70850;Matte Series=72450;SXC=75750|replace
+mt-15|17 Dec 2026|yamaha/mt-15-v2|Standard=164410
+r15-v4|17 Dec 2026|yamaha/yzf-r15-v4|Standard=173050;Quickshifter=177700
+r15m|17 Dec 2026|yamaha/r15m|Metallic Grey=188130
+xsr-155|14 Dec 2026|yamaha/xsr-155|Standard=149990
+himalayan-450|15 Dec 2026|royal-enfield/himalayan|Base=305736;Pass=310028;Summit=314319
+classic-650|15 Dec 2026|royal-enfield/classic-650-twin|Hotrod=367592;Standard=372427;Black Chrome=382097;Hypershift=425589
+rc-390|13 Nov 2026|ktm/rc-390-2022|Standard=332777;GP Edition=332777
+roadster|17 Dec 2026|yezdi/roadster|Standard=196950
+r-12-gs|03 Dec 2026|bmw-bikes/r-12-gs|Pro=2540000
+cromwell-1200|09 Dec 2026|brixton-motorcycles/cromwell-1200|Standard=823778
+cromwell-1200x|09 Dec 2026|brixton-motorcycles/cromwell-1200-x|Standard=973819
+crossfire-500x|07 Dec 2026|brixton-motorcycles/crossfire-500-x|Standard=497277
+crossfire-500xc|19 Nov 2026|brixton-motorcycles/crossfire-500-xc|Standard=399999
+gold-star-650|15 Dec 2026|bsa/gold-star-650|Legacy Edition=359950
+scrambler-650|07 Dec 2026|bsa/scrambler-650|Raven Black=324950
+nightster|16 Dec 2026|harley-davidson/nightster|Standard=1454000
+pan-america-1250|15 Dec 2026|harley-davidson/pan-america|Special=2716000
+scrambler-full-throttle|07 Dec 2026|ducati/scrambler-2g|Standard=1374000
+scrambler-nightshift|07 Dec 2026|ducati/scrambler-2g|Standard=1346600
+panigale-v2|07 Dec 2026|ducati/panigale-v2|V2=1951000;V2 S=2153000
+panigale-v4|26 Nov 2026|ducati/panigale-v4|V4=3270000;V4 S=3979000
+monster|07 Dec 2026|ducati/monster-937|Dark=1350000;Monster=1399000;Monster+=1434000
+multistrada-v4|15 Dec 2026|ducati/multistrada-v4|V4=2506000;V4 S=3123000;V4 Rally Jade Green=3240000;V4 Rally Ducati Red=3240000;V4 Pikes Peak=3690000;V4 RS=4346700
+hypermotard-698-mono|07 Dec 2026|ducati/hypermotard-698-mono|Mono=1799000;Mono RVE=1908000
+hypermotard-v2|16 Dec 2026|ducati/hypermotard-v2|Standard=1653000;SP=2078000
+streetfighter-v2|16 Dec 2026|ducati/streetfighter-v2|V2=1786000;V2 S Ducati Red=1988000
+streetfighter-v4|15 Dec 2026|ducati/streetfighter-v4|V4=2926000;V4 S=3304000
+desmo450-mx|16 Dec 2026|ducati/desmo450-mx|Standard=1723600
+multistrada-v2|07 Dec 2026|ducati/multistrada-v2|V2=1926000;V2 S=2142000
+diavel-v4|03 Dec 2026|ducati/diavel-v4|Standard=2966000
+formula-73|07 Dec 2026|ducati/formula-73|Limited Edition=2000000
+e3-trion|19 Nov 2026|e3-electricai/trion|C1=99999;C1X=109999;C2=119999
+bgauss-c12-maxr|15 Dec 2026|bgauss/c12-maxr|MaxR=159990
+bgauss-oowah|19 Nov 2026|bgauss/oowah|EX=89990
+rorr-ez|15 Dec 2026|oben-electric/rorr-ez-sigma|3.4 kWh=109999;4.4 kWh=119999
+rorr|15 Dec 2026|oben-electric/rorr-evo|3.4 kWh=124999
+one|17 Dec 2026|simple-energy/simple-one|Standard=194999
+magnus-neo|15 Dec 2026|ampere/magnus|Standard=90999
+# ---- Autocar India news article (ex-showroom, city not given)
+desmo450-edx|05 Nov 2026|https://www.autocarindia.com/bike-news/ducati-desmo450-edx-launched-at-rs-1855-lakh-441250|Standard=1855000
+# ---- Manufacturer sites, labelled ex-showroom, city not stated
+gemopai-astrid-lite|-|https://www.gemopai.com/product/astrid-lite|Standard=111195
+gemopai-ryder|-|https://gemopai.com/product/ryder|Standard=70850
+gemopai-ryder-supermax|-|https://gemopai.com/product/ryder-supermax|Standard=79999
+ferrato-fev-650|-|https://opgmobility.com/product/fev650/|Standard=174339
+pure-epluto-7g|-|https://www.pureenergy.co.in/electric-scooters/epluto-7g|Standard=103865
+pure-epluto-7g-max|-|https://www.pureenergy.co.in/electric-scooters/epluto-7g-max|Standard=123948
+pure-etrance-neo|-|https://www.pureenergy.co.in/electric-scooters/etrance-neo|Standard=106105;Neo SX=84836;Neo Plus=112995

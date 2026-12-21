@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng32z9000jga4syl7elseh",
+   "modelId": "cmx3d3bzl00cygav0hutk4xvg",
+   "name": "Metallic Matte Black No.2",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng32z9000kga4s3dvl92h7",
+   "modelId": "cmx3d3bzl00cygav0hutk4xvg",
+   "name": "Pearl Grace White",
+   "hex": "#F2F2EF",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng32z9000lga4skkeag5pq",
+   "modelId": "cmx3d3bzl00cygav0hutk4xvg",
+   "name": "Metallic Royal Bronze",
+   "hex": "#7A5A3A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
