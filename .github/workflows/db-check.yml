@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:18 # same major version as Neon production
+        image: pgvector/pgvector:pg18 # same major version as Neon production, with pgvector
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres

@@ -100,6 +100,15 @@ const EnvSchema = z
     UPSTASH_REDIS_REST_URL: optionalUrl,
     UPSTASH_REDIS_REST_TOKEN: optional,
 
+    // Elasticsearch (optional)
+    ELASTICSEARCH_URL: optionalUrl,
+    ELASTICSEARCH_API_KEY: optional,
+
+    // Cassandra on DataStax Astra DB (optional). Bundle = path to the downloaded secure connect .zip.
+    ASTRA_DB_SECURE_BUNDLE_PATH: optional,
+    ASTRA_DB_APPLICATION_TOKEN: optional,
+    ASTRA_DB_KEYSPACE: optional,
+
     // Supabase Storage only (images / brochures we have rights to store). The database stays on Neon.
     SUPABASE_URL: optionalUrl,
     SUPABASE_SERVICE_ROLE_KEY: optional,
@@ -119,6 +128,8 @@ const EnvSchema = z
     };
     together(["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"], "Upstash");
     together(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_STORAGE_BUCKET"], "Supabase");
+    together(["ELASTICSEARCH_URL", "ELASTICSEARCH_API_KEY"], "Elasticsearch");
+    together(["ASTRA_DB_SECURE_BUNDLE_PATH", "ASTRA_DB_APPLICATION_TOKEN"], "Astra DB");
     if (e.NODE_ENV === "production" && !e.AUTH_SECRET) ctx.addIssue({ code: "custom", path: ["AUTH_SECRET"], message: "required in production" });
     if (e.NODE_ENV === "production" && !e.ENCRYPTION_KEY) ctx.addIssue({ code: "custom", path: ["ENCRYPTION_KEY"], message: "required in production (back up securely; losing it disables all admin 2FA)" });
   })
@@ -134,6 +145,8 @@ const EnvSchema = z
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean),
     supabaseStorageEnabled: !!(e.SUPABASE_URL && e.SUPABASE_SERVICE_ROLE_KEY && e.SUPABASE_STORAGE_BUCKET),
+    elasticsearchEnabled: !!(e.ELASTICSEARCH_URL && e.ELASTICSEARCH_API_KEY),
+    cassandraEnabled: !!(e.ASTRA_DB_SECURE_BUNDLE_PATH && e.ASTRA_DB_APPLICATION_TOKEN),
     upstashEnabled: !!(e.UPSTASH_REDIS_REST_URL && e.UPSTASH_REDIS_REST_TOKEN),
   }));
 

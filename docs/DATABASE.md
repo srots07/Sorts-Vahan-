@@ -74,6 +74,10 @@ psql -1 -v ON_ERROR_STOP=1 -v password=<new random password> -f scripts/db/dev-r
 npm run db:anonymize-dev
 ```
 
+## pgvector
+
+The migrations need the `vector` extension. `sv_dev` may not create it, so after creating or resetting `dev`, run `CREATE EXTENSION IF NOT EXISTS vector;` once as `neondb_owner` (Neon console → SQL Editor, branch `dev`, database `gaadihub`) before migrating. A local or shadow Postgres needs pgvector installed.
+
 ## Rules
 
 1. **Never run `prisma db push` against production.** It changes tables without writing a migration, so the history stops matching the database. Also never run `prisma migrate reset`, `db push --force-reset` or `migrate dev` against production: they can drop data.
