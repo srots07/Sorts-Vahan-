@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxwurafg0001ganwoox43v7s",
+   "modelId": "cmx7ijavn000egai493vewin2",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/9b6776a9-6ff3-45f7-9372-a48c94c2d924-bharatbenz2826c.png",
+   "alt": "BharatBenz 2826C BharatBenz 2826C",
+   "order": 0,
+   "createdAt": "2026-12-21T05:46:46.540Z"
+  },
+  {
+   "id": "cmx7ijawz000fgai4vsll7rq8",
+   "modelId": "cmx7ijavn000egai493vewin2",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/tipper.png",
+   "alt": "2826C exterior",
+   "order": 1,
+   "createdAt": "2026-12-03T12:10:24.131Z"
+  }
+ ],
+ "colours": []
+}

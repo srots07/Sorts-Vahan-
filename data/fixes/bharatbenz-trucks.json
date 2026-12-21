@@ -1,0 +1,1078 @@
+[
+ {
+  "slug": "bharatbenz-1117r",
+  "folder": "1117r",
+  "name": "1117R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (11T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1117r-67",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 11120,
+   "wheelbaseMm": 3360,
+   "fuelTankLitres": 215,
+   "gearbox": "Improved G85, 6F+1R, Mechanical, Sychromesh gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6380,
+   "widthMm": 2205,
+   "heightMm": 2420,
+   "groundClearanceMm": 205
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 1978000
+   },
+   {
+    "name": "Top",
+    "price": 2190000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1217c",
+  "folder": "1217c",
+  "name": "1217C",
+  "bodyType": "Tipper",
+  "segment": "Tipper (13T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1217c-77",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 13000,
+   "wheelbaseMm": 3160,
+   "fuelTankLitres": 171,
+   "gearbox": "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI",
+   "lengthMm": 5435,
+   "widthMm": 2135,
+   "heightMm": 2420,
+   "groundClearanceMm": 245
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 2688000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1217r",
+  "folder": "1217r",
+  "name": "1217R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (12T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1217r-68",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 11990,
+   "wheelbaseMm": 3360,
+   "fuelTankLitres": 215,
+   "gearbox": "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6380,
+   "widthMm": 2420,
+   "heightMm": 2500,
+   "groundClearanceMm": 245
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 2237000
+   },
+   {
+    "name": "Top",
+    "price": 2378000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1217re",
+  "folder": "1217re",
+  "name": "1217RE",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (13T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1217re-69",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 13000,
+   "wheelbaseMm": 3360,
+   "fuelTankLitres": 215,
+   "gearbox": "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6380,
+   "widthMm": 2420,
+   "heightMm": 2500,
+   "groundClearanceMm": 245
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 2301000
+   },
+   {
+    "name": "Top",
+    "price": 2435000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1417r",
+  "folder": "1417r",
+  "name": "1417R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (14T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1417r-70",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 14050,
+   "wheelbaseMm": 3360,
+   "fuelTankLitres": 215,
+   "gearbox": "G85 - 6F+1R, Mechanical, Synchromesh gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6380,
+   "widthMm": 2240,
+   "heightMm": 2475,
+   "groundClearanceMm": 220
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 2406000
+   },
+   {
+    "name": "Top",
+    "price": 2540000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1417re",
+  "folder": "1417re",
+  "name": "1417RE",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (14T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1417re-71",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 14500,
+   "wheelbaseMm": 3360,
+   "fuelTankLitres": 215,
+   "gearbox": "G85 - 6F+1R, Mechanical, Synchromesh gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6380,
+   "widthMm": 2240,
+   "heightMm": 2475,
+   "groundClearanceMm": 220
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 2364000
+   },
+   {
+    "name": "Top",
+    "price": 2546000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1617rd",
+  "folder": "1617rd",
+  "name": "1617RD",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (16T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1617rd-86",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 15900,
+   "wheelbaseMm": 3760,
+   "fuelTankLitres": 200,
+   "gearbox": "G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 7020,
+   "widthMm": 2360,
+   "heightMm": 2520,
+   "groundClearanceMm": 240
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 2425000
+   },
+   {
+    "name": "Top",
+    "price": 2618000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1917r",
+  "folder": "1917r",
+  "name": "1917R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (18T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/mdt-specifications-1917r-73",
+  "specs": {
+   "powerBhp": 168,
+   "torqueNm": 520,
+   "cylinders": 4,
+   "engineCc": 3900,
+   "engine": "4D34i",
+   "gvwKg": 18500,
+   "wheelbaseMm": 5100,
+   "fuelTankLitres": 215,
+   "gearbox": "Improved G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 8600,
+   "widthMm": 2457,
+   "heightMm": 2600,
+   "groundClearanceMm": 275
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 2224000
+   },
+   {
+    "name": "Top",
+    "price": 2609000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-2826r",
+  "folder": "2826r",
+  "name": "2826R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (28T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-r-specifications-2826r-90",
+  "specs": {
+   "powerBhp": 335,
+   "torqueNm": 950,
+   "cylinders": 6,
+   "engineCc": 6700,
+   "engine": "6D26 BSVI OBD-II",
+   "gvwKg": 28000,
+   "wheelbaseMm": 5175,
+   "fuelTankLitres": 380,
+   "gearbox": "New G85, 6S + 1R &amp; Manual - Synchromesh with OD",
+   "lengthMm": 9890,
+   "widthMm": 2490,
+   "heightMm": 2850,
+   "groundClearanceMm": 225
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 3798000
+   },
+   {
+    "name": "Top",
+    "price": 4148000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-3526r",
+  "folder": "3526r",
+  "name": "3526R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (35T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-r-specifications-3526r-91",
+  "specs": {
+   "powerBhp": 335,
+   "torqueNm": 950,
+   "cylinders": 6,
+   "engineCc": 6700,
+   "engine": "6D26 BSVI OBD-II",
+   "gvwKg": 35000,
+   "wheelbaseMm": 5775,
+   "fuelTankLitres": 380,
+   "gearbox": "New G85, 6S + 1R & Manual - Synchromesh with OD",
+   "lengthMm": 10490,
+   "widthMm": 2490,
+   "heightMm": 2960,
+   "groundClearanceMm": 210
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 3597000
+   },
+   {
+    "name": "Top",
+    "price": 3992000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-3832r",
+  "folder": "3832r",
+  "name": "3832R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (38T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-r-specifications-3832r-92",
+  "specs": {
+   "powerBhp": 410,
+   "torqueNm": 1200,
+   "cylinders": 6,
+   "engineCc": 6700,
+   "engine": "6D26 BSVI OBD-II",
+   "gvwKg": 38000,
+   "wheelbaseMm": 5900,
+   "fuelTankLitres": 330,
+   "gearbox": "G131, 9F + 1R & Manual - Synchromesh",
+   "lengthMm": 10435,
+   "widthMm": 2490,
+   "heightMm": 2930,
+   "groundClearanceMm": 170
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 4075000
+   },
+   {
+    "name": "Top",
+    "price": 4434000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4232r",
+  "folder": "4232r",
+  "name": "4232R",
+  "bodyType": "Commercial Truck",
+  "segment": "Tanker / haulage truck (42T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-r-specifications-4232r-93",
+  "specs": {
+   "powerBhp": 410,
+   "torqueNm": 1200,
+   "cylinders": 6,
+   "engineCc": 6700,
+   "engine": "6D26 BSVI OBD-II",
+   "gvwKg": 42000,
+   "wheelbaseMm": 6575,
+   "fuelTankLitres": 380,
+   "gearbox": "G131, 9 speed &amp; Manual - Synchromesh",
+   "lengthMm": 9920,
+   "widthMm": 2490,
+   "heightMm": 2940,
+   "groundClearanceMm": 220
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 3807000
+   },
+   {
+    "name": "Top",
+    "price": 4047000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4832r",
+  "folder": "4832r",
+  "name": "4832R",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (48T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-r-specifications-4832r-95",
+  "specs": {
+   "powerBhp": 410,
+   "torqueNm": 1200,
+   "cylinders": 6,
+   "engineCc": 6700,
+   "engine": "6D26 BSVI OBD-II",
+   "gvwKg": 47500,
+   "wheelbaseMm": 6575,
+   "fuelTankLitres": 330,
+   "gearbox": "G131, 9 speed & Manual - Synchromesh",
+   "lengthMm": 11185,
+   "widthMm": 2490,
+   "heightMm": 2985,
+   "groundClearanceMm": 180
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 4158000
+   },
+   {
+    "name": "Top",
+    "price": 4628000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-2823rt",
+  "folder": "2823rt",
+  "name": "2823RT",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (28T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-2823rt-63",
+  "specs": {
+   "powerBhp": 241,
+   "torqueNm": 850,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM926",
+   "gvwKg": 28000,
+   "wheelbaseMm": 4275,
+   "fuelTankLitres": 330,
+   "gearbox": "G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 7335,
+   "widthMm": 2490,
+   "heightMm": 2960,
+   "groundClearanceMm": 247
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3346000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-3523rt",
+  "folder": "3523rt",
+  "name": "3523RT",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (35T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-3523rt-64",
+  "specs": {
+   "powerBhp": 241,
+   "torqueNm": 850,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM926",
+   "gvwKg": 35000,
+   "wheelbaseMm": 5775,
+   "fuelTankLitres": 330,
+   "gearbox": "G85, 6F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 8835,
+   "widthMm": 2490,
+   "heightMm": 2965,
+   "groundClearanceMm": 230
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 4284000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4228rt",
+  "folder": "4228rt",
+  "name": "4228RT",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (42T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-4228rt-65",
+  "specs": {
+   "powerBhp": 282,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM926",
+   "gvwKg": 42000,
+   "wheelbaseMm": 6575,
+   "fuelTankLitres": 330,
+   "gearbox": "G131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 9635,
+   "widthMm": 2490,
+   "heightMm": 2955,
+   "groundClearanceMm": 247
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 4563000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4828rt",
+  "folder": "4828rt",
+  "name": "4828RT",
+  "bodyType": "Commercial Truck",
+  "segment": "Haulage truck (48T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-rt-specifications-4828rt-66",
+  "specs": {
+   "powerBhp": 282,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "gvwKg": 47500,
+   "wheelbaseMm": 6975,
+   "fuelTankLitres": 280,
+   "gearbox": "G 131HD, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 10932,
+   "widthMm": 2580,
+   "heightMm": 3500,
+   "groundClearanceMm": 170
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 6499000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-1926c",
+  "folder": "1926c",
+  "name": "1926C",
+  "bodyType": "Tipper",
+  "segment": "Tipper (18T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-1926c-76",
+  "specs": {
+   "powerBhp": 256,
+   "torqueNm": 900,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "gvwKg": 18500,
+   "wheelbaseMm": 3600,
+   "gearbox": "Improved G85, 6F+1R, Mechanical, Synchromesh Gears ; G131, 9F+1R, Mechanical Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6185,
+   "widthMm": 2490,
+   "heightMm": 2960,
+   "groundClearanceMm": 265
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3651000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-2828c-hx",
+  "folder": "2828c-hx",
+  "name": "2828C HX",
+  "bodyType": "Tipper",
+  "segment": "Tipper (28T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2828c-hx-31",
+  "specs": {
+   "powerBhp": 377,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926 BSVI OBD-II",
+   "gvwKg": 28000,
+   "wheelbaseMm": 4575,
+   "gearbox": "G131 | G131HD (O), 9F+1R, Manual, Synchromesh Gears",
+   "lengthMm": 8380,
+   "widthMm": 2590,
+   "heightMm": 3260,
+   "groundClearanceMm": 247
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 4232000
+   },
+   {
+    "name": "Top",
+    "price": 5370000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-3532c-hx",
+  "folder": "3532c-hx",
+  "name": "3532C HX",
+  "bodyType": "Tipper",
+  "segment": "Tipper (35T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-3532c-hx-104",
+  "specs": {
+   "powerBhp": 424,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926 BSVI OBD-II",
+   "gvwKg": 35000,
+   "wheelbaseMm": 5175,
+   "gearbox": "G131HD, 9F+1R, Manual, Synchromesh Gears",
+   "lengthMm": 9015,
+   "widthMm": 2550,
+   "heightMm": 3800,
+   "groundClearanceMm": 247
+  },
+  "variants": []
+ },
+ {
+  "slug": "bharatbenz-2828ch",
+  "folder": "2828ch",
+  "name": "2828CH",
+  "bodyType": "Tipper",
+  "segment": "Tipper (28T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2828ch-89",
+  "specs": {
+   "powerBhp": 282,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "gvwKg": 27600,
+   "wheelbaseMm": 4275,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 7185,
+   "widthMm": 2490,
+   "heightMm": 2995,
+   "groundClearanceMm": 331
+  },
+  "variants": [
+   {
+    "name": "Base",
+    "price": 4496000
+   },
+   {
+    "name": "Top",
+    "price": 4702000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-2832cm-torqshift",
+  "folder": "2832cm-torqshift",
+  "name": "2832CM TorqShift",
+  "bodyType": "Tipper",
+  "segment": "Tipper (28T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2832cm-torqshift-98",
+  "specs": {
+   "powerBhp": 424,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM926 BSVI OBD-II",
+   "gvwKg": 28000,
+   "wheelbaseMm": 4275,
+   "gearbox": "TORQSHIFT, 12F + 4R",
+   "lengthMm": 8185,
+   "widthMm": 2540,
+   "heightMm": 3835,
+   "groundClearanceMm": 349
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3718000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-3532cm-torqshift",
+  "folder": "3532cm-torqshift",
+  "name": "3532CM TorqShift",
+  "bodyType": "Tipper",
+  "segment": "Tipper (35T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-3532cm-torqshift-99",
+  "specs": {
+   "powerBhp": 424,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM926 BSVI OBD-II",
+   "gvwKg": 35000,
+   "wheelbaseMm": 5175,
+   "gearbox": "TORQSHIFT, 12F + 4R",
+   "lengthMm": 9015,
+   "widthMm": 2550,
+   "heightMm": 3800,
+   "groundClearanceMm": 359
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 6785000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-2828c-rmc",
+  "folder": "2828c-rmc",
+  "name": "2828C RMC",
+  "bodyType": "Commercial Truck",
+  "segment": "Transit mixer (28T GVW)",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-c-specifications-2828c-rmc-97",
+  "specs": {
+   "powerBhp": 375,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926 BSVI OBD-II",
+   "gvwKg": 28000,
+   "wheelbaseMm": 4575,
+   "gearbox": "G131, 9F + 1 R & Manual - Synchromesh",
+   "lengthMm": 9475,
+   "widthMm": 2600,
+   "heightMm": 3830,
+   "groundClearanceMm": 290
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 4794000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4023t",
+  "folder": "4023t",
+  "name": "4023T",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4023t-38",
+  "specs": {
+   "powerBhp": 241,
+   "torqueNm": 850,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "wheelbaseMm": 3300,
+   "fuelTankLitres": 455,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 5780,
+   "widthMm": 2490,
+   "heightMm": 2960,
+   "groundClearanceMm": 237,
+   "gcwKg": 39500
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 2911000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4028t",
+  "folder": "4028t",
+  "name": "4028T",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4028t-56",
+  "specs": {
+   "powerBhp": 282,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "G131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6065,
+   "widthMm": 2490,
+   "heightMm": 2975,
+   "groundClearanceMm": 304,
+   "gcwKg": 39500
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 2961000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4628t-4x2",
+  "folder": "4628t-4x2",
+  "name": "4628T 4x2",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4628t-4x2-85",
+  "specs": {
+   "powerBhp": 282,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6063,
+   "widthMm": 2490,
+   "heightMm": 2920,
+   "groundClearanceMm": 304,
+   "gcwKg": 45500
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3451000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-5528t-4x2",
+  "folder": "5528t-4x2",
+  "name": "5528T 4x2",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5528t-4x2-78",
+  "specs": {
+   "powerBhp": 282,
+   "torqueNm": 1100,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6065,
+   "widthMm": 2490,
+   "heightMm": 2975,
+   "groundClearanceMm": 304,
+   "gcwKg": 55000
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3961000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-4032t-torqshift",
+  "folder": "4032t-torqshift",
+  "name": "4032T TorqShift",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-4032t-torqshift-83",
+  "specs": {
+   "powerBhp": 429,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926, BSVI OBD-II",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "TORQSHIFT, 12F + 4R",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6063,
+   "widthMm": 2490,
+   "heightMm": 2975,
+   "groundClearanceMm": 230
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3602000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-5032t",
+  "folder": "5032t",
+  "name": "5032T",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5032t-82",
+  "specs": {
+   "powerBhp": 316,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6065,
+   "widthMm": 2490,
+   "heightMm": 2975,
+   "groundClearanceMm": 304,
+   "gcwKg": 50000
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3791000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-5432t",
+  "folder": "5432t",
+  "name": "5432T",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5432t-81",
+  "specs": {
+   "powerBhp": 316,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6065,
+   "widthMm": 2490,
+   "heightMm": 2975,
+   "groundClearanceMm": 304,
+   "gcwKg": 54000
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3738000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-5532t-4x2-torqshift",
+  "folder": "5532t-4x2-torqshift",
+  "name": "5532T 4x2 TorqShift",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-4x2-torqshift-80",
+  "specs": {
+   "powerBhp": 316,
+   "torqueNm": 1250,
+   "engine": "OM 926",
+   "wheelbaseMm": 3600,
+   "fuelTankLitres": 455,
+   "gearbox": "TORQSHIFT 12F + 4R",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6065,
+   "widthMm": 2490,
+   "heightMm": 2975,
+   "groundClearanceMm": 304,
+   "gcwKg": 55000
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 3701000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-5532t-6x4-torqshift",
+  "folder": "5532t-6x4-torqshift",
+  "name": "5532T 6x4 TorqShift",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-6x4-torqshift-79",
+  "specs": {
+   "powerBhp": 316,
+   "torqueNm": 1250,
+   "engine": "OM 926",
+   "wheelbaseMm": 3975,
+   "fuelTankLitres": 455,
+   "gearbox": "TORQSHIFT 12F + 4R",
+   "emission": "Bharat Stage VI - OBD-2",
+   "lengthMm": 6935,
+   "widthMm": 2490,
+   "heightMm": 2910,
+   "groundClearanceMm": 255,
+   "gcwKg": 55000
+  },
+  "variants": [
+   {
+    "name": "Standard",
+    "price": 4400000
+   }
+  ]
+ },
+ {
+  "slug": "bharatbenz-5532t-hr",
+  "folder": "5532t-hr",
+  "name": "5532T HR",
+  "bodyType": "Trailer",
+  "segment": "Tractor-trailer",
+  "fuel": "Diesel",
+  "src": "https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-hr-102",
+  "specs": {
+   "powerBhp": 429,
+   "torqueNm": 1250,
+   "cylinders": 6,
+   "engineCc": 7200,
+   "engine": "OM 926, BSVI OBD-II",
+   "wheelbaseMm": 3975,
+   "fuelTankLitres": 455,
+   "gearbox": "G 131, 9F+1R, Mechanical, Synchromesh Gears",
+   "lengthMm": 6935,
+   "widthMm": 2490,
+   "heightMm": 2950,
+   "groundClearanceMm": 209
+  },
+  "variants": []
+ }
+]
