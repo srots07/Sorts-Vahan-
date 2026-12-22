@@ -6,8 +6,8 @@ import { Scale, ArrowRight } from "lucide-react";
 import { CompareLandingBuilder } from "@/components/CompareModelPicker";
 
 export const metadata: Metadata = pageMeta({
-  title: "Compare Cars, Bikes, Trucks, Autos & Buses Side by Side",
-  description: "Compare vehicles side by side on price, mileage, engine, dimensions and features before you buy.",
+  title: "Compare Cars, Bikes, Trucks & Buses",
+  description: "Compare cars, bikes, trucks, autos and buses side by side on on-road price, mileage, engine, dimensions, safety and features before you buy.",
   path: "/compare",
 });
 

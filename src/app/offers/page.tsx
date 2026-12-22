@@ -9,7 +9,7 @@ import { SmartImage } from "@/components/SmartImage";
 
 export const metadata: Metadata = pageMeta({
   title: "Car & Bike Offers, Festive and Corporate Deals",
-  description: "Current offers and deals on new cars and two-wheelers in your city.",
+  description: "Check current dealer offers, festive discounts, exchange bonuses and corporate deals on new cars and two-wheelers available in your city.",
   path: "/offers",
 });
 

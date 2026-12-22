@@ -4,7 +4,7 @@ import { ChargingStationClient } from "@/components/VehicleToolsExtra";
 
 export const metadata: Metadata = pageMeta({
   title: "EV Charging Stations in India",
-  description: "Find electric vehicle charging stations near you.",
+  description: "Find public electric vehicle charging stations near you across India with connector types, charging speeds, availability and route support.",
   path: "/charging-stations",
 });
 

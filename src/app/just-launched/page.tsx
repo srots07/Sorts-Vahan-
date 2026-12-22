@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "Just Launched Vehicles in India",
-  description: "The newest cars, bikes and commercial vehicles launched in India, with prices and specifications.",
+  description: "Discover the newest cars, bikes, scooters and commercial vehicles launched in India with city-wise on-road prices, variants and specs.",
   path: "/just-launched",
 });
 

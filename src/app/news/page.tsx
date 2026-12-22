@@ -20,8 +20,8 @@ function formatDate(ms: number) {
 }
 
 export const metadata: Metadata = pageMeta({
-  title: "Automobile News Live: Launches, Reviews & Industry Updates",
-  description: "Live automobile news, EV launches, commercial truck updates, 3-wheeler industry insights and expert reviews.",
+  title: "Automobile News: Launches, Reviews & Updates",
+  description: "Read live automobile news, new EV launches, commercial truck updates, 3-wheeler industry insights, road tests and expert vehicle reviews.",
   path: "/news",
 });
 

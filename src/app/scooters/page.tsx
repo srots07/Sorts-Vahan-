@@ -7,8 +7,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Scooters in India: Prices, Mileage & Electric Range",
-  description: "Compare petrol and electric scooters in India by on-road price, mileage, range and features.",
+  title: "Scooters in India: Prices, Mileage & EV Range",
+  description: "Compare petrol and electric scooters in India by city-wise on-road price, real-world mileage, battery range, variants and key features.",
   path: "/scooters",
 });
 

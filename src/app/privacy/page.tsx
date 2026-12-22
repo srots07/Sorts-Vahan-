@@ -6,8 +6,8 @@ import { env } from "@/lib/env";
 import { getSelectedLocale } from "@/lib/city";
 
 export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: "How Sorts Vahan collects, uses, shares and protects your personal data under India's DPDP Act.",
+  title: "Privacy Policy & Data Protection",
+  description: "Read how Sorts Vahan collects, uses, shares and protects your personal data and privacy preferences under India's DPDP Act and applicable laws.",
   alternates: {
     canonical: `${env.NEXT_PUBLIC_SITE_URL}/privacy`,
   },

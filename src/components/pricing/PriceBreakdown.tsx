@@ -228,7 +228,7 @@ export function PriceBreakdown({
       <div className="flex gap-3 items-start">
         {!compact && data.vehicle.image && (
           <span className="relative h-16 w-24 rounded-[14px] overflow-hidden bg-surface-2 shrink-0">
-            <SmartImage src={data.vehicle.image} alt="" width={192} height={128} className="w-full h-full object-cover" />
+            <SmartImage src={data.vehicle.image} alt={data.vehicle.name} width={192} height={128} className="w-full h-full object-cover" />
           </span>
         )}
         <div className="min-w-0 flex-1 space-y-2">

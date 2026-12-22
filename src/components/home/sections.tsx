@@ -367,7 +367,7 @@ export async function BrandsSection({ locale }: { locale: Locale }) {
         <Link href={href} className="group flex flex-col items-center gap-2 text-center">
           {/* White tile keeps every uploaded logo legible in dark mode */}
           <span className="w-full aspect-[4/3] rounded-[14px] bg-white border border-border flex items-center justify-center p-3 sm:p-4 overflow-hidden transition group-hover:shadow-lg group-hover:-translate-y-0.5">
-            <SmartImage logo src={b.logo} alt="" width={120} height={90} className="max-h-full max-w-full w-auto h-auto object-contain" />
+            <SmartImage logo src={b.logo} alt={`${b.name} logo`} width={120} height={90} className="max-h-full max-w-full w-auto h-auto object-contain" />
           </span>
           <span className="text-xs sm:text-sm font-semibold group-hover:text-accent">{b.name}</span>
         </Link>
@@ -448,7 +448,7 @@ function UpdateCard({ a }: { a: ArticleListItem }) {
       <TiltCard className="h-full rounded-[14px] border border-border bg-surface-2/60 overflow-hidden">
         <Link href={articleHref(a)} className="flex h-full flex-col">
           <div className="card-media relative aspect-[16/9] overflow-hidden">
-            <SmartImage src={a.coverUrl} alt="" width={600} height={338} sizes="(min-width:640px) 300px, 78vw" className="w-full h-full object-cover" />
+            <SmartImage src={a.coverUrl} alt={a.title} width={600} height={338} sizes="(min-width:640px) 300px, 78vw" className="w-full h-full object-cover" />
             {a.kind === "VIDEO" && (
               <>
                 <span className="absolute inset-0 flex items-center justify-center bg-black/25" aria-hidden="true">

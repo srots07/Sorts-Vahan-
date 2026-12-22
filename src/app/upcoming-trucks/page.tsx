@@ -6,8 +6,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Upcoming Commercial Trucks: Expected Launch & Prices",
-  description: "Upcoming commercial trucks, electric mini trucks and heavy-duty haulers launching in India.",
+  title: "Upcoming Trucks: Expected Launch & Prices",
+  description: "Explore upcoming commercial trucks, electric mini trucks and heavy-duty haulers launching in India with expected prices, payload and launch dates.",
   path: "/upcoming-trucks",
 });
 

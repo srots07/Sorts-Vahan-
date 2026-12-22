@@ -6,8 +6,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Upcoming Cars in India: Expected Price & Launch Date",
-  description: "Upcoming car launches in India with expected prices and launch timelines.",
+  title: "Upcoming Cars in India: Price & Launch",
+  description: "Track upcoming car launches in India with expected ex-showroom prices, launch timelines, powertrain options, key specs and early details.",
   path: "/upcoming-cars",
 });
 

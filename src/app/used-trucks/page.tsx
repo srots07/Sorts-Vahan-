@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "Used Commercial Trucks, Pickups & Tippers",
-  description: "Browse verified pre-owned trucks, mini trucks, pickups, tippers and trailers across India.",
+  description: "Browse verified pre-owned commercial trucks, mini trucks, pickups, tippers and trailers across India with payload specs and fair pricing.",
   path: "/used-trucks",
 });
 

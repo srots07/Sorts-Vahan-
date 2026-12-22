@@ -51,9 +51,11 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
   const resolved = await resolveBrandSegment(segment);
   if (!resolved) return {};
   const { brand, type } = resolved;
+  const fullBrandTitle = `${brand.name} ${BRAND_LABEL[type]} & Prices`;
+  const brandTitle = fullBrandTitle.length <= 46 ? fullBrandTitle : `${brand.name} ${BRAND_LABEL[type]}`;
   return pageMeta({
-    title: `${brand.name} ${BRAND_LABEL[type]}: Models & On-Road Prices`,
-    description: `All ${brand.name} ${BRAND_LABEL[type].toLowerCase()} in India with on-road prices, variants and specifications.`,
+    title: brandTitle,
+    description: `Explore all ${brand.name} ${BRAND_LABEL[type].toLowerCase()} in India with city-wise on-road prices, variants, mileage, specs, photos and dealer offers.`,
     path: getBrandUrl(type, brand.slug),
     noindex: !models.some((m) => m.brand.slug === brand.slug && m.type === type),
   });

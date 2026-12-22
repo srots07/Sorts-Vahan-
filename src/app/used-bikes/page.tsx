@@ -6,8 +6,8 @@ import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Used Bikes",
-  description: "Browse and submit verified used bikes and scooters across India.",
+  title: "Used Bikes & Scooters in India",
+  description: "Browse and submit verified used bikes and scooters across India with fair pricing, mileage records, condition checks and seller contacts.",
   path: "/used-bikes",
 });
 

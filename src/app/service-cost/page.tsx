@@ -4,7 +4,7 @@ import { ServiceCostClient } from "@/components/VehicleToolsExtra";
 
 export const metadata: Metadata = pageMeta({
   title: "Vehicle Service Cost Estimates",
-  description: "Estimate scheduled service and maintenance costs for your vehicle.",
+  description: "Estimate scheduled service intervals, spare part replacements and annual maintenance costs for your car, bike or commercial vehicle in India.",
   path: "/service-cost",
 });
 

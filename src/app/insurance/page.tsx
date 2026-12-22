@@ -7,7 +7,7 @@ import { InsuranceComparisonClient } from "@/components/VehicleToolsExtra";
 
 export const metadata: Metadata = pageMeta({
   title: "Vehicle Insurance Comparison",
-  description: "Estimate and compare car and two-wheeler insurance premiums in India.",
+  description: "Estimate and compare comprehensive and third-party car and two-wheeler insurance premiums in India with IDV, add-ons and renewal quotes.",
   path: "/insurance",
 });
 

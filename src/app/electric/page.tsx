@@ -11,7 +11,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "Electric Vehicles in India: EV Prices & Range",
-  description: "Explore electric cars, scooters, bikes and commercial EVs in India with prices, range and charging details.",
+  description: "Explore electric cars, scooters, bikes and commercial EVs in India with city-wise on-road prices, battery range, charging times and specs.",
   path: "/electric",
 });
 

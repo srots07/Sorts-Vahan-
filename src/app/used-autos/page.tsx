@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "Used Auto Rickshaws & 3-Wheelers",
-  description: "Browse verified pre-owned auto rickshaws, cargo 3-wheelers and EV autos across India.",
+  description: "Browse verified pre-owned passenger auto rickshaws, cargo 3-wheelers and electric autos across India with mileage and pricing details.",
   path: "/used-autos",
 });
 

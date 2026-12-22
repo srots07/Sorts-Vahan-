@@ -179,7 +179,7 @@ export function Lightbox({
               }}
               className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition ${i === wrap(index, photos.length) ? "border-white" : "border-transparent opacity-60 hover:opacity-100"}`}
             >
-              <SmartImage src={p.url} alt="" fill sizes="80px" className="object-cover" />
+              <SmartImage src={p.url} alt={p.alt || `${title} thumbnail ${i + 1}`} fill sizes="80px" className="object-cover" />
             </button>
           ))}
         </div>

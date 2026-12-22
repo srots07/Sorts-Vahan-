@@ -6,8 +6,8 @@ import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Used Buses",
-  description: "Browse pre-owned school, staff, city and intercity buses across India.",
+  title: "Used Buses for Sale in India",
+  description: "Browse pre-owned school, staff, city and intercity buses across India with seating capacity, mileage, condition details and verified pricing.",
   path: "/used-buses",
 });
 

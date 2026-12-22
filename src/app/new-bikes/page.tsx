@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "New Bikes in India: Prices, Mileage & Specs",
-  description: "Browse new motorcycles and scooters in India with city-wise on-road prices, mileage, variants and specifications.",
+  description: "Browse new motorcycles and scooters in India with city-wise on-road prices, mileage, variants, engine specs, photos and dealer offers.",
   path: "/new-bikes",
 });
 
