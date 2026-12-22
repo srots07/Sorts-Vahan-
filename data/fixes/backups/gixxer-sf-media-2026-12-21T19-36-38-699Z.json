@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngcpkb0003gacc7nij2jkg",
+   "modelId": "cmx3d3bzl00cqgav0k81l7mra",
+   "name": "Metallic Oort Gray / Pearl Blaze Orange",
+   "hex": "#5B6168",
+   "hex2": "#E8622A",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngcpkb0004gaccfvf36an9",
+   "modelId": "cmx3d3bzl00cqgav0k81l7mra",
+   "name": "Glass Sparkle Black / Metallic Oort Gray",
+   "hex": "#0E0E10",
+   "hex2": "#5B6168",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngcpkb0005gaccqtz71ly5",
+   "modelId": "cmx3d3bzl00cqgav0k81l7mra",
+   "name": "Metallic Triton Blue / Pearl Glacier White",
+   "hex": "#1F3F8F",
+   "hex2": "#F2F2EF",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngcpkb0006gaccivpph96q",
+   "modelId": "cmx3d3bzl00cqgav0k81l7mra",
+   "name": "Metallic Oort Gray / Pearl Mira Red",
+   "hex": "#5B6168",
+   "hex2": "#B0122B",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

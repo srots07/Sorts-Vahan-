@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng3cfk002bga4smo1trbtw",
+   "modelId": "cmx3d3bzl00cvgav0lzei0coy",
+   "name": "Metallic Triton Blue",
+   "hex": "#1F3F8F",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3cfk002cga4syt0irbru",
+   "modelId": "cmx3d3bzl00cvgav0lzei0coy",
+   "name": "Metallic Matte Sword Silver",
+   "hex": "#8E9196",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3cfk002dga4sfj2g2zx8",
+   "modelId": "cmx3d3bzl00cvgav0lzei0coy",
+   "name": "Metallic Matte Black No.2",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

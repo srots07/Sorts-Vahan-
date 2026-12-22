@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng35ne0013ga4sjsgjyx0y",
+   "modelId": "cmx3d3bzm00czgav04adskg3x",
+   "name": "Champion Yellow No.2 / Glossy Sparkle Black",
+   "hex": "#F2C200",
+   "hex2": "#0E0E10",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng35ne0014ga4svi3g8gna",
+   "modelId": "cmx3d3bzm00czgav04adskg3x",
+   "name": "Glossy Sparkle Black / Pearl Mira Red",
+   "hex": "#0E0E10",
+   "hex2": "#B0122B",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng35ne0015ga4s352t3eqq",
+   "modelId": "cmx3d3bzm00czgav04adskg3x",
+   "name": "Glossy Sparkle Black / Pearl Glacier White",
+   "hex": "#0E0E10",
+   "hex2": "#F2F2EF",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

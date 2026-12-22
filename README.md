@@ -112,7 +112,7 @@ chat.** If a key is ever shared by mistake, create a new one in that service and
   | Variable         | Value                                                                 |
   | ---------------- | --------------------------------------------------------------------- |
   | `RESEND_API_KEY` | from Resend (`re_…`)                                                  |
-  | `SUPPORT_EMAIL`  | optional: team inbox that gets a copy of contact / advertise messages |
+  | `SUPPORT_EMAIL`  | optional: team inbox that gets a copy of contact messages |
 
 - Test: `npm run check:services -- --email you@example.com` sends one real email.
 

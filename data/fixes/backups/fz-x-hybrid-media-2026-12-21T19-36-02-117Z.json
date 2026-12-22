@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6lov00bhgae0vcotbouo",
+   "modelId": "cmxngua02002iga70ebkgorzz",
+   "name": "Matte Titan",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6lov00bigae0ksow1u50",
+   "modelId": "cmxngua02002iga70ebkgorzz",
+   "name": "Metallic Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6lov00bjgae01d9mf988",
+   "modelId": "cmxngua02002iga70ebkgorzz",
+   "name": "Dark Matte Blue",
+   "hex": "#2a3f6b",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

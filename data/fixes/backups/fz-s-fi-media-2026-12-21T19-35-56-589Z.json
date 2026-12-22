@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngu18d001qga7067i4kfbp",
+   "modelId": "cmx3d3bzl00cdgav0c2mts896",
+   "name": "Metallic Grey",
+   "hex": "#6B7075",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngu18d001rga70evg1sumu",
+   "modelId": "cmx3d3bzl00cdgav0c2mts896",
+   "name": "Matte Black",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngu18d001sga70hjnsfj3w",
+   "modelId": "cmx3d3bzl00cdgav0c2mts896",
+   "name": "Cyber Green",
+   "hex": "#3FAE5A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngu18d001tga70t70kk8pb",
+   "modelId": "cmx3d3bzl00cdgav0c2mts896",
+   "name": "Ice Fluo-Vermillion",
+   "hex": "#B8BCC2",
+   "hex2": "#E8432C",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

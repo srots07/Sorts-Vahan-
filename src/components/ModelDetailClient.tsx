@@ -15,7 +15,6 @@ import { CommercialRoiCalculator } from "./CommercialRoiCalculator";
 import { EvSubsidyChecker } from "./EvSubsidyChecker";
 import { ModelHighlights } from "./model/ModelHighlights";
 import { LeadModal } from "./LeadModal";
-import { AdSlot, type AdData } from "./AdSlot";
 import { VehicleCard, type VehicleCardProps } from "./VehicleCard";
 import { useCompare } from "./CompareContext";
 import { SmartImage } from "@/components/SmartImage";
@@ -33,10 +32,6 @@ export function ModelDetailClient({
   articles,
   similar,
   currentCity,
-  topAd = null,
-  sidebarAd,
-  midAd = null,
-  bottomAd = null,
   initialTab,
   cityPrices,
 }: {
@@ -73,10 +68,6 @@ export function ModelDetailClient({
   similar: VehicleCardProps[];
   cities: Array<{ id: string; name: string; slug: string }>;
   currentCity: { id: string; name: string; slug: string; state: string };
-  topAd?: AdData | null;
-  sidebarAd: AdData | null;
-  midAd?: AdData | null;
-  bottomAd?: AdData | null;
   initialTab?: string;
   cityPrices: Array<{ id: string; name: string; slug: string; onRoadMin: number | null; exMin: number | null; note: string | null }>;
 }) {
@@ -250,7 +241,6 @@ export function ModelDetailClient({
         }}
       />
 
-      {topAd && <AdSlot ad={topAd} page={modelBaseUrl} citySlug={currentCity.slug} variant="banner" />}
 
       <ModelHighlights
         type={model.type}
@@ -377,7 +367,6 @@ export function ModelDetailClient({
             cityName={currentCity.name}
           />
 
-          {midAd && <AdSlot ad={midAd} page={modelBaseUrl} citySlug={currentCity.slug} variant="banner" />}
 
           {/* Image Gallery by Category (a discontinued model keeps only its one hero photo) */}
           {!discontinued && (
@@ -563,12 +552,10 @@ export function ModelDetailClient({
           dealers={dealers}
           cityPrices={cityPrices}
           articles={articles}
-          sidebarAd={sidebarAd}
           onRequestBrochure={() => setLeadKind("OFFER")}
         />
       </div>
 
-      {bottomAd && <AdSlot ad={bottomAd} page={modelBaseUrl} citySlug={currentCity.slug} variant="banner" />}
 
       {/* Similar Vehicles */}
       <section id="similar" className="scroll-mt-36 space-y-4 pt-6 border-t border-border">

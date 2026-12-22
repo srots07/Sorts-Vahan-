@@ -9,7 +9,7 @@ import { CONTACT_STATUSES, CONTACT_TOPICS, type ContactTopic } from "@/lib/conta
 
 /** Which team reads which contact topic. */
 const TOPIC_PERMISSION: Record<ContactTopic, string> = {
-  ADVERTISING: "ads.manage",
+  ADVERTISING: "dealers.manage",
   DEALER: "dealers.manage",
   SUPPORT: "customers.view",
   DATA_CORRECTION: "customers.view",
@@ -19,11 +19,11 @@ const TOPIC_PERMISSION: Record<ContactTopic, string> = {
 async function inboxAccess() {
   const ctx = await requireStaffSession();
   const topics = CONTACT_TOPICS.filter((t) => ctx.permissions.has(TOPIC_PERMISSION[t]));
-  if (!topics.length) throw new HttpError(403, "Forbidden: you need customer, dealer or ads permissions to read the inbox.");
+  if (!topics.length) throw new HttpError(403, "Forbidden: you need customer or dealer permissions to read the inbox.");
   return { ...ctx, topics };
 }
 
-/** GET ?status= — messages from the Contact / Advertise forms for the topics you handle. */
+/** GET ?status= — messages from the Contact form for the topics you handle. */
 export async function GET(req: NextRequest) {
   try {
     const { permissions, topics } = await inboxAccess();
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       topics,
       messages: rows.map((m) => {
-        // Business enquiries (ads, dealers) are business contacts; customer messages are personal data.
+        // Business enquiries (advertising, dealers) are business contacts; customer messages are personal data.
         const personal = m.topic !== "ADVERTISING" && m.topic !== "DEALER";
         const mask = personal && !canSeePii;
         return {

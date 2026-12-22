@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function ElectricHubPage() {
-  const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([
+  const [{ items, brands, currentCity }, locale] = await Promise.all([
     getListingPageData({
       onlyElectric: true,
       pagePath: "/electric",
@@ -37,11 +37,6 @@ export default async function ElectricHubPage() {
         brands={brands}
         mode="ALL"
         typeTabs={items.some((i) => i.type === "BUS") ? ["CAR", "BIKE", "AUTO", "BUS"] : ["CAR", "BIKE", "AUTO"]}
-        topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-        pagePath="/electric"
-        citySlug={currentCity.slug}
       />
       <div className="mx-auto max-w-7xl px-4 pb-10 space-y-6">
         <section className="flex flex-col gap-4 rounded-[14px] border border-cobalt/30 bg-cobalt/5 p-5 sm:flex-row sm:items-center sm:justify-between">

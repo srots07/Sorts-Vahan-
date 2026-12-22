@@ -25,7 +25,6 @@ export const MASTER_PERMISSIONS: PermissionDef[] = [
   { key: "pricing.rule.approve", label: "Approve Tax & Pricing Rules", module: "pricing", description: "Maker-checker approval of pricing rules" },
   { key: "insurance.manage", label: "Manage Insurance", module: "insurance", description: "Manage TP/OD rates, add-ons, and providers" },
   { key: "charges.manage", label: "Manage Charges & Packages", module: "charges", description: "Manage FASTag, HSRP, warranties, and packages" },
-  { key: "ads.manage", label: "Manage Advertisements", module: "ads", description: "Manage ad campaigns, placements, and reports" },
   { key: "customers.view", label: "View Customers", module: "customers", description: "View customer accounts and support tickets" },
   { key: "customer.pii.view", label: "Reveal Customer PII", module: "customers", description: "Reveal masked phone/email addresses (audit logged)" },
   { key: "customer.privacy.manage", label: "Manage DPDP Privacy Requests", module: "customers", description: "Process customer data export and deletion requests" },
@@ -70,11 +69,6 @@ export const ROLE_PERMISSION_DEFAULTS: Record<string, { name: string; descriptio
     name: "Insurance Manager",
     description: "Manages TP/OD rates, IDV, add-ons, and insurance providers",
     perms: ["dashboard.view", "insurance.manage", "pricing.rule.view"],
-  },
-  AD_MANAGER: {
-    name: "Advertisement Manager",
-    description: "Manages ad campaigns, placements, and CTR reports",
-    perms: ["dashboard.view", "ads.manage", "reports.view"],
   },
   DEALER_MANAGER: {
     name: "Dealer Manager",

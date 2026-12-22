@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import { computeModelPriceRange, getCitiesAndCurrent, getOnRoadRules, getTargetedAd, quoteBreakup, toVehicleCard } from "./queries";
+import { computeModelPriceRange, getCitiesAndCurrent, getOnRoadRules, quoteBreakup, toVehicleCard } from "./queries";
 import { getCatalogModels, getDealers, getLiveArticles, getModelDetail } from "./catalog";
 
 /**
@@ -34,13 +34,6 @@ export const loadModelPage = cache(async (segment: string, modelSlug: string, ci
   const currentCity =
     (cityOverrideSlug ? cities.find((c) => c.slug === cityOverrideSlug) : null) ?? cookieCity;
 
-  const adCtx = { type: model.type, citySlug: currentCity.slug, brandId: model.brandId };
-  const [topAd, sidebarAd, midAd, bottomAd] = await Promise.all([
-    getTargetedAd("MODEL_TOP", adCtx),
-    getTargetedAd("MODEL_SIDEBAR", adCtx),
-    getTargetedAd("MODEL_MID", adCtx),
-    getTargetedAd("MODEL_BOTTOM", adCtx),
-  ]);
 
   const dealers = allDealers.filter((d) => d.brandId === model.brandId && d.cityId === currentCity.id);
   const relatedArticles = articles.filter((a) => a.modelIds.includes(model.id)).slice(0, 4);
@@ -114,9 +107,5 @@ export const loadModelPage = cache(async (segment: string, modelSlug: string, ci
     similar,
     cities: cities.filter((c) => c.isPopular || c.id === currentCity.id),
     currentCity,
-    topAd,
-    sidebarAd,
-    midAd,
-    bottomAd,
   };
 });

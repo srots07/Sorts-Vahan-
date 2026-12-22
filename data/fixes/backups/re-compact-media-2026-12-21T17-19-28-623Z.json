@@ -1,0 +1,49 @@
+{
+ "media": [
+  {
+   "id": "cmxxjgsx90001gal4tq7jfg44",
+   "modelId": "cmx7ijbf7000ogai4hwu6km0e",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/e3e2eba5-5edb-4548-b2a7-d5dc3659b971-recompact.jpg",
+   "alt": "Bajaj Auto Commercial RE Compact Bajaj RE Compact front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:18:27.693Z"
+  },
+  {
+   "id": "cmxxjgtsp0003gal4ej18zonn",
+   "modelId": "cmx7ijbf7000ogai4hwu6km0e",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/1e00c469-b46b-424c-a3dc-a928df503379-recompact.jpg",
+   "alt": "Bajaj Auto Commercial RE Compact Bajaj RE Compact side view",
+   "order": 1,
+   "createdAt": "2026-12-21T17:18:28.825Z"
+  },
+  {
+   "id": "cmxxjgug90005gal4zqivx5pp",
+   "modelId": "cmx7ijbf7000ogai4hwu6km0e",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/7d6548ab-ee7f-4a09-8d97-b0ccfca67528-recompact.jpg",
+   "alt": "Bajaj Auto Commercial RE Compact Bajaj RE Compact studio front view",
+   "order": 2,
+   "createdAt": "2026-12-21T17:18:29.673Z"
+  },
+  {
+   "id": "cmx7ijbgh000pgai475ar7eck",
+   "modelId": "cmx7ijbf7000ogai4hwu6km0e",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/auto-rickshaw.png",
+   "alt": "RE Compact exterior",
+   "order": 3,
+   "createdAt": "2026-12-03T12:10:24.834Z"
+  }
+ ],
+ "colours": []
+}

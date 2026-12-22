@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6ni300c8gae0c1pcmpju",
+   "modelId": "cmx3d3bzl00cbgav0tkvn0pz6",
+   "name": "Kaza Brown",
+   "hex": "#6b4a2a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ni300c9gae0bfvtr0jx",
+   "modelId": "cmx3d3bzl00cbgav0tkvn0pz6",
+   "name": "Hanle Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -25,7 +25,7 @@ export default async function AutoCategoryPage({ params }: { params: Promise<{ c
   const cat = COMMERCIAL_CATEGORIES[category as CommercialCategorySlug];
   if (!cat || !AUTO_SLUGS.includes(cat.slug)) notFound();
 
-  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
+  const { items, brands, currentCity } = await getListingPageData({
     type: "AUTO",
     status: "LAUNCHED",
     category: cat,
@@ -39,11 +39,6 @@ export default async function AutoCategoryPage({ params }: { params: Promise<{ c
       items={items}
       brands={brands}
       mode="AUTO"
-      topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-      pagePath={cat.href}
-      citySlug={currentCity.slug}
     />
   );
 }

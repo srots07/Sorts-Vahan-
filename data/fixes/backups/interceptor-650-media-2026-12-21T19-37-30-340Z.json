@@ -1,0 +1,65 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfznz1003hga20pb4j9bqu",
+   "modelId": "cmx3d3bzl00c4gav0a1itmv6d",
+   "name": "Canyon Red",
+   "hex": "#9B2D20",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfznz1003iga208uwv1qv1",
+   "modelId": "cmx3d3bzl00c4gav0a1itmv6d",
+   "name": "Cali Green",
+   "hex": "#4F7A5A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfznz1003jga20xb10s3xi",
+   "modelId": "cmx3d3bzl00c4gav0a1itmv6d",
+   "name": "Black Ray",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfznz1003kga20qi3lqmgw",
+   "modelId": "cmx3d3bzl00c4gav0a1itmv6d",
+   "name": "Barcelona Blue",
+   "hex": "#1E40AF",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfznz1003lga20h7fynpjw",
+   "modelId": "cmx3d3bzl00c4gav0a1itmv6d",
+   "name": "Black Pearl",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfznz1003mga200ikdxyk9",
+   "modelId": "cmx3d3bzl00c4gav0a1itmv6d",
+   "name": "Mark 3",
+   "hex": "#C0C0C0",
+   "hex2": "#111111",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

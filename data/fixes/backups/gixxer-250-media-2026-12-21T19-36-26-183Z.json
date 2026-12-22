@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng398d001mga4sl4o9q8dn",
+   "modelId": "cmx3d3bzl00crgav0f7i7gvao",
+   "name": "Pearl Glacier White / Metallic Mat Platinum Silver No.2",
+   "hex": "#F2F2EF",
+   "hex2": "#A8A9AD",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng398d001nga4shr4i2vny",
+   "modelId": "cmx3d3bzl00crgav0f7i7gvao",
+   "name": "Metallic Triton Blue / Glass Sparkle Black",
+   "hex": "#1F3F8F",
+   "hex2": "#0E0E10",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng398d001oga4stxbk4emv",
+   "modelId": "cmx3d3bzl00crgav0f7i7gvao",
+   "name": "Glass Sparkle Black",
+   "hex": "#0E0E10",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng398d001pga4sj9e5z2ff",
+   "modelId": "cmx3d3bzl00crgav0f7i7gvao",
+   "name": "Glass Sparkle Black / Metallic Oort Gray",
+   "hex": "#0E0E10",
+   "hex2": "#5B6168",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

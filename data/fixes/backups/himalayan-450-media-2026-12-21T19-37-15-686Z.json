@@ -1,0 +1,65 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzjl00027ga20cfgqh2b4",
+   "modelId": "cmx3d3bzl00c1gav0k5jtde82",
+   "name": "Kaza Brown",
+   "hex": "#7A5230",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzjl00028ga2013trizgf",
+   "modelId": "cmx3d3bzl00c1gav0k5jtde82",
+   "name": "Slate Poppy Blue",
+   "hex": "#5A6B7A",
+   "hex2": "#2E6DB4",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzjl00029ga20h5iwl6wu",
+   "modelId": "cmx3d3bzl00c1gav0k5jtde82",
+   "name": "Slate Himalayan Salt",
+   "hex": "#5A6B7A",
+   "hex2": "#E8E2D6",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzjl0002aga20dnp9cb2y",
+   "modelId": "cmx3d3bzl00c1gav0k5jtde82",
+   "name": "Kamet White",
+   "hex": "#F2F0EB",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzjl0002bga20ee1azeyv",
+   "modelId": "cmx3d3bzl00c1gav0k5jtde82",
+   "name": "Hanle Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzjl0002cga20kfwihfjt",
+   "modelId": "cmx3d3bzl00c1gav0k5jtde82",
+   "name": "Mana Black",
+   "hex": "#1A1A1A",
+   "hex2": "#4B4F54",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

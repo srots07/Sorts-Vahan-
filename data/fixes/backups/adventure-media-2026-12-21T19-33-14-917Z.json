@@ -1,0 +1,75 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnjoqdh007ugamw5zv3lo08",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Nebula Blue White",
+   "hex": "#2a3f6b",
+   "hex2": "#f2f2f2",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjoqdh007vgamw4no88v2e",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Glacier White",
+   "hex": "#f0f0ee",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjoqdh007wgamwmr4c78cn",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Tornado Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjoqdh007xgamwrbi7hxql",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Desert Khaki",
+   "hex": "#a8936a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjoqdh007ygamwhhwn4qjz",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Yellow Falcon Tubeless",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjoqdh007zgamwdsojpzpe",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Glacier White Tubeless",
+   "hex": "#f0f0ee",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjoqdh0080gamw24qy690y",
+   "modelId": "cmx3d3bzn00e1gav020qvxq7k",
+   "name": "Tornado Black Tubeless",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

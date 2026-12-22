@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfztw10057ga20oo7bw7su",
+   "modelId": "cmx3d3bzl00c9gav0fbed7uzf",
+   "name": "Vallam Red",
+   "hex": "#9B1B1B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfztw10058ga202bs4a84x",
+   "modelId": "cmx3d3bzl00c9gav0fbed7uzf",
+   "name": "Bruntingthorpe Blue",
+   "hex": "#1E3A6B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfztw10059ga20n3wow0rh",
+   "modelId": "cmx3d3bzl00c9gav0fbed7uzf",
+   "name": "Teal",
+   "hex": "#1F7A7A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfztw1005aga20my7agfx2",
+   "modelId": "cmx3d3bzl00c9gav0fbed7uzf",
+   "name": "Black Chrome",
+   "hex": "#111111",
+   "hex2": "#C0C0C0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

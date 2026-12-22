@@ -1,0 +1,65 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzfbm000wga20qrov52t6",
+   "modelId": "cmx3d3bzk00bygav0cff6wytj",
+   "name": "Military Red",
+   "hex": "#8B1A1A",
+   "hex2": "#111111",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzfbm000xga20f76gsk2x",
+   "modelId": "cmx3d3bzk00bygav0cff6wytj",
+   "name": "Military Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzfbm000yga206jbvynjc",
+   "modelId": "cmx3d3bzk00bygav0cff6wytj",
+   "name": "Standard Maroon",
+   "hex": "#5C1A1B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzfbm000zga207436zpex",
+   "modelId": "cmx3d3bzk00bygav0cff6wytj",
+   "name": "Standard Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzfbm0010ga207mm0e72p",
+   "modelId": "cmx3d3bzk00bygav0cff6wytj",
+   "name": "Battalion Black",
+   "hex": "#1A1A1A",
+   "hex2": "#C9A227",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzfbm0011ga20kxc6mwz7",
+   "modelId": "cmx3d3bzk00bygav0cff6wytj",
+   "name": "Black Gold",
+   "hex": "#111111",
+   "hex2": "#C9A227",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

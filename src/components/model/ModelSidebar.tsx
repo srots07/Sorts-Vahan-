@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { Download, MapPin, Phone } from "lucide-react";
-import { AdSlot, type AdData } from "@/components/AdSlot";
 import { SmartImage } from "@/components/SmartImage";
 import { formatINR } from "@/lib/utils";
 import { safeHref } from "@/lib/validation";
@@ -18,7 +17,6 @@ export function ModelSidebar({
   dealers,
   cityPrices,
   articles,
-  sidebarAd,
   onRequestBrochure,
 }: {
   modelName: string;
@@ -29,7 +27,6 @@ export function ModelSidebar({
   dealers: Array<{ id: string; name: string; address: string; phone: string; hours: string }>;
   cityPrices: Array<{ id: string; name: string; slug: string; onRoadMin: number | null; exMin: number | null; note: string | null }>;
   articles: Array<{ id: string; title: string; slug: string; kind: string; coverUrl: string }>;
-  sidebarAd: AdData | null;
   onRequestBrochure: () => void;
 }) {
   const validBrochure = safeHref(brochureUrl);
@@ -37,7 +34,6 @@ export function ModelSidebar({
 
   return (
     <aside className="space-y-6">
-      {sidebarAd && <AdSlot ad={sidebarAd} page={modelBaseUrl} citySlug={currentCity.slug} />}
 
       {/* Dealers in City */}
       <div className="rounded-[14px] border border-border bg-surface p-5 space-y-3">

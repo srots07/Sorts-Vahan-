@@ -13,7 +13,6 @@ const TOP_LINKS = [
   { href: "/about", label: "About Us" },
   { href: "/careers", label: "Careers" },
   { href: "/terms", label: "Terms & Conditions" },
-  { href: "/advertise", label: "Advertise" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

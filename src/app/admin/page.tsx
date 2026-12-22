@@ -21,7 +21,6 @@ export default async function AdminPage() {
   const can = (p: string) => permissions.includes(p);
   const canVehicles = can("vehicles.view") || can("vehicles.edit");
   const canContent = can("content.manage");
-  const canAds = can("ads.manage");
   const canLeads = can("leads.manage");
   const canPii = can("customer.pii.view");
   const canCustomers = can("customers.view");
@@ -42,16 +41,12 @@ export default async function AdminPage() {
     missingSpecsCount,
     models,
     articles,
-    ads,
-    adEventCounts,
     brands,
     cities,
     leads,
     pendingReviews,
     specReports,
     auditLogs,
-    impressions,
-    clicks,
     dealers,
     dealerLeadCounts,
     launchAlerts,
@@ -79,8 +74,6 @@ export default async function AdminPage() {
         })
       : none<never>(),
     canContent ? prisma.article.findMany({ orderBy: { publishAt: "desc" }, take: 60 }) : none<never>(),
-    canAds ? prisma.ad.findMany({ orderBy: { createdAt: "desc" } }) : none<never>(),
-    canAds ? prisma.adEvent.groupBy({ by: ["adId", "kind"], _count: true }) : none<never>(),
     prisma.brand.findMany({ orderBy: { name: "asc" } }),
     prisma.city.findMany({ orderBy: { name: "asc" } }),
     canLeads
@@ -112,8 +105,6 @@ export default async function AdminPage() {
           take: 100,
         })
       : none<never>(),
-    prisma.adEvent.count({ where: { kind: "IMPRESSION" } }),
-    prisma.adEvent.count({ where: { kind: "CLICK" } }),
     canDealers
       ? prisma.dealer.findMany({ include: { brand: { select: { name: true } }, city: { select: { name: true } } }, orderBy: { name: "asc" } })
       : none<never>(),
@@ -137,7 +128,7 @@ export default async function AdminPage() {
   const [newLeads, openSpecReports, openMessages, pendingDeletions, pendingUsed] = await Promise.all([
     canLeads ? prisma.lead.count({ where: { status: "NEW" } }) : Promise.resolve(0),
     can("vehicles.edit") ? prisma.specReport.count({ where: { status: "OPEN" } }) : Promise.resolve(0),
-    canCustomers || canDealers || canAds ? prisma.contactMessage.count({ where: { status: { not: "CLOSED" } } }) : Promise.resolve(0),
+    canCustomers || canDealers ? prisma.contactMessage.count({ where: { status: { not: "CLOSED" } } }) : Promise.resolve(0),
     can("customer.privacy.manage") ? prisma.privacyRequest.count({ where: { kind: "DELETE", status: "PENDING" } }) : Promise.resolve(0),
     can("vehicles.publish") ? prisma.usedVehicleListing.count({ where: { status: "DRAFT" } }) : Promise.resolve(0),
   ]);
@@ -146,14 +137,12 @@ export default async function AdminPage() {
     { label: "Reviews to approve", count: pendingReviews.length, tab: "moderation", show: canContent },
     { label: "Open spec reports", count: openSpecReports, tab: "moderation", show: can("vehicles.edit") },
     { label: "Used vehicle drafts", count: pendingUsed, tab: "moderation", show: can("vehicles.publish") },
-    { label: "Open messages", count: openMessages, tab: "inbox", show: canCustomers || canDealers || canAds },
+    { label: "Open messages", count: openMessages, tab: "inbox", show: canCustomers || canDealers },
     { label: "Pending account deletions", count: pendingDeletions, tab: "moderation", show: can("customer.privacy.manage") },
     { label: "Drafts not on the site", count: draftCount, tab: "cars", show: can("vehicles.publish") },
     { label: "Models without prices", count: missingSpecsCount, tab: "cars", show: canVehicles },
   ].filter((a) => a.show);
 
-  const adCount = (adId: string, kind: "IMPRESSION" | "CLICK") =>
-    adEventCounts.find((e) => e.adId === adId && e.kind === kind)?._count ?? 0;
   const leadsByDealer = new Map(dealerLeadCounts.map((d) => [d.dealerId, d._count]));
   const maskEmail = (e: string) => e.replace(/(^.).*(@.*$)/, "$1***$2");
 
@@ -174,10 +163,7 @@ export default async function AdminPage() {
         missingImagesCount,
         deletedSampleCount,
         articlesCount,
-        liveAdsCount: canAds ? ads.filter((a) => a.status === "ACTIVE").length : 0,
         leadsCount,
-        impressions,
-        clicks,
       }}
       models={models.map((m) => ({
         id: m.id,
@@ -205,26 +191,6 @@ export default async function AdminPage() {
       }))}
       brands={brands.map((b) => ({ id: b.id, name: b.name, types: b.types, logo: b.logo }))}
       cities={cities.map((c) => ({ id: c.id, name: c.name, slug: c.slug }))}
-      ads={ads.map((a) => {
-        const t = (a.targeting ?? {}) as { type?: string; citySlugs?: string[] };
-        return {
-          id: a.id,
-          advertiser: a.advertiser,
-          title: a.title,
-          text: a.text,
-          cta: a.cta,
-          link: a.link,
-          imageDesktop: a.imageDesktop,
-          placement: a.placement,
-          status: a.status,
-          targetType: t.type ?? "ALL",
-          targetCity: t.citySlugs?.[0] ?? "all",
-          startAt: a.startAt.toISOString(),
-          endAt: a.endAt.toISOString(),
-          impressions: adCount(a.id, "IMPRESSION"),
-          clicks: adCount(a.id, "CLICK"),
-        };
-      })}
       leads={leads.map((l) => ({
         id: l.id,
         kind: l.kind,

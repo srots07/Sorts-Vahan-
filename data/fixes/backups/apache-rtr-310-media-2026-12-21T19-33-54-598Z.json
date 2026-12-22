@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5ogp0049gae08v43baq4",
+   "modelId": "cmx3d3bzk00bkgav01nqk48k5",
+   "name": "Fury Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5ogp004agae02jjmgcsc",
+   "modelId": "cmx3d3bzk00bkgav01nqk48k5",
+   "name": "Arsenal Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5ogp004bgae00ug54e2e",
+   "modelId": "cmx3d3bzk00bkgav01nqk48k5",
+   "name": "Black Diamond",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

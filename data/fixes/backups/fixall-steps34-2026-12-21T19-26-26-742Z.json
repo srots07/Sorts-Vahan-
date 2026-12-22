@@ -1,0 +1,780 @@
+{
+ "sample": [],
+ "copied": [],
+ "media": [],
+ "brandTypes": [],
+ "dupDeleted": [
+  {
+   "env": "dev",
+   "rows": [
+    {
+     "slug": "scrambler-icon",
+     "id": "cmxpugzxf01pbga70ypzvyx66",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/03997848-4f2b-447e-bc0e-25d394eca505-scrambler-icon.avif",
+     "kind": "EXTERIOR",
+     "alt": "Ducati Scrambler Icon",
+     "order": 8,
+     "colourId": null,
+     "modelId": "cmx3d3bzo00fggav0kwgrbzdn"
+    },
+    {
+     "slug": "joy-mihos",
+     "id": "cmxpumq1t02txga70tqust0cm",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/4023be75-e93a-4997-95e2-fbb98176ff9d-joy-mihos.avif",
+     "kind": "EXTERIOR",
+     "alt": "Joy e-bike Mihos",
+     "order": 4,
+     "colourId": null,
+     "modelId": "cmxniyvew002vga9sesowtpa8"
+    },
+    {
+     "slug": "continental-gt",
+     "id": "cmxswjj7s00fhgakouekfl401",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/ae779dba-8a6d-476b-b8ef-c8cec37e282a-continental-gt.avif",
+     "kind": "EXTERIOR",
+     "alt": "Bentley Continental GT exterior image",
+     "order": 2,
+     "colourId": null,
+     "modelId": "cmx3d3bzh0088gav0llgtn7rg"
+    },
+    {
+     "slug": "volvo-9400-b8r",
+     "id": "cmxx6rmnf0003gaewg3j212jx",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/cb672e19-4f84-4349-8c99-a89b5a038468-volvo9400b8r.jpg",
+     "kind": "INTERIOR",
+     "alt": "Volvo Trucks 9400 B8R Volvo 9400 B8R coach interior, tan seats",
+     "order": 2,
+     "colourId": null,
+     "modelId": "cmxx2x6lc002ggab4p562ny6o"
+    }
+   ]
+  },
+  {
+   "env": "live",
+   "rows": [
+    {
+     "slug": "volvo-9400-b8r",
+     "id": "cmxx721js00ecga7s3vg7lgi5",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/cb672e19-4f84-4349-8c99-a89b5a038468-volvo9400b8r.jpg",
+     "kind": "INTERIOR",
+     "alt": "Volvo Trucks 9400 B8R Volvo 9400 B8R coach interior, tan seats",
+     "order": 2,
+     "colourId": null,
+     "modelId": "cmxx720ok00e8ga7sx4pad0oe"
+    },
+    {
+     "slug": "scrambler-icon",
+     "id": "cmxpugzxf01pbga70ypzvyx66",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/03997848-4f2b-447e-bc0e-25d394eca505-scrambler-icon.avif",
+     "kind": "EXTERIOR",
+     "alt": "Ducati Scrambler Icon",
+     "order": 8,
+     "colourId": null,
+     "modelId": "cmx3d3bzo00fggav0kwgrbzdn"
+    },
+    {
+     "slug": "joy-mihos",
+     "id": "cmxpumq1t02txga70tqust0cm",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/4023be75-e93a-4997-95e2-fbb98176ff9d-joy-mihos.avif",
+     "kind": "EXTERIOR",
+     "alt": "Joy e-bike Mihos",
+     "order": 4,
+     "colourId": null,
+     "modelId": "cmxniyvew002vga9sesowtpa8"
+    },
+    {
+     "slug": "continental-gt",
+     "id": "cmxswjj7s00fhgakouekfl401",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/ae779dba-8a6d-476b-b8ef-c8cec37e282a-continental-gt.avif",
+     "kind": "EXTERIOR",
+     "alt": "Bentley Continental GT exterior image",
+     "order": 2,
+     "colourId": null,
+     "modelId": "cmx3d3bzh0088gav0llgtn7rg"
+    }
+   ]
+  }
+ ],
+ "hidden": [
+  {
+   "env": "dev",
+   "brands": [
+    {
+     "id": "cmxm63hni0008gaf0723s4xnk",
+     "name": "ETO Motors",
+     "slug": "eto-motors-autos"
+    },
+    {
+     "id": "cmxm63isl000ogaf0iwcwvmq3",
+     "name": "Etrio Automobiles",
+     "slug": "etrio-automobiles-autos"
+    },
+    {
+     "id": "cmxm63hky0007gaf074nf3uf2",
+     "name": "Saera Electric Auto",
+     "slug": "saera-electric-autos"
+    },
+    {
+     "id": "cmxm63ifq000jgaf0cf1qu2fp",
+     "name": "Baxy Limited",
+     "slug": "baxy-limited-autos"
+    },
+    {
+     "id": "cmxm63j8m000ugaf0how81pq3",
+     "name": "Adapt Motors",
+     "slug": "adapt-motors-autos"
+    },
+    {
+     "id": "cmxm63i5d000fgaf0vsqil4eu",
+     "name": "J.S. Auto",
+     "slug": "js-auto-autos"
+    },
+    {
+     "id": "cmxm4irt3000jga6wgjuvx117",
+     "name": "Blue Energy",
+     "slug": "blue-energy-motors"
+    },
+    {
+     "id": "cmxm63i7z000ggaf0acmcmvi2",
+     "name": "Mini Metro EV",
+     "slug": "mini-metro-ev-autos"
+    },
+    {
+     "id": "cmxm63ixp000qgaf0o29chp11",
+     "name": "Saarthi",
+     "slug": "champion-polyplast-autos"
+    },
+    {
+     "id": "cmxm63iak000hgaf0gm19mzyh",
+     "name": "Thukral Electric",
+     "slug": "thukral-electric-autos"
+    },
+    {
+     "id": "cmxm63i09000dgaf0kc493rsd",
+     "name": "Terra Motors",
+     "slug": "terra-motors-autos"
+    }
+   ]
+  },
+  {
+   "env": "live",
+   "brands": [
+    {
+     "id": "cmxxn9rfq0000m455dowfb5un",
+     "name": "Fisker",
+     "slug": "fisker"
+    },
+    {
+     "id": "cmxm4irt3000jga6wgjuvx117",
+     "name": "Blue Energy",
+     "slug": "blue-energy-motors"
+    }
+   ]
+  }
+ ],
+ "copiedState": [
+  {
+   "id": "cmxx70z0t0066ga7s0kxqqwbk",
+   "slug": "yc-electric-yatri",
+   "isSample": false,
+   "brand": {
+    "id": "cmxm55c68000tga90pjfcpt62",
+    "slug": "yc-electric"
+   },
+   "variants": [
+    {
+     "id": "cmxxnw038004kgavodl8fuj4j"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxx70znx006aga7sjlxuj9zt",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/e6921e32-d4b3-4008-a814-19ddb90f86ad-ycelectricyatri.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnv02r0001gavocoe3m3m5",
+   "slug": "kinetic-safar-smart",
+   "isSample": false,
+   "brand": {
+    "id": "cmx3d3bjy0022gav0isxfouqr",
+    "slug": "kinetic-green"
+   },
+   "variants": [
+    {
+     "id": "cmxxnv0d60003gavoc53y4x89"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnv1i80006gavofjlntge0",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/7d4d5876-ceae-4b88-9a36-e6feb5c18b63-kineticsafarsmart.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnv22s0008gavogy8jcamc",
+   "slug": "kinetic-super-dx",
+   "isSample": false,
+   "brand": {
+    "id": "cmx3d3bjy0022gav0isxfouqr",
+    "slug": "kinetic-green"
+   },
+   "variants": [
+    {
+     "id": "cmxxnv27s000agavo4ob4bge3"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnv2xi000dgavo6h5tiyes",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/307fb49d-a66f-4a38-887c-1cf31468562c-kineticsuperdx.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnv3qs000ggavoaw25ja3b",
+   "slug": "altigreen-neev-tez",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnv3iy000egavo1bicoixx",
+    "slug": "altigreen-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnv3wk000igavo62homdqn"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnv597000lgavooofovrki",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/6538bdc7-46fb-4b3e-9938-67fb5e67edb8-altigreenneevtez.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnv5w7000ngavoyzibxvsb",
+   "slug": "altigreen-neev-high-deck",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnv3iy000egavo1bicoixx",
+    "slug": "altigreen-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnv61g000pgavodmohjpcx"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnv6st000sgavodltyv5oi",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/683f325f-5c85-4637-8eb0-52594dbed340-altigreenneevhighdeck.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnv7er000ugavo087m165p",
+   "slug": "altigreen-neev-low-deck",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnv3iy000egavo1bicoixx",
+    "slug": "altigreen-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnv7kg000wgavoaozsfq1g"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnv8fd000zgavoc05ozg34",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/77cd0b2b-048a-434b-b54c-edb20ab48f98-altigreenneevlowdeck.jpg"
+    },
+    {
+     "id": "cmxxnv9j20011gavoj8ub7yde",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/902acdce-78c5-4523-87f9-823281ed6e82-altigreenneevlowdeck.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvadd0014gavoi4b6vsjo",
+   "slug": "lohia-humsafar-iaq",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnva7y0012gavoc1n2tkql",
+    "slug": "lohia-auto-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvai30016gavost2scnxq"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvbdi0019gavo32txthxi",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/981cf4ae-947e-49b0-b2d5-c924e4012da5-lohiahumsafariaq.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvc20001cgavo05v195v0",
+   "slug": "montra-super-auto",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnvbwl001agavoer7k722b",
+    "slug": "montra-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvc6v001egavo07q2vm6r"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvcu2001hgavoa8wg0k12",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/fc79ebb2-a661-472d-867d-b9f94e78e9af-montrasuperauto.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvdhb001kgavolcbhv7rg",
+   "slug": "omega-seiki-stream",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnvdc4001igavoy1wnvy6r",
+    "slug": "omega-seiki-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvdme001mgavoujpsry2y"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnve9y001pgavofb2a1w18",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/1f76c560-cb69-4d51-99b4-b008e981cc75-omegaseikistream.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnveqn001rgavoo34abr1h",
+   "slug": "omega-seiki-rage-plus",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnvdc4001igavoy1wnvy6r",
+    "slug": "omega-seiki-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnveve001tgavoqrofqpf7"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvfnk001wgavon9lqw3je",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/4d18427e-d5ec-4f7d-9904-d412e31ebf40-omegaseikirageplus.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvg4d001ygavo2c3s5bey",
+   "slug": "bajaj-riki-p4005",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipes0000gae4qktpyvc9",
+    "slug": "bajaj-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvg9e0020gavoul4yodro"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvgwd0023gavo1eax84dc",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/7f9f0a4b-6f86-4cba-9810-954dc8933232-bajajrikip4005.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnviy3002agavobbtzseb8",
+   "slug": "bajaj-maxima-xl-cargo-e-tec-9",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipes0000gae4qktpyvc9",
+    "slug": "bajaj-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvj36002cgavofcluk0ws"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvjr5002fgavoko02nr2m",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/1ba20279-8606-48c5-a3e5-767e4b9d9f54-bajajmaximaxlcargoetec9.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvk8g002hgavot5q7znic",
+   "slug": "ape-e-city",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iiphk0001gae43uwniizp",
+    "slug": "piaggio-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvkda002jgavou9an5k1z"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvlcu002mgavot6wf2xcg",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/4f54d9db-49ca-47b4-a6bf-77ed1cb63ce2-apeecity.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvm0r002ogavooxntwqy4",
+   "slug": "ape-e-xtra-fx",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iiphk0001gae43uwniizp",
+    "slug": "piaggio-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvm5s002qgavotp204ndj"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvmsf002tgavoy6knb09o",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/2aaf4353-aa20-4e82-aa30-d6e8846824e1-apeextrafx.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvnak002vgavo56e3695j",
+   "slug": "mahindra-treo-zor",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipit0002gae4vhqtvt6t",
+    "slug": "mahindra-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvnfm002xgavo7jsxn4aw"
+    },
+    {
+     "id": "cmxxnvnnr0030gavonix1ngay"
+    },
+    {
+     "id": "cmxxnvnvh0033gavo57ddqmjo"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvol40036gavoklg0sqnn",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/b496ebb9-517a-4fa9-b973-e92eb4a76c4d-mahindratreozor.jpg"
+    },
+    {
+     "id": "cmxxnvp8c0038gavojdyimpn8",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/7c59cce8-342d-40ff-b27a-ca1b0c12e961-mahindratreozor.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmx7ijf3c002rgai4bvkl0rq2",
+   "slug": "mahindra-treo-zor-grand",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipit0002gae4vhqtvt6t",
+    "slug": "mahindra-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvpyd003agavov1r9vnl3"
+    },
+    {
+     "id": "cmxxnvq6b003dgavot4lmmj7h"
+    },
+    {
+     "id": "cmxxnvqeh003ggavo5u5kd1n9"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxk1vd50009gal0httpz3we",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/1e67a121-c80f-429f-82db-052b2b7f1203-mahindratreozorgrand.jpg"
+    },
+    {
+     "id": "cmxxnvr2j003jgavopkiweuhz",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/5b5b6bd9-93a7-4939-ae1d-b30bc3c0c266-mahindratreozorgrand.jpg"
+    },
+    {
+     "id": "cmxxnvrn6003lgavomuhx5kwg",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/9abc5d1c-5816-43d4-b628-de1c3066bd76-mahindratreozorgrand.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvs80003ngavozpldu9tt",
+   "slug": "mahindra-e-alfa-cargo",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipit0002gae4vhqtvt6t",
+    "slug": "mahindra-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvsdb003pgavoofrb1l1a"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvt85003sgavovz1kncld",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/e6ad998b-7eb9-41f4-8fc9-c5378e4eaeef-mahindraealfacargo.jpg"
+    },
+    {
+     "id": "cmxxnvtt2003ugavotn5a4gt6",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/9270cbb1-9e5e-449f-8d74-07cb06bb3168-mahindraealfacargo.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvubr003wgavokvmdyd4x",
+   "slug": "tvs-king-kargo-hd-ev",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipk30003gae4rtuip7vj",
+    "slug": "tvs-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvuh7003ygavo5es7hpod"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvwf50041gavoljcizq1f",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/dec04073-fb23-4ee9-bd79-8c1cff1fb7d5-tvskingkargohdev.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvww70043gavo6wxge3sb",
+   "slug": "atul-rik-plus",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iiplc0004gae43l0rvmjs",
+    "slug": "atul-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvx0y0045gavoax9dx78z"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvxpz0048gavojyqsbunk",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/8a6c545b-a4b6-42e2-af56-45c08364e4f8-atulrikplus.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnvyb2004agavobz78g9q9",
+   "slug": "atul-elite-cargo",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iiplc0004gae43l0rvmjs",
+    "slug": "atul-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvyg9004cgavoa5ysvjf2"
+    },
+    {
+     "id": "cmxxnvynn004fgavo3i5wg6qc"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnvzcg004igavorx7ve4me",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/d9e49581-3d75-4d6c-9115-a778df53048b-atulelitecargo.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnw0r8004ngavovk6z3si9",
+   "slug": "yc-electric-yatri-super",
+   "isSample": false,
+   "brand": {
+    "id": "cmxm55c68000tga90pjfcpt62",
+    "slug": "yc-electric"
+   },
+   "variants": [
+    {
+     "id": "cmxxnw0wb004pgavosujpwup4"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnw1l6004sgavo8rfehwhs",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/5c14bb2f-1379-4797-b241-05f22423461b-ycelectricyatrisuper.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnw23s004ugavo152mi0a0",
+   "slug": "yc-electric-e-loader",
+   "isSample": false,
+   "brand": {
+    "id": "cmxm55c68000tga90pjfcpt62",
+    "slug": "yc-electric"
+   },
+   "variants": [
+    {
+     "id": "cmxxnw28s004wgavoe3ssjv0f"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnw3eq004zgavofshqoy2s",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/bcc551fe-9da6-4a06-90b2-bf55a822def5-ycelectriceloader.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnw44j0051gavox8mpntg4",
+   "slug": "eltra-city",
+   "isSample": false,
+   "brand": {
+    "id": "cmxniqyxh0000gaecp3ol2l11",
+    "slug": "greaves-electric-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnw4au0053gavo7pru0c96"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnw5430056gavom71hcv2g",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/7df49de0-74fe-4c13-849c-3937216e88ee-eltracity.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnw5pl0058gavo6k8zx88v",
+   "slug": "kinetic-safar-shakti",
+   "isSample": false,
+   "brand": {
+    "id": "cmx3d3bjy0022gav0isxfouqr",
+    "slug": "kinetic-green"
+   },
+   "variants": [
+    {
+     "id": "cmxxnw5v2005agavoyu6r1nkt"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnw79y005dgavoc1hfz39h",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/aea5eb30-9ade-4f1b-860e-79addd179d7a-kineticsafarshakti.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnw7uq005fgavo1nvuznny",
+   "slug": "kinetic-safar-jumbo",
+   "isSample": false,
+   "brand": {
+    "id": "cmx3d3bjy0022gav0isxfouqr",
+    "slug": "kinetic-green"
+   },
+   "variants": [
+    {
+     "id": "cmxxnw827005hgavohj8fqzom"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnw8sc005kgavooy402n14",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/58df19f9-b015-43da-92aa-77082e889f35-kineticsafarjumbo.jpg"
+    },
+    {
+     "id": "cmxxnw9i2005mgavorboorb89",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/f468f6a1-fffa-4c90-90ac-6743710f4abd-kineticsafarjumbo.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnwa8f005ogavonatd5329",
+   "slug": "lohia-narain-plus",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnva7y0012gavoc1n2tkql",
+    "slug": "lohia-auto-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnwafy005qgavoejnkrkbu"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnwb69005tgavofgup0f0y",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/12486fc8-f8bc-450f-a407-8acadff24f93-lohianarainplus.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmxxnwbwb005vgavov4jfitze",
+   "slug": "lohia-comfort-f2f-plus",
+   "isSample": false,
+   "brand": {
+    "id": "cmxxnva7y0012gavoc1n2tkql",
+    "slug": "lohia-auto-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnwc3x005xgavo2nje421q"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxnwcws0060gavor39wl2r5",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/d343d4d3-6ca2-4b2a-9c6b-6a6c3f95daa7-lohiacomfortf2fplus.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cmx7ijeuz002ogai4tvju8347",
+   "slug": "bajaj-maxima-xl-cargo-e-tec",
+   "isSample": false,
+   "brand": {
+    "id": "cmx7iipes0000gae4qktpyvc9",
+    "slug": "bajaj-autos"
+   },
+   "variants": [
+    {
+     "id": "cmxxnvhpu0025gavozyckyn87"
+    }
+   ],
+   "media": [
+    {
+     "id": "cmxxk1rhi0006gal03ticy0mn",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/8f441513-22c7-4de6-a1a8-5546bebcba27-bajajmaximaxlcargoetec.jpg"
+    },
+    {
+     "id": "cmxxnvick0028gavohyyehxzo",
+     "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media/content/62a4e8b3-c8d9-45bc-b955-5059bf65cf31-bajajmaximaxlcargoetec.jpg"
+    }
+   ]
+  }
+ ]
+}

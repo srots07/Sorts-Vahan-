@@ -51,3 +51,7 @@ next-env.d.ts
 
 # Staff media uploads in development (production uses cloud storage)
 /public/uploads/
+
+# Local agent worktrees and images waiting to be uploaded
+/.claude/worktrees/
+/incoming/

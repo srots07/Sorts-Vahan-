@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5pob004ogae0iqs93uqh",
+   "modelId": "cmx3d3bzk00bogav06cgln3zu",
+   "name": "Dawn Blue Matte",
+   "hex": "#3a5a8a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pob004pgae0vk46le2w",
+   "modelId": "cmx3d3bzk00bogav06cgln3zu",
+   "name": "Elegant Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pob004qgae078za0xe6",
+   "modelId": "cmx3d3bzk00bogav06cgln3zu",
+   "name": "Pristine White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pob004rgae0y1jmpyd3",
+   "modelId": "cmx3d3bzk00bogav06cgln3zu",
+   "name": "Titanium Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pob004sgae0y0wrqiwp",
+   "modelId": "cmx3d3bzk00bogav06cgln3zu",
+   "name": "Indiblue",
+   "hex": "#1f3f8f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

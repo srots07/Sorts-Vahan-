@@ -3,6 +3,7 @@
  * Auto Goods Carriers, EV Auto Rickshaws, and Upcoming Commercial/Auto models.
  */
 import type { PrismaClient, VehicleType, ModelStatus } from "@prisma/client";
+import { addMissingOdRules, addMissingPricingRules, addMissingTpRates } from "./add-missing";
 import { addBrandType } from "./brand-types";
 
 const logoSvg = (text: string, bg: string) =>
@@ -705,7 +706,7 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
     if (!brandBySlug.has(b.slug)) {
       const created = await prisma.brand.upsert({
         where: { slug: b.slug },
-        update: { name: b.name, isActive: true },
+        update: {},
         create: {
           name: b.name,
           slug: b.slug,
@@ -727,11 +728,11 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
 
     const existing = await prisma.model.findUnique({
       where: { slug: m.slug },
-      select: { id: true, media: { take: 1, select: { id: true } } },
+      select: { id: true, deletedAt: true, media: { take: 1, select: { id: true } } },
     });
 
     if (existing) {
-      if (existing.media.length === 0) {
+      if (!existing.deletedAt && existing.media.length === 0) {
         await prisma.media.create({
           data: {
             model: { connect: { id: existing.id } },
@@ -745,58 +746,61 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
       continue;
     }
 
-    const model = await prisma.model.create({
-      data: {
-        brandId,
-        type: m.type,
-        name: m.name,
-        slug: m.slug,
-        bodyType: m.bodyType,
-        segment: m.segment,
-        status: m.status ?? "LAUNCHED",
-        launchDate: m.launchDate ? new Date(m.launchDate) : null,
-        expectedPriceMin: m.expectedPriceMin ?? null,
-        expectedPriceMax: m.expectedPriceMax ?? null,
-        popularity: m.popularity,
-        expertScore: m.expertScore,
-        summary: m.summary,
-        pros: m.pros,
-        cons: m.cons,
-        verdict: m.verdict,
-        seating: typeof m.specs.seating === "number" ? m.specs.seating : null,
-        isSample: false,
-        dataSource: "Sorts Vahan Commercial Seed",
-      },
-    });
-
-    await prisma.media.create({
-      data: {
-        model: { connect: { id: model.id } },
-        kind: "OVERVIEW",
-        url: m.image,
-        alt: `${m.name} exterior`,
-        order: 1,
-      },
-    });
-
-    for (let i = 0; i < m.variants.length; i++) {
-      const v = m.variants[i];
-      await prisma.variant.create({
+    // One transaction, so a failed run can't leave a half-built model that later runs would skip.
+    await prisma.$transaction(async (tx) => {
+      const model = await tx.model.create({
         data: {
-          modelId: model.id,
-          name: v.name,
-          trimRank: i + 1,
-          fuel: v.fuel,
-          transmission: v.transmission,
-          exShowroomPrice: v.exShowroomPrice,
-          isBase: Boolean(v.isBase ?? i === 0),
-          isTop: i === m.variants.length - 1,
-          status: "PUBLISHED",
-          specs: m.specs,
-          features: {},
+          brandId,
+          type: m.type,
+          name: m.name,
+          slug: m.slug,
+          bodyType: m.bodyType,
+          segment: m.segment,
+          status: m.status ?? "LAUNCHED",
+          launchDate: m.launchDate ? new Date(m.launchDate) : null,
+          expectedPriceMin: m.expectedPriceMin ?? null,
+          expectedPriceMax: m.expectedPriceMax ?? null,
+          popularity: m.popularity,
+          expertScore: m.expertScore,
+          summary: m.summary,
+          pros: m.pros,
+          cons: m.cons,
+          verdict: m.verdict,
+          seating: typeof m.specs.seating === "number" ? m.specs.seating : null,
+          isSample: false,
+          dataSource: "Sorts Vahan Commercial Seed",
         },
       });
-    }
+
+      await tx.media.create({
+        data: {
+          model: { connect: { id: model.id } },
+          kind: "OVERVIEW",
+          url: m.image,
+          alt: `${m.name} exterior`,
+          order: 1,
+        },
+      });
+
+      for (let i = 0; i < m.variants.length; i++) {
+        const v = m.variants[i];
+        await tx.variant.create({
+          data: {
+            modelId: model.id,
+            name: v.name,
+            trimRank: i + 1,
+            fuel: v.fuel,
+            transmission: v.transmission,
+            exShowroomPrice: v.exShowroomPrice,
+            isBase: Boolean(v.isBase ?? i === 0),
+            isTop: i === m.variants.length - 1,
+            status: "PUBLISHED",
+            specs: m.specs,
+            features: {},
+          },
+        });
+      }
+    }, { timeout: 60_000 });
   }
 
   await ensureAutoPricingSeeded(prisma);
@@ -807,18 +811,9 @@ async function runSeed(prisma: PrismaClient): Promise<void> {
  * across India so on-road pricing returns complete breakups instead of INCOMPLETE.
  */
 export async function ensureAutoPricingSeeded(prisma: PrismaClient): Promise<void> {
-  const existingReg = await prisma.pricingRule.count({
-    where: { vehicleType: "AUTO", component: "REGISTRATION", status: "ACTIVE" },
-  });
-  const existingTp = await prisma.insuranceTpRate.count({ where: { vehicleType: "AUTO" } });
-  const existingOd = await prisma.insuranceOdEstimateRule.count({ where: { vehicleType: "AUTO" } });
-  if (existingReg > 0 && existingTp >= 2 && existingOd > 0) return;
-
   const effectiveFrom = new Date("2026-01-01T00:00:00Z");
 
-  await prisma.insuranceTpRate.deleteMany({ where: { vehicleType: "AUTO" } });
-  await prisma.insuranceTpRate.createMany({
-    data: [
+  await addMissingTpRates(prisma, [
       {
         vehicleType: "AUTO",
         unit: "CC",
@@ -839,12 +834,9 @@ export async function ensureAutoPricingSeeded(prisma: PrismaClient): Promise<voi
         effectiveFrom,
         source: "IRDAI Electric Three-Wheeler TP Schedule (15% EV discount)",
       },
-    ],
-  });
+  ]);
 
-  await prisma.insuranceOdEstimateRule.deleteMany({ where: { vehicleType: "AUTO" } });
-  await prisma.insuranceOdEstimateRule.createMany({
-    data: [
+  await addMissingOdRules(prisma, [
       {
         vehicleType: "AUTO",
         stateCode: null,
@@ -877,10 +869,8 @@ export async function ensureAutoPricingSeeded(prisma: PrismaClient): Promise<voi
         source: "IMT Three-Wheeler Commercial OD Estimate (Zone B)",
         isSample: false,
       },
-    ],
-  });
+  ]);
 
-  await prisma.pricingRule.deleteMany({ where: { createdBy: "system:autos-loader" } });
   const autoStates = [
     { code: "MH", pct: 5.5, label: "Maharashtra 3-Wheeler MV Tax (5.5%)" },
     { code: "KA", pct: 6.5, label: "Karnataka 3-Wheeler Transport Tax (6.5%)" },
@@ -898,8 +888,7 @@ export async function ensureAutoPricingSeeded(prisma: PrismaClient): Promise<voi
     { code: "MP", pct: 6.0, label: "Madhya Pradesh Three-Wheeler Tax (6%)" },
   ];
   const now = new Date();
-  await prisma.pricingRule.createMany({
-    data: [
+  await addMissingPricingRules(prisma, [
       ...autoStates.map((st) => ({
         component: "ROAD_TAX" as const,
         stateCode: st.code,
@@ -990,6 +979,5 @@ export async function ensureAutoPricingSeeded(prisma: PrismaClient): Promise<voi
         verifiedBy: "system:autos-loader",
         verifiedAt: now,
       },
-    ],
-  });
+  ]);
 }

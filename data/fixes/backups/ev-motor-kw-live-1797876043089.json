@@ -1,0 +1,430 @@
+[
+ {
+  "id": "cmxnk14p60014gacsrgl51jqp",
+  "before": {
+   "rangeKm": 158,
+   "seating": 2,
+   "batteryKwh": 3.1,
+   "gstRatePct": 5,
+   "topSpeedKmh": 68,
+   "kerbWeightKg": 122
+  }
+ },
+ {
+  "id": "cmxnk14xs0017gacs5ih9bj5d",
+  "before": {
+   "rangeKm": 158,
+   "seating": 2,
+   "batteryKwh": 3.1,
+   "gstRatePct": 5,
+   "topSpeedKmh": 68,
+   "kerbWeightKg": 122
+  }
+ },
+ {
+  "id": "cmxnjnhsc0022gamwtasqkr46",
+  "before": {
+   "rangeKm": 160,
+   "seating": 2,
+   "gstRatePct": 5,
+   "topSpeedKmh": 90
+  }
+ },
+ {
+  "id": "cmxnjnme3002qgamwiw1yf6t2",
+  "before": {
+   "seating": 2,
+   "batteryKwh": 2.2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjnmni002tgamw8ftkwyi4",
+  "before": {
+   "seating": 2,
+   "batteryKwh": 2.7,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjnn56002wgamwkmvt2cho",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjnnel002zgamwk5of6v4s",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjnnnw0032gamwoxx6ainx",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjno580035gamwbrko11ot",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjn86i000tgamwvr5rtmb0",
+  "before": {
+   "rangeKm": 151,
+   "seating": 2,
+   "gstRatePct": 5,
+   "topSpeedKmh": 60
+  }
+ },
+ {
+  "id": "cmxnjn94i000ygamwit725y1l",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnjf5et0006garsg77hfm7f",
+  "before": {
+   "seating": 2,
+   "batteryKwh": 3.1,
+   "bootLitres": 37,
+   "gstRatePct": 5,
+   "batteryType": "LFP",
+   "topSpeedKmh": 80
+  }
+ },
+ {
+  "id": "cmxnjf4xa0003garsezfw0bbu",
+  "before": {
+   "seating": 2,
+   "batteryKwh": 2.6,
+   "bootLitres": 37,
+   "gstRatePct": 5,
+   "batteryType": "LFP",
+   "topSpeedKmh": 80
+  }
+ },
+ {
+  "id": "cmxnjf77w000dgars3ncokeq2",
+  "before": {
+   "rangeKm": 116,
+   "seating": 2,
+   "batteryKwh": 2.6,
+   "bootLitres": 37,
+   "gstRatePct": 5,
+   "batteryType": "LFP",
+   "topSpeedKmh": 80
+  }
+ },
+ {
+  "id": "cmxnjf7gq000ggarsvq791gku",
+  "before": {
+   "rangeKm": 116,
+   "seating": 2,
+   "batteryKwh": 3.1,
+   "bootLitres": 37,
+   "gstRatePct": 5,
+   "batteryType": "LFP",
+   "topSpeedKmh": 80
+  }
+ },
+ {
+  "id": "cmxnjfbvk0018gars105vjlnn",
+  "before": {
+   "rangeKm": 104,
+   "seating": 2,
+   "gstRatePct": 5,
+   "topSpeedKmh": 60,
+   "kerbWeightKg": 93
+  }
+ },
+ {
+  "id": "cmxnirrbi0032gaecd1l4sx3m",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnirr02002zgaecpatbpp6m",
+  "before": {
+   "seating": 2,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxnir4rb000kgaecrrj2ayue",
+  "before": {
+   "rangeKm": 198,
+   "seating": 2,
+   "gstRatePct": 5,
+   "topSpeedKmh": 95,
+   "kerbWeightKg": 164
+  }
+ },
+ {
+  "id": "cmxnhoxi0000zgae47x4p97nr",
+  "before": {
+   "brakes": "Drum, CBS",
+   "rangeKm": 105,
+   "reverse": true,
+   "seating": 2,
+   "ipRating": "IP67",
+   "storageL": 21,
+   "batteryKwh": 2.3,
+   "chargeTime": "0-80% in 3 hr 30 min (750 W)",
+   "gstRatePct": 5,
+   "batteryType": "Lithium-ion",
+   "topSpeedKmh": 60,
+   "removableBattery": true
+  }
+ },
+ {
+  "id": "cmxswe1zr02oogafo836ri8uu",
+  "before": {
+   "rangeKm": 800,
+   "batteryKwh": 107.8,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxtcylfo001ngavcjcxzenhn",
+  "before": {
+   "rangeKm": 813,
+   "seating": 5,
+   "widthMm": 2125,
+   "heightMm": 1512,
+   "lengthMm": 5216,
+   "powerBhp": 523,
+   "torqueNm": 855,
+   "sourceUrl": "https://www.autocarindia.com/cars/mercedes-benz/eqs/ev-580-4matic",
+   "batteryKwh": 107.8,
+   "gstRatePct": 5,
+   "wheelbaseMm": 3210,
+   "kerbWeightKg": 2585
+  }
+ },
+ {
+  "id": "cmxswe4yv02q6gafozjp5977z",
+  "before": {
+   "batteryKwh": 94,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxtcygh3000pgavcbsy6p97c",
+  "before": {
+   "rangeKm": 711,
+   "seating": 5,
+   "widthMm": 1913,
+   "heightMm": 1652,
+   "lengthMm": 4856,
+   "powerBhp": 489,
+   "torqueNm": 800,
+   "sourceUrl": "https://www.autocarindia.com/cars/mercedes-benz/glc-electric/400-4matic",
+   "batteryKwh": 94,
+   "gstRatePct": 5,
+   "wheelbaseMm": 2972
+  }
+ },
+ {
+  "id": "cmxswdzoo02nggafoq6yruiid",
+  "before": {
+   "rangeKm": 792,
+   "batteryKwh": 85,
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxtcyknj001jgavctskh15vh",
+  "before": {
+   "rangeKm": 792,
+   "seating": 5,
+   "widthMm": 1855,
+   "heightMm": 1468,
+   "lengthMm": 4723,
+   "powerBhp": 268,
+   "torqueNm": 335,
+   "sourceUrl": "https://www.autocarindia.com/cars/mercedes-benz/cla-electric/250plus",
+   "batteryKwh": 85.5,
+   "gstRatePct": 5,
+   "wheelbaseMm": 2790
+  }
+ },
+ {
+  "id": "cmxswcts101vmgafow5rm36q9",
+  "before": {
+   "rangeKm": 430,
+   "seating": 5,
+   "batteryKwh": 69.9,
+   "gstRatePct": 5,
+   "zeroTo100s": 7.5
+  }
+ },
+ {
+  "id": "cmxswctz801vpgafoi356j5pj",
+  "before": {
+   "rangeKm": 430,
+   "seating": 5,
+   "batteryKwh": 69.9,
+   "gstRatePct": 5,
+   "zeroTo100s": 7.5
+  }
+ },
+ {
+  "id": "cmxswcun601w4gafox7yvopzh",
+  "before": {
+   "rangeKm": 275,
+   "seating": 4,
+   "batteryKwh": 37.3,
+   "gstRatePct": 5,
+   "zeroTo100s": 12.7
+  }
+ },
+ {
+  "id": "cmxswcuub01w7gafoepfbbcly",
+  "before": {
+   "rangeKm": 275,
+   "seating": 4,
+   "batteryKwh": 37.3,
+   "gstRatePct": 5,
+   "zeroTo100s": 12.7
+  }
+ },
+ {
+  "id": "cmxx86qcl001ngar0xf04d1qt",
+  "before": {
+   "gvwKg": 2800,
+   "motor": "IPM",
+   "powerKw": 30,
+   "rangeKm": "210 certified, ~140 real-world",
+   "seating": "D+1",
+   "torqueNm": 140,
+   "payloadKg": 1500,
+   "axleConfig": "4x2",
+   "batteryKwh": 19,
+   "topSpeedKmh": 70,
+   "wheelbaseMm": 2170,
+   "groundClearanceMm": 175
+  }
+ },
+ {
+  "id": "cmxx86qlb001qgar05y40gffo",
+  "before": {
+   "gvwKg": 2990,
+   "motor": "IPM",
+   "powerKw": 30,
+   "rangeKm": "200+ real-world",
+   "torqueNm": 140,
+   "payloadKg": 1500,
+   "axleConfig": "4x2",
+   "batteryKwh": 30,
+   "deckLength": "10 ft",
+   "wheelbaseMm": 2700,
+   "cargoVolumeCuFt": 330
+  }
+ },
+ {
+  "id": "cmxxfi70z000mga0ojb1uf27t",
+  "before": {
+   "gvwKg": 3490,
+   "deckFt": 10.4,
+   "powerKw": 80,
+   "rangeKm": "245 ARAI, ~170 real-world",
+   "payloadKg": 1707,
+   "topSpeedKmh": 80
+  }
+ },
+ {
+  "id": "cmxxfi77q000pga0oszku87vz",
+  "before": {
+   "gvwKg": 3490,
+   "deckFt": 10.4,
+   "powerKw": 80,
+   "rangeKm": "245 ARAI, ~170 real-world",
+   "payloadKg": 1707,
+   "topSpeedKmh": 80
+  }
+ },
+ {
+  "id": "cmxx8vq8p001lgau48yphhhvr",
+  "before": {
+   "gvwKg": 3490,
+   "motor": "PMSM",
+   "powerKw": 60,
+   "rangeKm": "206 certified, ~130 real-world",
+   "seating": "D+2",
+   "torqueNm": 230,
+   "payloadKg": 1750,
+   "batteryKwh": 32.2,
+   "topSpeedKmh": 80,
+   "wheelbaseMm": 2590
+  }
+ },
+ {
+  "id": "cmxx8vqch001ogau4eoh3t7tt",
+  "before": {
+   "gvwKg": 3490,
+   "motor": "PMSM",
+   "powerKw": 60,
+   "rangeKm": "206 certified, ~130 real-world",
+   "seating": "D+2",
+   "torqueNm": 230,
+   "payloadKg": 1750,
+   "batteryKwh": 32.2,
+   "topSpeedKmh": 80,
+   "wheelbaseMm": 2590
+  }
+ },
+ {
+  "id": "cmxx8vo4w0015gau44b9x6qzk",
+  "before": {
+   "gvwKg": 2590,
+   "motor": "PMSM",
+   "powerKw": 40,
+   "rangeKm": "220 certified, ~140 real-world",
+   "seating": "D+1",
+   "torqueNm": 190,
+   "payloadKg": 1250,
+   "batteryKwh": 25.6,
+   "topSpeedKmh": 70,
+   "wheelbaseMm": 2510
+  }
+ },
+ {
+  "id": "cmxx8vo8p0018gau4cp9b83ny",
+  "before": {
+   "gvwKg": 2590,
+   "motor": "PMSM",
+   "powerKw": 40,
+   "rangeKm": "220 certified, ~140 real-world",
+   "seating": "D+1",
+   "torqueNm": 190,
+   "payloadKg": 1250,
+   "batteryKwh": 25.6,
+   "topSpeedKmh": 70,
+   "wheelbaseMm": 2510
+  }
+ },
+ {
+  "id": "cmxxk0mzu000sgarwcy1d9jxg",
+  "before": {
+   "gstRatePct": 5
+  }
+ },
+ {
+  "id": "cmxxk0n8z000vgarwjnwqgp80",
+  "before": {
+   "seating": 43,
+   "gstRatePct": 5
+  }
+ }
+]

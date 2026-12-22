@@ -8,8 +8,6 @@ const BASE = process.argv[2] || "http://localhost:3000";
 const SECRET = new TextEncoder().encode(process.env.AUTH_SECRET || "sorts-vahan-dev-auth-secret-change-in-production-0000");
 
 const ROUTES = [
-  { method: "GET", path: "/api/admin/ads" },
-  { method: "POST", path: "/api/admin/ads", body: {} },
   { method: "GET", path: "/api/admin/brands" },
   { method: "POST", path: "/api/admin/brands", body: {} },
   { method: "GET", path: "/api/admin/catalog" },

@@ -59,7 +59,7 @@ const sizeError = (kind: "image" | "video") => (kind === "image" ? "Image must b
 
 async function requireUploader() {
   const { session, permissions } = await requireStaffSession();
-  if (!permissions.has("content.manage") && !permissions.has("ads.manage") && !permissions.has("vehicles.edit")) {
+  if (!permissions.has("content.manage") && !permissions.has("vehicles.edit")) {
     return { session, denied: NextResponse.json({ error: "Forbidden: missing media upload permission" }, { status: 403 }) };
   }
   return { session, denied: null };

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { trackLeadConversion } from "@/components/GoogleAdsScripts";
 import { X, CheckCircle2, ShieldCheck } from "lucide-react";
@@ -120,7 +121,9 @@ export function LeadModal({
 
   const input = "w-full h-11 px-3 rounded-[14px] bg-surface-2 border border-border text-sm text-foreground";
 
-  return (
+  // Portal to <body>: inside a scrolling card rail, "fixed" would be clipped to the rail.
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={dialogRef}
@@ -250,6 +253,7 @@ export function LeadModal({
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

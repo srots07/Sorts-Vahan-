@@ -5,7 +5,7 @@
 import { editDistance } from "./search-fuzzy";
 import type { CatalogModel } from "./catalog";
 
-type Searchable = Pick<CatalogModel, "name" | "type" | "bodyType" | "fuels" | "brand">;
+type Searchable = Pick<CatalogModel, "name" | "type" | "bodyType" | "fuels" | "brand"> & { status?: CatalogModel["status"] };
 
 const TYPE_WORDS: Record<string, CatalogModel["type"]> = {
   car: "CAR", cars: "CAR",
@@ -62,5 +62,10 @@ export function searchVehicles<T extends Searchable>(query: string, models: T[])
   return models
     .map((model) => ({ model, score: scoreVehicle(query, model) }))
     .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score);
+    // Models that are no longer sold rank below live ones with a comparable match.
+    .sort((a, b) => b.score - penalty(b.model) - (a.score - penalty(a.model)));
+}
+
+function penalty(m: Searchable): number {
+  return m.status === "DISCONTINUED" || m.status === "ARCHIVED" ? 40 : 0;
 }

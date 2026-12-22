@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5fc0002agae08mdygy69",
+   "modelId": "cmx3d3bzm00ddgav0zrflmlgs",
+   "name": "Electronic Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5fc0002bgae0wpzkt288",
+   "modelId": "cmx3d3bzm00ddgav0zrflmlgs",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

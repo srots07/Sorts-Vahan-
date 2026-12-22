@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxxjgpsb0001ga30660wlfpn",
+   "modelId": "cmx7iipqt0007gae465rv8y5p",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/2549c0f3-66b3-4d7b-9f19-0501c3b20411-prima5530s.jpg",
+   "alt": "Tata Prima 5530.S Tata Prima 5530.S tractor-trailer front three-quarter view",
+   "order": 0,
+   "createdAt": "2026-12-21T17:18:23.628Z"
+  },
+  {
+   "id": "cmx7ij9wz0000gai4nz2zjtsm",
+   "modelId": "cmx7iipqt0007gae465rv8y5p",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/brand/vehicle-types/trailer.png",
+   "alt": "Prima 5530.S exterior",
+   "order": 1,
+   "createdAt": "2026-12-03T12:10:22.836Z"
+  }
+ ],
+ "colours": []
+}

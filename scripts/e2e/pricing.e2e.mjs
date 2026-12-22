@@ -70,7 +70,7 @@ try {
   await loginAs(maker);
 
   // ── Brand + car (admin APIs) ──
-  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Pricing ${RUN}`, type: "CAR", country: "India", about: "Temporary e2e brand." });
+  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Pricing ${RUN}`, types: ["CAR"], country: "India", about: "Temporary e2e brand." });
   const brand = brandRes?.body?.brand;
   if (!check("admin creates a brand", brandRes?.status === 200 && brand, brandRes?.body?.error)) throw new Error("brand");
   const modelSlug = `e2e-pricing-${RUN}`;

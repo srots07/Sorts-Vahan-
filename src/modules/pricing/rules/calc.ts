@@ -1,4 +1,4 @@
-import type { AmountSlab, CalcBase, CalcSpec, RuleComponent, Slab } from "../types";
+import type { AmountSlab, CalcBase, CalcSpec, RuleComponent, Slab, WeightSlab } from "../types";
 
 /** ₹ → paise (rule JSON amounts are rupees). */
 export const rupees = (r: number) => Math.round(r * 100);
@@ -10,6 +10,8 @@ export type Bases = {
   invoicePaise: number;
   cc: number | null;
   kw: number | null;
+  /** Gross vehicle weight in kg; optional so callers without it simply cannot use gvw_slab. */
+  gvwKg?: number | null;
   components: Partial<Record<RuleComponent, number>>;
 };
 
@@ -48,6 +50,13 @@ function amountSlab(value: number, slabs: AmountSlab[]): number {
   return rupees(slab.amount);
 }
 
+/** Fixed part plus ₹ per step of weight above a threshold; a part step counts as a whole step (as state schedules word it). */
+export function weightSlab(gvwKg: number, slabs: WeightSlab[]): number {
+  const slab = slabs.find((s) => s.upTo === null || gvwKg <= s.upTo) ?? slabs[slabs.length - 1];
+  const steps = Math.ceil(Math.max(0, gvwKg - (slab.aboveKg ?? 0)) / (slab.stepKg ?? 1000));
+  return rupees((slab.amount ?? 0) + (slab.perStep ?? 0) * steps);
+}
+
 export function evaluateCalc(calc: CalcSpec, b: Bases): CalcOutcome {
   switch (calc.type) {
     case "exempt":
@@ -72,6 +81,9 @@ export function evaluateCalc(calc: CalcSpec, b: Bases): CalcOutcome {
     case "kw_slab":
       if (b.kw === null) return { ok: false, reason: "Motor power (kW) unknown" };
       return { ok: true, amountPaise: amountSlab(b.kw, calc.slabs), basePaise: null, rate: null };
+    case "gvw_slab":
+      if (b.gvwKg == null) return { ok: false, reason: "Gross vehicle weight (GVW) unknown" };
+      return { ok: true, amountPaise: weightSlab(b.gvwKg, calc.slabs), basePaise: null, rate: null };
     case "percent_of_component": {
       const base = b.components[calc.component];
       if (base === undefined) return { ok: false, reason: `${calc.component} must be calculated first` };

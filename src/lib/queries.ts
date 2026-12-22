@@ -1,11 +1,11 @@
 import { cache } from "react";
 import { getSelectedCitySlug } from "./city";
 import type { OnRoadBreakup } from "./onroad";
-import { getActiveAds, getCities, type CachedAd, type CatalogModel } from "./catalog";
-import { getDemoAd } from "./demo-ads";
+import { kwFromBhp } from "@/modules/pricing/specs";
+import { getCities, type CatalogModel } from "./catalog";
 import { getPricingDataset, getRegistrationLocation, quoteWithDataset, resolveExShowroom } from "@/modules/pricing/server/data";
 import { STATES } from "@/modules/pricing/location-data";
-import type { AdPlacement, VehicleType } from "@prisma/client";
+import type { VehicleType } from "@prisma/client";
 import type { VehicleCardProps } from "@/components/VehicleCard";
 
 /** Deduplicated per request: layout and page both call this. */
@@ -37,6 +37,7 @@ export type VehicleExtras = {
   kw?: number | null;
   seating?: number | null;
   weightKg?: number | null;
+  gvwKg?: number | null;
   lengthMm?: number | null;
   bodyType?: string | null;
   gstRatePct?: number | null;
@@ -50,14 +51,15 @@ const stateName = (code: string) => STATES.find((s) => s.code === code)?.name ??
 export function quoteBreakup(ctx: PricingCtx, v: VariantForPricing, type: VehicleType, stateCode: string, extras: VehicleExtras): OnRoadBreakup {
   const vSpecs = (v.specs ?? {}) as Record<string, unknown>;
   const cc = (Number(vSpecs.engineCc) || null) ?? extras.cc ?? null;
-  const kw = (Number(vSpecs.motorKw) || null) ?? extras.kw ?? null;
+  const kw = (Number(vSpecs.motorKw) || null) ?? extras.kw ?? kwFromBhp(vSpecs, v.fuel);
   const seating = (Number(vSpecs.seating) || null) ?? extras.seating ?? null;
   const weightKg = (Number(vSpecs.kerbWeightKg) || null) ?? extras.weightKg ?? null;
+  const gvwKg = (Number(vSpecs.gvwKg) || null) ?? extras.gvwKg ?? null;
   const lengthMm = (Number(vSpecs.lengthMm) || null) ?? extras.lengthMm ?? null;
   const gstRatePct = (Number(vSpecs.gstRatePct) || null) ?? extras.gstRatePct ?? null;
 
   const r = quoteWithDataset(ctx.ds, {
-    vehicle: { variantId: v.id, type, fuel: v.fuel, cc, kw, seating, weightKg, lengthMm, bodyType: extras.bodyType ?? null, gstRatePct },
+    vehicle: { variantId: v.id, type, fuel: v.fuel, cc, kw, seating, weightKg, gvwKg, lengthMm, bodyType: extras.bodyType ?? null, gstRatePct },
     modelId: extras.modelId,
     exShowroomFallbackRupees: v.exShowroomPrice,
     stateCode,
@@ -119,12 +121,14 @@ export function computeModelPriceRange(
   ctx: PricingCtx,
   extras: VehicleExtras
 ): PriceRange | null {
-  if (variants.length === 0) return null;
   const now = new Date();
   const priceOf = (v: VariantForPricing) =>
     ctx.ds?.exShowroom
       ? resolveExShowroom(ctx.ds, v.id, stateCode, now, v.exShowroomPrice, extras.cityId ?? null)?.pricePaise ?? v.exShowroomPrice * 100
       : v.exShowroomPrice * 100;
+  // A ₹0 price means "not known yet": leave such variants out instead of quoting an on-road price built on ₹0.
+  variants = variants.filter((v) => priceOf(v) > 0);
+  if (variants.length === 0) return null;
   let minV = variants[0];
   let maxV = variants[0];
   let minEx = priceOf(minV);
@@ -156,40 +160,6 @@ export function computeModelPriceRange(
   };
 }
 
-/**
- * Positions switched off so that no page shows more than two large ads (one in the page, plus the footer)
- * and none sits above the page title. Remove a name here to bring that position back.
- * The home page top and bottom banners are left out in app/page.tsx.
- */
-const PLACEMENTS_OFF = new Set<AdPlacement>(["HEADER_BANNER", "LISTING_TOP", "LISTING_BOTTOM", "SEARCH_TOP", "MODEL_TOP", "MODEL_MID", "MODEL_BOTTOM"]);
-
-export async function getTargetedAd(
-  placement: AdPlacement,
-  context: { type?: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS"; citySlug?: string; brandId?: string }
-): Promise<CachedAd | null> {
-  if (PLACEMENTS_OFF.has(placement)) return null;
-  const now = Date.now();
-  const ads = await getActiveAds();
-
-  for (const ad of ads) {
-    if (ad.placement !== placement || ad.startAtMs > now || ad.endAtMs < now) continue;
-    // Seeded placeholder campaigns ("… Sample") must not reach the live site either.
-    if (process.env.NODE_ENV === "production" && /\bsample$/i.test(ad.advertiser)) continue;
-    const t = ad.targeting;
-    if (t.type && context.type && t.type !== context.type) continue;
-    if (t.citySlugs && t.citySlugs.length > 0 && context.citySlug && !t.citySlugs.includes(context.citySlug)) {
-      continue;
-    }
-    if (t.brandIds && t.brandIds.length > 0 && context.brandId && !t.brandIds.includes(context.brandId)) {
-      continue;
-    }
-    return ad;
-  }
-  // Sample creatives are a development aid only: on the live site placeholder ads hurt AdSense review
-  // and would stop Google ads from filling the empty slot.
-  return process.env.NODE_ENV === "production" ? null : getDemoAd(placement);
-}
-
 /** Shared card mapping used by home, listings, and "similar models". */
 export function toVehicleCard(
   m: CatalogModel,
@@ -203,6 +173,7 @@ export function toVehicleCard(
     kw: Number(specs.motorKw) || null,
     seating: Number(specs.seating) || null,
     weightKg: Number(specs.kerbWeightKg) || null,
+    gvwKg: Number(specs.gvwKg) || null,
     lengthMm: Number(specs.lengthMm) || null,
     bodyType: m.bodyType,
     gstRatePct: Number(specs.gstRatePct) || null,

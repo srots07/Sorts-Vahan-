@@ -25,7 +25,7 @@ export default async function BusCategoryPage({ params }: { params: Promise<{ ca
   const cat = COMMERCIAL_CATEGORIES[category as CommercialCategorySlug];
   if (!cat || !BUS_SLUGS.includes(cat.slug)) notFound();
 
-  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
+  const { items, brands, currentCity } = await getListingPageData({
     type: "BUS",
     status: "LAUNCHED",
     category: cat,
@@ -39,11 +39,6 @@ export default async function BusCategoryPage({ params }: { params: Promise<{ ca
       items={items}
       brands={brands}
       mode="BUS"
-      topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-      pagePath={cat.href}
-      citySlug={currentCity.slug}
     />
   );
 }

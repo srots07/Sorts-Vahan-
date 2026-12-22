@@ -26,7 +26,7 @@ const TOPIC_ICON: Record<ContactTopic, React.ComponentType<{ className?: string 
   OTHER: Mail,
 };
 
-/** Admin → Inbox: messages from the public Contact and Advertise forms. */
+/** Admin → Inbox: messages from the public Contact form. */
 export function AdminInboxPanel({ onNotice }: { onNotice: (text: string, ok: boolean) => void }) {
   const [filter, setFilter] = useState<"OPEN" | "CLOSED" | "ALL">("OPEN");
   const [messages, setMessages] = useState<Message[] | null>(null);
@@ -74,7 +74,7 @@ export function AdminInboxPanel({ onNotice }: { onNotice: (text: string, ok: boo
           ))}
         </div>
       </div>
-      <p className="text-muted">Messages from the Contact and Advertise pages. Reply by email, then close the message.</p>
+      <p className="text-muted">Messages from the Contact page. Reply by email, then close the message.</p>
       {error && <p className="text-danger font-bold">{error}</p>}
       {!messages && !error && <p className="text-muted">Loading…</p>}
       {messages && shown.length === 0 && <p className="text-muted">Nothing here.</p>}

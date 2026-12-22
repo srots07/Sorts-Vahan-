@@ -5,6 +5,7 @@
  *   npx tsx --env-file=.env --tsconfig tsconfig.json scripts/apply-bike-prices-2026-12.ts <data file> [--apply]
  *
  * Line: slug|page date|path|Name=rupees;NewName<OldName=rupees;...|replace
+ *   - path is an Autocar brand/model, or a full https:// URL when the price came from another page;
  *   - a variant that does not exist is added (engine basics copied from the model, nothing else invented);
  *   - "replace" hides (status DRAFT, not deleted) the model's variants that the line does not list.
  */
@@ -34,7 +35,8 @@ function readLines(file: string): Line[] {
         if (!name || !Number.isInteger(price) || price <= 0) throw new Error(`Bad entry in ${slug}: ${part}`);
         return { name, old, price };
       });
-      return { slug, url: `${AC}${path}/price-in-delhi`, entries, replace: flag === "replace" };
+      const url = path.startsWith("https://") ? path : `${AC}${path}/price-in-delhi`;
+      return { slug, url, entries, replace: flag === "replace" };
     });
 }
 
@@ -109,7 +111,8 @@ async function main() {
     const writeOne = async ({ line, model, actions, hide }: (typeof plans)[number]) => {
       await prisma.$transaction(
         async (tx) => {
-          const source = `Autocar India (Delhi): ${line.url}`;
+          const label = line.url.startsWith(AC) ? "Autocar India (Delhi)" : line.url.includes("autocarindia.com") ? "Autocar India" : "Manufacturer site, city not stated";
+          const source = `${label}: ${line.url}`;
           const template = model.variants[0];
           for (const { e, v } of actions) {
             if (v) {

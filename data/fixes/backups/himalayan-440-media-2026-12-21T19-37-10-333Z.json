@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6n7c00c4gae0i4purikd",
+   "modelId": "cmxnfzmcx0037ga20x902go2y",
+   "name": "Kaza Brown",
+   "hex": "#6b4a2a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6n7c00c5gae0wiok9xqa",
+   "modelId": "cmxnfzmcx0037ga20x902go2y",
+   "name": "Slate Himalayan Salt",
+   "hex": "#b9bcc0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6n7c00c6gae0p127060w",
+   "modelId": "cmxnfzmcx0037ga20x902go2y",
+   "name": "Hanle Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6n7c00c7gae0vrzavxtr",
+   "modelId": "cmxnfzmcx0037ga20x902go2y",
+   "name": "Kamet White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

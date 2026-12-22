@@ -31,18 +31,13 @@ const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; colo
   { name: "Ducati", slug: "ducati", country: "Italy", color: "#DC2626" },
   { name: "Lectrix", slug: "lectrix", country: "India", color: "#0D9488" },
   { name: "Matter", slug: "matter", country: "India", color: "#2563EB" },
-  { name: "Moto Guzzi", slug: "moto-guzzi", country: "Italy", color: "#991B1B" },
   { name: "Moto Morini", slug: "moto-morini", country: "Italy", color: "#B91C1C" },
   { name: "Norton", slug: "norton", country: "UK / India", color: "#111827" },
-  { name: "Numeros", slug: "numeros", country: "India", color: "#0F766E" },
   { name: "Oben", slug: "oben", country: "India", color: "#4338CA" },
-  { name: "Odysse", slug: "odysse", country: "India", color: "#1E3A8A" },
   { name: "Okinawa", slug: "okinawa", country: "India", color: "#047857" },
   { name: "OLA", slug: "ola-electric", country: "India", color: "#0F172A" },
-  { name: "OPG Mobility", slug: "opg-mobility", country: "India", color: "#1D4ED8" },
   { name: "PURE EV", slug: "pure-ev", country: "India", color: "#059669" },
   { name: "QJ Motor", slug: "qj-motor", country: "China", color: "#B91C1C" },
-  { name: "Quantum Energy", slug: "quantum-energy", country: "India", color: "#0F766E" },
   { name: "Raptee HV", slug: "raptee-hv", country: "India", color: "#4F46E5" },
   { name: "Revolt", slug: "revolt", country: "India", color: "#111827" },
   { name: "River", slug: "river", country: "India", color: "#0284C7" },
@@ -60,7 +55,6 @@ const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; colo
   { name: "Keeway", slug: "keeway", country: "Hungary / China", color: "#374151" },
   { name: "Kinetic", slug: "kinetic", country: "India", color: "#1E40AF" },
   { name: "Kinetic Green", slug: "kinetic-green", country: "India", color: "#15803D" },
-  { name: "Lambretta", slug: "lambretta", country: "Italy", color: "#0369A1" },
   { name: "Avore", slug: "avore", country: "India", color: "#0F766E" },
   { name: "E3 Electric", slug: "e3-electric", country: "India", color: "#059669" },
   { name: "Evolet", slug: "evolet", country: "India", color: "#0D9488" },
@@ -70,7 +64,6 @@ const ALL_BIKE_BRANDS: Array<{ name: string; slug: string; country: string; colo
   { name: "Yo", slug: "yo-bykes", country: "India", color: "#0284C7" },
   { name: "Zontes", slug: "zontes", country: "China", color: "#1E293B" },
   { name: "VLF", slug: "vlf", country: "Italy", color: "#111827" },
-  { name: "VinFast", slug: "vinfast-bikes", country: "Vietnam", color: "#1D4ED8" },
 ];
 
 const BIKE_LOGOS_DIR = path.join(process.cwd(), "public", "brand-logos", "bikes");
@@ -138,29 +131,18 @@ export async function ensureBikeBrandsSeeded(prisma: PrismaClient): Promise<void
 async function runBikeBrandsSeed(prisma: PrismaClient): Promise<void> {
   const existing = await prisma.brand.findMany({
     where: { types: { has: "BIKE" } },
-    select: { slug: true, isActive: true, logo: true },
+    select: { slug: true },
   });
-  const bySlug = new Map(existing.map((b) => [b.slug, b]));
+  const have = new Set(existing.map((b) => b.slug));
 
   for (const b of ALL_BIKE_BRANDS) {
+    // An existing brand is never changed: its name, logo and active flag are the admin's.
+    if (have.has(b.slug)) continue;
     const localLogo = resolveLocalBikeBrandLogo(b.slug, b.name) ?? b.logo;
-    const found = bySlug.get(b.slug);
-    if (found) {
-      const updates: { isActive?: boolean; logo?: string } = {};
-      if (!found.isActive) updates.isActive = true;
-      if (localLogo && found.logo !== localLogo) updates.logo = localLogo;
-      if (Object.keys(updates).length > 0) {
-        await prisma.brand.update({
-          where: { slug: b.slug },
-          data: updates,
-        });
-      }
-      continue;
-    }
 
     await prisma.brand.upsert({
       where: { slug: b.slug },
-      update: { isActive: true, ...(localLogo ? { logo: localLogo } : {}) },
+      update: {},
       create: {
         name: b.name,
         slug: b.slug,

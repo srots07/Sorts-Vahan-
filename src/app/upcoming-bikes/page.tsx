@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function UpcomingBikesPage() {
-  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
+  const { items, brands } = await getListingPageData({
     type: "BIKE",
     status: "UPCOMING",
     pagePath: "/upcoming-bikes",
@@ -25,11 +25,6 @@ export default async function UpcomingBikesPage() {
       items={items}
       brands={brands}
       mode="BIKE"
-      topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-      pagePath="/upcoming-bikes"
-      citySlug={currentCity.slug}
     />
   );
 }

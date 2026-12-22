@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6jez00b1gae0dm6ym7lz",
+   "modelId": "cmx3d3bzq00hhgav0edd9prwv",
+   "name": "Turbo Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6jez00b2gae0ozne31mo",
+   "modelId": "cmx3d3bzq00hhgav0edd9prwv",
+   "name": "Stellar White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6jf000b3gae0i9i5k28x",
+   "modelId": "cmx3d3bzq00hhgav0edd9prwv",
+   "name": "Cosmic Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

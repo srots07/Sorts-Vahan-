@@ -1,0 +1,410 @@
+[
+ {
+  "env": "dev",
+  "slug": "scorpio-classic",
+  "rows": [
+   {
+    "id": "cmxswm1zz03cxgakourpxwluq",
+    "modelId": "cmx3d3bzc003lgav0mzjsboxh",
+    "articleId": null,
+    "colourId": "cmxswd76f0243gafot5fj6q39",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/5ab7e62c-8e9d-4542-8c09-7744187ffc7c-scorpio-classic.avif",
+    "alt": "Mahindra Scorpio Classic EVEREST WHITE",
+    "order": 10,
+    "createdAt": "2026-12-18T11:27:36.864Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "scorpio-classic",
+  "rows": [
+   {
+    "id": "cmxswm1zz03cxgakourpxwluq",
+    "modelId": "cmx3d3bzc003lgav0mzjsboxh",
+    "articleId": null,
+    "colourId": "cmxswd76f0243gafot5fj6q39",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/5ab7e62c-8e9d-4542-8c09-7744187ffc7c-scorpio-classic.avif",
+    "alt": "Mahindra Scorpio Classic EVEREST WHITE",
+    "order": 10,
+    "createdAt": "2026-12-18T11:27:36.864Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn64l04mpgako0d3jtsb8",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1bn02oagafoby3a46gk",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/bb7020ae-b43d-4ba3-8288-c7bbf5cf6d3d-e-class.avif",
+    "alt": "Mercedes-Benz E-Class Poler white",
+    "order": 8,
+    "createdAt": "2026-12-18T11:28:28.869Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn64l04mpgako0d3jtsb8",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1bn02oagafoby3a46gk",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/bb7020ae-b43d-4ba3-8288-c7bbf5cf6d3d-e-class.avif",
+    "alt": "Mercedes-Benz E-Class Poler white",
+    "order": 8,
+    "createdAt": "2026-12-18T11:28:28.869Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn66j04mrgakok9ud9mj9",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1cw02ocgafocl3rguq8",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/df1934ee-344c-4e97-8c8a-bfc040a9013e-e-class.avif",
+    "alt": "Mercedes-Benz E-Class GRAPHITE GREY METALLIC PAINT",
+    "order": 9,
+    "createdAt": "2026-12-18T11:28:28.939Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn66j04mrgakok9ud9mj9",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1cw02ocgafocl3rguq8",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/df1934ee-344c-4e97-8c8a-bfc040a9013e-e-class.avif",
+    "alt": "Mercedes-Benz E-Class GRAPHITE GREY METALLIC PAINT",
+    "order": 9,
+    "createdAt": "2026-12-18T11:28:28.939Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn6aw04mxgako2ir45lpt",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1gj02oigafo0pi6vwyp",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/f9a24b7e-f08a-46ca-9f55-1796ffb60802-e-class.avif",
+    "alt": "Mercedes-Benz E-Class OBSIDIAN BLACK METALLIC PAINT",
+    "order": 12,
+    "createdAt": "2026-12-18T11:28:29.096Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn6aw04mxgako2ir45lpt",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1gj02oigafo0pi6vwyp",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/f9a24b7e-f08a-46ca-9f55-1796ffb60802-e-class.avif",
+    "alt": "Mercedes-Benz E-Class OBSIDIAN BLACK METALLIC PAINT",
+    "order": 12,
+    "createdAt": "2026-12-18T11:28:29.096Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn68304mtgakobez9v1bh",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1fc02oggafocwun2cw2",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/3863d17d-1dcc-47f5-aba5-09025572e61e-e-class.avif",
+    "alt": "Mercedes-Benz E-Class NAUTIK BLUE METALLIC PAINT",
+    "order": 11,
+    "createdAt": "2026-12-18T11:28:28.996Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn68304mtgakobez9v1bh",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1fc02oggafocwun2cw2",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/3863d17d-1dcc-47f5-aba5-09025572e61e-e-class.avif",
+    "alt": "Mercedes-Benz E-Class NAUTIK BLUE METALLIC PAINT",
+    "order": 11,
+    "createdAt": "2026-12-18T11:28:28.996Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn68k04mvgakok7598fut",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1e402oegafofg0dxgcn",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/caf3405a-1785-46f0-bd0b-11a9664b24c2-e-class.avif",
+    "alt": "Mercedes-Benz E-Class HIGH TECH SILVER METALLIC PAINT",
+    "order": 10,
+    "createdAt": "2026-12-18T11:28:29.012Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn68k04mvgakok7598fut",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1e402oegafofg0dxgcn",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/caf3405a-1785-46f0-bd0b-11a9664b24c2-e-class.avif",
+    "alt": "Mercedes-Benz E-Class HIGH TECH SILVER METALLIC PAINT",
+    "order": 10,
+    "createdAt": "2026-12-18T11:28:29.012Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn6bu04mzgakoag34gp1g",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1hr02okgafo3bhsia5w",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/dee5bc23-969c-4490-b421-226b6b30d4ed-e-class.avif",
+    "alt": "Mercedes-Benz E-Class VERDE SILVER METALLIC",
+    "order": 13,
+    "createdAt": "2026-12-18T11:28:29.131Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "e-class",
+  "rows": [
+   {
+    "id": "cmxswn6bu04mzgakoag34gp1g",
+    "modelId": "cmx3d3bze005ugav0ukx0tnjt",
+    "articleId": null,
+    "colourId": "cmxswe1hr02okgafo3bhsia5w",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/dee5bc23-969c-4490-b421-226b6b30d4ed-e-class.avif",
+    "alt": "Mercedes-Benz E-Class VERDE SILVER METALLIC",
+    "order": 13,
+    "createdAt": "2026-12-18T11:28:29.131Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "gold-wing-tour",
+  "rows": [
+   {
+    "id": "cmxpub1ce00hpga70vpypolde",
+    "modelId": "cmx3d3bzj00algav0wd57v6w6",
+    "articleId": null,
+    "colourId": "cmxnk5wp3006egae0jq74vq39",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/df248724-85fb-4d66-8c5a-89dfa6e34b77-gold-wing-tour.avif",
+    "alt": "Honda Gold Wing Tour",
+    "order": 7,
+    "createdAt": "2026-12-16T07:59:45.039Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "gold-wing-tour",
+  "rows": [
+   {
+    "id": "cmxpub1ce00hpga70vpypolde",
+    "modelId": "cmx3d3bzj00algav0wd57v6w6",
+    "articleId": null,
+    "colourId": "cmxnk5wp3006egae0jq74vq39",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/df248724-85fb-4d66-8c5a-89dfa6e34b77-gold-wing-tour.avif",
+    "alt": "Honda Gold Wing Tour",
+    "order": 7,
+    "createdAt": "2026-12-16T07:59:45.039Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "dominar-400",
+  "rows": [
+   {
+    "id": "cmxpuksje02glga70jilmt9g8",
+    "modelId": "cmx3d3bzk00bagav084ugz1ul",
+    "articleId": null,
+    "colourId": "cmxnfbxd0000nga5c6kztyb3e",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/6736c3d0-2b3e-44b3-b747-e6c281d9f1ff-dominar-400.avif",
+    "alt": "Bajaj Dominar 400",
+    "order": 13,
+    "createdAt": "2026-12-16T08:07:20.186Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "dominar-400",
+  "rows": [
+   {
+    "id": "cmxpuksje02glga70jilmt9g8",
+    "modelId": "cmx3d3bzk00bagav084ugz1ul",
+    "articleId": null,
+    "colourId": "cmxnfbxd0000nga5c6kztyb3e",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/6736c3d0-2b3e-44b3-b747-e6c281d9f1ff-dominar-400.avif",
+    "alt": "Bajaj Dominar 400",
+    "order": 13,
+    "createdAt": "2026-12-16T08:07:20.186Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "breakout",
+  "rows": [
+   {
+    "id": "cmxpuehsf016lga7097hhpkwj",
+    "modelId": "cmx3d3bzo00evgav0mwc9l8wr",
+    "articleId": null,
+    "colourId": "cmxnk60sl0076gae0rvx4yogg",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/ec0735d9-a09c-4071-a689-375b014c16bb-breakout.avif",
+    "alt": "Harley-Davidson Breakout",
+    "order": 14,
+    "createdAt": "2026-12-16T08:02:26.319Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "breakout",
+  "rows": [
+   {
+    "id": "cmxpuehsf016lga7097hhpkwj",
+    "modelId": "cmx3d3bzo00evgav0mwc9l8wr",
+    "articleId": null,
+    "colourId": "cmxnk60sl0076gae0rvx4yogg",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/ec0735d9-a09c-4071-a689-375b014c16bb-breakout.avif",
+    "alt": "Harley-Davidson Breakout",
+    "order": 14,
+    "createdAt": "2026-12-16T08:02:26.319Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "crossfire-500x",
+  "rows": [
+   {
+    "id": "cmxpuhti601vlga70cx9lk3t6",
+    "modelId": "cmx3d3bzq00h0gav02aw826t3",
+    "articleId": null,
+    "colourId": "cmxnhpzcn006kgae44q0n2uyg",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/090e025a-aac9-4cc9-b4bc-73b681677cc8-crossfire-500x.avif",
+    "alt": "Brixton Crossfire 500 X",
+    "order": 8,
+    "createdAt": "2026-12-16T08:05:01.471Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "crossfire-500x",
+  "rows": [
+   {
+    "id": "cmxpuhti601vlga70cx9lk3t6",
+    "modelId": "cmx3d3bzq00h0gav02aw826t3",
+    "articleId": null,
+    "colourId": "cmxnhpzcn006kgae44q0n2uyg",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/090e025a-aac9-4cc9-b4bc-73b681677cc8-crossfire-500x.avif",
+    "alt": "Brixton Crossfire 500 X",
+    "order": 8,
+    "createdAt": "2026-12-16T08:05:01.471Z"
+   }
+  ]
+ },
+ {
+  "env": "dev",
+  "slug": "reo",
+  "rows": [
+   {
+    "id": "cmxodiqh500ahgao8q9vkumy6",
+    "modelId": "cmx3d3bzr00hvgav0ho72z4zf",
+    "articleId": null,
+    "colourId": "cmxngx302000tgabw23zav4gw",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/cd761f1e-7339-4a40-8a2e-dccddb373120-reo.avif",
+    "alt": "Ampere Reo",
+    "order": 11,
+    "createdAt": "2026-12-15T07:22:04.553Z"
+   }
+  ]
+ },
+ {
+  "env": "live",
+  "slug": "reo",
+  "rows": [
+   {
+    "id": "cmxodiqh500ahgao8q9vkumy6",
+    "modelId": "cmx3d3bzr00hvgav0ho72z4zf",
+    "articleId": null,
+    "colourId": "cmxngx302000tgabw23zav4gw",
+    "kind": "EXTERIOR",
+    "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/cd761f1e-7339-4a40-8a2e-dccddb373120-reo.avif",
+    "alt": "Ampere Reo",
+    "order": 11,
+    "createdAt": "2026-12-15T07:22:04.553Z"
+   }
+  ]
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6l5f00bfgae0dcua7rzy",
+   "modelId": "cmxngu1pq001vga704h8xzzik",
+   "name": "Matte Titan",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6l5f00bggae09q0h1luc",
+   "modelId": "cmxngu1pq001vga704h8xzzik",
+   "name": "Metallic Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

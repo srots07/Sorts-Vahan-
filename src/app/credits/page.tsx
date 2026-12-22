@@ -74,7 +74,7 @@ export default function CreditsPage() {
           <strong className="text-foreground">Vehicle images:</strong> Gallery photos are uploaded by our team from manufacturer media kits or our own shoots. Each image records its source and licence; we never copy images from other automotive portals.
         </p>
         <p>
-          <strong className="text-foreground">Seed Data Notice:</strong> All seeded vehicle prices, specs, dealers, and sample ads are marked as <code>SAMPLE</code> for demonstration purposes.
+          <strong className="text-foreground">Seed Data Notice:</strong> All seeded vehicle prices, specs, and dealers are marked as <code>SAMPLE</code> for demonstration purposes.
         </p>
       </div>
     </div>

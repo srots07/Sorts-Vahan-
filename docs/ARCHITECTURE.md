@@ -8,7 +8,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 | --- | --- |
 | `src/app/` | Routes. Pages are server components; `api/` holds route handlers. |
 | `src/lib/catalog.ts` | **Cached read layer.** Every public page reads through these `unstable_cache` helpers (cities, on-road rules, brands, slim model catalogue, model detail, dealers, ads, articles). Values are JSON-safe (dates as ms/ISO). |
-| `src/lib/queries.ts` | Per-request helpers on top of the cache: current city (cookie), on-road rules, `computeModelPriceRange`, `getTargetedAd`, `toVehicleCard`. |
+| `src/lib/queries.ts` | Per-request helpers on top of the cache: current city (cookie), on-road rules, `computeModelPriceRange`, `toVehicleCard`. |
 | `src/lib/home-data.ts` | Home-page data: `HomeCard` shape, trending (views in the last 7 days), recommendations, search-card facets. |
 | `src/modules/pricing/` | **Location-based on-road pricing engine** (see “On-road pricing” below). The single source of truth for every price on the site. |
 | `src/lib/onroad.ts` | Legacy flat-percentage calculator — deprecated, kept only for its unit tests. |
@@ -31,6 +31,27 @@ Next.js 16 (App Router, Turbopack) · React 19 · Prisma 6 on Neon Postgres · T
 3. **Invalidation:** admin write routes call `revalidateCatalog(...tags)` / `revalidateTag("site-settings")`, so the next request reads fresh data. Otherwise entries refresh every 2–60 minutes.
 4. **Personal data** (recently viewed, recommendations) is client-side: model ids in `localStorage` (`sv_recent`) → `/api/personal` returns cards priced for the visitor's city.
 5. **Trending** = `ViewEvent` rows (one per model page per browser session, via `/api/views`) counted over 7 days. It falls back to the editorial `popularity` score when there's no traffic.
+
+## Catalogue seed data
+
+Page reads never write to the database. The built-in car and bike brands, trucks, autos (with their pricing rules) and starter news are loaded on purpose:
+
+```
+npm run seed:catalog                        # dry run: shows the database and the steps
+npm run seed:catalog -- --apply             # all steps
+npm run seed:catalog -- trucks news --apply # some steps
+```
+
+Run it on a new database, after `npm run rbac:seed` and creating an admin user (news needs an author), and again after changing a seed list or its logos. It only adds missing records and never changes or deletes existing ones, with these points to know:
+
+- A brand missing a seeded vehicle type gets the type added.
+- A truck or auto with no photo at all gets the seed photo. Soft-deleted models are left alone.
+- Hard-deleted records count as missing, so they come back.
+- Rates and rules are skipped when the slot already has any row, including a retired rule.
+- News is added only while fewer than 5 articles are published.
+- A change to an existing entry in a seed list (price, text) is not applied to the database; edit it in the admin.
+
+ A database listed in `PROTECTED_DATABASE_ENDPOINTS` also needs `--allow-protected`.
 
 ## Database additions (additive)
 
@@ -81,7 +102,7 @@ Dark first. The server renders `<html class="dark">` unless the `gh_theme` cooki
 
 ```
 types.ts            shared types; money = integer paise; rule JSON amounts are rupees
-rules/calc.ts       calc types: percent, slab (WHOLE | MARGINAL), fixed, cc_slab, kw_slab, percent_of_component, exempt
+rules/calc.ts       calc types: percent, slab (WHOLE | MARGINAL), fixed, cc_slab, kw_slab, gvw_slab (₹ fixed + ₹ per weight step by GVW band), percent_of_component, exempt
 rules/select.ts     rule matching (state/national, vehicle type, fuel, usage, conditions, effective dates) + conflict detection
 rules/schema.ts     zod schemas for rule JSON (admin editor, XLSX import)
 insurance.ts        insurer quote (InsuranceQuoteProvider) → else estimate (OD on IDV + TP table + add-ons + GST)
@@ -118,9 +139,9 @@ Daily DPDP job: `POST /api/v1/jobs/privacy-deletions` (same header) erases custo
 
 Hourly launch-alert job: `POST /api/v1/jobs/launch-alerts` (same header) emails "notify me" subscribers once their model is LAUNCHED (`src/lib/launch-alerts.ts`, sent once per alert via `LaunchAlert.notifiedAt`).
 
-**Email** (`src/lib/mailer.ts`): Resend when `RESEND_API_KEY` is set, otherwise printed to the server console (and reported as not delivered). Used for leads (dealer + customer confirmation; a lead becomes `SENT` only after the dealer email is delivered), launch alerts, and a copy of Contact / Advertise messages to `SUPPORT_EMAIL`.
+**Email** (`src/lib/mailer.ts`): Resend when `RESEND_API_KEY` is set, otherwise printed to the server console (and reported as not delivered). Used for leads (dealer + customer confirmation; a lead becomes `SENT` only after the dealer email is delivered), launch alerts, and a copy of contact messages to `SUPPORT_EMAIL`.
 
-**Contact & inbox:** `/contact` and `/advertise` post to `/api/contact` → `contact_messages` → Admin → Inbox (`/api/admin/inbox`; advertising → `ads.manage`, dealer enquiries → `dealers.manage`, the rest → `customers.view`).
+**Contact & inbox:** `/contact` posts to `/api/contact` → `contact_messages` → Admin → Inbox (`/api/admin/inbox`; dealer and older advertising enquiries → `dealers.manage`, the rest → `customers.view`).
 
 **Uploads:** `/api/admin/upload` decides the file type from the bytes (`src/lib/media-sniff.ts`), rejects unsafe SVGs, and stores in Supabase Storage (dev fallback: `public/uploads/`, served with a sandboxing CSP). **Links** typed by staff are checked with `httpUrl` / `imageRef` / `linkRef` / `videoRef` (`src/lib/validation.ts`) and rendered through `safeHref`. Security headers, `robots.txt` and per-IP rate limits (`rateLimit` in `src/modules/pricing/server/http.ts`) cover the public APIs.
 
