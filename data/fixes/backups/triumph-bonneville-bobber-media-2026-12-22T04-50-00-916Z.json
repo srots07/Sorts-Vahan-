@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5m29003ogae0oig6vln1",
+   "modelId": "cmxnjo3mj004zgamwhq3icwvj",
+   "name": "Sapphire Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5m29003pgae0vpxk1nil",
+   "modelId": "cmxnjo3mj004zgamwhq3icwvj",
+   "name": "Competition Green",
+   "hex": "#1c4a32",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

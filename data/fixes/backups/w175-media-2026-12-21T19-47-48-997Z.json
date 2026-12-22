@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk53ab000xgae0b9pv0u0v",
+   "modelId": "cmxnizttw0075ga9s4vajtj7f",
+   "name": "Ebony",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk53ab000ygae0s41uaund",
+   "modelId": "cmxnizttw0075ga9s4vajtj7f",
+   "name": "Candy Persimmon Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

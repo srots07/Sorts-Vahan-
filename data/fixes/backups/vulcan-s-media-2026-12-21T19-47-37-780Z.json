@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk52z7000vgae0lou8ysv4",
+   "modelId": "cmx3d3bzm00dqgav0wi0i1sdq",
+   "name": "Pearl Matte Sage Green",
+   "hex": "#7d8a6a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk52z7000wgae04un6hrqz",
+   "modelId": "cmx3d3bzm00dqgav0wi0i1sdq",
+   "name": "Metallic Flat Spark Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

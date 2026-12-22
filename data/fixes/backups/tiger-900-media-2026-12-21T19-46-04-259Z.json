@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5mwc003sgae0w1bn2i6v",
+   "modelId": "cmx3d3bzn00elgav006gbgq7z",
+   "name": "Snowdonia White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5mwc003tgae0yvukfjoe",
+   "modelId": "cmx3d3bzn00elgav006gbgq7z",
+   "name": "Graphite",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5mwc003ugae0abtsy1nd",
+   "modelId": "cmx3d3bzn00elgav006gbgq7z",
+   "name": "Carnival Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

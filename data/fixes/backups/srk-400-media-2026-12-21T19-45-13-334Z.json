@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk73et00fmgae0sl5h6u2a",
+   "modelId": "cmx3d3bzp00gkgav0dmnhvh55",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk73et00fngae0pbanhuar",
+   "modelId": "cmx3d3bzp00gkgav0dmnhvh55",
+   "name": "Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

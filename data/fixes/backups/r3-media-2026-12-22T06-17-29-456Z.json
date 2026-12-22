@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk8zro0003gas4u0qdg2j0",
+   "modelId": "cmx3d3bzl00cjgav0walkk9uz",
+   "name": "Icon Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk8zro0004gas4vdjwb7rz",
+   "modelId": "cmx3d3bzl00cjgav0walkk9uz",
+   "name": "Midnight Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

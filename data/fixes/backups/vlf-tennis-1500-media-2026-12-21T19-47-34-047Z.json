@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk77vm00gwgae0ciyefko4",
+   "modelId": "cmxnjon590079gamw497gnxy4",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk77vm00gxgae0h6myq7i8",
+   "modelId": "cmxnjon590079gamw497gnxy4",
+   "name": "White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

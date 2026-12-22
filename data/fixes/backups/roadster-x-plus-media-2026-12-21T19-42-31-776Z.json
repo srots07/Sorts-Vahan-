@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfvj9k001pga20ubw8wd9p",
+   "modelId": "cmx3d3bzq00hggav0dcfgkjxv",
+   "name": "Ceramic White",
+   "hex": "#F2F0EB",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfvj9k001qga208jmmdjl3",
+   "modelId": "cmx3d3bzq00hggav0dcfgkjxv",
+   "name": "Industrial Silver",
+   "hex": "#A8A9AD",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfvj9k001rga20gx6qoa8u",
+   "modelId": "cmx3d3bzq00hggav0dcfgkjxv",
+   "name": "Metallic Black",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfvj9k001sga20cs8wstup",
+   "modelId": "cmx3d3bzq00hggav0dcfgkjxv",
+   "name": "Pine Green",
+   "hex": "#2F4F3A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfvj9k001tga2026cg6olo",
+   "modelId": "cmx3d3bzq00hggav0dcfgkjxv",
+   "name": "Stellar Blue",
+   "hex": "#3B6FB6",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

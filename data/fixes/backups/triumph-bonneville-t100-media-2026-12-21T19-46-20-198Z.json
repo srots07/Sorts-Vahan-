@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5jus003cgae09ynxrd8s",
+   "modelId": "cmxnjo00e004igamw539ig8fz",
+   "name": "Jet Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5jus003dgae0hyqig1a6",
+   "modelId": "cmxnjo00e004igamw539ig8fz",
+   "name": "Aluminium Silver / Competition Green",
+   "hex": "#b9bcc0",
+   "hex2": "#1c4a32",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

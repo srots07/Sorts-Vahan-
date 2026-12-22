@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5rz7005fgae00xegql3b",
+   "modelId": "cmx3d3bzk00begav0iv0e9qw7",
+   "name": "Black Gold",
+   "hex": "#141414",
+   "hex2": "#b89a4a",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5rz7005ggae0wojeel8i",
+   "modelId": "cmx3d3bzk00begav0iv0e9qw7",
+   "name": "Red Black",
+   "hex": "#b3191f",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5rz7005hgae06s7muw28",
+   "modelId": "cmx3d3bzk00begav0iv0e9qw7",
+   "name": "Titanium Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5rz7005igae0k83844mc",
+   "modelId": "cmx3d3bzk00begav0iv0e9qw7",
+   "name": "Starlight Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

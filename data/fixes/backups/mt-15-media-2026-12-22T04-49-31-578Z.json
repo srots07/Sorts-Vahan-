@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngtvw70011ga70p75m8nky",
+   "modelId": "cmx3d3bzl00cggav0sibyru7c",
+   "name": "Metallic Silver Cyan",
+   "hex": "#9FB4B8",
+   "hex2": "#00A9E0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtvw70012ga70nlzaucij",
+   "modelId": "cmx3d3bzl00cggav0sibyru7c",
+   "name": "Ice Fluo Vermillion",
+   "hex": "#B8BCC2",
+   "hex2": "#E8432C",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtvw70013ga703l8wl7kv",
+   "modelId": "cmx3d3bzl00cggav0sibyru7c",
+   "name": "Ice Storm",
+   "hex": "#C9D1D6",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtvw70014ga704w6d3j3p",
+   "modelId": "cmx3d3bzl00cggav0sibyru7c",
+   "name": "Vivid Violet Metallic",
+   "hex": "#5B3A8C",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtvw60010ga70555pp3j6",
+   "modelId": "cmx3d3bzl00cggav0sibyru7c",
+   "name": "Metallic Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

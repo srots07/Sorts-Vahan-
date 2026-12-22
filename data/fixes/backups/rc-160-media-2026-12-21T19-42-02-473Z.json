@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk59t0001ogae0nhjjpwy9",
+   "modelId": "cmx3d3bzm00d7gav0x6sjtosi",
+   "name": "Electronic Orange Matte",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk59t0001pgae0r8v8bvf8",
+   "modelId": "cmx3d3bzm00d7gav0x6sjtosi",
+   "name": "Ceramic White Matte",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk59t0001qgae0im4i47uq",
+   "modelId": "cmx3d3bzm00d7gav0x6sjtosi",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6vy900e8gae0u8vlheqt",
+   "modelId": "cmxnjnhj60020gamwo34mclh5",
+   "name": "Stealth Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6vya00e9gae0czngc10l",
+   "modelId": "cmxnjnhj60020gamwo34mclh5",
+   "name": "Eclipse Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

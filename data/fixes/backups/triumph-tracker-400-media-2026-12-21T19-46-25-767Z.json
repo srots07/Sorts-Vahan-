@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5hw3002vgae0kntef9le",
+   "modelId": "cmxnjnqcr003egamwblod0e8i",
+   "name": "Racing Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5hw3002wgae0n000ojn8",
+   "modelId": "cmxnjnqcr003egamwblod0e8i",
+   "name": "Arctic White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5hw3002xgae0olm8dzct",
+   "modelId": "cmxnjnqcr003egamwblod0e8i",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

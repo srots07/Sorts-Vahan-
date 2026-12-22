@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzr3u004dga20bon2r3g0",
+   "modelId": "cmx3d3bzl00c7gav08s19so9s",
+   "name": "Sheet Metal Grey",
+   "hex": "#6B7280",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzr3u004ega20yhfm6zdo",
+   "modelId": "cmx3d3bzl00c7gav08s19so9s",
+   "name": "Plasma Blue",
+   "hex": "#2E6DB4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzr3u004fga20zq7xyv5x",
+   "modelId": "cmx3d3bzl00c7gav08s19so9s",
+   "name": "Green Drill",
+   "hex": "#3E5B3A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzr3u004gga202d7mocc6",
+   "modelId": "cmx3d3bzl00c7gav08s19so9s",
+   "name": "Stencil White",
+   "hex": "#F2F0EB",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

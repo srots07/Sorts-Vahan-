@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk756200fygae05p5a212l",
+   "modelId": "cmx3d3bzi00a4gav0yvwrxtt0",
+   "name": "Nexus Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk756200fzgae0hzu8k6eh",
+   "modelId": "cmx3d3bzi00a4gav0yvwrxtt0",
+   "name": "Pearl White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk756200g0gae0zj7akth0",
+   "modelId": "cmx3d3bzi00a4gav0yvwrxtt0",
+   "name": "Matte Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk756200g1gae0zo1hryej",
+   "modelId": "cmx3d3bzi00a4gav0yvwrxtt0",
+   "name": "Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

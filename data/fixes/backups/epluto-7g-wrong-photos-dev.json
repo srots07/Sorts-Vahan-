@@ -1,0 +1,24 @@
+[
+ {
+  "id": "cmxy85v8u0001gaygqges9ub1",
+  "modelId": "cmxnjn6yx000mgamwvl0wiyo4",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/cb3f65e9-5b69-42c4-bff8-9602053d0663-pureepluto7g.jpg",
+  "alt": "PURE EV ePluto 7G PURE EV ePluto 7G view",
+  "order": 0,
+  "createdAt": "2026-12-22T04:49:47.886Z"
+ },
+ {
+  "id": "cmxy85vl20003gayglxa0whax",
+  "modelId": "cmxnjn6yx000mgamwvl0wiyo4",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/ad815868-701d-483a-a197-c07067aaafc8-pureepluto7g.jpg",
+  "alt": "PURE EV ePluto 7G PURE EV ePluto 7G photo 2",
+  "order": 1,
+  "createdAt": "2026-12-22T04:49:48.327Z"
+ }
+]

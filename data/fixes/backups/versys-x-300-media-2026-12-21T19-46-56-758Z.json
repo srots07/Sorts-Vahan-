@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk516o000mgae0lrgijfda",
+   "modelId": "cmx3d3bzm00drgav0un5od060",
+   "name": "Lime Green",
+   "hex": "#6cbe2c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk516o000ngae0hjuicn6x",
+   "modelId": "cmx3d3bzm00drgav0un5od060",
+   "name": "Metallic Spark Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

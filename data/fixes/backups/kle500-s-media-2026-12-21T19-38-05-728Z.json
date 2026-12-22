@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk52dg000rgae0xrabb6rd",
+   "modelId": "cmxnizllf005tga9shgb6jasm",
+   "name": "Lime Green",
+   "hex": "#6cbe2c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk52dg000sgae0n88cfv90",
+   "modelId": "cmxnizllf005tga9shgb6jasm",
+   "name": "Pearl Robotic White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk7ah000hdgae0hsw9n13p",
+   "modelId": "cmxnjoy9n0097gamwtrovoe3u",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk7ah000hegae0czhi46g7",
+   "modelId": "cmxnjoy9n0097gamwtrovoe3u",
+   "name": "Silver",
+   "hex": "#b9bcc0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

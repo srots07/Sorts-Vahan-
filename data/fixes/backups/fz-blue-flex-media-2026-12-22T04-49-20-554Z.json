@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6km400bdgae0o10h02kd",
+   "modelId": "cmxngu2w80020ga703hzicv6v",
+   "name": "Metallic Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6km400begae0fv0vflv4",
+   "modelId": "cmxngu2w80020ga703hzicv6v",
+   "name": "Racing Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

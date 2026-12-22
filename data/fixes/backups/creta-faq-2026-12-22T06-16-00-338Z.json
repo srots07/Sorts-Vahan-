@@ -1,0 +1,51 @@
+[
+  {
+    "id": "cmxswjly600ktga20a11u34tt",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "What is the price of the Hyundai Creta?",
+    "answer": "The Hyundai Creta is priced at ₹10.91 lakh to ₹20.31 lakh (ex-showroom). On-road price depends on your city's RTO charges and insurance.",
+    "order": 0
+  },
+  {
+    "id": "cmxswjly600kuga20843o6x9x",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "How many variants does the Hyundai Creta come in?",
+    "answer": "It comes in 11 variants: E 1.5L MPi Petrol MT (₹10,90,700), EX 1.5L MPi Petrol MT (₹12,06,700), E 1.5L CRDi Diesel MT (₹12,61,000), S(O) 1.5L MPi Petrol MT (₹14,20,700), SX 1.5L MPi Petrol MT (₹15,04,400), S(O) 1.5L MPi Petrol IVT (₹15,65,700), S(O) 1.5L CRDi Diesel MT (₹15,91,700), S(O) 1.5L CRDi Diesel AT (₹17,36,700), SX(O) 1.5L MPi Petrol IVT (₹17,78,700), King 1.5L Turbo GDi DCT (₹19,91,300), King Lounge 1.5L CRDi Diesel AT (₹20,30,700).",
+    "order": 1
+  },
+  {
+    "id": "cmxswjly600kvga20ee7tq7op",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "What is the engine capacity of the Hyundai Creta?",
+    "answer": "The Hyundai Creta has a 1497cc engine producing 113.4 bhp and 144 Nm of torque.",
+    "order": 2
+  },
+  {
+    "id": "cmxswjly600kwga20talnk6gl",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "What is the mileage of the Hyundai Creta?",
+    "answer": "The Hyundai Creta returns about 17.4 km/l. Actual mileage varies with driving style and traffic.",
+    "order": 3
+  },
+  {
+    "id": "cmxswjly600kxga20aw4tgxwf",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "What is the kerb weight of the Hyundai Creta?",
+    "answer": "The Hyundai Creta weighs 1280 kg (kerb).",
+    "order": 4
+  },
+  {
+    "id": "cmxswjly600kyga204rslnyr4",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "What colours is the Hyundai Creta available in?",
+    "answer": "It is available in 4 colours: Atlas White, Abyss Black Pearl, Robust Emerald Pearl, Atlas White with Abyss Black Roof.",
+    "order": 5
+  },
+  {
+    "id": "cmxswjly600kzga20wd930w2m",
+    "modelId": "cmx3d3bzb002ugav0qk85dbb0",
+    "question": "How much GST is charged on the Hyundai Creta?",
+    "answer": "The Hyundai Creta attracts 40% GST, which is included in the ex-showroom price.",
+    "order": 6
+  }
+]

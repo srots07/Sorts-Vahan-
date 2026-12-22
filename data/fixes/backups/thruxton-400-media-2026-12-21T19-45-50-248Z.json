@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5hl0002rgae0fo3ou8t3",
+   "modelId": "cmx3d3bzn00e8gav06282idsx",
+   "name": "Racing Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5hl0002sgae07wlv1q1b",
+   "modelId": "cmx3d3bzn00e8gav06282idsx",
+   "name": "Lava Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5hl0002tgae0rr6nm6a0",
+   "modelId": "cmx3d3bzn00e8gav06282idsx",
+   "name": "Pure White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5hl0002ugae05vcnm5yw",
+   "modelId": "cmx3d3bzn00e8gav06282idsx",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

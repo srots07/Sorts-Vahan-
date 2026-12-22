@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk70n200f8gae0a36u8u3c",
+   "modelId": "cmx3d3bzp00gogav0a6zl67yj",
+   "name": "Carrara White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk70n200f9gae0mtrr0kd1",
+   "modelId": "cmx3d3bzp00gogav0a6zl67yj",
+   "name": "Anthracite Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

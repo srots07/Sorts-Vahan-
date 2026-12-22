@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngtzea001lga705lc1yhi9",
+   "modelId": "cmx3d3bzl00cfgav0l8adn3gc",
+   "name": "Cyan Metallic Grey",
+   "hex": "#6B7075",
+   "hex2": "#00A9E0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtzea001mga70wob19i6e",
+   "modelId": "cmx3d3bzl00cfgav0l8adn3gc",
+   "name": "Racing Blue",
+   "hex": "#1C3FAA",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

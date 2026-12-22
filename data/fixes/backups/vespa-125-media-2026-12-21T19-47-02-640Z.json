@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk75gy00g2gae03jen86n5",
+   "modelId": "cmx3d3bzp00g4gav0f8g2rjfy",
+   "name": "Rosso Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk75gy00g3gae069w25qzw",
+   "modelId": "cmx3d3bzp00g4gav0f8g2rjfy",
+   "name": "Bianco Innocenza",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk75gy00g4gae0vbx4aslf",
+   "modelId": "cmx3d3bzp00g4gav0f8g2rjfy",
+   "name": "Nero Lucido",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk75gy00g5gae0zihqhlpf",
+   "modelId": "cmx3d3bzp00g4gav0f8g2rjfy",
+   "name": "Azzurro Provenza",
+   "hex": "#7aa8c8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk75gy00g6gae000292zx4",
+   "modelId": "cmx3d3bzp00g4gav0f8g2rjfy",
+   "name": "Giallo Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

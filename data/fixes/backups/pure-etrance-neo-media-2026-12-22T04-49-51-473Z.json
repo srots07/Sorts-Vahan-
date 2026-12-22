@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6vet00e4gae0d1pxyli1",
+   "modelId": "cmxnjn8v7000wgamwbp30a77r",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6vet00e5gae0gygtl855",
+   "modelId": "cmxnjn8v7000wgamwbp30a77r",
+   "name": "White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6vet00e6gae0u2p4e36j",
+   "modelId": "cmxnjn8v7000wgamwbp30a77r",
+   "name": "Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6vet00e7gae0cbvxei45",
+   "modelId": "cmxnjn8v7000wgamwbp30a77r",
+   "name": "Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

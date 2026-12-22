@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5nhs003xgae06w9b0s02",
+   "modelId": "cmx3d3bzn00ekgav09sgeifha",
+   "name": "Sapphire Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5nhs003ygae0styje38b",
+   "modelId": "cmx3d3bzn00ekgav09sgeifha",
+   "name": "Carnival Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnjnk6v002dgamwn70p20km",
+   "modelId": "cmx3d3bzr00hrgav0r15d5qqc",
+   "name": "Azure Blue",
+   "hex": "#1f6fd0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjnk6v002egamw8jbmzsfw",
+   "modelId": "cmx3d3bzr00hrgav0r15d5qqc",
+   "name": "Brazen Black",
+   "hex": "#151515",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjnk6v002fgamwquq5ea53",
+   "modelId": "cmx3d3bzr00hrgav0r15d5qqc",
+   "name": "Grace White",
+   "hex": "#f2f2f2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjnk6v002ggamwtkjt4el3",
+   "modelId": "cmx3d3bzr00hrgav0r15d5qqc",
+   "name": "Sonic Red",
+   "hex": "#c0211f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjnk6v002hgamwpd6cdu66",
+   "modelId": "cmx3d3bzr00hrgav0r15d5qqc",
+   "name": "Aero Grey",
+   "hex": "#7a7d82",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnjopc5007jgamwup7pap5a",
+   "modelId": "cmx3d3bzn00e0gav0kmbfqb7i",
+   "name": "Shadow Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjopc5007kgamweljr1n8f",
+   "modelId": "cmx3d3bzn00e0gav0kmbfqb7i",
+   "name": "Red Wolf",
+   "hex": "#9e1b1f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjopc5007lgamw5d52wex2",
+   "modelId": "cmx3d3bzn00e0gav0kmbfqb7i",
+   "name": "Green Mamba",
+   "hex": "#3f5a2a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjopc5007mgamwnh5cem9i",
+   "modelId": "cmx3d3bzn00e0gav0kmbfqb7i",
+   "name": "Shark Skin Blue",
+   "hex": "#4a6c8c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjopc5007ngamwftv59oj6",
+   "modelId": "cmx3d3bzn00e0gav0kmbfqb7i",
+   "name": "Smoke Grey",
+   "hex": "#6e7073",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

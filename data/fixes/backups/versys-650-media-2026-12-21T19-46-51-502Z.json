@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk51i3000ogae01brqr6aa",
+   "modelId": "cmx3d3bzm00dsgav0ozjr7z1n",
+   "name": "Candy Lime Green",
+   "hex": "#6cbe2c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk51i3000pgae0l342wh7e",
+   "modelId": "cmx3d3bzm00dsgav0ozjr7z1n",
+   "name": "Metallic Matte Graphenesteel Gray",
+   "hex": "#4a4d52",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

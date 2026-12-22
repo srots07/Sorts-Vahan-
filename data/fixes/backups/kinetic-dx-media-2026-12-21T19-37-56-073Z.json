@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnjf6g20008garsfpbys8lh",
+   "modelId": "cmxnjf4490001garsg9h4bo4k",
+   "name": "Black",
+   "hex": "#151515",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjf6g20009garst5lpomqj",
+   "modelId": "cmxnjf4490001garsg9h4bo4k",
+   "name": "Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

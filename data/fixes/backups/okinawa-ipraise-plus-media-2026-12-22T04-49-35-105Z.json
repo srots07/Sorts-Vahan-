@@ -1,0 +1,65 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnjn5nh000agamwvvgfjdl0",
+   "modelId": "cmxnjn4ru0006gamwqzdh1uev",
+   "name": "Glossy Red Black",
+   "hex": "#a3141c",
+   "hex2": "#111111",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjn5nh000bgamw5izxkfbk",
+   "modelId": "cmxnjn4ru0006gamwqzdh1uev",
+   "name": "Electric Green",
+   "hex": "#3fae49",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjn5nh000cgamwakxkntnl",
+   "modelId": "cmxnjn4ru0006gamwqzdh1uev",
+   "name": "Liquid Metal",
+   "hex": "#9ea3a8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjn5nh000dgamwy59pb3qp",
+   "modelId": "cmxnjn4ru0006gamwqzdh1uev",
+   "name": "Mauve Purple",
+   "hex": "#6d4c7d",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjn5nh000egamw56jkdn0z",
+   "modelId": "cmxnjn4ru0006gamwqzdh1uev",
+   "name": "Ocean Blue",
+   "hex": "#1f5f9f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjn5nh000fgamwve5247vs",
+   "modelId": "cmxnjn4ru0006gamwqzdh1uev",
+   "name": "Sparkle Black",
+   "hex": "#151515",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

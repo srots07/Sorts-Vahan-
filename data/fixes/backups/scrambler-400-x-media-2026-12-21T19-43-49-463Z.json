@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5gpu002kgae029cpshnj",
+   "modelId": "cmx3d3bzn00e6gav0glhaprou",
+   "name": "Carnival Red / Phantom Black",
+   "hex": "#b3191f",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5gpu002lgae0u0g9la61",
+   "modelId": "cmx3d3bzn00e6gav0glhaprou",
+   "name": "Matt Khaki Green / Fusion White",
+   "hex": "#6b6e4a",
+   "hex2": "#f2f2f0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5gpu002mgae0loj2o4yr",
+   "modelId": "cmx3d3bzn00e6gav0glhaprou",
+   "name": "Phantom Black / Silver Ice",
+   "hex": "#141414",
+   "hex2": "#b9bcc0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5gpu002ngae0xk00urd3",
+   "modelId": "cmx3d3bzn00e6gav0glhaprou",
+   "name": "Matt Pewter Grey / Matt Khaki Green",
+   "hex": "#6a6d72",
+   "hex2": "#6b6e4a",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

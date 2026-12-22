@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6lzn00bkgae0i0up95su",
+   "modelId": "cmx3d3bzl00cigav0jqthirt2",
+   "name": "Racing Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6lzn00blgae0a06tpwue",
+   "modelId": "cmx3d3bzl00cigav0jqthirt2",
+   "name": "Matte Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

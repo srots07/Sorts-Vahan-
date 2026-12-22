@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6ut400dwgae092a7pnfh",
+   "modelId": "cmxnjn6yx000mgamwvl0wiyo4",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ut400dxgae0twrxrnk4",
+   "modelId": "cmxnjn6yx000mgamwvl0wiyo4",
+   "name": "White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ut400dygae0r904xi71",
+   "modelId": "cmxnjn6yx000mgamwvl0wiyo4",
+   "name": "Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ut400dzgae0849xbov2",
+   "modelId": "cmxnjn6yx000mgamwvl0wiyo4",
+   "name": "Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

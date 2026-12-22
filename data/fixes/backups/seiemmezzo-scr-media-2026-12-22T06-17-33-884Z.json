@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk701j00f4gae0bvdog7fg",
+   "modelId": "cmx3d3bzp00gmgav03yllk8kt",
+   "name": "Atomic Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk701j00f5gae09trtnk99",
+   "modelId": "cmx3d3bzp00gmgav03yllk8kt",
+   "name": "Nero",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

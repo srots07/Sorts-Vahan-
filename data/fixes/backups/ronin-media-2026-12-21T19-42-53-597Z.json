@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5p2n004fgae0sgr7scdx",
+   "modelId": "cmx3d3bzk00bmgav0guabigon",
+   "name": "Lightning Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5p2n004ggae0yzmbevpm",
+   "modelId": "cmx3d3bzk00bmgav0guabigon",
+   "name": "Magma Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5p2n004hgae07lxxlnnw",
+   "modelId": "cmx3d3bzk00bmgav0guabigon",
+   "name": "Galactic Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5p2n004igae0kt1j8ehw",
+   "modelId": "cmx3d3bzk00bmgav0guabigon",
+   "name": "Dawn Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5p2n004jgae0wrf4x3uy",
+   "modelId": "cmx3d3bzk00bmgav0guabigon",
+   "name": "Stargaze Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
