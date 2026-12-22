@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5s9u005jgae0rla9gx4t",
+   "modelId": "cmx3d3bzk00brgav0k6kxu2ui",
+   "name": "Turquoise Blue",
+   "hex": "#1f8a8a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5s9u005kgae0kseloxfr",
+   "modelId": "cmx3d3bzk00brgav0k6kxu2ui",
+   "name": "Matte Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5s9u005lgae001xf56ak",
+   "modelId": "cmx3d3bzk00brgav0k6kxu2ui",
+   "name": "Glossy Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5s9u005mgae0tvit2cac",
+   "modelId": "cmx3d3bzk00brgav0k6kxu2ui",
+   "name": "Purple Haze",
+   "hex": "#6b4a8a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

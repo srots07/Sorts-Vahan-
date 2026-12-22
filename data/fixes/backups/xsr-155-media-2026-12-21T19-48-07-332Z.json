@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngty62001dga705ypj9hc6",
+   "modelId": "cmxngtwa80016ga702o4np9r8",
+   "name": "Metallic Grey",
+   "hex": "#6B7075",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngty62001ega706aq4tm4j",
+   "modelId": "cmxngtwa80016ga702o4np9r8",
+   "name": "Vivid Red",
+   "hex": "#C8102E",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngty62001fga70e5cq1gth",
+   "modelId": "cmxngtwa80016ga702o4np9r8",
+   "name": "Greyish Green Metallic",
+   "hex": "#5F6F5A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngty62001gga701ot7dup9",
+   "modelId": "cmxngtwa80016ga702o4np9r8",
+   "name": "Metallic Blue",
+   "hex": "#1F4FA8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngty62001hga70va5m83lq",
+   "modelId": "cmxngtwa80016ga702o4np9r8",
+   "name": "Metallic Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5ke2003egae01449qhf5",
+   "modelId": "cmx3d3bzn00efgav04ftmle9t",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5ke2003fgae0aqot248e",
+   "modelId": "cmx3d3bzn00efgav04ftmle9t",
+   "name": "Aluminium Silver",
+   "hex": "#b9bcc0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5ke2003ggae0xyl4hsl6",
+   "modelId": "cmx3d3bzn00efgav04ftmle9t",
+   "name": "Purple",
+   "hex": "#4b2a6b",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

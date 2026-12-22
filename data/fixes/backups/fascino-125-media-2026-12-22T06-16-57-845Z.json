@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnguihd003pga703bj634ac",
+   "modelId": "cmx3d3bzl00cmgav06yhh9o5k",
+   "name": "Yellow Cocktail",
+   "hex": "#E8C53A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnguihd003qga70p8j322d6",
+   "modelId": "cmx3d3bzl00cmgav06yhh9o5k",
+   "name": "Metallic Light Green",
+   "hex": "#8FBF8A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnguihd003rga70g8c07zx9",
+   "modelId": "cmx3d3bzl00cmgav06yhh9o5k",
+   "name": "Cool Blue Metallic",
+   "hex": "#3F7FC0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnguihd003sga707fbqasju",
+   "modelId": "cmx3d3bzl00cmgav06yhh9o5k",
+   "name": "Matte Black",
+   "hex": "#1A1A1A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnguihd003tga70ii6dw9xf",
+   "modelId": "cmx3d3bzl00cmgav06yhh9o5k",
+   "name": "Metallic Orangish Gray-SPL",
+   "hex": "#7A7570",
+   "hex2": "#E07A3A",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

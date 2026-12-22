@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng3bhf0023ga4sgw88ir57",
+   "modelId": "cmx3d3bzl00ctgav0e8hcwtyi",
+   "name": "Champion Yellow No.2 / Glass Sparkle Black",
+   "hex": "#F2C200",
+   "hex2": "#0E0E10",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3bhf0024ga4sg4qo9amw",
+   "modelId": "cmx3d3bzl00ctgav0e8hcwtyi",
+   "name": "Glass Sparkle Black",
+   "hex": "#0E0E10",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3bhf0025ga4s5oa45948",
+   "modelId": "cmx3d3bzl00ctgav0e8hcwtyi",
+   "name": "Pearl Fresh Blue / Glass Sparkle Black",
+   "hex": "#2F7FC1",
+   "hex2": "#0E0E10",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3bhf0026ga4sth2z88va",
+   "modelId": "cmx3d3bzl00ctgav0e8hcwtyi",
+   "name": "Pearl Glacier White",
+   "hex": "#F2F2EF",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3bhf0027ga4sovmg2v7m",
+   "modelId": "cmx3d3bzl00ctgav0e8hcwtyi",
+   "name": "Matte Grey",
+   "hex": "#5B6168",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

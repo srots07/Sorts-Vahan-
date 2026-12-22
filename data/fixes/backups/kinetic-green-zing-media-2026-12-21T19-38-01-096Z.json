@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6i7b00asgae0ctix7n6n",
+   "modelId": "cmxnjfak60010garskhz3ia9b",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6i7b00atgae0vr944w4t",
+   "modelId": "cmxnjfak60010garskhz3ia9b",
+   "name": "White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6i7b00augae0yg84tyfv",
+   "modelId": "cmxnjfak60010garskhz3ia9b",
+   "name": "Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

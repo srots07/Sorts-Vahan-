@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk50vq000kgae0v9xzuykh",
+   "modelId": "cmxnizig6005fga9s11a9ap6z",
+   "name": "Metallic Spark Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk50vq000lgae0kpbuybua",
+   "modelId": "cmxnizig6005fga9s11a9ap6z",
+   "name": "Candy Lime Green",
+   "hex": "#6cbe2c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

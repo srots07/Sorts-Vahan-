@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5kxh003hgae05rw9ncor",
+   "modelId": "cmx3d3bzn00eigav0b3swtqfo",
+   "name": "Carnival Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5kxh003igae0q2p3xais",
+   "modelId": "cmx3d3bzn00eigav0b3swtqfo",
+   "name": "Jet Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

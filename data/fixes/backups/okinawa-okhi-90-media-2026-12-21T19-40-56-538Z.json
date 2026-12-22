@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6u4v00dpgae0mnzksno2",
+   "modelId": "cmxnjn3b90001gamwbbiktzcg",
+   "name": "Glossy Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6u4v00dqgae0ix3mu6mt",
+   "modelId": "cmxnjn3b90001gamwbbiktzcg",
+   "name": "Glossy Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6u4v00drgae0migzudbz",
+   "modelId": "cmxnjn3b90001gamwbbiktzcg",
+   "name": "Glossy White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6u4v00dsgae0qh6j0fxn",
+   "modelId": "cmxnjn3b90001gamwbbiktzcg",
+   "name": "Matte Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

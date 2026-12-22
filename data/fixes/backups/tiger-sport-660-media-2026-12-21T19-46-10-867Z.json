@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5j6m0037gae0me04in30",
+   "modelId": "cmx3d3bzn00ecgav0d7ds5dbj",
+   "name": "Lucerne Blue / Sapphire Black",
+   "hex": "#2a5ea8",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5j6m0038gae0ager1k80",
+   "modelId": "cmx3d3bzn00ecgav0d7ds5dbj",
+   "name": "Graphite / Sapphire Black",
+   "hex": "#6a6d72",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

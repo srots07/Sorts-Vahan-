@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk71pz00fcgae0ph65k0na",
+   "modelId": "cmxnjnkz0002jgamwii7cqdsu",
+   "name": "Brazen Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk71pz00fdgae0bsjw8w65",
+   "modelId": "cmxnjnkz0002jgamwii7cqdsu",
+   "name": "Grace White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk71pz00fegae0rica07pb",
+   "modelId": "cmxnjnkz0002jgamwii7cqdsu",
+   "name": "Azure Blue",
+   "hex": "#1f6fd0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

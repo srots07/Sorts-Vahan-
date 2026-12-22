@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5qa8004zgae0swv6cwtd",
+   "modelId": "cmx3d3bzk00bqgav0m888jn6s",
+   "name": "Stealth Silver",
+   "hex": "#b9bcc0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5qa80050gae0k1itz5nv",
+   "modelId": "cmx3d3bzk00bqgav0m888jn6s",
+   "name": "Racing Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5qa90051gae0jnd5fy8l",
+   "modelId": "cmx3d3bzk00bqgav0m888jn6s",
+   "name": "Nitro Green",
+   "hex": "#6cbe2c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5qa90052gae053btpdls",
+   "modelId": "cmx3d3bzk00bqgav0m888jn6s",
+   "name": "Turbo Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

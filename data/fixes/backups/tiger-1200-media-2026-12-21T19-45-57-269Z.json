@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5n71003vgae0whkycysl",
+   "modelId": "cmx3d3bzn00emgav03jw644j9",
+   "name": "Snowdonia White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5n71003wgae0q6b64qbe",
+   "modelId": "cmx3d3bzn00emgav03jw644j9",
+   "name": "Sapphire Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

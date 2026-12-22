@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnjorg90084gamwr0vk1fei",
+   "modelId": "cmx3d3bzn00e2gav01wajxdkz",
+   "name": "Grey Panther",
+   "hex": "#5e6166",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjorg90085gamwi4xkcjuf",
+   "modelId": "cmx3d3bzn00e2gav01wajxdkz",
+   "name": "Legacy Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjorg90086gamwwano0zj7",
+   "modelId": "cmx3d3bzn00e2gav01wajxdkz",
+   "name": "OG Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjorg90087gamw7pigtpaw",
+   "modelId": "cmx3d3bzn00e2gav01wajxdkz",
+   "name": "Rogue Red",
+   "hex": "#a51c1c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnjorg90088gamwpdspk11y",
+   "modelId": "cmx3d3bzn00e2gav01wajxdkz",
+   "name": "Rally Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

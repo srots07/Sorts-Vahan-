@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5rog005bgae0xei0pnh4",
+   "modelId": "cmx3d3bzk00bsgav06x9ex97v",
+   "name": "Mineral Purple",
+   "hex": "#4b2a6b",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5rog005cgae04crxmfok",
+   "modelId": "cmx3d3bzk00bsgav06x9ex97v",
+   "name": "Luster Gold",
+   "hex": "#b89a4a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5rog005dgae0762notbf",
+   "modelId": "cmx3d3bzk00bsgav06x9ex97v",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5rog005egae0arhwtgbc",
+   "modelId": "cmx3d3bzk00bsgav06x9ex97v",
+   "name": "Beaver Brown",
+   "hex": "#6b4a2a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

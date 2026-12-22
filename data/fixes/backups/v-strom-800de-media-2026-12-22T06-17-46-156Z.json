@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxng3db1002hga4s7vkkeqri",
+   "modelId": "cmx3d3bzl00cugav0ru1dlu00",
+   "name": "Champion Yellow No.2",
+   "hex": "#F2C200",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxng3db1002jga4s3a2q2yhm",
+   "modelId": "cmx3d3bzl00cugav0ru1dlu00",
+   "name": "Glass Sparkle Black",
+   "hex": "#0E0E10",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnghqdn0003gam4m7p0zv81",
+   "modelId": "cmx3d3bzl00cugav0ru1dlu00",
+   "name": "Pearl Tech White",
+   "hex": "#F2F2EF",
+   "hex2": "#1F4FA8",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

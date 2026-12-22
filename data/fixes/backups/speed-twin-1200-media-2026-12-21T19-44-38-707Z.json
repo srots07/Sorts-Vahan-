@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5lrl003lgae0hh1aecdo",
+   "modelId": "cmx3d3bzn00eggav001deop7p",
+   "name": "Baja Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5lrl003mgae00ygs6pb5",
+   "modelId": "cmx3d3bzn00eggav001deop7p",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5lrl003ngae0hxnewv5i",
+   "modelId": "cmx3d3bzn00eggav001deop7p",
+   "name": "Aluminium Silver",
+   "hex": "#b9bcc0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

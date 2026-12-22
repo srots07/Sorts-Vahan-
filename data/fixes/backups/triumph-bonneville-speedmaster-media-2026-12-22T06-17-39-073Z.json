@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5mlh003qgae0odz8rdt9",
+   "modelId": "cmxnjo4bx0054gamwtxb09bok",
+   "name": "Sapphire Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5mlh003rgae093p1ycw7",
+   "modelId": "cmxnjo4bx0054gamwtxb09bok",
+   "name": "Cordovan Red",
+   "hex": "#6b1a24",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

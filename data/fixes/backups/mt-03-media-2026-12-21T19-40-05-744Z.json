@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk90kg0008gas4hp80s3cd",
+   "modelId": "cmx3d3bzl00ckgav0uj5cx1tg",
+   "name": "Midnight Cyan",
+   "hex": "#1f6f8a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk90kg0009gas4nelm076d",
+   "modelId": "cmx3d3bzl00ckgav0uj5cx1tg",
+   "name": "Midnight Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk50ce000igae0iq5ewez6",
+   "modelId": "cmx3d3bzm00dogav0l9ij8zbv",
+   "name": "Pearl Blizzard White / Green Frame",
+   "hex": "#f2f2f0",
+   "hex2": "#6cbe2c",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk50ce000jgae0bzm4ffsr",
+   "modelId": "cmx3d3bzm00dogav0l9ij8zbv",
+   "name": "Metallic Matte Graphenesteel Gray / Black Frame",
+   "hex": "#4a4d52",
+   "hex2": "#141414",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

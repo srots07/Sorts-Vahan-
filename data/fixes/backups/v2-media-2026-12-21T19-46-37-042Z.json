@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk74v900fugae072r81ppc",
+   "modelId": "cmx3d3bzi00a3gav0vsz2xql6",
+   "name": "Matte Abrax Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk74v900fvgae0lsjj2j4t",
+   "modelId": "cmx3d3bzi00a3gav0vsz2xql6",
+   "name": "Matte Nexus Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk74v900fwgae0u54vaj4q",
+   "modelId": "cmx3d3bzi00a3gav0vsz2xql6",
+   "name": "Glossy Sports Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk74v900fxgae0tf6qv4nh",
+   "modelId": "cmx3d3bzi00a3gav0vsz2xql6",
+   "name": "Matte White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5pdg004kgae0ow7sjc9k",
+   "modelId": "cmx3d3bzk00bggav0sxr4mkgk",
+   "name": "Fiery Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pdg004lgae0brsnm93s",
+   "modelId": "cmx3d3bzk00bggav0sxr4mkgk",
+   "name": "Blazing Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pdg004mgae04hu9h1rm",
+   "modelId": "cmx3d3bzk00bggav0sxr4mkgk",
+   "name": "Striking Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5pdg004ngae0h5ttm5l1",
+   "modelId": "cmx3d3bzk00bggav0sxr4mkgk",
+   "name": "Wicked Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

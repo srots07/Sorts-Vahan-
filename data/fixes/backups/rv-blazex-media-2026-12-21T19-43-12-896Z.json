@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6w9100eagae05ijao6ym",
+   "modelId": "cmx3d3bzq00hmgav0i4nnhdcw",
+   "name": "Stellar Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6w9100ebgae0bzf6sx10",
+   "modelId": "cmx3d3bzq00hmgav0i4nnhdcw",
+   "name": "Eclipse Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

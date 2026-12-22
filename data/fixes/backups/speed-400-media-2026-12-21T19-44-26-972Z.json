@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5fn0002cgae01c6ngiak",
+   "modelId": "cmx3d3bzn00e5gav01q7i0wtw",
+   "name": "Pearl Metallic White / Pewter Grey",
+   "hex": "#f2f2f0",
+   "hex2": "#6a6d72",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5fn0002dgae0h7j08x8c",
+   "modelId": "cmx3d3bzn00e5gav01q7i0wtw",
+   "name": "Phantom Black / Pewter Grey",
+   "hex": "#141414",
+   "hex2": "#6a6d72",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5fn0002egae0kwvzihf9",
+   "modelId": "cmx3d3bzn00e5gav01q7i0wtw",
+   "name": "Racing Red / Pearl Metallic White",
+   "hex": "#b3191f",
+   "hex2": "#f2f2f0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5fn0002fgae0tmh5f1f9",
+   "modelId": "cmx3d3bzn00e5gav01q7i0wtw",
+   "name": "Racing Yellow / Pearl Metallic White",
+   "hex": "#e5b51a",
+   "hex2": "#f2f2f0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

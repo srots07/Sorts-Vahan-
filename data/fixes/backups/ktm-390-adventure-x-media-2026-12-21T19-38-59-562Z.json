@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5bmi001zgae02c5kqs14",
+   "modelId": "cmxnjfk9l0027gars1tklie63",
+   "name": "Dark Galvano",
+   "hex": "#3a3d42",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5bmi0020gae0nw4w4mm9",
+   "modelId": "cmxnjfk9l0027gars1tklie63",
+   "name": "Electronic Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

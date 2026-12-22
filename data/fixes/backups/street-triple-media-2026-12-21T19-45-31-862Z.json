@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5jhf0039gae0rwo5qpq0",
+   "modelId": "cmx3d3bzn00edgav0d8x7c0d2",
+   "name": "Crystal White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5jhf003agae0b9crjgfp",
+   "modelId": "cmx3d3bzn00edgav0d8x7c0d2",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5jhf003bgae08k2jopuo",
+   "modelId": "cmx3d3bzn00edgav0d8x7c0d2",
+   "name": "Carnival Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

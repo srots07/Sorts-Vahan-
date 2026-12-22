@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6wun00efgae0zltw8gxg",
+   "modelId": "cmx3d3bzq00hlgav0naxxec19",
+   "name": "Cosmic Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6wun00eggae0qaki2mn8",
+   "modelId": "cmx3d3bzq00hlgav0naxxec19",
+   "name": "Rebel Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6wun00ehgae0pkcw6msd",
+   "modelId": "cmx3d3bzq00hlgav0naxxec19",
+   "name": "Mist Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

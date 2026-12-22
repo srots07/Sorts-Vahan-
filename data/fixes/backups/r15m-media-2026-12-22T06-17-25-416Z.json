@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngtsjs000oga706p9kgt3w",
+   "modelId": "cmxngtqcm000hga70ij4d1248",
+   "name": "Metallic Grey",
+   "hex": "#6B7075",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtsjs000pga70zjvgc69v",
+   "modelId": "cmxngtqcm000hga70ij4d1248",
+   "name": "Icon Performance",
+   "hex": "#0A1E5C",
+   "hex2": "#F2F2EF",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngtsjs000qga708tmnii51",
+   "modelId": "cmxngtqcm000hga70ij4d1248",
+   "name": "Carbon Fibre",
+   "hex": "#2B2B2B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

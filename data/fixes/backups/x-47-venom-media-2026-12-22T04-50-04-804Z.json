@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6k0m00b7gae0fzls6zh9",
+   "modelId": "cmx3d3bzq00hjgav0925kr4v2",
+   "name": "Hyperion Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6k0m00b8gae0oouzxzn9",
+   "modelId": "cmx3d3bzq00hjgav0925kr4v2",
+   "name": "Desert Wing",
+   "hex": "#a8936a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6k0n00b9gae0qoh4olvf",
+   "modelId": "cmx3d3bzq00hjgav0925kr4v2",
+   "name": "Stealth Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

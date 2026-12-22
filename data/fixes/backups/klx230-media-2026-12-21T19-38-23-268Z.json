@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk53l7000zgae0ry94ivn9",
+   "modelId": "cmx3d3bzm00dugav0dggr1klx",
+   "name": "Battle Gray / Bright White / Ebony",
+   "hex": "#6a6d72",
+   "hex2": "#f2f2f0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk53l70010gae0nzihphwv",
+   "modelId": "cmx3d3bzm00dugav0dggr1klx",
+   "name": "Lime Green",
+   "hex": "#6cbe2c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

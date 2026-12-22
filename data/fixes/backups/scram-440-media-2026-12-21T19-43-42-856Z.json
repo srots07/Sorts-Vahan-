@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzlzq0031ga20j38m9sod",
+   "modelId": "cmx3d3bzl00c2gav0bhov7dyc",
+   "name": "Trail Blue",
+   "hex": "#2E6DB4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzlzq0032ga20ipxc0yfl",
+   "modelId": "cmx3d3bzl00c2gav0bhov7dyc",
+   "name": "Trail Green",
+   "hex": "#3E5B3A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzlzq0033ga20w4w5n5mm",
+   "modelId": "cmx3d3bzl00c2gav0bhov7dyc",
+   "name": "Force Blue",
+   "hex": "#1E40AF",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzlzq0034ga2010yowsfv",
+   "modelId": "cmx3d3bzl00c2gav0bhov7dyc",
+   "name": "Force Grey",
+   "hex": "#55595E",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzlzq0035ga20573h8rpu",
+   "modelId": "cmx3d3bzl00c2gav0bhov7dyc",
+   "name": "Force Teal",
+   "hex": "#1F7A7A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxngu7y40029ga70ojo7ju3k",
+   "modelId": "cmxngu77f0025ga70dsac1h3z",
+   "name": "Metallic Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxngu7y5002aga70u0gm70lz",
+   "modelId": "cmxngu77f0025ga70dsac1h3z",
+   "name": "Matte Cyan",
+   "hex": "#3FA7B5",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

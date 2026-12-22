@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6xe300eigae0ixpspx5u",
+   "modelId": "cmx3d3bzq00hogav0yi6aol1n",
+   "name": "Photon White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6xe300ejgae0a4l53qei",
+   "modelId": "cmx3d3bzq00hogav0yi6aol1n",
+   "name": "Electro Amber",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6xe300ekgae0mqj39cjx",
+   "modelId": "cmx3d3bzq00hogav0yi6aol1n",
+   "name": "Surge Cyan",
+   "hex": "#1fa0b0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6xe300elgae03ehg7zz1",
+   "modelId": "cmx3d3bzq00hogav0yi6aol1n",
+   "name": "Lumina Green",
+   "hex": "#3fae49",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

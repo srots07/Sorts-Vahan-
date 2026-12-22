@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5gem002ggae0cicue6sl",
+   "modelId": "cmx3d3bzn00e7gav0zd0ywq9x",
+   "name": "Phantom Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5gem002hgae0a7au19v1",
+   "modelId": "cmx3d3bzn00e7gav0zd0ywq9x",
+   "name": "Caspian Blue",
+   "hex": "#1f4f7a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5gem002igae0oepuhbuj",
+   "modelId": "cmx3d3bzn00e7gav0zd0ywq9x",
+   "name": "Racing Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5gem002jgae0rcofmhcz",
+   "modelId": "cmx3d3bzn00e7gav0zd0ywq9x",
+   "name": "Pearl White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6wjt00ecgae02cxjdgkm",
+   "modelId": "cmx3d3bzq00hkgav0vz24by1d",
+   "name": "Titanium Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6wjt00edgae00qd8jqf2",
+   "modelId": "cmx3d3bzq00hkgav0vz24by1d",
+   "name": "Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6wjt00eegae060yulhdd",
+   "modelId": "cmx3d3bzq00hkgav0vz24by1d",
+   "name": "Cosmic Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
