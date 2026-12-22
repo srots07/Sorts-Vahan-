@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "Upcoming Buses: Expected Launch & Prices",
-  description: "Upcoming school, staff, city, intercity and electric buses launching in India.",
+  description: "Explore upcoming school, staff, city, intercity and electric buses launching in India with expected prices, seating capacity and launch dates.",
   path: "/upcoming-buses",
 });
 

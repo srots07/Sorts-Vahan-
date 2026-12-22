@@ -8,8 +8,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Auto Rickshaws & 3-Wheelers: Prices, Range & Mileage",
-  description: "Compare passenger and cargo auto rickshaws, CNG and electric 3-wheelers with prices, range and mileage.",
+  title: "Auto Rickshaws & 3-Wheelers: Prices & Range",
+  description: "Compare passenger and cargo auto rickshaws, CNG and electric 3-wheelers in India with city-wise prices, range, payload, mileage and specs.",
   path: "/new-autos",
 });
 

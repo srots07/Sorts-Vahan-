@@ -6,8 +6,8 @@ import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Used Cars",
-  description: "Browse and submit verified used cars across India.",
+  title: "Used Cars for Sale in India",
+  description: "Browse and submit verified used cars across India with transparent pricing, inspection details, ownership history and direct seller contacts.",
   path: "/used-cars",
 });
 

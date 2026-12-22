@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "New Trucks in India: Prices, Payload & Specs",
-  description: "Compare new commercial trucks, pickups, tippers and trailers in India by price, payload and mileage.",
+  description: "Compare new commercial trucks, mini trucks, pickups, tippers and trailers in India by on-road price, payload, GVW, mileage and engine specs.",
   path: "/new-trucks",
 });
 

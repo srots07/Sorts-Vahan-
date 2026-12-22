@@ -4,7 +4,7 @@ import { EvIntelligenceClient } from "@/components/VehicleTools";
 
 export const metadata: Metadata = pageMeta({
   title: "EV Intelligence: Subsidy, Range & Running Cost",
-  description: "Plan EV ownership: check subsidies, running costs and range before buying an electric vehicle.",
+  description: "Plan electric vehicle ownership in India: check state and central EV subsidies, per-km running costs, charging expenses and real-world range.",
   path: "/ev-intelligence",
 });
 

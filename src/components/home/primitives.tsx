@@ -97,7 +97,7 @@ export function ThumbPill({ href, image, name, badge }: { href: string; image: s
       className="snap-start shrink-0 inline-flex items-center gap-2 h-11 pl-1.5 pr-4 rounded-full border border-border bg-surface-2/60 hover:border-accent/60 transition text-sm font-semibold whitespace-nowrap"
     >
       <span className="relative h-8 w-8 rounded-full overflow-hidden bg-surface-2 shrink-0">
-        <SmartImage src={image} alt="" width={64} height={64} className="w-full h-full object-cover" />
+        <SmartImage src={image} alt={name} width={64} height={64} className="w-full h-full object-cover" />
       </span>
       {name}
       {badge}

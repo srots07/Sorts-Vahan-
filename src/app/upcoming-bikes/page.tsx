@@ -6,8 +6,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Upcoming Bikes in India: Expected Price & Launch Date",
-  description: "Upcoming motorcycle and scooter launches in India with expected prices and launch timelines.",
+  title: "Upcoming Bikes in India: Price & Launch",
+  description: "Track upcoming motorcycle and scooter launches in India with expected ex-showroom prices, launch dates, engine specs and EV range details.",
   path: "/upcoming-bikes",
 });
 

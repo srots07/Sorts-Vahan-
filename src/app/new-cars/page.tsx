@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
   title: "New Cars in India: Prices, Variants & Offers",
-  description: "Browse new cars in India with city-wise on-road prices, variants, colours, specifications and dealer offers.",
+  description: "Browse new cars in India with city-wise on-road prices, variants, colours, mileage, detailed specifications, expert reviews and dealer offers.",
   path: "/new-cars",
 });
 

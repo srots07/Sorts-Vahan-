@@ -4,8 +4,8 @@ import { InfoPage } from "@/components/info/InfoPage";
 import { ContactForm } from "@/components/info/ContactForm";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact Us",
-  description: "Contact Sorts Vahan about your account, enquiries, partnerships or incorrect price and specification data.",
+  title: "Contact Us — Support & Enquiries",
+  description: "Contact Sorts Vahan for account support, dealer partnerships, general enquiries or reporting incorrect vehicle price and specification data.",
   path: "/contact",
 });
 

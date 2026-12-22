@@ -55,3 +55,6 @@ next-env.d.ts
 # Local agent worktrees and images waiting to be uploaded
 /.claude/worktrees/
 /incoming/
+
+# Google Search Console service account key
+service_account.json

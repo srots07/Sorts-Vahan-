@@ -7,8 +7,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "New Buses: School, Staff, City, Intercity & Electric",
-  description: "Compare school buses, staff buses, city buses, intercity coaches and electric buses with seating, specs and prices.",
+  title: "New Buses: School, City & Electric Prices",
+  description: "Compare new school buses, staff buses, city buses, intercity coaches and electric buses in India with seating capacity, specs and prices.",
   path: "/new-buses",
 });
 

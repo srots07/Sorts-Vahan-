@@ -184,7 +184,7 @@ export function MediaViewer({
                 i === at ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"
               }`}
             >
-              <SmartImage src={p.url} alt="" fill sizes="96px" className="object-cover" />
+              <SmartImage src={p.url} alt={p.alt || `${modelName} thumbnail ${i + 1}`} fill sizes="96px" className="object-cover" />
             </button>
           ))}
         </div>

@@ -6,8 +6,8 @@ import { env } from "@/lib/env";
 import { getSelectedLocale } from "@/lib/city";
 
 export const metadata: Metadata = {
-  title: "Terms of use",
-  description: "Terms of use governing access to and use of the Sorts Vahan website, tools and services.",
+  title: "Terms of Use & Service Guidelines",
+  description: "Read the terms of use governing access to and use of the Sorts Vahan website, vehicle pricing tools, comparison features and dealer services.",
   alternates: {
     canonical: `${env.NEXT_PUBLIC_SITE_URL}/terms`,
   },

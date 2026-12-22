@@ -6,8 +6,8 @@ import { ListingClient } from "@/components/ListingClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMeta({
-  title: "Upcoming Auto Rickshaws & 3-Wheelers: Expected Prices",
-  description: "Upcoming electric auto rickshaws and cargo 3-wheelers launching in India.",
+  title: "Upcoming Auto Rickshaws: Expected Prices",
+  description: "Explore upcoming electric auto rickshaws, passenger 3-wheelers and cargo carriers launching in India with expected prices and launch dates.",
   path: "/upcoming-autos",
 });
 
