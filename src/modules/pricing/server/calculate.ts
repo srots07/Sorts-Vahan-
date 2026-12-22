@@ -156,11 +156,11 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
       model: { select: { id: true, name: true, type: true, bodyType: true, seating: true, status: true, deletedAt: true, brand: { select: { name: true } }, media: { select: { url: true }, orderBy: { order: "asc" }, take: 1 } } },
     },
   });
-  // Unpublished (DRAFT) models are not priced for the public, even by direct API call.
-  if (!variant || variant.model.deletedAt || (variant.model.status === "DRAFT" && !allowDraft)) throw new CalculateError("Variant not found", 404);
+  // Unpublished (DRAFT) models and variants are not priced for the public, even by direct API call.
+  if (!variant || variant.model.deletedAt || (!allowDraft && (variant.model.status === "DRAFT" || variant.status !== "PUBLISHED"))) throw new CalculateError("Variant not found", 404);
   // The variant's updatedAt is part of the key: editing its fuel, GST rate or specs (e.g. motor kW) must not
   // keep serving a quote computed from the old values for the rest of the 24 h TTL.
-  const cacheKey = `onroad:${hashKey({ ...req, save_to_account: false }, ds.version, variant.updatedAt.getTime())}`;
+  const cacheKey = `onroad:${hashKey({ ...req, save_to_account: false, allowDraft }, ds.version, variant.updatedAt.getTime())}`;
   const cached = await kv().get(cacheKey).catch(() => null);
   if (cached) return JSON.parse(cached) as CalculateResponse;
 
@@ -170,7 +170,7 @@ async function computeForRequest(req: CalculateRequest, actor: string | null, al
   const rtoRow = loc.rto_code ? await prisma.rtoOffice.findUnique({ where: { code: loc.rto_code } }) : null;
   if (loc.rto_code && (!rtoRow || rtoRow.stateCode !== loc.state_code)) throw new CalculateError("RTO does not belong to the selected state", 400);
   const [modelVariants, modelColours, allAccessories, cityRow] = await Promise.all([
-    prisma.variant.findMany({ where: { modelId: variant.model.id }, orderBy: { exShowroomPrice: "asc" }, select: { id: true, name: true, fuel: true, transmission: true } }),
+    prisma.variant.findMany({ where: { modelId: variant.model.id, ...(allowDraft ? {} : { status: "PUBLISHED" as const }) }, orderBy: { exShowroomPrice: "asc" }, select: { id: true, name: true, fuel: true, transmission: true } }),
     prisma.colour.findMany({ where: { modelId: variant.model.id }, orderBy: { name: "asc" }, select: { id: true, name: true, hex: true, hex2: true, priceDelta: true } }),
     prisma.accessory.findMany({ where: { variantId: variant.id }, orderBy: { name: "asc" } }),
     loc.city_id ? prisma.city.findUnique({ where: { id: loc.city_id }, select: { slug: true } }) : Promise.resolve(null),

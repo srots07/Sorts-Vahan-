@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
+import { safeNext } from "@/lib/safe-next";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Mail } from "lucide-react";
 import { AuthSplitLayout, GoogleIcon } from "@/components/auth/AuthSplitLayout";
@@ -9,7 +10,7 @@ import { AuthSplitLayout, GoogleIcon } from "@/components/auth/AuthSplitLayout";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/";
+  const next = safeNext(searchParams.get("next"));
   const urlError = searchParams.get("error") || "";
 
   const [mode, setMode] = useState<"password" | "otp">("password");

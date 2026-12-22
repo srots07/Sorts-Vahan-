@@ -103,8 +103,11 @@ export async function rateLimit(req: NextRequest, bucket: string, limit: number,
         "Retry-After": String(Math.max(1, Math.ceil(r.retryAfterSec))),
       });
     }
-  } catch {
-    /* limiter unavailable → fail open */
+  } catch (e) {
+    // Limiter unavailable (Redis and the DB fallback both failed) → fail closed, so an outage cannot be used to
+    // bypass the limit. The pricing endpoints need the same database, so they would be failing anyway.
+    console.error("[rate-limit] limiter unavailable, rejecting request", e);
+    return json({ error: "Service temporarily unavailable. Please try again shortly." }, 503, { "Retry-After": "30" });
   }
   return null;
 }

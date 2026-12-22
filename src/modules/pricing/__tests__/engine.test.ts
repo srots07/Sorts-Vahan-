@@ -228,6 +228,13 @@ describe("engine", () => {
     expect(calculateOnRoad(input({ rules, isFinanced: true })).lines.find((l) => l.component === "HYPOTHECATION")?.amountPaise).toBe(rupees(1500));
   });
 
+  it("hypothecation is never charged on an unfinanced quote, even when the rule has no is_financed condition", () => {
+    const rules = [...baseRules(), rule({ id: "hyp-open", component: "HYPOTHECATION", calc: { type: "fixed", amount: 1500 } })];
+    const unfinanced = calculateOnRoad(input({ rules }));
+    expect(unfinanced.lines.some((l) => l.component === "HYPOTHECATION")).toBe(false);
+    expect(calculateOnRoad(input({ rules, isFinanced: true })).lines.find((l) => l.component === "HYPOTHECATION")?.amountPaise).toBe(rupees(1500));
+  });
+
   it("offers: eligible only, single best non-stackable plus stackables", () => {
     const base = { validFrom: D("2026-01-01"), validTo: D("2026-12-31"), source: "Fixture", pct: null, eligibility: {} };
     const r = calculateOnRoad(
