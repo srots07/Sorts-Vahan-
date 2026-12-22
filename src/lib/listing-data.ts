@@ -1,4 +1,4 @@
-import { getCitiesAndCurrent, getOnRoadRules, getTargetedAd, toVehicleCard } from "./queries";
+import { getCitiesAndCurrent, getOnRoadRules, toVehicleCard } from "./queries";
 import { getActiveBrands, getCatalogModels } from "./catalog";
 import { matchesCommercialCategory, type CommercialCategoryConfig } from "./commercial-categories";
 import type { ListingItem } from "@/components/ListingClient";
@@ -22,12 +22,6 @@ export async function getListingPageData(opts: {
     getActiveBrands(),
   ]);
   const effectiveType = opts.category?.type ?? opts.type;
-  const adCtx = { type: effectiveType, citySlug: currentCity.slug };
-  const [topAd, inlineAd, bottomAd] = await Promise.all([
-    getTargetedAd("LISTING_TOP", adCtx),
-    getTargetedAd("LISTING_INLINE", adCtx),
-    getTargetedAd("LISTING_BOTTOM", adCtx),
-  ]);
 
   const models = allModels.filter(
     (m) =>
@@ -78,5 +72,5 @@ export async function getListingPageData(opts: {
     priced: m.variants.length > 0,
   }));
 
-  return { items, brands, topAd, inlineAd, bottomAd, currentCity };
+  return { items, brands, currentCity };
 }

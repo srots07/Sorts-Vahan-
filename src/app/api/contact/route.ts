@@ -5,10 +5,10 @@ import { getSession } from "@/lib/auth";
 import { env } from "@/lib/env";
 import { emailLayout, escapeHtml, sendEmail } from "@/lib/mailer";
 import { rateLimit } from "@/modules/pricing/server/http";
-import { CONTACT_TOPICS, CONTACT_TOPIC_LABELS } from "@/lib/contact";
+import { PUBLIC_CONTACT_TOPICS, CONTACT_TOPIC_LABELS } from "@/lib/contact";
 
 const ContactSchema = z.object({
-  topic: z.enum(CONTACT_TOPICS),
+  topic: z.enum(PUBLIC_CONTACT_TOPICS),
   name: z.string().trim().min(2, "Please enter your name").max(80),
   email: z.string().trim().email("Enter a valid email address").max(120),
   phone: z
@@ -24,7 +24,7 @@ const ContactSchema = z.object({
   consent: z.literal(true, { message: "Please agree to be contacted about this message" }),
 });
 
-/** POST — Contact / Advertise forms → Admin → Inbox. */
+/** POST — Contact form → Admin → Inbox. */
 export async function POST(req: NextRequest) {
   const limited = await rateLimit(req, "contact", 5, 600);
   if (limited) return limited;

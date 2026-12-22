@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6o3o00cdgae0qqyxczs1",
+   "modelId": "cmx3d3bzq00hngav0yqfa4ay0",
+   "name": "Monsoon Blue",
+   "hex": "#3a6aa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6o3o00cegae0jxt2k3mx",
+   "modelId": "cmx3d3bzq00hngav0yqfa4ay0",
+   "name": "Spring Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6o3o00cfgae0fpw2de51",
+   "modelId": "cmx3d3bzq00hngav0yqfa4ay0",
+   "name": "Summer Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

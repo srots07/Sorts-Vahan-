@@ -11,7 +11,6 @@ import {
   Truck,
   Building2,
   Newspaper,
-  Megaphone,
   Users,
   CheckCircle,
   XCircle,
@@ -31,7 +30,6 @@ import {
   Inbox,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
-import { LIVE_AD_PLACEMENTS } from "@/lib/ad-placements";
 import { VehicleWizardModal } from "./VehicleWizardModal";
 import { AdminAccountPanel } from "./AdminAccountPanel";
 import { AdminCustomersPanel, type AdminLaunchAlert } from "./AdminCustomersPanel";
@@ -64,31 +62,7 @@ interface ArticleRow {
   publishAt: string;
 }
 
-interface AdRow {
-  id: string;
-  advertiser: string;
-  title: string;
-  text: string;
-  cta: string;
-  link: string;
-  imageDesktop: string;
-  placement: string;
-  status: string;
-  targetType: string;
-  targetCity: string;
-  startAt: string;
-  endAt: string;
-  impressions: number;
-  clicks: number;
-}
-
-/** Live placements rendered on the site (HOME_HERO creatives use Hero & site settings). */
-const AD_PLACEMENTS = [...LIVE_AD_PLACEMENTS];
-
-/** "2026-11-30T10:00:00.000Z" → "2026-11-30" for <input type="date">. */
-const toDateInput = (iso: string) => iso.slice(0, 10);
-
-type TabId = "overview" | "cars" | "bikes" | "trucks" | "autos" | "buses" | "brands" | "content" | "ads" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
+type TabId = "overview" | "cars" | "bikes" | "trucks" | "autos" | "buses" | "brands" | "content" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
 
 interface AdminUsedListingRow {
   id: string;
@@ -126,16 +100,12 @@ interface AdminProps {
     missingImagesCount: number;
     deletedSampleCount: number;
     articlesCount: number;
-    liveAdsCount: number;
     leadsCount: number;
-    impressions: number;
-    clicks: number;
   };
   models: ModelRow[];
   articles: ArticleRow[];
   brands: Array<{ id: string; name: string; types: string[]; logo?: string }>;
   cities: Array<{ id: string; name: string; slug: string }>;
-  ads: AdRow[];
   leads: Array<{
     id: string;
     kind: string;
@@ -198,11 +168,10 @@ export function AdminDashboardClient(props: AdminProps) {
     buses: can("vehicles.view") || can("vehicles.edit"),
     brands: can("vehicles.view") || can("vehicles.edit"),
     content: can("content.manage"),
-    ads: can("ads.manage"),
     moderation: can("leads.manage") || can("content.manage") || can("vehicles.edit") || can("vehicles.publish") || can("customer.privacy.manage"),
     customers: can("customers.view"),
     dealers: can("dealers.manage"),
-    inbox: can("customers.view") || can("dealers.manage") || can("ads.manage"),
+    inbox: can("customers.view") || can("dealers.manage"),
     audit: can("audit.view"),
     account: true,
   };
@@ -350,24 +319,8 @@ export function AdminDashboardClient(props: AdminProps) {
   const [cCover, setCCover] = useState("/brand/article-default.svg");
   const [cVideoUrl, setCVideoUrl] = useState("");
   const [cPublishAt, setCPublishAt] = useState("");
-  const [uploadingMedia, setUploadingMedia] = useState<"image" | "video" | "ad" | "carBrand" | "bikeBrand" | null>(null);
+  const [uploadingMedia, setUploadingMedia] = useState<"image" | "video" | "carBrand" | "bikeBrand" | null>(null);
   const [editingArticle, setEditingArticle] = useState<ArticleRow | null>(null);
-
-  // Ad State
-  const [aAdvertiser, setAAdvertiser] = useState("");
-  const [aTitle, setATitle] = useState("");
-  const [aText, setAText] = useState("");
-  const [aCta, setACta] = useState("Explore Offer");
-  const [aLink, setALink] = useState("/offers");
-  const [aImage, setAImage] = useState("/brand/hero-banner.jpg");
-  const [aPlacement, setAPlacement] = useState("LISTING_INLINE");
-  const [aTargetType, setATargetType] = useState<"ALL" | "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS">("ALL");
-  const [aTargetCity, setATargetCity] = useState("all");
-  const [aStart, setAStart] = useState("");
-  const [aEnd, setAEnd] = useState("");
-  const [editingAd, setEditingAd] = useState<AdRow | null>(null);
-
-  const ctr = props.kpis.impressions > 0 ? ((props.kpis.clicks / props.kpis.impressions) * 100).toFixed(2) : "0.00";
 
   /** fetch + JSON; shows the API's error message in red and returns null on failure. */
   const safeFetch = async (url: string, init?: RequestInit) => {
@@ -558,7 +511,7 @@ export function AdminDashboardClient(props: AdminProps) {
     }
   };
 
-    const uploadContentMedia = async (file: File, target: "image" | "video" | "ad" | "carBrand" | "bikeBrand") => {
+    const uploadContentMedia = async (file: File, target: "image" | "video" | "carBrand" | "bikeBrand") => {
       setUploadingMedia(target);
       // Large files go straight to cloud storage (Vercel caps requests through our server at 4.5 MB).
       const data = await uploadMedia(file).catch((e: unknown) => {
@@ -569,7 +522,6 @@ export function AdminDashboardClient(props: AdminProps) {
       if (data?.url) {
         if (target === "image") setCCover(data.url);
       else if (target === "video") setCVideoUrl(data.url);
-      else if (target === "ad") setAImage(data.url);
       else if (target === "carBrand") setNewCarBrand((prev) => ({ ...prev, logo: data.url }));
       else setNewBikeBrand((prev) => ({ ...prev, logo: data.url }));
       setMsg(`Uploaded ${file.name}.`);
@@ -628,76 +580,6 @@ export function AdminDashboardClient(props: AdminProps) {
       setMsg("Article deleted.");
       router.refresh();
     }
-  };
-
-  const createAd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const data = await safeFetch("/api/admin/ads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        advertiser: aAdvertiser,
-        title: aTitle,
-        text: aText,
-        cta: aCta,
-        link: aLink,
-        imageDesktop: aImage,
-        placement: aPlacement,
-        targetType: aTargetType,
-        targetCity: aTargetCity,
-        ...(aStart ? { startAt: new Date(aStart).toISOString() } : {}),
-        ...(aEnd ? { endAt: new Date(`${aEnd}T23:59:59`).toISOString() } : {}),
-      }),
-    });
-    if (data) {
-      setMsg(`Ad campaign "${aTitle}" created!`);
-      setAAdvertiser("");
-      setATitle("");
-      setAText("");
-      setAStart("");
-      setAEnd("");
-      router.refresh();
-    }
-  };
-
-  const saveAdEdit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingAd) return;
-    const { impressions: _i, clicks: _c, startAt, endAt, ...rest } = editingAd;
-    void _i;
-    void _c;
-    const data = await safeFetch("/api/admin/ads", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...rest,
-        startAt: new Date(`${toDateInput(startAt)}T00:00:00`).toISOString(),
-        endAt: new Date(`${toDateInput(endAt)}T23:59:59`).toISOString(),
-      }),
-    });
-    if (data) {
-      setMsg("Ad updated!");
-      setEditingAd(null);
-      router.refresh();
-    }
-  };
-
-  const deleteAd = async (id: string) => {
-    const data = await safeFetch(`/api/admin/ads?id=${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (data) {
-      setMsg("Ad deleted.");
-      router.refresh();
-    }
-  };
-
-  const toggleAdStatus = async (adId: string, current: string) => {
-    const next = current === "ACTIVE" ? "PAUSED" : "ACTIVE";
-    const data = await safeFetch("/api/admin/ads", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ adId, status: next }),
-    });
-    if (data) router.refresh();
   };
 
   const moderate = async (kind: "review" | "lead" | "specReport" | "usedVehicle", id: string, status: string) => {
@@ -816,7 +698,6 @@ export function AdminDashboardClient(props: AdminProps) {
             { id: "buses", label: `Buses (${busModels.length})`, icon: Truck },
             { id: "brands", label: `Brands (${props.brands.length})`, icon: Building2 },
             { id: "content", label: `News & Reviews (${props.articles.length})`, icon: Newspaper },
-            { id: "ads", label: `Ads (${props.ads.length})`, icon: Megaphone },
             { id: "moderation", label: `Leads & Moderation (${props.kpis.leadsCount})`, icon: Users },
             { id: "customers", label: "Customers", icon: UserRound },
             { id: "dealers", label: `Dealers (${props.dealers.length})`, icon: Store },
@@ -885,7 +766,6 @@ export function AdminDashboardClient(props: AdminProps) {
             { label: "Missing Specs", val: props.kpis.missingSpecsCount },
             { label: "Missing Images", val: props.kpis.missingImagesCount },
             { label: "Total Leads", val: props.kpis.leadsCount },
-            { label: "Ad CTR", val: `${ctr}%` },
           ].map((k) => (
             <div key={k.label} className="rounded-[14px] border border-border bg-surface p-4">
               <div className="text-xs text-muted">{k.label}</div>
@@ -1483,104 +1363,6 @@ export function AdminDashboardClient(props: AdminProps) {
         </div>
       )}
 
-      {/* Ads Tab */}
-      {tab === "ads" && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <form onSubmit={createAd} className="rounded-[14px] border border-border bg-surface p-6 space-y-4 text-xs">
-            <h2 className="font-display font-bold text-lg">Create Targeted Ad Campaign</h2>
-            <input required value={aAdvertiser} onChange={(e) => setAAdvertiser(e.target.value)} placeholder="Advertiser Name" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-            <input required value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="Ad Headline" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-            <input required value={aText} onChange={(e) => setAText(e.target.value)} placeholder="Ad Copy" className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex gap-2">
-                <input required value={aImage} onChange={(e) => setAImage(e.target.value)} placeholder="Image: /brand/x.jpg or https://…" className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-                <label className="inline-flex items-center gap-1 px-3 h-10 rounded-lg bg-surface-2 border border-border font-semibold cursor-pointer hover:bg-surface shrink-0">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{uploadingMedia === "ad" ? "Uploading..." : "Upload"}</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
-                    className="hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) uploadContentMedia(f, "ad");
-                    }}
-                  />
-                </label>
-              </div>
-              <input required value={aLink} onChange={(e) => setALink(e.target.value)} placeholder="Link: /offers or https://…" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-              <input required value={aCta} onChange={(e) => setACta(e.target.value)} placeholder="Button text" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-              <div className="grid grid-cols-2 gap-2">
-                <input type="date" value={aStart} onChange={(e) => setAStart(e.target.value)} aria-label="Start date (default today)" title="Start date (default today)" className="h-10 px-2 rounded-lg bg-surface-2 border border-border" />
-                <input type="date" value={aEnd} onChange={(e) => setAEnd(e.target.value)} aria-label="End date (default +30 days)" title="End date (default +30 days)" className="h-10 px-2 rounded-lg bg-surface-2 border border-border" />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              <select value={aPlacement} onChange={(e) => setAPlacement(e.target.value)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                {AD_PLACEMENTS.map((p) => (
-                  <option key={p.id} value={p.id}>{p.label}</option>
-                ))}
-              </select>
-              <select value={aTargetType} onChange={(e) => setATargetType(e.target.value as typeof aTargetType)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="ALL">All Vehicles</option>
-                <option value="CAR">Cars Only</option>
-                <option value="BIKE">Bikes Only</option>
-                <option value="TRUCK">Trucks Only</option>
-                <option value="AUTO">Autos Only</option>
-              </select>
-              <select value={aTargetCity} onChange={(e) => setATargetCity(e.target.value)} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="all">All Cities</option>
-                {props.cities.map((c) => (
-                  <option key={c.id} value={c.slug}>{c.name}</option>
-                ))}
-              </select>
-            </div>
-            <button type="submit" className="rounded-[10px] bg-coral text-white px-5 py-2.5 font-bold">
-              Launch Ad
-            </button>
-          </form>
-
-          <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3 text-xs">
-            <h2 className="font-display font-bold text-lg">Manage Campaigns &amp; CTR</h2>
-            <div className="divide-y divide-border">
-              {props.ads.map((a) => {
-                const adCtr = a.impressions > 0 ? ((a.clicks / a.impressions) * 100).toFixed(1) : "0.0";
-                return (
-                  <div key={a.id} className="py-3 flex items-center justify-between gap-2">
-                    <div>
-                      <div className="font-bold">{a.title}</div>
-                      <div className="text-muted">
-                        {a.placement} · {a.impressions} imp · {a.clicks} clicks ({adCtr}%)
-                      </div>
-                      <div className="text-muted">
-                        {toDateInput(a.startAt)} → {toDateInput(a.endAt)}
-                        {new Date(a.endAt) < new Date() && <span className="ml-1 text-danger font-semibold">(ended)</span>}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => toggleAdStatus(a.id, a.status)}
-                        className={`px-2.5 py-1 rounded-full font-bold ${a.status === "ACTIVE" ? "bg-success/15 text-success" : "bg-surface-2 text-muted"
-                          }`}
-                      >
-                        {a.status}
-                      </button>
-                      <button type="button" onClick={() => setEditingAd(a)} className="text-cobalt font-bold hover:underline">
-                        Edit
-                      </button>
-                      <button type="button" onClick={() => deleteAd(a.id)} className="text-danger font-bold hover:underline">
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Moderation & Leads Tab */}
       {tab === "moderation" && (
         <div className="space-y-6 text-xs">
@@ -1815,7 +1597,7 @@ export function AdminDashboardClient(props: AdminProps) {
         <AdminCustomersPanel canManage={can("customer.privacy.manage")} alerts={props.launchAlerts} onNotice={onNotice} />
       )}
 
-      {/* Inbox Tab (Contact / Advertise forms) */}
+      {/* Inbox Tab (Contact form) */}
       {tab === "inbox" && <AdminInboxPanel onNotice={onNotice} />}
 
       {/* Dealers Tab */}
@@ -1996,54 +1778,6 @@ export function AdminDashboardClient(props: AdminProps) {
               />
             </label>
             <button type="submit" className="w-full h-10 rounded-lg bg-cobalt text-white font-bold">Save Story</button>
-          </form>
-        </div>
-      )}
-
-      {/* Edit Ad Modal */}
-      {editingAd && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <form onSubmit={saveAdEdit} className="w-full max-w-md rounded-[14px] bg-surface border border-border p-6 space-y-3 text-xs relative">
-            <button type="button" onClick={() => setEditingAd(null)} className="absolute top-4 right-4"><X className="w-4 h-4" /></button>
-            <h3 className="font-display font-bold text-lg">Edit Ad Campaign</h3>
-            <input value={editingAd.title} onChange={(e) => setEditingAd({ ...editingAd, title: e.target.value })} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-            <textarea value={editingAd.text} onChange={(e) => setEditingAd({ ...editingAd, text: e.target.value })} rows={2} className="w-full p-3 rounded-lg bg-surface-2 border border-border" />
-            <div className="grid grid-cols-2 gap-2">
-              <input value={editingAd.advertiser} onChange={(e) => setEditingAd({ ...editingAd, advertiser: e.target.value })} placeholder="Advertiser" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-              <input value={editingAd.cta} onChange={(e) => setEditingAd({ ...editingAd, cta: e.target.value })} placeholder="Button text" className="h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-              <input value={editingAd.imageDesktop} onChange={(e) => setEditingAd({ ...editingAd, imageDesktop: e.target.value })} placeholder="Image" className="col-span-2 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-              <input value={editingAd.link} onChange={(e) => setEditingAd({ ...editingAd, link: e.target.value })} placeholder="Link" className="col-span-2 h-10 px-3 rounded-lg bg-surface-2 border border-border" />
-            </div>
-            <select value={editingAd.placement} onChange={(e) => setEditingAd({ ...editingAd, placement: e.target.value })} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border">
-              {AD_PLACEMENTS.map((p) => (
-                <option key={p.id} value={p.id}>{p.label}</option>
-              ))}
-              {!AD_PLACEMENTS.some((p) => p.id === editingAd.placement) && <option value={editingAd.placement}>{editingAd.placement} (not shown on the site)</option>}
-            </select>
-            <div className="grid grid-cols-2 gap-2">
-              <select value={editingAd.targetType} onChange={(e) => setEditingAd({ ...editingAd, targetType: e.target.value })} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="ALL">All Vehicles</option>
-                <option value="CAR">Cars only</option>
-                <option value="BIKE">Bikes only</option>
-                <option value="TRUCK">Trucks only</option>
-                <option value="AUTO">Autos only</option>
-              </select>
-              <select value={editingAd.targetCity} onChange={(e) => setEditingAd({ ...editingAd, targetCity: e.target.value })} className="h-10 px-2 rounded-lg bg-surface-2 border border-border">
-                <option value="all">All cities</option>
-                {props.cities.map((c) => (
-                  <option key={c.id} value={c.slug}>{c.name}</option>
-                ))}
-              </select>
-              <label className="block">
-                <span className="font-semibold">Start</span>
-                <input type="date" value={toDateInput(editingAd.startAt)} onChange={(e) => e.target.value && setEditingAd({ ...editingAd, startAt: e.target.value })} className="mt-1 w-full h-10 px-2 rounded-lg bg-surface-2 border border-border" />
-              </label>
-              <label className="block">
-                <span className="font-semibold">End</span>
-                <input type="date" value={toDateInput(editingAd.endAt)} onChange={(e) => e.target.value && setEditingAd({ ...editingAd, endAt: e.target.value })} className="mt-1 w-full h-10 px-2 rounded-lg bg-surface-2 border border-border" />
-              </label>
-            </div>
-            <button type="submit" className="w-full h-10 rounded-lg bg-coral text-white font-bold">Save Ad</button>
           </form>
         </div>
       )}

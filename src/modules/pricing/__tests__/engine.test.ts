@@ -105,6 +105,15 @@ describe("calc types", () => {
     expect(evaluateCalc({ type: "cc_slab", slabs }, bases(1, { cc: 151 }))).toMatchObject({ amountPaise: rupees(500) });
     expect(evaluateCalc({ type: "kw_slab", slabs }, bases(1, { kw: null })).ok).toBe(false);
   });
+  it("gvw_slab: fixed + per tonne (part tonne = whole tonne); unknown GVW fails", () => {
+    const slabs = [{ upTo: 1000, amount: 8_000 }, { upTo: 3000, perStep: 6_500 }, { upTo: 16_200, amount: 100, perStep: 750 }, { upTo: null, amount: 6_560, perStep: 25, stepKg: 100, aboveKg: 16_200 }];
+    const g = (gvwKg: number | null) => evaluateCalc({ type: "gvw_slab", slabs, period: "ANNUAL" }, bases(1, { gvwKg }));
+    expect(g(1000)).toMatchObject({ amountPaise: rupees(8_000) });
+    expect(g(2100)).toMatchObject({ amountPaise: rupees(3 * 6_500) });
+    expect(g(16_200)).toMatchObject({ amountPaise: rupees(100 + 17 * 750) });
+    expect(g(16_250)).toMatchObject({ amountPaise: rupees(6_560 + 25) });
+    expect(g(null).ok).toBe(false);
+  });
   it("percent_of_component needs the component first", () => {
     expect(evaluateCalc({ type: "percent_of_component", component: "ROAD_TAX", rate: 0.1 }, bases(1)).ok).toBe(false);
     expect(evaluateCalc({ type: "percent_of_component", component: "ROAD_TAX", rate: 0.1 }, bases(1, { components: { ROAD_TAX: 50_000 } }))).toMatchObject({ amountPaise: 5_000 });
@@ -216,6 +225,13 @@ describe("engine", () => {
   it("hypothecation applies only when financed", () => {
     const rules = [...baseRules(), rule({ id: "hyp", component: "HYPOTHECATION", conditions: { is_financed: true }, calc: { type: "fixed", amount: 1500 } })];
     expect(calculateOnRoad(input({ rules })).lines.some((l) => l.component === "HYPOTHECATION")).toBe(false);
+    expect(calculateOnRoad(input({ rules, isFinanced: true })).lines.find((l) => l.component === "HYPOTHECATION")?.amountPaise).toBe(rupees(1500));
+  });
+
+  it("hypothecation is never charged on an unfinanced quote, even when the rule has no is_financed condition", () => {
+    const rules = [...baseRules(), rule({ id: "hyp-open", component: "HYPOTHECATION", calc: { type: "fixed", amount: 1500 } })];
+    const unfinanced = calculateOnRoad(input({ rules }));
+    expect(unfinanced.lines.some((l) => l.component === "HYPOTHECATION")).toBe(false);
     expect(calculateOnRoad(input({ rules, isFinanced: true })).lines.find((l) => l.component === "HYPOTHECATION")?.amountPaise).toBe(rupees(1500));
   });
 

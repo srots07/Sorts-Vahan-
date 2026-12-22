@@ -1,0 +1,65 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5nsg003zgae0lyva0ys3",
+   "modelId": "cmx3d3bzk00bigav0f53i1oeu",
+   "name": "Matte Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5nsg0040gae0puevp5xk",
+   "modelId": "cmx3d3bzk00bigav0f53i1oeu",
+   "name": "Pearl White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5nsg0041gae0zgxps9mb",
+   "modelId": "cmx3d3bzk00bigav0f53i1oeu",
+   "name": "Granite Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5nsh0042gae0n4dscusx",
+   "modelId": "cmx3d3bzk00bigav0f53i1oeu",
+   "name": "Marine Blue",
+   "hex": "#1f3f8f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5nsh0043gae0mjg6nzum",
+   "modelId": "cmx3d3bzk00bigav0f53i1oeu",
+   "name": "Racing Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5nsh0044gae09ajn1yyu",
+   "modelId": "cmx3d3bzk00bigav0f53i1oeu",
+   "name": "Glossy Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

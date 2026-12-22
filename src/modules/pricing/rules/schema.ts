@@ -13,6 +13,12 @@ const amountSlabs = z
   .array(z.object({ upTo: z.number().positive().nullable(), amount: z.number().min(0) }))
   .min(1)
   .refine((s) => s[s.length - 1].upTo === null, "The last slab must have upTo: null");
+const weightSlabs = z
+  .array(z.object({ upTo: z.number().positive().nullable(), amount: z.number().min(0).optional(), perStep: z.number().min(0).optional(), stepKg: z.number().positive().optional(), aboveKg: z.number().min(0).optional() }))
+  .min(1)
+  .refine((s) => s[s.length - 1].upTo === null, "The last slab must have upTo: null")
+  .refine((s) => s.slice(0, -1).every((x, i, a) => x.upTo !== null && (i === 0 || x.upTo > a[i - 1].upTo!)), "Slab upTo values must increase")
+  .refine((s) => s.every((x) => x.amount !== undefined || x.perStep !== undefined), "Each slab needs amount or perStep");
 
 /** calc JSON (amounts in rupees, rates as fractions: 0.12 = 12%). */
 export const CalcSchema = z.discriminatedUnion("type", [
@@ -21,6 +27,7 @@ export const CalcSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("fixed"), amount: z.number().min(0) }),
   z.object({ type: z.literal("cc_slab"), slabs: amountSlabs }),
   z.object({ type: z.literal("kw_slab"), slabs: amountSlabs }),
+  z.object({ type: z.literal("gvw_slab"), slabs: weightSlabs, period: z.enum(["ONE_TIME", "ANNUAL", "QUARTERLY"]) }),
   z.object({ type: z.literal("percent_of_component"), component: z.enum(RULE_COMPONENTS), rate }),
   z.object({ type: z.literal("exempt") }),
 ]);

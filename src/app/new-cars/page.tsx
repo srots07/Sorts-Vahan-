@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function NewCarsPage() {
-  const [{ items, brands, topAd, inlineAd, bottomAd, currentCity }, locale] = await Promise.all([
+  const [{ items, brands, currentCity }, locale] = await Promise.all([
     getListingPageData({
       type: "CAR",
       status: "LAUNCHED",
@@ -37,11 +37,6 @@ export default async function NewCarsPage() {
       items={items}
       brands={brands}
       mode="CAR"
-      topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-      pagePath="/new-cars"
-      citySlug={currentCity.slug}
     />
   );
 }

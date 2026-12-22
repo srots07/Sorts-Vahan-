@@ -72,7 +72,7 @@ export default async function SegmentPage({
     const type = underMatch[1] === "cars" ? "CAR" : "BIKE";
     const lakhs = Number(underMatch[2]);
     const maxBudget = lakhs * 100000;
-    const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
+    const { items, brands, currentCity } = await getListingPageData({
       type,
       status: "LAUNCHED",
       pagePath: `/${segment}`,
@@ -86,11 +86,6 @@ export default async function SegmentPage({
         items={filtered}
         brands={brands}
         mode={type}
-        topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-        pagePath={`/${segment}`}
-        citySlug={currentCity.slug}
         initialMaxBudget={maxBudget}
       />
     );
@@ -102,7 +97,7 @@ export default async function SegmentPage({
   const { brand, type } = resolved;
   const brandSlug = brand.slug;
 
-  const { items, brands, topAd, inlineAd, bottomAd, currentCity } = await getListingPageData({
+  const { items, brands, currentCity } = await getListingPageData({
     type,
     brandSlug,
     pagePath: `/${segment}`,
@@ -122,11 +117,6 @@ export default async function SegmentPage({
         items={items}
         brands={brands}
         mode={type}
-        topAd={topAd}
-      inlineAd={inlineAd}
-      bottomAd={bottomAd}
-        pagePath={`/${segment}`}
-        citySlug={currentCity.slug}
       />
     </div>
   );

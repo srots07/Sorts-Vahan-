@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5orr004cgae05b56w70h",
+   "modelId": "cmx3d3bzk00blgav0rpmzguc2",
+   "name": "Racing Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5orr004dgae01royjsct",
+   "modelId": "cmx3d3bzk00blgav0rpmzguc2",
+   "name": "Bomber Grey",
+   "hex": "#6a6d72",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5orr004egae0d369dxt1",
+   "modelId": "cmx3d3bzk00blgav0rpmzguc2",
+   "name": "Black Diamond",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

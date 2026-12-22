@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzsm5004tga201z0r9nm9",
+   "modelId": "cmx3d3bzl00c8gav0dv9bz7t6",
+   "name": "Boardwalk White",
+   "hex": "#F2F0EB",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzsm5004uga209uttirm4",
+   "modelId": "cmx3d3bzl00c8gav0dv9bz7t6",
+   "name": "Petrol Green",
+   "hex": "#2F4F3A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzsm5004vga20p7rhmsnq",
+   "modelId": "cmx3d3bzl00c8gav0dv9bz7t6",
+   "name": "Wild Honey",
+   "hex": "#D99A2B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzsm5004wga202cgkcjvu",
+   "modelId": "cmx3d3bzl00c8gav0dv9bz7t6",
+   "name": "Golden Shadow",
+   "hex": "#8C7A4A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzsm6004xga20mkb8vdnt",
+   "modelId": "cmx3d3bzl00c8gav0dv9bz7t6",
+   "name": "Two Four Nine",
+   "hex": "#F2F0EB",
+   "hex2": "#1E40AF",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -9,7 +9,6 @@ import {
   BrandsSection,
   CompareSection,
   FuelSection,
-  HomeAdBanner,
   LatestUpdates,
   OffersSection,
   OnRoadBanner,
@@ -46,12 +45,6 @@ export default async function HomePage() {
             <Suspense fallback={<PanelSkeleton height={h} />}>
               <Section locale={locale} />
             </Suspense>
-            {/* Mid-page banner after Offers (index 3) */}
-            {i === 3 ? (
-              <Suspense fallback={<PanelSkeleton height={168} />}>
-                <HomeAdBanner placement="HOME_BANNER_MID" />
-              </Suspense>
-            ) : null}
           </div>
         ))}
       </div>

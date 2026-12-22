@@ -94,6 +94,9 @@ Schema changes later: deploy migrations to production on purpose first (`npm run
 `scripts/db/guard-build.mjs`: locally it refuses to run when `.env` (or the shell) points at an endpoint listed in
 `PROTECTED_DATABASE_ENDPOINTS`. Vercel does not set that variable, so the production build is unaffected.
 
+Catalogue seed data is not loaded by the build or by page visits. On a new database, or after changing a seed list,
+run `npm run seed:catalog` (dry run), then `npm run seed:catalog -- --apply`, with that database's URLs.
+
 ## 5. After the first deploy, test
 
 - `npm run check:services -- --production --env .env.vercel` again: the Domain section should now pass.

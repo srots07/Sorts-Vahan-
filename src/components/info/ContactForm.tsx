@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { CONTACT_TOPICS, CONTACT_TOPIC_LABELS, type ContactTopic } from "@/lib/contact";
+import { PUBLIC_CONTACT_TOPICS, CONTACT_TOPIC_LABELS, type ContactTopic } from "@/lib/contact";
 
 /** Public contact form → POST /api/contact → Admin → Inbox. */
-export function ContactForm({ defaultTopic = "SUPPORT", showCompany = false }: { defaultTopic?: ContactTopic; showCompany?: boolean }) {
+export function ContactForm({ defaultTopic = "SUPPORT" }: { defaultTopic?: ContactTopic }) {
   const [form, setForm] = useState({ topic: defaultTopic as ContactTopic, name: "", email: "", phone: "", company: "", message: "", website: "", consent: false });
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
@@ -51,7 +51,7 @@ export function ContactForm({ defaultTopic = "SUPPORT", showCompany = false }: {
       <label className="block text-xs font-semibold">
         What is it about?
         <select value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value as ContactTopic })} className={`mt-1 ${input}`}>
-          {CONTACT_TOPICS.map((t) => (
+          {PUBLIC_CONTACT_TOPICS.map((t) => (
             <option key={t} value={t}>{CONTACT_TOPIC_LABELS[t]}</option>
           ))}
         </select>
@@ -69,7 +69,7 @@ export function ContactForm({ defaultTopic = "SUPPORT", showCompany = false }: {
           Phone (optional)
           <input inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={`mt-1 ${input}`} autoComplete="tel" />
         </label>
-        {(showCompany || form.topic === "ADVERTISING" || form.topic === "DEALER") && (
+        {form.topic === "DEALER" && (
           <label className="block text-xs font-semibold">
             Company / dealership
             <input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className={`mt-1 ${input}`} autoComplete="organization" />

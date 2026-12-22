@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { BellRing, Check, Clock, X } from "lucide-react";
 import type { OnRoadBreakup } from "@/lib/onroad";
@@ -41,7 +42,8 @@ export function BreakupSheet({
     ["Other charges", breakup.otherFees],
   ];
 
-  return (
+  // Portal to <body>: inside a scrolling card rail, "fixed" would be clipped to the rail.
+  return createPortal(
     <div className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full sm:max-w-md rounded-t-[24px] sm:rounded-[14px] bg-surface border border-border p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
@@ -81,7 +83,8 @@ export function BreakupSheet({
         </dl>
         <p className="mt-3 text-xs text-muted">Indicative. Final price depends on variant, accessories and dealer charges.</p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

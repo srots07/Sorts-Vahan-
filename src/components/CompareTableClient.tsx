@@ -251,7 +251,7 @@ export function CompareTableClient({
                     </div>
                     <div className="text-xs text-muted font-semibold">{v.brandName}</div>
                     <div className="font-display font-bold text-sm group-hover:text-cobalt">{v.name}</div>
-                    <div className="text-cobalt font-bold">{v.onRoadPrice !== null ? formatINR(v.onRoadPrice) : formatINR(v.exShowroomPrice)}</div>
+                    <div className="text-cobalt font-bold">{v.onRoadPrice !== null ? formatINR(v.onRoadPrice) : v.exShowroomPrice > 0 ? formatINR(v.exShowroomPrice) : "Price on request"}</div>
                     <div className="text-xs text-muted font-normal">{v.onRoadPrice !== null ? `On-road ${cityName}` : "Ex-showroom · on-road not available"}</div>
                   </Link>
                 </th>
@@ -262,7 +262,7 @@ export function CompareTableClient({
             <tr>
               <td className="sticky left-0 bg-surface p-2.5 sm:p-3.5 font-semibold text-muted">{t("exShowroom")}</td>
               {vehicles.map((v) => (
-                <td key={v.id} className="p-3.5 font-semibold">{formatINR(v.exShowroomPrice)}</td>
+                <td key={v.id} className="p-3.5 font-semibold">{v.exShowroomPrice > 0 ? formatINR(v.exShowroomPrice) : "Price on request"}</td>
               ))}
             </tr>
             <tr>

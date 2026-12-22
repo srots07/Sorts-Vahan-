@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5o5x0045gae0mdcynvbk",
+   "modelId": "cmx3d3bzk00bjgav067d09hnq",
+   "name": "Matte Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5o5x0046gae0e7xoihqd",
+   "modelId": "cmx3d3bzk00bjgav067d09hnq",
+   "name": "Racing Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5o5x0047gae0gyndu9yd",
+   "modelId": "cmx3d3bzk00bjgav067d09hnq",
+   "name": "Sepang Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5o5x0048gae0awlpt5lu",
+   "modelId": "cmx3d3bzk00bjgav067d09hnq",
+   "name": "Armoury Green",
+   "hex": "#4a5a3a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

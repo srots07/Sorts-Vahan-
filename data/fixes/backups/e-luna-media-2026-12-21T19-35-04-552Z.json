@@ -1,0 +1,55 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk6ho100angae03rav6e6k",
+   "modelId": "cmx3d3bzr00hwgav0yua389lo",
+   "name": "Malbery Red",
+   "hex": "#b3191f",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ho100aogae0ra5ag6sm",
+   "modelId": "cmx3d3bzr00hwgav0yua389lo",
+   "name": "Ocean Blue",
+   "hex": "#1f4fa0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ho100apgae0eirnn0q2",
+   "modelId": "cmx3d3bzr00hwgav0yua389lo",
+   "name": "Pearl Yellow",
+   "hex": "#e5b51a",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ho100aqgae0zrmlzjp6",
+   "modelId": "cmx3d3bzr00hwgav0yua389lo",
+   "name": "Night Star Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk6ho100argae0rd3jeuzo",
+   "modelId": "cmx3d3bzr00hwgav0yua389lo",
+   "name": "Sparkling Green",
+   "hex": "#3fae49",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

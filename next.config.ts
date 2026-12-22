@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const isProduction = process.env.NODE_ENV === "production";
 
-// Google does not support a fixed host allowlist for AdSense, so these directives open to https: only
-// when an ad ID is configured.
-const hasGoogleAds = !!(process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim());
+// Google Ads conversion tracking uses hosts that cannot be listed in full, so these directives open to https:
+// only when an ad ID is configured.
+const hasGoogleAds = !!process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
 
 const CSP = [
   "default-src 'self'",

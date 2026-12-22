@@ -37,6 +37,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Please verify your mobile number with the OTP." }, { status: 401 });
     }
     otpVerified = true;
+  } else {
+    // No SMS provider in this environment, so phone numbers cannot be verified. Keep lead capture open (these leads are
+    // stored with otpVerified=false) but throttle hard per phone and per IP so it cannot be used to spam dealers.
+    const [perPhone, perIp] = await Promise.all([
+      checkRateLimit({ key: `leads:unverified:phone:${parsed.data.phone}`, limit: 3, windowSec: 86_400 }),
+      checkRateLimit({ key: `leads:unverified:ip:${ip}`, limit: 5, windowSec: 3600 }),
+    ]);
+    if (!perPhone.ok || !perIp.ok) return rateLimitResponse(Math.max(perPhone.retryAfterSec, perIp.retryAfterSec));
   }
 
   const [model, city, variant] = await Promise.all([

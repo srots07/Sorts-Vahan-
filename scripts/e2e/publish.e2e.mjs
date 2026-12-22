@@ -10,10 +10,10 @@
 //  1. The publish API rejects anonymous callers.
 //  2. In the admin UI: brand filter → select all → Publish selected → confirm → both go live with the listed status.
 //  3. Public pages: "Price coming soon" + brand-logo tile on /electric and /upcoming-cars; the model page shows
-//     "On-road price coming soon" and no breakup; setting a budget hides the unpriced car.
+//     "Price coming soon" and no breakup; setting a budget hides the unpriced car.
 //  4. Publishing again skips models that are no longer drafts.
 import { packDataSource } from "../../src/modules/catalog/pack-meta.ts";
-import { RUN, api, check, click, dialogs, e2eAdmins, finish, goto, js, loginAs, onCleanup, prisma, selectValue, startBrowser, waitFor } from "./lib.mjs";
+import { RUN, api, check, click, dialogs, e2eAdmins, finish, goto, js, loginAs, onCleanup, prisma, selectValue, sleep, startBrowser, waitFor } from "./lib.mjs";
 
 const card = (name) => `[...document.querySelectorAll("div.group")].find(c => c.textContent.includes(${JSON.stringify(name)}))`;
 
@@ -27,7 +27,7 @@ try {
   const [admin] = await e2eAdmins(["maker"]);
   await loginAs(admin);
 
-  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Publish ${RUN}`, type: "CAR", country: "India", about: "Temporary e2e brand." });
+  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Publish ${RUN}`, types: ["CAR"], country: "India", about: "Temporary e2e brand." });
   const brand = brandRes?.body?.brand;
   if (!check("admin creates a brand", brandRes?.status === 200 && brand, brandRes?.body?.error)) throw new Error("brand");
   onCleanup("delete test brand + its cars (admin API; cascades)", async () => {
@@ -74,17 +74,23 @@ try {
 
   // ── Public pages ──
   await goto("/electric");
+  // Unpriced cars sort last, so load every page of the listing before looking for the card.
+  await waitFor(`document.querySelector("div.group")`, 10000);
+  while (await click(`[...document.querySelectorAll("button")].find(b => b.textContent.includes("Load More"))`)) await sleep(300);
   check("/electric lists the unpriced EV (fuel from its data source)", await waitFor(`${card("E2E Launch EV")}`, 10000));
   check('card says "Price coming soon"', await js(`${card("E2E Launch EV")}?.textContent.includes("Price coming soon")`));
   check("card shows the brand logo on a white tile, not a stock photo", await js(`!!${card("E2E Launch EV")}?.querySelector('[data-thumb="logo"]')`));
-  await js(`(() => { const r = document.querySelector('aside input[type=range]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(r, r.min); r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
+  // The budget slider is in the "Filters" popup.
+  await click(`[...document.querySelectorAll("button")].find(b => b.textContent.trim().startsWith("Filters"))`);
+  check("filters popup has a budget slider", await waitFor(`document.querySelector("input[type=range]")`, 5000));
+  await js(`(() => { const r = document.querySelector('input[type=range]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(r, r.min); r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
   check("setting a budget hides the unpriced car", await waitFor(`!${card("E2E Launch EV")}`, 5000));
 
   await goto("/upcoming-cars");
   check("/upcoming-cars lists the model the pack listed as UPCOMING", await waitFor(`document.body.innerText.includes("E2E Upcoming")`, 10000));
 
   await goto(`/${brand.slug}-cars/${ev.slug}`);
-  check('model page: "On-road price coming soon"', await waitFor(`document.body.innerText.includes("On-road price coming soon")`, 10000));
+  check('model page: "Price coming soon"', await waitFor(`document.body.innerText.includes("Price coming soon") && document.body.innerText.includes("confirming variants and prices")`, 10000));
   check("model page: no price breakup", await js(`![...document.querySelectorAll("button")].some(b => b.textContent.trim() === "View price breakup")`));
 
   const again = await api("POST", "/api/admin/vehicles/publish", { ids: [ev.id, up.id] });

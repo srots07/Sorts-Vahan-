@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk5lgt003jgae0h6b2763b",
+   "modelId": "cmx3d3bzn00ehgav0lh1efd6b",
+   "name": "Jet Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk5lgt003kgae06jfafssh",
+   "modelId": "cmx3d3bzn00ehgav0lh1efd6b",
+   "name": "Meriden Blue / Aluminium Silver",
+   "hex": "#2a3f6b",
+   "hex2": "#b9bcc0",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

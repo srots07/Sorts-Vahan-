@@ -1,0 +1,35 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk57od0019gae0j30b85fj",
+   "modelId": "cmx3d3bzm00d2gav0d8tx20e2",
+   "name": "Electronic Orange",
+   "hex": "#e8590c",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk57od001agae013t5s6kk",
+   "modelId": "cmx3d3bzm00d2gav0d8tx20e2",
+   "name": "Ceramic White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk57od001bgae0x7ngczxq",
+   "modelId": "cmx3d3bzm00d2gav0d8tx20e2",
+   "name": "Ebony Black",
+   "hex": "#141414",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

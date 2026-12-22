@@ -6,9 +6,7 @@ import { getSession } from "@/lib/auth";
 import { recordRecentSearch } from "@/lib/recent-searches";
 import { getCatalogModels, getLiveArticles } from "@/lib/catalog";
 import { fuzzyScore } from "@/lib/search-fuzzy";
-import { getCitiesAndCurrent, getTargetedAd } from "@/lib/queries";
 import { formatINR, getModelUrl } from "@/lib/utils";
-import { AdSlot } from "@/components/AdSlot";
 import { ModelThumb } from "@/components/ModelThumb";
 
 export const metadata: Metadata = pageMeta({
@@ -25,8 +23,7 @@ export default async function SearchPage({
 }) {
   const { q = "" } = await searchParams;
   const query = q.trim().slice(0, 80);
-  const [{ currentCity }, models, liveArticles, session] = await Promise.all([
-    getCitiesAndCurrent(),
+  const [models, liveArticles, session] = await Promise.all([
     getCatalogModels(),
     getLiveArticles(),
     getSession(),
@@ -36,10 +33,6 @@ export default async function SearchPage({
     const userId = session.userId;
     after(() => recordRecentSearch(userId, query).catch(() => {}));
   }
-  const [topAd, midAd] = await Promise.all([
-    getTargetedAd("SEARCH_TOP", { citySlug: currentCity.slug }),
-    getTargetedAd("SEARCH_MID", { citySlug: currentCity.slug }),
-  ]);
   const articles = liveArticles.slice(0, 30);
 
   const matchedModels = query
@@ -64,8 +57,6 @@ export default async function SearchPage({
       <h1 className="font-display font-extrabold text-2xl sm:text-3xl">
         Search results for &ldquo;{query}&rdquo;
       </h1>
-
-      {topAd && <AdSlot ad={topAd} page="/search" citySlug={currentCity.slug} variant="banner" />}
 
       {matchedModels.length === 0 && matchedArticles.length === 0 ? (
         <p className="text-muted text-sm">No matching cars, bikes, or news found. Try another keyword like &ldquo;Nexon&rdquo; or &ldquo;Classic 350&rdquo;.</p>
@@ -106,8 +97,6 @@ export default async function SearchPage({
               </div>
             </div>
           )}
-
-          {midAd && <AdSlot ad={midAd} page="/search" citySlug={currentCity.slug} variant="banner" />}
 
           {matchedArticles.length > 0 && (
             <div className="space-y-3">

@@ -15,10 +15,13 @@ function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "
       price: m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0,
       image: m.image,
       score: Math.max(fuzzyScore(q, m.name), fuzzyScore(q, `${m.brand.name} ${m.name}`)),
+      // Models that are no longer sold rank below live ones with a comparable match.
+      penalty: m.status === "DISCONTINUED" || m.status === "ARCHIVED" ? 40 : 0,
     }))
     .filter((m) => m.score > 25)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
+    .sort((a, b) => b.score - b.penalty - (a.score - a.penalty))
+    .slice(0, 5)
+    .map((m) => ({ id: m.id, name: m.name, slug: m.slug, brandSlug: m.brandSlug, type: m.type, price: m.price, image: m.image, score: m.score }));
 }
 
 export async function GET(req: NextRequest) {

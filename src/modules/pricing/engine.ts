@@ -45,6 +45,7 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
     invoicePaise: effectiveExShowroomPaise + accessoriesPaise,
     cc: vehicle.cc ?? null,
     kw: vehicle.kw ?? null,
+    gvwKg: vehicle.gvwKg ?? null,
     components: {},
   };
 
@@ -88,6 +89,8 @@ export function calculateOnRoad(input: CalculationInput): CalculationResult {
   const runComponent = (component: RuleComponent) => {
     if (done.has(component)) throw new Error(`Component ${component} calculated twice`); // guarded by unit test
     done.add(component);
+    // Hypothecation endorsement only applies when the vehicle is financed, whatever the rule's own conditions say.
+    if (component === "HYPOTHECATION" && !input.isFinanced) return;
     if (conflicted.has(component)) {
       if (MANDATORY_COMPONENTS.includes(component)) missing.push(component);
       return;

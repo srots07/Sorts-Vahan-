@@ -2,12 +2,9 @@ import Link from "next/link";
 import { PlayCircle, Scale, TrendingUp, Zap } from "lucide-react";
 import { getHomeContext, getTrendingModels, type HomeCard } from "@/lib/home-data";
 import { getActiveBrands, getLiveArticles, type ArticleListItem, type CatalogModel } from "@/lib/catalog";
-import type { AdPlacement } from "@prisma/client";
-import { getTargetedAd } from "@/lib/queries";
 import { getSetting, matchesRule, type BudgetGroup } from "@/lib/settings";
 import { t, type Locale } from "@/lib/i18n";
 import { formatCount, getBrandUrl } from "@/lib/utils";
-import { AdSlot } from "@/components/AdSlot";
 import { SmartImage } from "@/components/SmartImage";
 import { Rail } from "./Rail";
 import { CardRail } from "./CardRail";
@@ -15,19 +12,7 @@ import { Tabs, type TabItem } from "./Tabs";
 import { TiltCard } from "./TiltCard";
 import { GroupTitle, Panel, SectionTitle, ThumbPill } from "./primitives";
 import { PersonalRails } from "./PersonalRails";
-import { SponsoredPill } from "./SponsoredPill";
 import { CityQuickPick } from "./CityQuickPick";
-
-/** Full-width sponsored banner for the home feed. */
-export async function HomeAdBanner({
-  placement,
-}: {
-  placement: Extract<AdPlacement, "HOME_BANNER_TOP" | "HOME_BANNER_MID" | "HOME_BANNER_BOTTOM">;
-}) {
-  const { city } = await getHomeContext();
-  const ad = await getTargetedAd(placement, { citySlug: city.slug });
-  return <AdSlot ad={ad} page="/" citySlug={city.slug} variant="banner" />;
-}
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -44,10 +29,9 @@ function EmptyRail({ children }: { children: React.ReactNode }) {
 /* ================================================================== */
 
 export async function PersonalPanel({ locale }: { locale: Locale }) {
-  const [{ city, card }, trending, ad] = await Promise.all([
+  const [{ card }, trending] = await Promise.all([
     getHomeContext(),
     getTrendingModels(12),
-    (async () => getTargetedAd("HOME_RAIL", { citySlug: (await getHomeContext()).city.slug }))(),
   ]);
   return (
     <Panel labelledBy="personal-title" className="space-y-7">
@@ -59,7 +43,6 @@ export async function PersonalPanel({ locale }: { locale: Locale }) {
       <div className="space-y-3">
         <GroupTitle icon={<TrendingUp className="w-4 h-4 text-accent" aria-hidden="true" />}>{t(locale, "trending")}</GroupTitle>
         <Rail label="Trending" itemGap="gap-2">
-          {ad && <SponsoredPill ad={ad} citySlug={city.slug} />}
           {trending.map((m) => {
             const c = card(m);
             return <ThumbPill key={c.id} href={c.href} image={c.image} name={`${c.brandName} ${c.name}`} />;

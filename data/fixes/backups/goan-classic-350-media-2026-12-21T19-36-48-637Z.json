@@ -1,0 +1,45 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnfzhy5001rga2067l9ah9k",
+   "modelId": "cmx3d3bzk00c0gav0ch3h0ps2",
+   "name": "Purple Haze",
+   "hex": "#5B3A7A",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzhy5001sga20qmu5my9l",
+   "modelId": "cmx3d3bzk00c0gav0ch3h0ps2",
+   "name": "Shack Black",
+   "hex": "#111111",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzhy5001tga20g3v2dh76",
+   "modelId": "cmx3d3bzk00c0gav0ch3h0ps2",
+   "name": "Rave Red",
+   "hex": "#B22222",
+   "hex2": "#F2F0EB",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnfzhy5001uga20g7rvbgn9",
+   "modelId": "cmx3d3bzk00c0gav0ch3h0ps2",
+   "name": "Trip Teal",
+   "hex": "#1F7A7A",
+   "hex2": "#F2F0EB",
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

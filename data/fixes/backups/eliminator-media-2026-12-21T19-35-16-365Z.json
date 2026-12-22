@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxnk52od000tgae0ai4o9ect",
+   "modelId": "cmx3d3bzm00dpgav0l8efof9d",
+   "name": "Metallic Flat Spark Black",
+   "hex": "#1e1e1e",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxnk52od000ugae0osbjqmfd",
+   "modelId": "cmx3d3bzm00dpgav0l8efof9d",
+   "name": "Pearl Robotic White",
+   "hex": "#f2f2f0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

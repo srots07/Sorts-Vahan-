@@ -105,15 +105,6 @@ export function ThumbPill({ href, image, name, badge }: { href: string; image: s
   );
 }
 
-/** Neutral "Ad" badge for sponsored items. */
-export function AdBadge() {
-  return (
-    <span className="rounded-md bg-surface border border-border px-1.5 py-px text-xs font-bold uppercase tracking-wide text-muted" aria-label="Advertisement">
-      Ad
-    </span>
-  );
-}
-
 /* ---------------- Skeletons (same footprint as real content → no layout shift) ---------------- */
 
 export function CardRailSkeleton({ count = 4, title = true }: { count?: number; title?: boolean }) {

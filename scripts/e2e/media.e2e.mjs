@@ -46,7 +46,7 @@ try {
   check("home has no <canvas>", await js(`document.querySelectorAll("canvas").length === 0`));
 
   // 2. Model gallery — temporary car with general + colour-tagged photos
-  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Media ${RUN}`, type: "CAR", country: "India", about: "Temporary e2e brand." });
+  const brandRes = await api("POST", "/api/admin/brands", { name: `E2E Media ${RUN}`, types: ["CAR"], country: "India", about: "Temporary e2e brand." });
   const brand = brandRes?.body?.brand;
   if (!check("admin creates a brand", brandRes?.status === 200 && brand, brandRes?.body?.error)) throw new Error("brand");
   let modelId = null;
