@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxx7pp740001gajko0pdr96l",
+   "modelId": "cmxx7pl8l0001ga2seu6zet35",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/e96c54de-82a4-435c-a532-fb613b292354-eicherpro7048.jpg",
+   "alt": "Eicher Pro 7048 Pro 7048 rigid truck, white",
+   "order": 0,
+   "createdAt": "2026-12-21T11:49:27.376Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx7pl8m0002ga2sxcqb25ab",
+   "modelId": "cmxx7pl8l0001ga2seu6zet35",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

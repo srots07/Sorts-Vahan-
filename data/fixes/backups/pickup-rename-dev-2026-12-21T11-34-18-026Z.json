@@ -1,0 +1,42 @@
+{
+ "from": "Pickup Truck",
+ "to": "Pickup",
+ "rows": [
+  {
+   "id": "cmx66q4sa000gtp3of3kdxrsz",
+   "slug": "intra-v30"
+  },
+  {
+   "id": "cmx66qed4001utp3orbj35986",
+   "slug": "bolero-pik-up"
+  },
+  {
+   "id": "cmx66ql59002qtp3oifb2e9he",
+   "slug": "dost-plus"
+  },
+  {
+   "id": "cmx66qgkb0026tp3oqikpcg2o",
+   "slug": "veero"
+  },
+  {
+   "id": "cmxswbq2h016hgafovqxr5ash",
+   "slug": "d-max"
+  },
+  {
+   "id": "cmxswd3t3022lgafo38ldanyz",
+   "slug": "bolero-camper"
+  },
+  {
+   "id": "cmxswfu7203t0gafoh28qlh1l",
+   "slug": "yodha-pickup"
+  },
+  {
+   "id": "cmxswbt3v0189gafonlp9egfo",
+   "slug": "s-cab"
+  },
+  {
+   "id": "cmxswbtwk018pgafogp6swmlj",
+   "slug": "s-cab-z"
+  }
+ ]
+}

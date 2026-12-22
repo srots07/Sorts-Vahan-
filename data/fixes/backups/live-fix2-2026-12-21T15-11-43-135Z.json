@@ -1,0 +1,175 @@
+{
+ "brands": [
+  {
+   "slug": "isuzu-trucks",
+   "isActive": true
+  },
+  {
+   "slug": "kia-trucks",
+   "isActive": true
+  },
+  {
+   "slug": "hindustan-motors",
+   "isActive": true
+  },
+  {
+   "slug": "piaggio",
+   "isActive": true
+  },
+  {
+   "slug": "altigreen",
+   "isActive": true
+  },
+  {
+   "slug": "toyota-trucks",
+   "isActive": true
+  },
+  {
+   "slug": "bajaj-auto",
+   "isActive": true
+  },
+  {
+   "slug": "kamaz",
+   "isActive": true
+  },
+  {
+   "slug": "hino",
+   "isActive": true
+  },
+  {
+   "slug": "ud-trucks",
+   "isActive": true
+  },
+  {
+   "slug": "atul-auto",
+   "isActive": true
+  },
+  {
+   "slug": "daimler-india",
+   "isActive": true
+  },
+  {
+   "slug": "olectra-greentech",
+   "types": [
+    "BUS",
+    "TRUCK"
+   ]
+  },
+  {
+   "slug": "man",
+   "isActive": true
+  },
+  {
+   "slug": "jbm-auto",
+   "types": [
+    "BUS",
+    "TRUCK"
+   ]
+  },
+  {
+   "slug": "kinetic-green",
+   "types": [
+    "BIKE",
+    "TRUCK"
+   ]
+  },
+  {
+   "slug": "yc-electric",
+   "types": [
+    "AUTO",
+    "TRUCK"
+   ]
+  },
+  {
+   "slug": "fisker",
+   "isActive": true
+  }
+ ],
+ "models": [
+  {
+   "slug": "mahindra-bolero-pik-up",
+   "deletedAt": null
+  },
+  {
+   "slug": "maruti-suzuki-super-carry",
+   "deletedAt": null
+  }
+ ],
+ "media": [
+  "cmxxew8s40001gaa42c9ycqck",
+  "cmxxew9pd0003gaa47l7u17yb",
+  "cmxxewapp0005gaa4g6rwyvo0",
+  "cmxxewbe50007gaa41jsww06z",
+  "cmxxewcz30009gaa4iw2qfdxv",
+  "cmxxewek8000bgaa4yjmz1ijn",
+  "cmxxewfbe000dgaa4xxevv9rd",
+  "cmxxewg92000fgaa4j2w6bk3j",
+  "cmxxewh0n000hgaa4hl0hbegh",
+  "cmxxewhyj000jgaa4nilphedt",
+  "cmxxewilk000lgaa4bpkjiy7j",
+  "cmxxewjcv000ngaa4gv823uni",
+  "cmxxewjyj000pgaa4ri1n2vbw",
+  "cmxxewknv000rgaa4pibv3ud2",
+  "cmxxewlaw000tgaa4789nqpl8",
+  "cmxxewm48000vgaa4ddel9934",
+  "cmxxewmpg000xgaa4gq7hnezf",
+  "cmxxewnad000zgaa4z5ed2khp",
+  "cmxxewoo40011gaa4mrecsj5l",
+  "cmxxewpas0013gaa4wc4yzooi",
+  "cmxxewqmx0015gaa4yk78pp7w",
+  "cmxxewr9r0017gaa4szs3f63p",
+  "cmxxews2j0019gaa4w0uyzhbd",
+  "cmxxewsuv001bgaa44tcbykue",
+  "cmxxewtf4001dgaa4v020vdt4",
+  "cmxxewtyw001fgaa4355uho3z",
+  "cmxxewuy8001hgaa4rvc7qk7s",
+  "cmxxewvt5001jgaa49cwvpkjx",
+  "cmxxewwd1001lgaa4dwnk9rrv",
+  "cmxxewwxc001ngaa4qktkeqgs",
+  "cmxxewxgn001pgaa4zfi9fr6p",
+  "cmxxewxyr001rgaa46qj5yb7y",
+  "cmxxewyqs001tgaa4vjd08ikh",
+  "cmxxewzb4001vgaa4g99ks9l3",
+  "cmxxex0i5001xgaa4wo2mh9sp",
+  "cmxxex3dg001zgaa47rtm5qtj",
+  "cmxxex5tu0021gaa4wxy0x7jx",
+  "cmxxex8a20023gaa42g2hb50a",
+  "cmxxex9od0025gaa4o5wzmpfr",
+  "cmxxexa7i0027gaa4zomoh2kc",
+  "cmxxexazk0029gaa47lbo9v0v",
+  "cmxxexbin002bgaa4eq7s8han",
+  "cmxxexcud002dgaa4iz7wiga3",
+  "cmxxexdcw002fgaa4n0n4dovu",
+  "cmxxexdvl002hgaa44qp454yf",
+  "cmxxexei3002jgaa40m47zdpf",
+  "cmxxexf58002lgaa4lv85158t",
+  "cmxxexfpk002ngaa478yk2uyz",
+  "cmxxexg9u002pgaa4qdd8eq78",
+  {
+   "retag": "cmxswkt4f01whgakon6uypqul",
+   "kind": "OVERVIEW"
+  },
+  {
+   "retag": "cmxswktj501wtgako4wkpq55v",
+   "kind": "INTERIOR"
+  },
+  "cmxxexhk2002rgaa454eebock",
+  "cmxxexi6l002tgaa4i76qj4zg",
+  "cmxxexjb1002vgaa46u79xk7b",
+  "cmxxexjxw002xgaa4aq0e2xpz",
+  "cmxxexktf002zgaa43krcow0q",
+  "cmxxexm3o0031gaa4b6da7kt4",
+  "cmxxexmnk0033gaa4cfc9l4i5",
+  "cmxxexn7k0035gaa4j0zblqsm",
+  "cmxxexnpr0037gaa48pius1eo",
+  "cmxxexoet0039gaa435aiztj7",
+  "cmxxexoy1003bgaa40fdixeh8",
+  "cmxxexphh003dgaa4srf9oeao",
+  "cmxxexq33003fgaa4rdcnmvht",
+  "cmxxexqmc003hgaa45hb02h3w",
+  "cmxxexrhh003jgaa4hq4hnul8",
+  "cmxxexs0b003lgaa43ltgneoe",
+  "cmxxexskj003ngaa4gtowd94u",
+  "cmxxext5i003pgaa4r8eryvu7"
+ ]
+}

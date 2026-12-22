@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fuzzyScore } from "@/lib/search-fuzzy";
+import { searchVehicles } from "@/lib/vehicle-search";
 import { getActiveBrands, getCatalogModels, getLiveArticles, type CatalogModel } from "@/lib/catalog";
 import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "TRUCK" | "AUTO" | "BUS") {
-  return models
-    .filter((m) => m.type === type)
-    .map((m) => ({
+  return searchVehicles(q, models.filter((m) => m.type === type))
+    .slice(0, 5)
+    .map(({ model: m }) => ({
       id: m.id,
       name: `${m.brand.name} ${m.name}`,
       slug: m.slug,
@@ -14,14 +15,7 @@ function scoreModels(q: string, models: CatalogModel[], type: "CAR" | "BIKE" | "
       type: m.type,
       price: m.variants[0]?.exShowroomPrice ?? m.expectedPriceMin ?? 0,
       image: m.image,
-      score: Math.max(fuzzyScore(q, m.name), fuzzyScore(q, `${m.brand.name} ${m.name}`)),
-      // Models that are no longer sold rank below live ones with a comparable match.
-      penalty: m.status === "DISCONTINUED" || m.status === "ARCHIVED" ? 40 : 0,
-    }))
-    .filter((m) => m.score > 25)
-    .sort((a, b) => b.score - b.penalty - (a.score - a.penalty))
-    .slice(0, 5)
-    .map((m) => ({ id: m.id, name: m.name, slug: m.slug, brandSlug: m.brandSlug, type: m.type, price: m.price, image: m.image, score: m.score }));
+    }));
 }
 
 export async function GET(req: NextRequest) {

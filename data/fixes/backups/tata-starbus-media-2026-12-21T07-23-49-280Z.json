@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwy80lz0002gaakihep57x0",
+   "modelId": "cmxwy80lz0001gaakrovj66kj",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwy80lz0003gaakdlqjvewu",
+   "modelId": "cmxwy80lz0001gaakrovj66kj",
+   "name": "Yellow",
+   "hex": "#F2B600",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

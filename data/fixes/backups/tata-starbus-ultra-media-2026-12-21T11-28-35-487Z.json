@@ -1,0 +1,59 @@
+{
+ "media": [
+  {
+   "id": "cmxx5dh6k0001gaiosuc4y2dq",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/99e6807a-b4cd-4236-ab33-9b78fa0ab6b4-tatastarbusultra.jpg",
+   "alt": "Tata Starbus Ultra Tata Starbus Ultra, white",
+   "order": 0,
+   "createdAt": "2026-12-21T10:43:57.884Z"
+  },
+  {
+   "id": "cmxx5324f0003gasgyspfpj7e",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "articleId": null,
+   "colourId": "cmxx531fk0001gasgqumhm6s1",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/39197d6e-db0b-4a38-a8a2-73e457181a1e-tatastarbusultra.jpg",
+   "alt": "Tata Starbus Ultra Tata Starbus Ultra, blue",
+   "order": 1,
+   "createdAt": "2026-12-21T10:35:51.808Z"
+  },
+  {
+   "id": "cmxwy8eq70001gae0ds1kltz5",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "articleId": null,
+   "colourId": "cmxwy815q000agaakpxgoapa0",
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d53061c7-d6c2-4adf-beb9-8b87ef470085-tatastarbusultra.jpg",
+   "alt": "Tata Starbus Ultra Tata Starbus Ultra front three-quarter",
+   "order": 3,
+   "createdAt": "2026-12-21T07:24:04.112Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwy815q000agaakpxgoapa0",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxx531fk0001gasgqumhm6s1",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "name": "Blue",
+   "hex": "#1F5FC8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

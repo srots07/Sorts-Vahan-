@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxx2b3dv0001gabs3x7e9vgp",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+   "alt": "Volvo Trucks FM LNG Volvo Trucks volvo fm lng",
+   "order": 0,
+   "createdAt": "2026-12-21T09:18:07.844Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx2atxd0002gak8yji69r3k",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "name": "Teal",
+   "hex": "#2BB5A8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

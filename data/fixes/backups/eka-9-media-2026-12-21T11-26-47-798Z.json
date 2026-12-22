@@ -1,0 +1,48 @@
+{
+ "media": [
+  {
+   "id": "cmxx6fjru0003gaaoojwqtwkj",
+   "modelId": "cmxwz5p090004ga2ostwct8ok",
+   "articleId": null,
+   "colourId": "cmxx6fitb0001gaaogsfkqvbh",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8ae328a4-81e0-4018-81dd-92925c0740cd-eka9.jpg",
+   "alt": "EKA EKA 9 EKA 9 electric city bus, red",
+   "order": 0,
+   "createdAt": "2026-12-21T11:13:34.170Z"
+  },
+  {
+   "id": "cmxx6fk7q0005gaaot24zss5w",
+   "modelId": "cmxwz5p090004ga2ostwct8ok",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/98943293-2dae-47e0-b0c2-cafb561b0c18-eka9.jpg",
+   "alt": "EKA EKA 9 EKA 9 electric city bus front",
+   "order": 1,
+   "createdAt": "2026-12-21T11:13:34.742Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwz5p090005ga2ocefjimvl",
+   "modelId": "cmxwz5p090004ga2ostwct8ok",
+   "name": "Grey / Teal",
+   "hex": "#4A5560",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxx6fitb0001gaaogsfkqvbh",
+   "modelId": "cmxwz5p090004ga2ostwct8ok",
+   "name": "Red / White",
+   "hex": "#D32F2F",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

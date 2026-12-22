@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxx6rmnf0003gaewg3j212jx",
+   "modelId": "cmxx2x6lc002ggab4p562ny6o",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/cb672e19-4f84-4349-8c99-a89b5a038468-volvo9400b8r.jpg",
+   "alt": "Volvo Trucks 9400 B8R Volvo 9400 B8R coach interior, tan seats",
+   "order": 1,
+   "createdAt": "2026-12-21T11:22:57.771Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx2x6lc002hgab4kilxyza3",
+   "modelId": "cmxx2x6lc002ggab4p562ny6o",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

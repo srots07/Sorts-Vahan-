@@ -1,0 +1,265 @@
+[
+ {
+  "slug": "ashok-leyland-saathi",
+  "before": {
+   "summary": "Ashok Leyland Saathi, small commercial vehicle (45 hp, 110 Nm, 2,288 kg GVW). Price on request from dealers.",
+   "pros": [
+    "Official specs: 45 hp, 110 Nm, 2,288 kg GVW"
+   ],
+   "cons": [
+    "No public price"
+   ],
+   "dataSource": "Official site https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/saathi (Dec 2026); listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T05:31:37.429Z"
+  }
+ },
+ {
+  "slug": "ashok-leyland-dost-plus-xl-cng",
+  "before": {
+   "summary": "Ashok Leyland Dost+ XL CNG, small commercial vehicle (58 hp, 160 Nm, 2,905 kg GVW). Price on request from dealers.",
+   "pros": [
+    "Official specs: 58 hp, 160 Nm, 2,905 kg GVW"
+   ],
+   "cons": [
+    "No public price"
+   ],
+   "dataSource": "Official site https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl-cng (Dec 2026); listed as LAUNCHED; fuel CNG",
+   "lastVerifiedAt": "2026-12-21T05:31:36.784Z"
+  }
+ },
+ {
+  "slug": "montra-eviator",
+  "before": {
+   "summary": "Montra Electric Eviator e-SCV mini truck. Price on request.",
+   "pros": [
+    "Battery-electric city cargo"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+  }
+ },
+ {
+  "slug": "evage-fr8",
+  "before": {
+   "summary": "EVage FR8 electric delivery van with a 21.6 kWh battery, about 100 km range and 900 kg payload. Price on request.",
+   "pros": [
+    "Purpose-built electric delivery van",
+    "Closed cargo body"
+   ],
+   "cons": [
+    "Short range (about 100 km)",
+    "Price not confirmed"
+   ],
+   "dataSource": "Specs: 91trucks, CMV360; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:49:55.891Z"
+  }
+ },
+ {
+  "slug": "jupiter-jem-tez",
+  "before": {
+   "summary": "Jupiter Electric JEM Tez e-SCV, offered with open deck or box body. Price on request.",
+   "pros": [
+    "Battery-electric city cargo"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+  }
+ },
+ {
+  "slug": "force-traveller-delivery-van",
+  "before": {
+   "summary": "Force Traveller Delivery Van, a closed panel van for cargo. Price on request.",
+   "pros": [
+    "Large enclosed cargo space",
+    "Proven Traveller platform"
+   ],
+   "cons": [
+    "Price varies by wheelbase"
+   ],
+   "dataSource": "Specs: Force Motors; listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T07:49:55.891Z"
+  }
+ },
+ {
+  "slug": "mahindra-loadking",
+  "before": {
+   "summary": "Mahindra Loadking light and medium truck range. Price on request.",
+   "pros": [
+    "Light / medium truck range"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+  }
+ },
+ {
+  "slug": "ashok-leyland-dost-xl",
+  "before": {
+   "summary": "Ashok Leyland Dost XL, small commercial vehicle (70 hp). Price on request from dealers.",
+   "pros": [
+    "Official specs: 70 hp"
+   ],
+   "cons": [
+    "No public price"
+   ],
+   "dataSource": "Official site https://www.ashokleyland.com/in/lightvehicles/smallcommercialvechicles/dost-xl (Dec 2026); listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T05:31:36.182Z"
+  }
+ },
+ {
+  "slug": "bharatbenz-3532c-hx",
+  "before": {
+   "summary": "BharatBenz 3532C HX, tipper (35t gvw) (424 hp, 1250 Nm, 35,000 kg GVW). Price on request from dealers.",
+   "pros": [
+    "Official specs: 424 hp, 1250 Nm, 35,000 kg GVW",
+    "Gearbox: G131HD, 9F+1R, Manual, Synchromesh Gears"
+   ],
+   "cons": [
+    "No public price"
+   ],
+   "dataSource": "Specs: official site https://www.bharatbenz.com/trucks/hdt-c-specifications-3532c-hx-104; prices: TrucksDekho (7 Dec 2026); listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T05:46:07.934Z"
+  }
+ },
+ {
+  "slug": "bharatbenz-5532t-hr",
+  "before": {
+   "summary": "BharatBenz 5532T HR, tractor-trailer (429 hp, 1250 Nm). Price on request from dealers.",
+   "pros": [
+    "Official specs: 429 hp, 1250 Nm",
+    "Gearbox: G 131, 9F+1R, Mechanical, Synchromesh Gears"
+   ],
+   "cons": [
+    "No public price"
+   ],
+   "dataSource": "Specs: official site https://www.bharatbenz.com/trucks/hdt-t-specifications-5532t-hr-102; prices: TrucksDekho (7 Dec 2026); listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T05:46:10.552Z"
+  }
+ },
+ {
+  "slug": "scania-g500-tipper",
+  "before": {
+   "summary": "Scania G 500 8x4 heavy mining tipper. Price on request.",
+   "pros": [
+    "500 hp Scania engine"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+  }
+ },
+ {
+  "slug": "sany-skt90s",
+  "before": {
+   "summary": "Sany SKT90S off-highway mining dump truck. Price on request.",
+   "pros": [
+    "Heavy-duty mining dumper"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+  }
+ },
+ {
+  "slug": "i-board-tipper-elecy-v3525",
+  "before": {
+   "summary": "I-BOARD Tipper Elecy V3525, a 35-tonne electric tipper approved by ICAT in October 2024 for mining and construction. Price on request.",
+   "pros": [
+    "Battery-electric, no diesel cost",
+    "35,000 kg GVW"
+   ],
+   "cons": [
+    "Price not published",
+    "Limited charging network"
+   ],
+   "dataSource": "Specs: CMV360, Tractor Junction; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:43:50.281Z"
+  }
+ },
+ {
+  "slug": "i-board-ductor-5525",
+  "before": {
+   "summary": "I-BOARD Ductor 5525, a 55-tonne electric tractor-trailer for heavy haulage. Price on request.",
+   "pros": [
+    "Battery-electric prime mover",
+    "55,000 kg GCW"
+   ],
+   "cons": [
+    "Price not published",
+    "Limited charging network"
+   ],
+   "dataSource": "Specs: CMV360; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:43:50.281Z"
+  }
+ },
+ {
+  "slug": "sml-isuzu-samrat",
+  "before": {
+   "summary": "SML Isuzu Samrat intermediate commercial truck. Price on request.",
+   "pros": [
+    "Intermediate commercial truck"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer announcements; listed as LAUNCHED; fuel Diesel",
+   "lastVerifiedAt": "2026-12-21T09:33:35.496Z"
+  }
+ },
+ {
+  "slug": "propel-470hev",
+  "before": {
+   "summary": "Propel 470HEV, an 8x4 battery-electric mining tipper. Price on request.",
+   "pros": [
+    "Battery-electric heavy tipper"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+  }
+ },
+ {
+  "slug": "propel-470mev",
+  "before": {
+   "summary": "Propel 470MEV, a 6x4 battery-electric mining tipper. Price on request.",
+   "pros": [
+    "Battery-electric heavy tipper"
+   ],
+   "cons": [
+    "Price not published here yet"
+   ],
+   "dataSource": "Specs: manufacturer; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:58:57.756Z"
+  }
+ },
+ {
+  "slug": "hexall-hx-llc",
+  "before": {
+   "summary": "Hexall HX-LLC electric mini truck with a 15 kW motor, 750 kg payload and 48 km/h top speed. Price on request.",
+   "pros": [
+    "Zero-emission city delivery",
+    "Box body option"
+   ],
+   "cons": [
+    "Low top speed (48 km/h)",
+    "Small dealer network"
+   ],
+   "dataSource": "Specs: TractorKarvan; listed as LAUNCHED; fuel Electric",
+   "lastVerifiedAt": "2026-12-21T07:43:50.281Z"
+  }
+ }
+]

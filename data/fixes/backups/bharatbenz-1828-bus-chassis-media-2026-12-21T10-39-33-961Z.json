@@ -1,0 +1,49 @@
+{
+ "media": [
+  {
+   "id": "cmbb1828_0",
+   "modelId": "cmxx2x2hd0017gab4jagvmqer",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/66a41c98-d038-4638-b6b4-0a0912e64ebb-bharatbenzheavydutybuschassis.png",
+   "alt": "BharatBenz 1828 Bus Chassis",
+   "order": 0,
+   "createdAt": "2026-12-21T10:36:35.314Z"
+  },
+  {
+   "id": "cmbb1828_1",
+   "modelId": "cmxx2x2hd0017gab4jagvmqer",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/56067b8c-200d-4a98-b797-26c745cdd89e-bharatbenzheavydutybuschassis.png",
+   "alt": "BharatBenz 1828 Bus Chassis",
+   "order": 1,
+   "createdAt": "2026-12-21T10:36:35.314Z"
+  },
+  {
+   "id": "cmbb1828_2",
+   "modelId": "cmxx2x2hd0017gab4jagvmqer",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/149cebea-6e84-4345-89a2-60e3a2c4da9d-bharatbenzheavydutybuschassis.png",
+   "alt": "BharatBenz 1828 Bus Chassis",
+   "order": 2,
+   "createdAt": "2026-12-21T10:36:35.314Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx2x2hd0018gab4fx9khnrb",
+   "modelId": "cmxx2x2hd0017gab4jagvmqer",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

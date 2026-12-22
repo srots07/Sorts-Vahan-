@@ -4,9 +4,10 @@ import Link from "next/link";
 import { after } from "next/server";
 import { getSession } from "@/lib/auth";
 import { recordRecentSearch } from "@/lib/recent-searches";
-import { getCatalogModels, getLiveArticles } from "@/lib/catalog";
+import { getActiveBrands, getCatalogModels, getLiveArticles } from "@/lib/catalog";
+import { searchVehicles } from "@/lib/vehicle-search";
 import { fuzzyScore } from "@/lib/search-fuzzy";
-import { formatINR, getModelUrl } from "@/lib/utils";
+import { formatINR, getBrandUrl, getModelUrl } from "@/lib/utils";
 import { ModelThumb } from "@/components/ModelThumb";
 
 export const metadata: Metadata = pageMeta({
@@ -23,8 +24,9 @@ export default async function SearchPage({
 }) {
   const { q = "" } = await searchParams;
   const query = q.trim().slice(0, 80);
-  const [models, liveArticles, session] = await Promise.all([
+  const [models, brands, liveArticles, session] = await Promise.all([
     getCatalogModels(),
+    getActiveBrands(),
     getLiveArticles(),
     getSession(),
   ]);
@@ -35,14 +37,14 @@ export default async function SearchPage({
   }
   const articles = liveArticles.slice(0, 30);
 
-  const matchedModels = query
-    ? models
-        .map((m) => ({
-          m,
-          score: Math.max(fuzzyScore(query, m.name), fuzzyScore(query, `${m.brand.name} ${m.name}`)),
-        }))
-        .filter((x) => x.score > 25)
+  const matchedModels = searchVehicles(query, models);
+
+  const matchedBrands = query
+    ? brands
+        .map((b) => ({ b, score: fuzzyScore(query, b.name) }))
+        .filter((x) => x.score > 30)
         .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
     : [];
 
   const matchedArticles = query
@@ -58,15 +60,32 @@ export default async function SearchPage({
         Search results for &ldquo;{query}&rdquo;
       </h1>
 
-      {matchedModels.length === 0 && matchedArticles.length === 0 ? (
-        <p className="text-muted text-sm">No matching cars, bikes, or news found. Try another keyword like &ldquo;Nexon&rdquo; or &ldquo;Classic 350&rdquo;.</p>
+      {matchedModels.length === 0 && matchedBrands.length === 0 && matchedArticles.length === 0 ? (
+        <p className="text-muted text-sm">No matching vehicles, brands, or news found. Try another keyword like &ldquo;Nexon&rdquo; or &ldquo;Classic 350&rdquo;.</p>
       ) : (
         <div className="space-y-8">
+          {matchedBrands.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="font-display font-bold text-xl">Brands</h2>
+              <div className="flex flex-wrap gap-3">
+                {matchedBrands.map(({ b }) => (
+                  <Link
+                    key={b.id}
+                    href={getBrandUrl(b.types[0] ?? "CAR", b.slug)}
+                    className="rounded-[14px] border border-border bg-surface px-5 py-3 font-display font-bold hover:border-cobalt transition"
+                  >
+                    {b.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           {matchedModels.length > 0 && (
             <div className="space-y-3">
               <h2 className="font-display font-bold text-xl">Vehicles ({matchedModels.length})</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {matchedModels.map(({ m }) => (
+                {matchedModels.map(({ model: m }) => (
                   <Link
                     key={m.id}
                     href={getModelUrl(m.type, m.brand.slug, m.slug)}

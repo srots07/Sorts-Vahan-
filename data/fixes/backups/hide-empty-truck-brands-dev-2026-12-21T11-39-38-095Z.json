@@ -1,0 +1,149 @@
+[
+ {
+  "slug": "kia-trucks",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "switch-mobility",
+  "action": "types",
+  "before": [
+   "TRUCK",
+   "BUS"
+  ],
+  "after": [
+   "BUS"
+  ]
+ },
+ {
+  "slug": "olectra-greentech",
+  "action": "types",
+  "before": [
+   "TRUCK",
+   "BUS"
+  ],
+  "after": [
+   "BUS"
+  ]
+ },
+ {
+  "slug": "man",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "piaggio",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "yc-electric",
+  "action": "types",
+  "before": [
+   "TRUCK",
+   "AUTO"
+  ],
+  "after": [
+   "AUTO"
+  ]
+ },
+ {
+  "slug": "daimler-india",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "hino",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "ud-trucks",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "hindustan-motors",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "jbm-auto",
+  "action": "types",
+  "before": [
+   "TRUCK",
+   "BUS"
+  ],
+  "after": [
+   "BUS"
+  ]
+ },
+ {
+  "slug": "altigreen",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "bajaj-auto",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "atul-auto",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "kinetic-green",
+  "action": "types",
+  "before": [
+   "BIKE",
+   "TRUCK",
+   "AUTO"
+  ],
+  "after": [
+   "BIKE"
+  ]
+ },
+ {
+  "slug": "isuzu-trucks",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "kamaz",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ },
+ {
+  "slug": "toyota-trucks",
+  "action": "hidden",
+  "before": {
+   "isActive": true
+  }
+ }
+]

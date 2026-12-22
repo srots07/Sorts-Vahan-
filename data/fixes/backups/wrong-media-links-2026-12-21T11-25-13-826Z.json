@@ -1,0 +1,1164 @@
+[
+ {
+  "id": "cmxwz5w7p0001gaekyeg2kuvj",
+  "modelId": "cmxwz5p8l0007ga2omigzhq41",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA 12 EKA 12 and EKA 9 electric buses",
+  "order": 0,
+  "createdAt": "2026-12-21T07:50:06.422Z",
+  "model": {
+   "slug": "eka-12"
+  }
+ },
+ {
+  "id": "cmxwz5xsz0001gatojc2ady5w",
+  "modelId": "cmxwz5phk000aga2o67yor6gz",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA 1.5T EKA 1.5T electric box truck",
+  "order": 0,
+  "createdAt": "2026-12-21T07:50:08.483Z",
+  "model": {
+   "slug": "eka-1-5t"
+  }
+ },
+ {
+  "id": "cmxwz686i0001gaukk2zxeuk2",
+  "modelId": "cmxwz5pq1000dga2ofvo6klml",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Euler Motors Turbo EV 1000 Euler Turbo EV 1000 front",
+  "order": 0,
+  "createdAt": "2026-12-21T07:50:21.930Z",
+  "model": {
+   "slug": "euler-turbo-ev-1000"
+  }
+ },
+ {
+  "id": "cmxwzhn0x0001gadczh7fev9g",
+  "modelId": "cmxwzhcio000agarg2nwq93j6",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "JBM Auto Ecolife 12m JBM Auto jbm-ecolife-12m",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:14.385Z",
+  "model": {
+   "slug": "jbm-ecolife-12m"
+  }
+ },
+ {
+  "id": "cmxwz6bnb0001gas022bkrop5",
+  "modelId": "cmxwz5q7k000jga2otikdg9ps",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Force Motors Traveller Delivery Van Force Traveller Delivery Van",
+  "order": 0,
+  "createdAt": "2026-12-21T07:50:26.423Z",
+  "model": {
+   "slug": "force-traveller-delivery-van"
+  }
+ },
+ {
+  "id": "cmxwz6dg20001galgk0nzg0q8",
+  "modelId": "cmxwz5qg0000mga2org5veab6",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Force Motors Kargo King Force Kargo King pickup",
+  "order": 0,
+  "createdAt": "2026-12-21T07:50:28.754Z",
+  "model": {
+   "slug": "force-kargo-king"
+  }
+ },
+ {
+  "id": "cmxwz6a080001gak03rqcaejk",
+  "modelId": "cmxwz5pyn000gga2od5m6y5d8",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Evage Motors FR8 EVage FR8 electric delivery van",
+  "order": 1,
+  "createdAt": "2026-12-21T07:50:24.296Z",
+  "model": {
+   "slug": "evage-fr8"
+  }
+ },
+ {
+  "id": "cmxwz874j0001gaqgsdwh7fwo",
+  "modelId": "cmxwz82qx0001gaocp0i3gakx",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Pro 6055 Eicher Pro 6055 tractor-trailer hauling steel coils",
+  "order": 0,
+  "createdAt": "2026-12-21T07:51:53.876Z",
+  "model": {
+   "slug": "eicher-pro-6055"
+  }
+ },
+ {
+  "id": "cmxwzhgko0001ga08ywjc730e",
+  "modelId": "cmxwzhbe10001gargt0o9dhtt",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Blazo X 28 Mahindra mahindra-blazo-x-28",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:06.024Z",
+  "model": {
+   "slug": "mahindra-blazo-x-28"
+  }
+ },
+ {
+  "id": "cmxwzhikw0001gabg4xg0kj6c",
+  "modelId": "cmxwzhbvy0004garghiel5cxb",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Cruzio Mahindra mahindra-cruzio",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:08.624Z",
+  "model": {
+   "slug": "mahindra-cruzio"
+  }
+ },
+ {
+  "id": "cmxwzhkih0001gau4i1nezx6s",
+  "modelId": "cmxwzhc7g0007gargrhnz7ffo",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "SML Isuzu Executive SML Isuzu sml-isuzu-executive",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:11.129Z",
+  "model": {
+   "slug": "sml-isuzu-executive"
+  }
+ },
+ {
+  "id": "cmxwzhouo0001gakkkd4x19nm",
+  "modelId": "cmxwzhcsn000dgarg7q2bggt1",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Sany SKT90S Sany sany-skt90s",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:16.752Z",
+  "model": {
+   "slug": "sany-skt90s"
+  }
+ },
+ {
+  "id": "cmxwzhqxj0001gaaopx2jxz4p",
+  "modelId": "cmxwzhd45000ggarghmlx2dpl",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Scania G 500 8x4 Tipper Scania scania-g500-tipper",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:19.447Z",
+  "model": {
+   "slug": "scania-g500-tipper"
+  }
+ },
+ {
+  "id": "cmxwzhsj80001gao4qfal3gf0",
+  "modelId": "cmxwzhdez000jgargui3rkzfd",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Propel Industries 470HEV Propel Industries propel-470hev",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:21.524Z",
+  "model": {
+   "slug": "propel-470hev"
+  }
+ },
+ {
+  "id": "cmxwzhu9j0001ga90alv89dz9",
+  "modelId": "cmxwzhdor000mgarg3q9l5fch",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Propel Industries 470MEV Propel Industries propel-470mev",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:23.767Z",
+  "model": {
+   "slug": "propel-470mev"
+  }
+ },
+ {
+  "id": "cmxwzhvwz0001gav8q0sfb1ew",
+  "modelId": "cmxwzhdxw000pgargykfoh2a3",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Montra Eviator Montra montra-eviator",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:25.907Z",
+  "model": {
+   "slug": "montra-eviator"
+  }
+ },
+ {
+  "id": "cmxwzhxgn0001ga30ozixr8n5",
+  "modelId": "cmxwzhe7u000sgargw0mmx1v3",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "OSM M1KA 3.5T OSM osm-m1ka",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:27.911Z",
+  "model": {
+   "slug": "osm-m1ka"
+  }
+ },
+ {
+  "id": "cmxwzhzfh0001gaycziq6llvu",
+  "modelId": "cmxwzhehe000vgarggig40758",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Maruti Suzuki Eeco Cargo Maruti Suzuki maruti-eeco-cargo",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:30.461Z",
+  "model": {
+   "slug": "maruti-eeco-cargo"
+  }
+ },
+ {
+  "id": "cmxwz5ugj0001ga8c316nm8jm",
+  "modelId": "cmxwz5p090004ga2ostwct8ok",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA 9 EKA 9 and EKA 12 electric buses",
+  "order": 2,
+  "createdAt": "2026-12-21T07:50:04.147Z",
+  "model": {
+   "slug": "eka-9"
+  }
+ },
+ {
+  "id": "cmxwzi1ds0001gadstd2cu3uf",
+  "modelId": "cmxwzherg000ygargbvem6mvy",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Jupiter Electric JEM Tez Jupiter Electric jupiter-jem-tez",
+  "order": 0,
+  "createdAt": "2026-12-21T07:59:32.993Z",
+  "model": {
+   "slug": "jupiter-jem-tez"
+  }
+ },
+ {
+  "id": "cmxwzi1gi0003gads2d6b6pag",
+  "modelId": "cmxwzherg000ygargbvem6mvy",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a57f18b4-760c-45ab-9131-6e814219591b-evagefr8.jpg",
+  "alt": "Jupiter Electric JEM Tez Jupiter JEM Tez box and open-deck versions",
+  "order": 1,
+  "createdAt": "2026-12-21T07:59:33.090Z",
+  "model": {
+   "slug": "jupiter-jem-tez"
+  }
+ },
+ {
+  "id": "cmxx2b5k80001gacwfzrvjclm",
+  "modelId": "cmxx2aubn0004gak8kx6ga3pf",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Volvo Trucks 9600 Volvo Trucks volvo 9600",
+  "order": 0,
+  "createdAt": "2026-12-21T09:18:10.664Z",
+  "model": {
+   "slug": "volvo-9600"
+  }
+ },
+ {
+  "id": "cmxx2b7aa0001gaawtvpd815k",
+  "modelId": "cmxx2auk50007gak8hithnhcm",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Switch Mobility EiV 12 Switch Mobility switch eiv 12",
+  "order": 0,
+  "createdAt": "2026-12-21T09:18:12.898Z",
+  "model": {
+   "slug": "switch-eiv-12"
+  }
+ },
+ {
+  "id": "cmxx2b92j0001ga8kc34xo1cw",
+  "modelId": "cmxx2aurf000agak8qzyryt63",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Switch Mobility EiV 22 Switch Mobility switch eiv 22",
+  "order": 0,
+  "createdAt": "2026-12-21T09:18:15.211Z",
+  "model": {
+   "slug": "switch-eiv-22"
+  }
+ },
+ {
+  "id": "cmxx2bb550001ga4wahbwcbii",
+  "modelId": "cmxx2auyo000dgak8lu1omncn",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Schwing Stetter Transit Mixer Schwing Stetter schwing stetter transit mixer",
+  "order": 0,
+  "createdAt": "2026-12-21T09:18:17.897Z",
+  "model": {
+   "slug": "schwing-stetter-transit-mixer"
+  }
+ },
+ {
+  "id": "cmxx2bd670001gae4nz4dlu7n",
+  "modelId": "cmxx2av5x000ggak8fbuudbca",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Tata Cityride Tata tata cityride",
+  "order": 0,
+  "createdAt": "2026-12-21T09:18:20.527Z",
+  "model": {
+   "slug": "tata-cityride"
+  }
+ },
+ {
+  "id": "cmxx2bf3i0001gay0nqk4xmcw",
+  "modelId": "cmxwy815q0009gaak2zbxrza8",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Tata Starbus Ultra Tata tata starbus ultra",
+  "order": 2,
+  "createdAt": "2026-12-21T09:18:23.023Z",
+  "model": {
+   "slug": "tata-starbus-ultra"
+  }
+ },
+ {
+  "id": "cmxx2bh6l0001gaf4tt29t2xi",
+  "modelId": "cmxx2avej000jgak824o3eeo2",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "YC Electric Yatri YC Electric yc electric yatri",
+  "order": 0,
+  "createdAt": "2026-12-21T09:18:25.726Z",
+  "model": {
+   "slug": "yc-electric-yatri"
+  }
+ },
+ {
+  "id": "cmxx31zq60001gay8be21r0nc",
+  "modelId": "cmxx2v07x0001ga5gbvhsnomk",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Supro Profit Truck Mahindra mahindra supro profit truck",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:02.814Z",
+  "model": {
+   "slug": "mahindra-supro-profit-truck"
+  }
+ },
+ {
+  "id": "cmxx321l70001ga2w07qjuti3",
+  "modelId": "cmxx2v0l40004ga5gpsvp6mdf",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Bolero Maxx Pik-Up Mahindra mahindra bolero maxx pik up",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:05.227Z",
+  "model": {
+   "slug": "mahindra-bolero-maxx-pik-up"
+  }
+ },
+ {
+  "id": "cmxx323fh0001gaxcyyixeyev",
+  "modelId": "cmxx2v0to0007ga5gl0u8ajbu",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Furio Mahindra mahindra furio",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:07.613Z",
+  "model": {
+   "slug": "mahindra-furio"
+  }
+ },
+ {
+  "id": "cmxx3252a0001gaf8c068hkb5",
+  "modelId": "cmxx2v126000aga5gfvcwn2qb",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Loadking Mahindra mahindra loadking",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:09.731Z",
+  "model": {
+   "slug": "mahindra-loadking"
+  }
+ },
+ {
+  "id": "cmxx326n10001gazcy98fjuta",
+  "modelId": "cmxx31xmi0001ga0sjbmydiey",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Blazo X 35 Mahindra mahindra blazo x 35",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:11.774Z",
+  "model": {
+   "slug": "mahindra-blazo-x-35"
+  }
+ },
+ {
+  "id": "cmxx3288a0001ga7seekbzez3",
+  "modelId": "cmxx2v1rn000jga5g06wxh8ta",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Pro 8000 Series Eicher eicher pro 8000",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:13.835Z",
+  "model": {
+   "slug": "eicher-pro-8000"
+  }
+ },
+ {
+  "id": "cmxx329u40001gaz8xu45pfim",
+  "modelId": "cmxx2v1zy000mga5g6l2eyxcv",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Starline Eicher eicher starline",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:15.916Z",
+  "model": {
+   "slug": "eicher-starline"
+  }
+ },
+ {
+  "id": "cmxx32bfz0001ga5w753nwvq1",
+  "modelId": "cmxx2v3ef0014ga5g3jc4lkrg",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "SML Isuzu Sartaj SML Isuzu sml isuzu sartaj",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:17.999Z",
+  "model": {
+   "slug": "sml-isuzu-sartaj"
+  }
+ },
+ {
+  "id": "cmxx32d0y0001ga6kfiax9tpm",
+  "modelId": "cmxx2v3mq0017ga5gvic4qmjb",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "SML Isuzu Samrat SML Isuzu sml isuzu samrat",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:20.051Z",
+  "model": {
+   "slug": "sml-isuzu-samrat"
+  }
+ },
+ {
+  "id": "cmxx32elc0001gacoxdff3s6u",
+  "modelId": "cmxx2v3v3001aga5g2on6u0rd",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "SML Isuzu Prestige SML Isuzu sml isuzu prestige",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:22.081Z",
+  "model": {
+   "slug": "sml-isuzu-prestige"
+  }
+ },
+ {
+  "id": "cmxx32g6i0001gazkbvcqva5o",
+  "modelId": "cmxx2v43k001dga5gojxwlxuw",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Volvo Trucks FMX Volvo Trucks volvo fmx",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:24.138Z",
+  "model": {
+   "slug": "volvo-fmx"
+  }
+ },
+ {
+  "id": "cmxx32jax0001ga90ulbd0ran",
+  "modelId": "cmxx31xxx0004ga0samucsrll",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Tata Intra V10 Tata tata intra v10",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:28.186Z",
+  "model": {
+   "slug": "tata-intra-v10"
+  }
+ },
+ {
+  "id": "cmxx32q6q0003gaokxxjceuke",
+  "modelId": "cmxx2atxd0001gak82e7rtnvi",
+  "articleId": null,
+  "colourId": "cmxx32q440001gaoksck7alq7",
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a57f18b4-760c-45ab-9131-6e814219591b-evagefr8.jpg",
+  "alt": "Volvo Trucks FM LNG Volvo FM tractor, light blue",
+  "order": 0,
+  "createdAt": "2026-12-21T09:39:37.106Z",
+  "model": {
+   "slug": "volvo-fm-lng"
+  }
+ },
+ {
+  "id": "cmxx2b3dv0001gabs3x7e9vgp",
+  "modelId": "cmxx2atxd0001gak82e7rtnvi",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Volvo Trucks FM LNG Volvo Trucks volvo fm lng",
+  "order": 1,
+  "createdAt": "2026-12-21T09:18:07.844Z",
+  "model": {
+   "slug": "volvo-fm-lng"
+  }
+ },
+ {
+  "id": "cmxx4ybld0001gazwone05e68",
+  "modelId": "cmxx2wyx40004gab427qb0g4x",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Lynx ashok leyland lynx bus",
+  "order": 0,
+  "createdAt": "2026-12-21T10:32:10.800Z",
+  "model": {
+   "slug": "ashok-leyland-lynx"
+  }
+ },
+ {
+  "id": "cmxx4ydwy0001gap0viudmlxf",
+  "modelId": "cmxx2wzq5000dgab44je242al",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Sunshine ashok leyland sunshine bus",
+  "order": 0,
+  "createdAt": "2026-12-21T10:32:13.810Z",
+  "model": {
+   "slug": "ashok-leyland-sunshine"
+  }
+ },
+ {
+  "id": "cmxx4yfof0001ga6g4pj2sun9",
+  "modelId": "cmxx2x004000ggab40qpmtwji",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Cheetah ashok leyland cheetah bus",
+  "order": 0,
+  "createdAt": "2026-12-21T10:32:16.096Z",
+  "model": {
+   "slug": "ashok-leyland-cheetah"
+  }
+ },
+ {
+  "id": "cmxx4yjd00001gaao95slxmx4",
+  "modelId": "cmxx2wyhr0001gab48365goms",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Viking ashok leyland viking bus",
+  "order": 0,
+  "createdAt": "2026-12-21T10:32:20.868Z",
+  "model": {
+   "slug": "ashok-leyland-viking"
+  }
+ },
+ {
+  "id": "cmxx4zlj80001gav4l7f4xcf6",
+  "modelId": "cmxx2x1xp0011gab4dwmlstom",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "BharatBenz 1624 Bus Chassis BharatBenz bharatbenz 1624 bus chassis",
+  "order": 0,
+  "createdAt": "2026-12-21T10:33:10.340Z",
+  "model": {
+   "slug": "bharatbenz-1624-bus-chassis"
+  }
+ },
+ {
+  "id": "cmxx4zn6c0001gazw4sbtu3ly",
+  "modelId": "cmxx2x27d0014gab4ajvvxh6v",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "BharatBenz 1824 Bus Chassis BharatBenz bharatbenz 1824 bus chassis",
+  "order": 0,
+  "createdAt": "2026-12-21T10:33:12.468Z",
+  "model": {
+   "slug": "bharatbenz-1824-bus-chassis"
+  }
+ },
+ {
+  "id": "cmxx632fp0001ga287rgdewc7",
+  "modelId": "cmxx2x0aw000jgab4u57ymlh0",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Falcon ashok leyland falcon bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:03:51.829Z",
+  "model": {
+   "slug": "ashok-leyland-falcon"
+  }
+ },
+ {
+  "id": "cmbb1828_1",
+  "modelId": "cmxx2x2hd0017gab4jagvmqer",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/56067b8c-200d-4a98-b797-26c745cdd89e-bharatbenzheavydutybuschassis.png",
+  "alt": "BharatBenz 1828 Bus Chassis",
+  "order": 2,
+  "createdAt": "2026-12-21T10:36:35.314Z",
+  "model": {
+   "slug": "bharatbenz-1828-bus-chassis"
+  }
+ },
+ {
+  "id": "cmbb1828_2",
+  "modelId": "cmxx2x2hd0017gab4jagvmqer",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/149cebea-6e84-4345-89a2-60e3a2c4da9d-bharatbenzheavydutybuschassis.png",
+  "alt": "BharatBenz 1828 Bus Chassis",
+  "order": 3,
+  "createdAt": "2026-12-21T10:36:35.314Z",
+  "model": {
+   "slug": "bharatbenz-1828-bus-chassis"
+  }
+ },
+ {
+  "id": "cmbb1828_0",
+  "modelId": "cmxx2x2hd0017gab4jagvmqer",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/66a41c98-d038-4638-b6b4-0a0912e64ebb-bharatbenzheavydutybuschassis.png",
+  "alt": "BharatBenz 1828 Bus Chassis",
+  "order": 0,
+  "createdAt": "2026-12-21T10:36:35.314Z",
+  "model": {
+   "slug": "bharatbenz-1828-bus-chassis"
+  }
+ },
+ {
+  "id": "cmxx634gl0001ga6w26youb6o",
+  "modelId": "cmxx2x0kn000mgab41fp0icbp",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Garuda ashok leyland garuda bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:03:54.453Z",
+  "model": {
+   "slug": "ashok-leyland-garuda"
+  }
+ },
+ {
+  "id": "cmxx636ez0001gap48i6n73ob",
+  "modelId": "cmxx2x149000sgab4s47og3nz",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland 12m FE Stage Carrier ashok leyland 12m fe stage carrier bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:03:56.987Z",
+  "model": {
+   "slug": "ashok-leyland-12m-fe-stage-carrier"
+  }
+ },
+ {
+  "id": "cmxx638cp0001gas40wl130wh",
+  "modelId": "cmxx2x1o0000ygab43qp0hquf",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Viking CNG ashok leyland viking cng bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:03:59.497Z",
+  "model": {
+   "slug": "ashok-leyland-viking-cng"
+  }
+ },
+ {
+  "id": "cmxx650p90001gac0tlpbou75",
+  "modelId": "cmxx2wz6s0007gab4oe1ixenb",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Oyster Ashok Leyland Oyster bus, white",
+  "order": 0,
+  "createdAt": "2026-12-21T11:05:22.893Z",
+  "model": {
+   "slug": "ashok-leyland-oyster"
+  }
+ },
+ {
+  "id": "cmxx69gpc0001gan0hgdwrct3",
+  "modelId": "cmxx2x440001pgab4z6mf8qra",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Skyline Pro Next eicher skyline pro next bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:08:50.256Z",
+  "model": {
+   "slug": "eicher-skyline-pro-next"
+  }
+ },
+ {
+  "id": "cmxx69iou0001gaxsrnv83moq",
+  "modelId": "cmxx2v28g000pga5gaz43h2k2",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Skyline Pro-E 12m Intercity eicher skyline pro e 12m bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:08:52.830Z",
+  "model": {
+   "slug": "eicher-skyline-pro-e-12m"
+  }
+ },
+ {
+  "id": "cmxx69kni0001ga0ozeggyido",
+  "modelId": "cmxx2v2gv000sga5gcwvi178c",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Starline 2050 E Maxi Cab eicher starline 2050e bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:08:55.375Z",
+  "model": {
+   "slug": "eicher-starline-2050e"
+  }
+ },
+ {
+  "id": "cmxx69mjj0001ga3gjggrlhup",
+  "modelId": "cmxx2x4dq001sgab4o5ulzro1",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Coach 12.4m eicher coach 12 4m bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:08:57.824Z",
+  "model": {
+   "slug": "eicher-coach-12-4m"
+  }
+ },
+ {
+  "id": "cmxx4yhfl0001gaxc16x1om7o",
+  "modelId": "cmxx2x0ui000pgab4d8bh9isn",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland 12m FE Intercity ashok leyland 12m fe intercity bus",
+  "order": 1,
+  "createdAt": "2026-12-21T10:32:18.370Z",
+  "model": {
+   "slug": "ashok-leyland-12m-fe-intercity"
+  }
+ },
+ {
+  "id": "cmxx69ok10001gay0dlawl2k9",
+  "modelId": "cmxx2x4nk001vgab4rpdo6afz",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Skyline Pro 3011 H School eicher skyline pro 3011 h school bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:09:00.433Z",
+  "model": {
+   "slug": "eicher-skyline-pro-3011-h-school"
+  }
+ },
+ {
+  "id": "cmxx69qj10001ga203q8ub565",
+  "modelId": "cmxx2x4xo001ygab4efoj6pdf",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Eicher Skyline Pro 3011 K School eicher skyline pro 3011 k school bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:09:02.989Z",
+  "model": {
+   "slug": "eicher-skyline-pro-3011-k-school"
+  }
+ },
+ {
+  "id": "cmxx6dm3m0001gazshqm7te89",
+  "modelId": "cmxx2x1e9000vgab4zxbxyqb3",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Ashok Leyland Viking City Ashok Leyland Viking bus, blue",
+  "order": 0,
+  "createdAt": "2026-12-21T11:12:03.874Z",
+  "model": {
+   "slug": "ashok-leyland-viking-city"
+  }
+ },
+ {
+  "id": "cmxx6evvo0001galggujwvhsb",
+  "modelId": "cmxx2x57o0021gab49acurfuj",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA 7 EKA 7M electric bus",
+  "order": 0,
+  "createdAt": "2026-12-21T11:13:03.204Z",
+  "model": {
+   "slug": "eka-7"
+  }
+ },
+ {
+  "id": "cmxx6evy20003galgg5to5guf",
+  "modelId": "cmxx2x57o0021gab49acurfuj",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a57f18b4-760c-45ab-9131-6e814219591b-evagefr8.jpg",
+  "alt": "EKA EKA 7 EKA 7M electric bus front",
+  "order": 1,
+  "createdAt": "2026-12-21T11:13:03.291Z",
+  "model": {
+   "slug": "eka-7"
+  }
+ },
+ {
+  "id": "cmxx6gbrg0003gan8ldh0qe2i",
+  "modelId": "cmxx2x5hj0024gab4x6f3ycf3",
+  "articleId": null,
+  "colourId": "cmxx6gbp10001gan8oamzsrww",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA Coach EKA electric coach",
+  "order": 0,
+  "createdAt": "2026-12-21T11:14:10.445Z",
+  "model": {
+   "slug": "eka-coach"
+  }
+ },
+ {
+  "id": "cmxx6gbtw0005gan8h1yrnsft",
+  "modelId": "cmxx2x5hj0024gab4x6f3ycf3",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a57f18b4-760c-45ab-9131-6e814219591b-evagefr8.jpg",
+  "alt": "EKA EKA Coach EKA electric coach front",
+  "order": 1,
+  "createdAt": "2026-12-21T11:14:10.532Z",
+  "model": {
+   "slug": "eka-coach"
+  }
+ },
+ {
+  "id": "cmxx6hegh0003ga50ae0ij8ws",
+  "modelId": "cmxx2x61e002agab4ovey4o9q",
+  "articleId": null,
+  "colourId": "cmxx6hee20001ga50f36k4hm0",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA 9 Hydrogen EKA 9H hydrogen fuel cell e-bus, green",
+  "order": 0,
+  "createdAt": "2026-12-21T11:15:00.594Z",
+  "model": {
+   "slug": "eka-9-hydrogen"
+  }
+ },
+ {
+  "id": "cmxx6i6t20003garwfwend9gb",
+  "modelId": "cmxx2x5rl0027gab454wzd5rz",
+  "articleId": null,
+  "colourId": "cmxx6i6qi0001garw9h7o1hqc",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "EKA EKA 9 School Bus EKA 9M electric school bus, yellow",
+  "order": 0,
+  "createdAt": "2026-12-21T11:15:37.334Z",
+  "model": {
+   "slug": "eka-9-school-bus"
+  }
+ },
+ {
+  "id": "cmxx6ls400003gafgult4i29w",
+  "modelId": "cmxx2x6vx002jgab4q1zmo676",
+  "articleId": null,
+  "colourId": "cmxx6ls1l0001gafg0jrwqfbn",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "JBM Auto Ecolife e9 JBM Ecolife e9 electric city bus, red",
+  "order": 0,
+  "createdAt": "2026-12-21T11:18:24.912Z",
+  "model": {
+   "slug": "jbm-ecolife-e9"
+  }
+ },
+ {
+  "id": "cmxx6lu6l0003gab87zwwjdqu",
+  "modelId": "cmxx2x760002mgab4j54upd7x",
+  "articleId": null,
+  "colourId": "cmxx6lu3t0001gab8o52fbgy1",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "JBM Auto e-SkyLife e12 JBM e-SkyLife e12 electric bus front",
+  "order": 0,
+  "createdAt": "2026-12-21T11:18:27.597Z",
+  "model": {
+   "slug": "jbm-e-skylife-e12"
+  }
+ },
+ {
+  "id": "cmxx6lw4u0001gau0awr7z89q",
+  "modelId": "cmxx2x7fp002pgab4j5mzlong",
+  "articleId": null,
+  "colourId": "cmxx2x7fp002qgab4zxrhs314",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "JBM Auto Galaxy Hybrid JBM Galaxy intercity coach, white",
+  "order": 0,
+  "createdAt": "2026-12-21T11:18:30.126Z",
+  "model": {
+   "slug": "jbm-galaxy-hybrid"
+  }
+ },
+ {
+  "id": "cmxx6mqk60003gaqs7fhwerxu",
+  "modelId": "cmxx2x3k4001jgab4m55rzows",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Cruzio Grande Mahindra Cruzio Grande staff bus, white",
+  "order": 0,
+  "createdAt": "2026-12-21T11:19:09.559Z",
+  "model": {
+   "slug": "mahindra-cruzio-grande"
+  }
+ },
+ {
+  "id": "cmxx6mqmk0005gaqsuboxu4s3",
+  "modelId": "cmxx2x3k4001jgab4m55rzows",
+  "articleId": null,
+  "colourId": "cmxx6mqhs0001gaqsltuddr2v",
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a57f18b4-760c-45ab-9131-6e814219591b-evagefr8.jpg",
+  "alt": "Mahindra Cruzio Grande Mahindra Cruzio Grande school bus, yellow",
+  "order": 1,
+  "createdAt": "2026-12-21T11:19:09.645Z",
+  "model": {
+   "slug": "mahindra-cruzio-grande"
+  }
+ },
+ {
+  "id": "cmxx6nn4b0003gam4kk5cdic5",
+  "modelId": "cmxx2x3u3001mgab4ervys9y6",
+  "articleId": null,
+  "colourId": "cmxx6nn1w0001gam4bcrfcpy8",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Mahindra Tourister Mahindra Tourister school bus, yellow",
+  "order": 0,
+  "createdAt": "2026-12-21T11:19:51.755Z",
+  "model": {
+   "slug": "mahindra-tourister"
+  }
+ },
+ {
+  "id": "cmxx6pjkm0003ga0gyuk2509b",
+  "modelId": "cmxx2x82f002vgab4m00ni38v",
+  "articleId": null,
+  "colourId": "cmxx6pji70001ga0g4b9fulrq",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Olectra Greentech K9 Olectra K9 12m electric bus, green",
+  "order": 0,
+  "createdAt": "2026-12-21T11:21:20.470Z",
+  "model": {
+   "slug": "olectra-k9"
+  }
+ },
+ {
+  "id": "cmxx6plm80003gaucss96wow0",
+  "modelId": "cmxx2x8c8002ygab4hyu879ng",
+  "articleId": null,
+  "colourId": "cmxx6pljo0001gauc55d71q8d",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "Olectra Greentech K7 Olectra K7 9m electric bus, white and green",
+  "order": 0,
+  "createdAt": "2026-12-21T11:21:23.120Z",
+  "model": {
+   "slug": "olectra-k7"
+  }
+ },
+ {
+  "id": "cmxx6qimx0001ga0cxqhum12w",
+  "modelId": "cmxx2x7po002sgab4zka1s01o",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+  "alt": "SML Isuzu Hiroi SML Isuzu Hiroi bus, white",
+  "order": 0,
+  "createdAt": "2026-12-21T11:22:05.913Z",
+  "model": {
+   "slug": "sml-isuzu-hiroi"
+  }
+ },
+ {
+  "id": "cmxx6qipa0003ga0cxr694x8f",
+  "modelId": "cmxx2x7po002sgab4zka1s01o",
+  "articleId": null,
+  "colourId": null,
+  "kind": "EXTERIOR",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a57f18b4-760c-45ab-9131-6e814219591b-evagefr8.jpg",
+  "alt": "SML Isuzu Hiroi SML Isuzu Hiroi bus side with open door",
+  "order": 1,
+  "createdAt": "2026-12-21T11:22:05.999Z",
+  "model": {
+   "slug": "sml-isuzu-hiroi"
+  }
+ },
+ {
+  "id": "cmxx6rivp0003gab8aounlb7v",
+  "modelId": "cmxx2v2p7000vga5gm27wuii1",
+  "articleId": null,
+  "colourId": "cmxx6rit90001gab89xsszyv8",
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/c33d6f11-1358-4bd1-bb71-7c4d59c05656-tatastarbusprime.jpg",
+  "alt": "Switch Mobility EiV 9 Switch EiV 9 electric bus, sky blue",
+  "order": 0,
+  "createdAt": "2026-12-21T11:22:52.885Z",
+  "model": {
+   "slug": "switch-eiv-9"
+  }
+ },
+ {
+  "id": "cmxx6rkjn0001ga1wl2kpoyaq",
+  "modelId": "cmxx2x6bd002dgab4xqbjwa9e",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/6928262d-f844-4d34-bea3-d1a2da5599a1-tatastarbusurban.jpg",
+  "alt": "Volvo Trucks 9400 Volvo 9400 multi-axle coach, white",
+  "order": 0,
+  "createdAt": "2026-12-21T11:22:55.043Z",
+  "model": {
+   "slug": "volvo-9400"
+  }
+ },
+ {
+  "id": "cmxx6rm4c0001gaew1jusajpj",
+  "modelId": "cmxx2x6lc002ggab4p562ny6o",
+  "articleId": null,
+  "colourId": null,
+  "kind": "OVERVIEW",
+  "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8d18f8cb-eadc-408c-a6da-2843fe5e9d28-tatawinger.jpg",
+  "alt": "Volvo Trucks 9400 B8R Volvo 9400 B8R coach side view",
+  "order": 0,
+  "createdAt": "2026-12-21T11:22:57.084Z",
+  "model": {
+   "slug": "volvo-9400-b8r"
+  }
+ }
+]

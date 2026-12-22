@@ -1,0 +1,38 @@
+{
+ "media": [
+  {
+   "id": "cmxx7rl3k0001ga247mm5hn7j",
+   "modelId": "cmx66qoz40039tp3oewf19p89",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/448260dc-4a00-4bca-801a-828e8d163961-pro2049.jpg",
+   "alt": "Eicher Pro 2049 Pro 2049 with cargo body, silver",
+   "order": 0,
+   "createdAt": "2026-12-21T11:50:55.376Z"
+  },
+  {
+   "id": "cmx67vmxa002etpzg8et6aiti",
+   "modelId": "cmx66qoz40039tp3oewf19p89",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/trucks/pro-2049.jpg",
+   "alt": "Pro 2049 Light Commercial (LCV) (4995 kg GVW)",
+   "order": 1,
+   "createdAt": "2026-12-02T14:24:17.614Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmx66qpdv003btp3o3uv9uvkr",
+   "modelId": "cmx66qoz40039tp3oewf19p89",
+   "name": "Eicher White",
+   "hex": "#F8FAFC",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxwy5nb9000ngakohb1ud4v9",
+   "modelId": "cmxwy5nb9000mgakorl7d35j4",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxwy5nb9000ogakopggp0me9",
+   "modelId": "cmxwy5nb9000mgakorl7d35j4",
+   "name": "Blue",
+   "hex": "#1F5FA8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "media": [
+  {
+   "id": "cmxx2bf3i0001gay0nqk4xmcw",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d505d511-20ca-4d76-a0f8-c5068d4e43ce-eicherskylinepro.jpg",
+   "alt": "Tata Starbus Ultra Tata tata starbus ultra",
+   "order": 0,
+   "createdAt": "2026-12-21T09:18:23.023Z"
+  },
+  {
+   "id": "cmxwy8eq70001gae0ds1kltz5",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "articleId": null,
+   "colourId": "cmxwy815q000agaakpxgoapa0",
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d53061c7-d6c2-4adf-beb9-8b87ef470085-tatastarbusultra.jpg",
+   "alt": "Tata Starbus Ultra Tata Starbus Ultra front three-quarter",
+   "order": 1,
+   "createdAt": "2026-12-21T07:24:04.112Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxwy815q000agaakpxgoapa0",
+   "modelId": "cmxwy815q0009gaak2zbxrza8",
+   "name": "White",
+   "hex": "#F2F2F2",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

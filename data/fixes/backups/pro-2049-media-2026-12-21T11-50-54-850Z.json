@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmx67vmxa002etpzg8et6aiti",
+   "modelId": "cmx66qoz40039tp3oewf19p89",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "/trucks/pro-2049.jpg",
+   "alt": "Pro 2049 Light Commercial (LCV) (4995 kg GVW)",
+   "order": 1,
+   "createdAt": "2026-12-02T14:24:17.614Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmx66qpdv003btp3o3uv9uvkr",
+   "modelId": "cmx66qoz40039tp3oewf19p89",
+   "name": "Eicher White",
+   "hex": "#F8FAFC",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

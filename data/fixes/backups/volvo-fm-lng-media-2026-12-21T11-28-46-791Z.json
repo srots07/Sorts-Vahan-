@@ -1,0 +1,25 @@
+{
+ "media": [],
+ "colours": [
+  {
+   "id": "cmxx2atxd0002gak8yji69r3k",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "name": "Teal",
+   "hex": "#2BB5A8",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxx32q440001gaoksck7alq7",
+   "modelId": "cmxx2atxd0001gak82e7rtnvi",
+   "name": "Light Blue",
+   "hex": "#6FB7E0",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

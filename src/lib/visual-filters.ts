@@ -8,7 +8,7 @@ export type VisualBodyMeta = {
 };
 
 /** Bump when replacing listing Body Type art under public/brand/body-types/. */
-const BODY_V = "20261205e";
+const BODY_V = "20261221a";
 
 function vehicleTypeImage(file: string): string {
   return `/brand/vehicle-types/${file}`;
@@ -28,7 +28,40 @@ export function getBodyVisualMeta(
   const b = bodyType.trim().toLowerCase();
   const isCar = vehicleType === "CAR";
   if (vehicleType === "BUS" || /\bbus\b/.test(b)) {
-    return { hint: hi ? "स्कूल, स्टाफ, सिटी और इंटरसिटी यात्री" : "School, staff, city & intercity seating", image: `${vehicleTypeImage("bus.png")}?v=2` };
+    if (b.includes("chassis")) {
+      return {
+        hint: hi ? "कस्टम बॉडी के लिए चेसिस" : "Bare chassis for custom body",
+        image: bodyTypeImage("bus-chassis.png"),
+      };
+    }
+    if (b.includes("city")) {
+      return {
+        hint: hi ? "लो-फ्लोर · शहरी परिवहन" : "Low-floor urban transit",
+        image: bodyTypeImage("city-bus.png"),
+      };
+    }
+    if (b.includes("coach") || b.includes("intercity") || b.includes("sleeper") || b.includes("tourist")) {
+      return {
+        hint: hi ? "लंबी दूरी · हाईवे आराम" : "Long-haul highway comfort",
+        image: bodyTypeImage("coach.png"),
+      };
+    }
+    if (b.includes("school")) {
+      return {
+        hint: hi ? "सुरक्षित छात्र परिवहन" : "Safe student transport",
+        image: bodyTypeImage("school-bus.png"),
+      };
+    }
+    if (b.includes("staff") || b.includes("mini")) {
+      return {
+        hint: hi ? "ऑफिस और कॉर्पोरेट शटल" : "Office & corporate shuttle",
+        image: bodyTypeImage("staff-bus.png"),
+      };
+    }
+    return {
+      hint: hi ? "यात्री बस और कोच" : "Passenger buses & coaches",
+      image: `${vehicleTypeImage("bus.png")}?v=2`,
+    };
   }
   if (b.includes("compact suv") || b.includes("micro suv")) return { hint: hi ? "शहर के लिए ऊँचाई · 5 सीट" : "Easy city height · 5 seats", image: vehicleTypeImage("cars.png") };
   // SUV Coupe before plain SUV so it does not inherit the 5–7 seat SUV hint.

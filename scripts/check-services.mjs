@@ -12,6 +12,7 @@
  * Resend domain list (and one email only with --email), DNS + HTTPS of NEXT_PUBLIC_SITE_URL.
  */
 import { createDecipheriv, randomUUID } from "node:crypto";
+import { getServers, setServers } from "node:dns";
 import { lookup } from "node:dns/promises";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { parseEnv } from "node:util";
@@ -203,6 +204,8 @@ async function checkCassandra() {
   if (!bundle && !token) return info("Not configured (optional).");
   if (!bundle || !token) return fail("Set both ASTRA_DB_SECURE_BUNDLE_PATH and ASTRA_DB_APPLICATION_TOKEN.");
   if (!existsSync(bundle)) return fail("ASTRA_DB_SECURE_BUNDLE_PATH: file not found.");
+  // Same DNS fallback as src/lib/cassandra.ts.
+  if (getServers().every((s) => s === "127.0.0.1")) setServers(["1.1.1.1", "8.8.8.8"]);
   const { default: cassandra } = await import("cassandra-driver");
   const client = new cassandra.Client({ cloud: { secureConnectBundle: bundle }, credentials: { username: "token", password: token } });
   try {

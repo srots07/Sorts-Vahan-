@@ -1,0 +1,27 @@
+{
+ "media": [
+  {
+   "id": "cmxx7s4rt0001ga7spdbt26jd",
+   "modelId": "cmxx7ploh0007ga2si9s5e2wq",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/2d910ac8-ed05-4987-8ebd-b7348bb70276-eicherpro70554x2.jpg",
+   "alt": "Eicher Pro 7055 4x2 Pro 7055 tractor front view, white",
+   "order": 0,
+   "createdAt": "2026-12-21T11:51:20.873Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxx7ploh0008ga2sg0dyjpgk",
+   "modelId": "cmxx7ploh0007ga2si9s5e2wq",
+   "name": "White",
+   "hex": "#F4F4F4",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}

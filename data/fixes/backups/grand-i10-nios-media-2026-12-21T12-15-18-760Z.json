@@ -1,0 +1,315 @@
+{
+ "media": [
+  {
+   "id": "cmxu6cxeh0001gauwibelmhxi",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "OVERVIEW",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/3fe4bc40-4968-433e-8fe9-fd5b0331ab72-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios front three-quarter",
+   "order": 0,
+   "createdAt": "2026-12-19T08:48:13.337Z"
+  },
+  {
+   "id": "cmxu6cxuk0003gauw01kds96k",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/a8e254a1-5935-4322-ab34-323f058f6d58-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios front view",
+   "order": 1,
+   "createdAt": "2026-12-19T08:48:13.916Z"
+  },
+  {
+   "id": "cmxu6cy8x0005gauwbcnwdmhe",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/df29efd4-a8c6-4f6e-a40c-952f1f1f12e2-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios side view (left)",
+   "order": 2,
+   "createdAt": "2026-12-19T08:48:14.433Z"
+  },
+  {
+   "id": "cmxu6cyiw0007gauw95k5wjfs",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxtcs6sf002bgam0p2kkd00r",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/4c5d63b4-7599-41dd-87dd-c209791dcfd4-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Atlas White",
+   "order": 3,
+   "createdAt": "2026-12-19T08:48:14.792Z"
+  },
+  {
+   "id": "cmxu6cyud0009gauws3lwmron",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxtcs6xx002fgam0bwvvmkaa",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/1f825a42-c12a-491d-ab37-8d112e31ef65-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Typhoon Silver",
+   "order": 4,
+   "createdAt": "2026-12-19T08:48:15.205Z"
+  },
+  {
+   "id": "cmxu6cz8d000bgauw24o401qc",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxtcs6uz002dgam0nijwe2zc",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d5241508-b9c7-4e5f-85ba-df6a817efc16-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Titan Grey",
+   "order": 5,
+   "createdAt": "2026-12-19T08:48:15.709Z"
+  },
+  {
+   "id": "cmxu6czvm000dgauwogbpobuw",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxtcs70l002hgam0y0751y8r",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/b55ae2a1-2dbd-4255-81b7-f4476aacf39d-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Fiery Red",
+   "order": 6,
+   "createdAt": "2026-12-19T08:48:16.547Z"
+  },
+  {
+   "id": "cmxu6d05j000fgauwu28a9z2f",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxtcs73b002jgam0o8kems78",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/3dc7b4ff-b444-4e98-b503-c3d8e2416570-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Teal Blue",
+   "order": 7,
+   "createdAt": "2026-12-19T08:48:16.904Z"
+  },
+  {
+   "id": "cmxu6d0fw000hgauw6pjhdjb1",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxu6dpqt0001gad08g0i4101",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8c83b4b0-bdd3-4ffe-ab44-a0dd1f031a0f-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Titan Grey Matte",
+   "order": 8,
+   "createdAt": "2026-12-19T08:48:17.277Z"
+  },
+  {
+   "id": "cmxu6d0pg000jgauwiyo6pftl",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": "cmxu6dpv80003gad0rzi2ap3i",
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/60350fb9-7930-456a-850f-ed8c63f3ad32-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios Titanium Black",
+   "order": 9,
+   "createdAt": "2026-12-19T08:48:17.620Z"
+  },
+  {
+   "id": "cmxu6d13e000lgauwq77kr5gm",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "DASHBOARD",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/99cba103-f818-4037-beaa-98f6c5fea35e-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios dashboard",
+   "order": 10,
+   "createdAt": "2026-12-19T08:48:18.122Z"
+  },
+  {
+   "id": "cmxu6d1ec000ngauwz8fosfaf",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/0cbc8449-fc77-4393-9cc1-cb4530178ae6-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios steering wheel",
+   "order": 11,
+   "createdAt": "2026-12-19T08:48:18.517Z"
+  },
+  {
+   "id": "cmxu6d1oy000pgauwjoo7etr5",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/d251f5c4-2ca2-4864-bea2-70a8613c4141-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios instrument cluster",
+   "order": 12,
+   "createdAt": "2026-12-19T08:48:18.898Z"
+  },
+  {
+   "id": "cmxu6d20z000rgauwudh2gzxy",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8989a5af-2627-4017-8caa-78443c165b78-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios gear shifter",
+   "order": 13,
+   "createdAt": "2026-12-19T08:48:19.332Z"
+  },
+  {
+   "id": "cmxu6d2bf000tgauw4ohs1eby",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "SEATS",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/b89fdc48-8b1e-475a-9fb4-40abdfae8d54-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios front seats",
+   "order": 14,
+   "createdAt": "2026-12-19T08:48:19.707Z"
+  },
+  {
+   "id": "cmxu6d2pz000vgauwzi6t1sm9",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/f38beeb5-e919-4cb8-ac07-51cf5ca62576-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios cabin from above",
+   "order": 15,
+   "createdAt": "2026-12-19T08:48:20.232Z"
+  },
+  {
+   "id": "cmxu6d3fd000xgauwke3r4ruv",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/29860f77-e0c8-476b-b494-729c428ed145-grandi10nios.avif",
+   "alt": "Hyundai Grand i10 Nios airbags",
+   "order": 16,
+   "createdAt": "2026-12-19T08:48:21.145Z"
+  },
+  {
+   "id": "cmxswktj501wtgako4wkpq55v",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "EXTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/8f59f8fd-8613-4616-8468-65a0dafd23e0-grand-i10-nios.jpg",
+   "alt": "Hyundai Grand i10 Nios exterior",
+   "order": 17,
+   "createdAt": "2026-12-18T11:26:39.233Z"
+  },
+  {
+   "id": "cmxswkt4f01whgakon6uypqul",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "articleId": null,
+   "colourId": null,
+   "kind": "INTERIOR",
+   "url": "https://qclurjtknxhtzzdqzkqj.supabase.co/storage/v1/object/public/media-dev/content/6cdb7aaf-97ed-4762-8031-399959b45423-grand-i10-nios.jpg",
+   "alt": "Hyundai Grand i10 Nios interior",
+   "order": 18,
+   "createdAt": "2026-12-18T11:26:38.704Z"
+  }
+ ],
+ "colours": [
+  {
+   "id": "cmxtcs6sf002bgam0p2kkd00r",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Atlas White",
+   "hex": "#F5F5F2",
+   "hex2": null,
+   "oemCode": "SAW",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs6uz002dgam0nijwe2zc",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Titan Grey",
+   "hex": "#595E65",
+   "hex2": null,
+   "oemCode": "R4G",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs6xx002fgam0bwvvmkaa",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Typhoon Silver",
+   "hex": "#B9BEC2",
+   "hex2": null,
+   "oemCode": "T2X",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs70l002hgam0y0751y8r",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Fiery Red",
+   "hex": "#B52026",
+   "hex2": null,
+   "oemCode": "PR2",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs73b002jgam0o8kems78",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Teal Blue",
+   "hex": "#2B6678",
+   "hex2": null,
+   "oemCode": "UU3",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs76f002lgam0aa3bt9wg",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Spark Green",
+   "hex": "#769F4E",
+   "hex2": null,
+   "oemCode": "YC5",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs79k002ngam04z6tn78l",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Atlas White with Abyss Black Roof",
+   "hex": "#F5F5F2",
+   "hex2": "#14161A",
+   "oemCode": "SAW/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxtcs7c7002pgam0l70rx3jk",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Spark Green with Abyss Black Roof",
+   "hex": "#769F4E",
+   "hex2": "#14161A",
+   "oemCode": "YC5/A2B",
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxu6dpqt0001gad08g0i4101",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Titan Grey Matte",
+   "hex": "#313036",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  },
+  {
+   "id": "cmxu6dpv80003gad0rzi2ap3i",
+   "modelId": "cmx3d3bzb002mgav0yoba9giy",
+   "name": "Titanium Black",
+   "hex": "#0A0A0B",
+   "hex2": null,
+   "oemCode": null,
+   "imageUrl": null,
+   "priceDelta": 0
+  }
+ ]
+}
