@@ -26,6 +26,22 @@ export function canonicalPath(path: string, livePaths: ReadonlySet<string>): str
   return target && livePaths.has(target) ? target : path;
 }
 
+/** Lengths Google shows in full, roughly; longer text is cut off in results. */
+export const TITLE_MAX = 60;
+export const DESCRIPTION_MAX = 160;
+
+const withSiteName = (title: string) => (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`);
+
+/** The first title (most detailed first) that fits with the site name added, else the last one. */
+export function fitTitle(...titles: [string, ...string[]]): string {
+  return titles.find((t) => withSiteName(t).length <= TITLE_MAX) ?? titles[titles.length - 1];
+}
+
+/** `base` plus each extra sentence that still fits in a search result. */
+export function fitDescription(base: string, ...extras: string[]): string {
+  return extras.reduce((text, extra) => (`${text} ${extra}`.length <= DESCRIPTION_MAX ? `${text} ${extra}` : text), base);
+}
+
 /**
  * Metadata for one page. `path` is the canonical path (relative, resolved against metadataBase).
  * `noindex` keeps a thin, private or sample page out of search results while its links are still followed.
@@ -47,8 +63,8 @@ export function pageMeta({
 }): Metadata {
   const images = [image || DEFAULT_OG_IMAGE];
   return {
-    // Admin-written titles may already carry the site name; don't append it twice.
-    title: title.includes(SITE_NAME) ? { absolute: title } : title,
+    // The layout appends the site name. Skip it when the title already has it, or has no room for it.
+    title: title.includes(SITE_NAME) || withSiteName(title).length > TITLE_MAX ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path, siteName: SITE_NAME, locale: "en_IN", type, images },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { loadModelPage } from "@/lib/model-page-data";
 import { ModelDetailClient } from "@/components/ModelDetailClient";
 import { formatINR, getBrandUrl, getModelUrl, jsonLdString, vehicleName } from "@/lib/utils";
-import { absoluteUrl, canonicalPath, pageMeta, SITE_NAME } from "@/lib/seo";
+import { absoluteUrl, canonicalPath, fitDescription, fitTitle, pageMeta, SITE_NAME } from "@/lib/seo";
 import { getCatalogModels } from "@/lib/catalog";
 
 export const revalidate = 60;
@@ -15,14 +15,27 @@ export async function generateMetadata({
   const { segment, model: modelSlug } = await params;
   const { model, variantsWithOnRoad, currentCity } = await loadModelPage(segment, modelSlug);
   const price = variantsWithOnRoad[0]?.onRoad.onRoadTotal ?? model.expectedPriceMin ?? 0;
+  const name = vehicleName(model.brand.name, model.name);
 
   return pageMeta({
-    title: model.seoTitle || `${vehicleName(model.brand.name, model.name)} Price in ${currentCity.name}, Photos & Specs`,
+    title:
+      model.seoTitle ||
+      fitTitle(`${name} Price in ${currentCity.name}, Photos & Specs`, `${name} Price, Photos & Specs`, `${name} Price & Specs`, `${name} Price`),
     description:
       model.seoDesc ||
       (price > 0
-        ? `${vehicleName(model.brand.name, model.name)} starts at ${formatINR(price)} on-road in ${currentCity.name}. See it in every colour, check mileage, variants, and reviews.`
-        : `${vehicleName(model.brand.name, model.name)}: on-road price in ${currentCity.name} coming soon. Specs, variants, reviews and dealer offers.`),
+        ? fitDescription(
+            `${name} starts at ${formatINR(price)} on-road in ${currentCity.name}.`,
+            "Compare variants, specs, mileage and colours.",
+            "See photos, reviews and dealer offers.",
+            "Check EMI too.",
+          )
+        : fitDescription(
+            `${name}: on-road price in ${currentCity.name} coming soon.`,
+            "Check specs, variants, colours and photos.",
+            "See reviews and dealer offers.",
+            "Compare it with similar models.",
+          )),
     path: canonicalPath(
       getModelUrl(model.type, model.brand.slug, model.slug),
       new Set((await getCatalogModels()).map((m) => getModelUrl(m.type, m.brand.slug, m.slug))),

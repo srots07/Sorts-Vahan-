@@ -54,7 +54,7 @@ function CreditTable({ title, rows }: { title: string; rows: AssetCredit[] }) {
 
 export const metadata: Metadata = pageMeta({
   title: "Credits & Attribution",
-  description: "Image, data and open-source credits for Sorts Vahan.",
+  description: "Credits for the images, vehicle data and open-source software used on Sorts Vahan, with the source and licence for each brand and hero image.",
   path: "/credits",
 });
 

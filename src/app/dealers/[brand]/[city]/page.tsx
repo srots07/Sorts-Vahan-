@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { fitDescription, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getActiveBrands, getBrandBySlug, getCities, getDealers } from "@/lib/catalog";
 import { MapPin, Phone, Clock } from "lucide-react";
@@ -11,7 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   if (!brand || !city) return { robots: { index: false, follow: true } };
   return pageMeta({
     title: `${brand.name} Showrooms & Dealers in ${city.name}`,
-    description: `${brand.name} dealers in ${city.name} with addresses, phone numbers and opening hours.`,
+    description: fitDescription(
+      `${brand.name} dealers in ${city.name} with addresses, phone numbers and opening hours.`,
+      "Find a showroom near you and check on-road prices before you visit.",
+    ),
     path: `/dealers/${brand.slug}/${city.slug}`,
     noindex: !dealers.some((d) => d.brandId === brand.id && d.cityId === city.id),
   });

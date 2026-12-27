@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BUDGETS, pageMeta } from "@/lib/seo";
+import { BUDGETS, fitDescription, fitTitle, pageMeta } from "@/lib/seo";
 import { getBrandUrl } from "@/lib/utils";
 import { getCatalogModels } from "@/lib/catalog";
 import { notFound } from "next/navigation";
@@ -41,7 +41,10 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
     );
     return pageMeta({
       title: `Best ${type === "CAR" ? "Cars" : "Bikes"} Under ₹${lakhs} Lakh in India`,
-      description: `${type === "CAR" ? "Cars" : "Bikes and scooters"} priced under ₹${lakhs} Lakh ex-showroom, with variants, specs and on-road prices.`,
+      description: fitDescription(
+        `${type === "CAR" ? "Cars" : "Bikes and scooters"} priced under ₹${lakhs} Lakh ex-showroom, with variants, specs and on-road prices.`,
+        "Compare mileage, features and photos to find the right one.",
+      ),
       path: `/${segment}`,
       // Any number resolves here; only the listed bands are worth indexing.
       noindex: !hasResults || !BUDGETS[type].includes(lakhs),
@@ -51,11 +54,12 @@ export async function generateMetadata({ params }: { params: Promise<{ segment: 
   const resolved = await resolveBrandSegment(segment);
   if (!resolved) return {};
   const { brand, type } = resolved;
-  const fullBrandTitle = `${brand.name} ${BRAND_LABEL[type]} & Prices`;
-  const brandTitle = fullBrandTitle.length <= 46 ? fullBrandTitle : `${brand.name} ${BRAND_LABEL[type]}`;
   return pageMeta({
-    title: brandTitle,
-    description: `Explore all ${brand.name} ${BRAND_LABEL[type].toLowerCase()} in India with city-wise on-road prices, variants, mileage, specs, photos and dealer offers.`,
+    title: fitTitle(`${brand.name} ${BRAND_LABEL[type]} & Prices`, `${brand.name} ${BRAND_LABEL[type]}`),
+    description: fitDescription(
+      `Explore all ${brand.name} ${BRAND_LABEL[type].toLowerCase()} in India with city-wise on-road prices, variants, mileage, specs, photos and dealer offers.`,
+      "Compare models side by side.",
+    ),
     path: getBrandUrl(type, brand.slug),
     noindex: !models.some((m) => m.brand.slug === brand.slug && m.type === type),
   });

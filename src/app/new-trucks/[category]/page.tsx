@@ -1,4 +1,4 @@
-import { pageMeta } from "@/lib/seo";
+import { fitDescription, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getListingPageData } from "@/lib/listing-data";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!cat || !TRUCK_SLUGS.includes(cat.slug)) return {};
   return pageMeta({
     title: `${cat.label}: Prices, Specs & Mileage`,
-    description: cat.descriptionTemplate.replace("{city}", "India"),
+    description: fitDescription(cat.descriptionTemplate.replace("{city}", "India"), "See photos and dealer offers."),
     path: `/new-trucks/${cat.slug}`,
   });
 }
