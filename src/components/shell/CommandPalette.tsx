@@ -67,7 +67,7 @@ async function searchCatalogue(q: string, signal: AbortSignal): Promise<Item[]> 
         href: getBrandUrl(brandType, b.slug),
       };
     }),
-    ...d.news.map((n) => ({ id: n.id, group: "News", label: n.title, href: n.kind === "EXPERT_REVIEW" ? `/expert-reviews/${n.slug}` : n.kind === "VIDEO" ? `/videos/${n.slug}` : `/news/${n.slug}` })),
+    ...d.news.map((n) => ({ id: n.id, group: "News", label: n.title, href: `/news/${n.slug}` })),
   ];
 }
 

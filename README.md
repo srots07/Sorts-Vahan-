@@ -16,7 +16,7 @@ still left to connect. Step-by-step deployment: [docs/DEPLOY.md](docs/DEPLOY.md)
 | 3   | **Upstash Redis**    | Rate limits (login, OTP, forms) and shared cache across servers     | Strongly recommended     | ✅ Connected                                                                 |
 | 4   | **Domain**           | The site's address, e.g. `sortsvahan.in`                            | Required to go live      | ⏳ Not done                                                                  |
 | 5   | **Resend**           | Sends emails: login codes, contact-form copies, launch alerts       | Required for email login | ⏳ Needs the domain first                                                    |
-| 6   | **Vercel**           | Hosts the website + backend, runs the 3 scheduled jobs              | Required to go live      | ⏳ Not done                                                                  |
+| 6   | **Vercel**           | Hosts the website + backend, runs the 4 scheduled jobs              | Required to go live      | ⏳ Not done                                                                  |
 | 7   | **Google OAuth**     | "Sign in with Google" button                                        | Optional                 | ⏳ Not done                                                                  |
 | 8   | **data.gov.in**      | Monthly refresh of the India Post PIN code list                     | Optional                 | ✅ Key set                                                                   |
 
@@ -118,12 +118,13 @@ chat.** If a key is ever shared by mistake, create a new one in that service and
 
 ## 6. Vercel (hosting) ⏳
 
-- **What:** runs the website and backend. Region Singapore (`sin1`) and the 3 scheduled jobs are set in `vercel.json`:
+- **What:** runs the website and backend. Region Singapore (`sin1`) and the 4 scheduled jobs are set in `vercel.json`:
 
   | Job                              | When                                                                                              |
   | -------------------------------- | ------------------------------------------------------------------------------------------------- |
   | `/api/v1/jobs/launch-alerts`     | daily, 09:00 IST (Hobby plan limit; on Pro change it to every hour: `0 * * * *` in `vercel.json`) |
   | `/api/v1/jobs/privacy-deletions` | daily, 02:00 IST (also deletes unchecked uploads left in `staging/`)                              |
+  | `/api/v1/jobs/news-import`       | daily, 06:30 IST (saves new feed stories as drafts to review)                                     |
   | `/api/v1/jobs/pincode-refresh`   | monthly, 2nd at 02:30 IST                                                                         |
 
 - **Steps:** sign up with the GitHub account that owns the repository, choose **Pro**, Add New → Project → import this
@@ -221,7 +222,7 @@ Work through these in order. Each item says who does it, the steps, and the sett
 
 ### F. Scheduled jobs secret ✅ done on the laptop
 
-- [x] `CRON_SECRET` is in `.env`. Copy the same value into Vercel (step H); Vercel Cron sends it to the 3 jobs.
+- [x] `CRON_SECRET` is in `.env`. Copy the same value into Vercel (step H); Vercel Cron sends it to the 4 jobs.
 - Optional: `JOB_SECRET` only if another scheduler or a person runs the jobs by hand.
 
 ### G. Phone login, SMS (needs code, not built yet)
@@ -243,7 +244,7 @@ Work through these in order. Each item says who does it, the steps, and the sett
       `npm run check:services -- --production --env .env.vercel`, fix any FAIL, delete the file.
 - [ ] Deploy. Then Settings → Git → Production Branch = `integration/all`; Settings → Build → Node.js 24.
 - [ ] Settings → Domains → add the domain → add the DNS records Vercel shows. HTTPS is automatic.
-- [ ] Settings → Cron Jobs: 3 jobs listed. Settings → Billing: set a spend alert.
+- [ ] Settings → Cron Jobs: 4 jobs listed. Settings → Billing: set a spend alert.
 
 ### I. Google sign-in (optional, you, 10 min)
 

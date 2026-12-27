@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Info, Scale, Share2, Star } from "lucide-react";
 import type { OnRoadBreakup } from "@/lib/onroad";
 import { calculateEmi } from "@/lib/emi";
-import { formatINR, formatPriceRange } from "@/lib/utils";
+import { formatINR, formatPriceRange, vehicleName } from "@/lib/utils";
 import { CityLink, useCityPicker } from "@/components/shell/CityPicker";
 import { useLocale } from "@/components/shell/LocaleContext";
 import dynamic from "next/dynamic";
@@ -101,7 +101,7 @@ export function ModelHeader({
   variants: Array<{ id: string; name: string }>;
   compare: { added: boolean; onAdd: () => void };
 }) {
-  const fullName = `${model.brandName} ${model.name}`;
+  const fullName = vehicleName(model.brandName, model.name);
   const { locale, t } = useLocale();
   const { city } = useCityPicker();
   const [expanded, setExpanded] = useState(false);

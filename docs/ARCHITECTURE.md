@@ -139,6 +139,8 @@ Daily DPDP job: `POST /api/v1/jobs/privacy-deletions` (same header) erases custo
 
 Hourly launch-alert job: `POST /api/v1/jobs/launch-alerts` (same header) emails "notify me" subscribers once their model is LAUNCHED (`src/lib/launch-alerts.ts`, sent once per alert via `LaunchAlert.notifiedAt`).
 
+Daily news import: `POST /api/v1/jobs/news-import` (same header), or "Import latest news" in Admin → News & Reviews. Reads the public feeds listed in `src/modules/news/feeds.ts` and saves up to 5 recent stories per feed as **drafts**: headline, short excerpt, source name and link (never the full article or its photos). `news_feed_items` remembers every imported link, so a deleted draft is not imported again.
+
 **Email** (`src/lib/mailer.ts`): Resend when `RESEND_API_KEY` is set, otherwise printed to the server console (and reported as not delivered). Used for leads (dealer + customer confirmation; a lead becomes `SENT` only after the dealer email is delivered), launch alerts, and a copy of contact messages to `SUPPORT_EMAIL`.
 
 **Contact & inbox:** `/contact` posts to `/api/contact` → `contact_messages` → Admin → Inbox (`/api/admin/inbox`; dealer and older advertising enquiries → `dealers.manage`, the rest → `customers.view`).

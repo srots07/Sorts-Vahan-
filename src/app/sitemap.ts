@@ -85,7 +85,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return canonicalPath(path, modelPaths) === path ? [{ url: `${baseUrl}${path}`, lastModified: new Date(m.updatedAtMs) }] : [];
   });
 
-  const articleRoutes = articles.map((a) => ({
+  // Imported stories without our own text are noindex.
+  const articleRoutes = articles.filter((a) => !a.excerptOnly).map((a) => ({
     url: `${baseUrl}/news/${a.slug}`,
     lastModified: new Date(a.updatedAtMs),
   }));

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { loadModelPage } from "@/lib/model-page-data";
 import { ModelDetailClient } from "@/components/ModelDetailClient";
-import { getModelUrl } from "@/lib/utils";
+import { getModelUrl, vehicleName } from "@/lib/utils";
 import { canonicalPath, pageMeta } from "@/lib/seo";
 import { getCatalogModels } from "@/lib/catalog";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { segment, model: modelSlug, tab } = await params;
   const citySlug = tab.startsWith("price-in-") ? tab.replace("price-in-", "") : undefined;
   const { model, currentCity } = await loadModelPage(segment, modelSlug, citySlug);
-  const name = `${model.brand.name} ${model.name}`;
+  const name = vehicleName(model.brand.name, model.name);
   const label = tab.replace(/-/g, " ");
   const title = citySlug
     ? `${name} On-Road Price in ${currentCity.name}`

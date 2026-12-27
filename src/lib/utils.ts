@@ -79,3 +79,10 @@ export function formatCount(n: number): string {
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
+
+/** Brand + model for titles and headings, without repeating a shared word ("Piaggio Ape" + "Ape Xtra" → "Piaggio Ape Xtra"). */
+export function vehicleName(brand: string, model: string): string {
+  const last = brand.split(" ").at(-1)!.toLowerCase();
+  const [first, ...rest] = model.split(" ");
+  return rest.length > 0 && first.toLowerCase() === last ? `${brand} ${rest.join(" ")}` : `${brand} ${model}`;
+}

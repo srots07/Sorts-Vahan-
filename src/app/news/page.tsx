@@ -7,12 +7,8 @@ import type { Metadata } from "next";
 
 export const revalidate = 60;
 
-function articleHref(a: { kind: string; slug: string }) {
-  return a.kind === "EXPERT_REVIEW"
-    ? `/expert-reviews/${a.slug}`
-    : a.kind === "VIDEO"
-    ? `/videos/${a.slug}`
-    : `/news/${a.slug}`;
+function articleHref(a: { slug: string }) {
+  return `/news/${a.slug}`;
 }
 
 function formatDate(ms: number) {

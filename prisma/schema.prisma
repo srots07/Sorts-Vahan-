@@ -420,6 +420,9 @@ model Article {
   readingMinutes Int           @default(4)
   durationSec    Int?
   viewCount      Int           @default(0)
+  /// Publisher and link of a story imported from a news feed (null for our own stories).
+  sourceName     String?
+  sourceUrl      String?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
@@ -427,6 +430,14 @@ model Article {
   media  Media[]
 
   @@index([kind, status, publishAt])
+}
+
+/// Feed links already imported. Kept after the draft is deleted, so a rejected story never comes back.
+model NewsFeedItem {
+  sourceUrl String   @id
+  createdAt DateTime @default(now())
+
+  @@map("news_feed_items")
 }
 
 model Review {

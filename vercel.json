@@ -3,6 +3,7 @@
   "regions": ["sin1"],
   "crons": [
     { "path": "/api/v1/jobs/launch-alerts", "schedule": "30 3 * * *" },
+    { "path": "/api/v1/jobs/news-import", "schedule": "0 1 * * *" },
     { "path": "/api/v1/jobs/privacy-deletions", "schedule": "30 20 * * *" },
     { "path": "/api/v1/jobs/pincode-refresh", "schedule": "0 21 1 * *" }
   ]

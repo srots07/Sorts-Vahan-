@@ -53,7 +53,7 @@ Generate a random secret with: `node -e "console.log(require('crypto').randomByt
 | `ENCRYPTION_KEY` | **copy from your local `.env`**: it decrypts the admins' 2FA secrets (losing it locks them out). Back it up. |
 | `NEXT_PUBLIC_SITE_URL` | `https://<your domain>` (built into the pages: redeploy after changing it) |
 | `ADMIN_EMAILS` | staff emails allowed into /admin, comma-separated |
-| `CRON_SECRET` | random secret (Vercel Cron sends it to the 3 scheduled jobs) |
+| `CRON_SECRET` | random secret (Vercel Cron sends it to the 4 scheduled jobs) |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | from Upstash |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | from Supabase; bucket `media` |
 | `RESEND_API_KEY` | from Resend |
@@ -83,7 +83,7 @@ Fix every FAIL line; WARN lines are advice.
    Settings → Build → Node.js version 24.
 2. Add the variables from step 2, then Deploy. `postinstall` regenerates the Prisma client on every build.
 3. Settings → Domains → add your domain and set the DNS records Vercel shows; HTTPS is automatic.
-4. Settings → Functions: confirm the region is Singapore. Settings → Cron Jobs: 3 jobs listed (daily launch
+4. Settings → Functions: confirm the region is Singapore. Settings → Cron Jobs: 4 jobs listed (daily news import, launch
    alerts, daily 02:00 IST privacy deletions, monthly PIN refresh).
 5. Set spend alerts in Vercel (Settings → Billing) and Neon.
 

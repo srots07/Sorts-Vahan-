@@ -30,6 +30,7 @@ import {
   Inbox,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
+import { safeHref } from "@/lib/validation";
 import { VehicleWizardModal } from "./VehicleWizardModal";
 import { AdminAccountPanel } from "./AdminAccountPanel";
 import { AdminCustomersPanel, type AdminLaunchAlert } from "./AdminCustomersPanel";
@@ -60,6 +61,8 @@ interface ArticleRow {
   status: string;
   coverUrl: string;
   publishAt: string;
+  sourceName: string | null;
+  sourceUrl: string | null;
 }
 
 type TabId = "overview" | "cars" | "bikes" | "trucks" | "autos" | "buses" | "brands" | "content" | "moderation" | "customers" | "dealers" | "inbox" | "audit" | "account";
@@ -320,6 +323,7 @@ export function AdminDashboardClient(props: AdminProps) {
   const [cVideoUrl, setCVideoUrl] = useState("");
   const [cPublishAt, setCPublishAt] = useState("");
   const [uploadingMedia, setUploadingMedia] = useState<"image" | "video" | "carBrand" | "bikeBrand" | null>(null);
+  const [importingNews, setImportingNews] = useState(false);
   const [editingArticle, setEditingArticle] = useState<ArticleRow | null>(null);
 
   /** fetch + JSON; shows the API's error message in red and returns null on failure. */
@@ -570,6 +574,32 @@ export function AdminDashboardClient(props: AdminProps) {
     if (data) {
       setMsg("Article updated!");
       setEditingArticle(null);
+      router.refresh();
+    }
+  };
+
+  const importNews = async () => {
+    setImportingNews(true);
+    const data = await safeFetch("/api/admin/content/import", { method: "POST" });
+    setImportingNews(false);
+    if (data) {
+      const failed = (data.feeds as Array<{ source: string; error?: string }>).filter((f) => f.error).map((f) => f.source);
+      setMsg(
+        `${data.created ? `Imported ${data.created} new draft(s). Review and publish them below.` : "No new stories to import."}` +
+          (failed.length ? ` Could not import from: ${[...new Set(failed)].join(", ")}.` : ""),
+      );
+      router.refresh();
+    }
+  };
+
+  const publishArticle = async (a: ArticleRow) => {
+    const data = await safeFetch("/api/admin/content", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: a.id, status: "PUBLISHED" }),
+    });
+    if (data) {
+      setMsg(`"${a.title}" is published.`);
       router.refresh();
     }
   };
@@ -1299,6 +1329,14 @@ export function AdminDashboardClient(props: AdminProps) {
               <h2 className="font-display font-bold text-lg">Manage Stories ({props.articles.length})</h2>
               <button
                 type="button"
+                disabled={importingNews}
+                onClick={importNews}
+                className="ml-auto rounded-lg bg-cobalt text-white px-3 py-1.5 font-bold disabled:opacity-40"
+              >
+                {importingNews ? "Importing..." : "Import latest news"}
+              </button>
+              <button
+                type="button"
                 disabled={selectedArticles.size === 0}
                 onClick={async () => {
                   const ids = Array.from(selectedArticles);
@@ -1345,10 +1383,25 @@ export function AdminDashboardClient(props: AdminProps) {
                     />
                     <div className="min-w-0">
                       <div className="font-bold truncate">{a.title}</div>
-                      <div className="text-muted">{a.kind} · {a.status}</div>
+                      <div className="text-muted">
+                        {a.kind} · {a.status}
+                        {a.sourceUrl && (
+                          <>
+                            {" · "}
+                            <a href={safeHref(a.sourceUrl)} target="_blank" rel="noopener noreferrer" className="text-cobalt hover:underline">
+                              {a.sourceName ?? "Source"}
+                            </a>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
+                    {a.status === "DRAFT" && (
+                      <button type="button" onClick={() => publishArticle(a)} className="text-cobalt font-bold hover:underline">
+                        Publish
+                      </button>
+                    )}
                     <button type="button" onClick={() => setEditingArticle(a)} className="text-cobalt font-bold hover:underline">
                       Edit
                     </button>
@@ -1756,6 +1809,9 @@ export function AdminDashboardClient(props: AdminProps) {
           <form onSubmit={saveArticleEdit} className="w-full max-w-md rounded-[14px] bg-surface border border-border p-6 space-y-3 text-xs relative">
             <button type="button" onClick={() => setEditingArticle(null)} className="absolute top-4 right-4"><X className="w-4 h-4" /></button>
             <h3 className="font-display font-bold text-lg">Edit Story</h3>
+            {editingArticle.sourceUrl && (
+              <p className="text-muted">Imported story: write your own text in the body. Until you do, the page is hidden from Google because it only repeats the publisher&apos;s excerpt.</p>
+            )}
             <input value={editingArticle.title} onChange={(e) => setEditingArticle({ ...editingArticle, title: e.target.value })} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border" />
             <select value={editingArticle.status} onChange={(e) => setEditingArticle({ ...editingArticle, status: e.target.value })} className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border">
               <option value="PUBLISHED">PUBLISHED</option>

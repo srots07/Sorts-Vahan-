@@ -4,7 +4,7 @@ import { getHomeContext, getTrendingModels, type HomeCard } from "@/lib/home-dat
 import { getActiveBrands, getLiveArticles, type ArticleListItem, type CatalogModel } from "@/lib/catalog";
 import { getSetting, matchesRule, type BudgetGroup } from "@/lib/settings";
 import { t, type Locale } from "@/lib/i18n";
-import { formatCount, getBrandUrl } from "@/lib/utils";
+import { formatCount, getBrandUrl, vehicleName } from "@/lib/utils";
 import { SmartImage } from "@/components/SmartImage";
 import { Rail } from "./Rail";
 import { CardRail } from "./CardRail";
@@ -16,8 +16,8 @@ import { CityQuickPick } from "./CityQuickPick";
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-function articleHref(a: { kind: string; slug: string }) {
-  return a.kind === "EXPERT_REVIEW" ? `/expert-reviews/${a.slug}` : a.kind === "VIDEO" ? `/videos/${a.slug}` : `/news/${a.slug}`;
+function articleHref(a: { slug: string }) {
+  return `/news/${a.slug}`;
 }
 
 function EmptyRail({ children }: { children: React.ReactNode }) {
@@ -312,7 +312,7 @@ export async function CompareSection({ locale }: { locale: Locale }) {
               <div className="relative grid grid-cols-2 gap-px bg-border">
                 {[a, b].map((m) => (
                   <div key={m.id} className="card-media aspect-[4/3] overflow-hidden bg-surface-2">
-                    <SmartImage src={m.image} alt={`${m.brand.name} ${m.name}`} width={340} height={255} sizes="170px" className="w-full h-full object-cover" />
+                    <SmartImage src={m.image} alt={vehicleName(m.brand.name, m.name)} width={340} height={255} sizes="170px" className="w-full h-full object-cover" />
                   </div>
                 ))}
                 <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-cta text-white text-xs font-extrabold inline-flex items-center justify-center ring-4 ring-surface">

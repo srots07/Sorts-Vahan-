@@ -5,7 +5,8 @@ import { Clock, Eye } from "lucide-react";
 import { getLiveArticleBySlug, getLiveArticles } from "@/lib/catalog";
 import { SmartImage } from "@/components/SmartImage";
 import { jsonLdString } from "@/lib/utils";
-import { videoEmbed } from "@/lib/validation";
+import { safeHref, videoEmbed } from "@/lib/validation";
+import { isExcerptOnly } from "@/modules/news/source-credit";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/news/${slug}`,
     image: article.coverUrl,
     type: "article",
+    noindex: isExcerptOnly(article),
   });
 }
 
@@ -66,18 +68,32 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   if (!article) notFound();
 
   const video = videoEmbed(article.videoUrl);
+  // Imported stories are credited to their publisher, not to the staff account that owns the draft.
+  const byline = article.sourceName ?? article.author.name;
+  const sourceHref = safeHref(article.sourceUrl);
   const latestSidebar = allArticles.filter((a) => a.slug !== slug).slice(0, 6);
 
-  const jsonLd = {
+  const videoLd = video && {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: article.title,
+    description: article.summary,
+    thumbnailUrl: [absoluteUrl(article.coverUrl)],
+    uploadDate: article.publishAt,
+    ...(video.kind === "iframe" ? { embedUrl: video.src } : { contentUrl: absoluteUrl(video.src) }),
+  };
+  const articleLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
     datePublished: article.publishAt,
-    author: { "@type": "Person", name: article.author.name },
+    author: { "@type": article.sourceName ? "Organization" : "Person", name: byline },
+    ...(sourceHref ? { isBasedOn: sourceHref } : {}),
     publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/logo.png") } },
     mainEntityOfPage: absoluteUrl(`/news/${slug}`),
     image: [absoluteUrl(article.coverUrl)],
   };
+  const jsonLd = article.kind === "VIDEO" && videoLd ? videoLd : articleLd;
 
   return (
     <article className="mx-auto max-w-7xl px-4 py-8">
@@ -96,10 +112,10 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-3 text-xs text-muted">
             <div className="flex items-center gap-3">
               <span className="h-9 w-9 rounded-full bg-cta text-white inline-flex items-center justify-center font-bold text-sm shrink-0">
-                {article.author.name.slice(0, 1).toUpperCase()}
+                {byline.slice(0, 1).toUpperCase()}
               </span>
               <div>
-                <div className="font-bold text-foreground">{article.author.name}</div>
+                <div className="font-bold text-foreground">{byline}</div>
                 <div>{new Date(article.publishAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</div>
               </div>
             </div>
@@ -145,6 +161,12 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
           <ArticleBody body={article.bodyMDX} />
 
+          {sourceHref && (
+            <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-bold text-accent hover:underline">
+              {article.kind === "VIDEO" ? "Watch on YouTube" : `Read the full story on ${byline}`}
+            </a>
+          )}
+
         </div>
 
         {/* Right Sticky Newsroom Sidebar */}
@@ -153,12 +175,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             <h2 className="font-display font-bold text-base">Latest Automobile News</h2>
             <ul className="divide-y divide-border">
               {latestSidebar.map((item) => {
-                const href =
-                  item.kind === "EXPERT_REVIEW"
-                    ? `/expert-reviews/${item.slug}`
-                    : item.kind === "VIDEO"
-                    ? `/videos/${item.slug}`
-                    : `/news/${item.slug}`;
+                const href = `/news/${item.slug}`;
                 return (
                   <li key={item.id}>
                     <Link href={href} className="block py-3 group">

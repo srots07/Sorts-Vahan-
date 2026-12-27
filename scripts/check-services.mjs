@@ -78,7 +78,7 @@ function checkSettings() {
 
   const cron = val("CRON_SECRET");
   const job = val("JOB_SECRET");
-  if (cron.length >= 16) ok("CRON_SECRET set: Vercel Cron can run the 3 scheduled jobs.");
+  if (cron.length >= 16) ok("CRON_SECRET set: Vercel Cron can run the 4 scheduled jobs.");
   else if (cron) fail("CRON_SECRET must be at least 16 characters.");
   else strict("CRON_SECRET missing: launch-alert emails, DPDP deletions and the PIN refresh won't run on Vercel.");
   if (job && job.length < 16) fail("JOB_SECRET must be at least 16 characters.");

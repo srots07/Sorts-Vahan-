@@ -73,7 +73,13 @@ export default async function AdminPage() {
           orderBy: { createdAt: "desc" },
         })
       : none<never>(),
-    canContent ? prisma.article.findMany({ orderBy: { publishAt: "desc" }, take: 60 }) : none<never>(),
+    // Imported drafts are listed separately so a busy feed day cannot push the team's own stories off the list.
+    canContent
+      ? Promise.all([
+          prisma.article.findMany({ where: { status: "DRAFT", sourceUrl: { not: null } }, orderBy: { publishAt: "desc" }, take: 100 }),
+          prisma.article.findMany({ where: { NOT: { status: "DRAFT", sourceUrl: { not: null } } }, orderBy: { publishAt: "desc" }, take: 60 }),
+        ]).then((lists) => lists.flat())
+      : none<never>(),
     prisma.brand.findMany({ orderBy: { name: "asc" } }),
     prisma.city.findMany({ orderBy: { name: "asc" } }),
     canLeads
@@ -188,6 +194,8 @@ export default async function AdminPage() {
         status: a.status,
         coverUrl: a.coverUrl,
         publishAt: a.publishAt.toISOString(),
+        sourceName: a.sourceName,
+        sourceUrl: a.sourceUrl,
       }))}
       brands={brands.map((b) => ({ id: b.id, name: b.name, types: b.types, logo: b.logo }))}
       cities={cities.map((c) => ({ id: c.id, name: c.name, slug: c.slug }))}

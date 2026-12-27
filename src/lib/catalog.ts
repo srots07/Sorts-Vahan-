@@ -1,3 +1,4 @@
+import { isExcerptOnly } from "@/modules/news/source-credit";
 import { revalidateTag, unstable_cache } from "next/cache";
 import type { ArticleKind, ModelStatus, VehicleType } from "@prisma/client";
 import { prisma } from "./prisma";
@@ -408,6 +409,8 @@ export type ArticleListItem = {
   authorName: string;
   publishAtMs: number;
   updatedAtMs: number;
+  /** Imported story without our own text yet: noindex and not in the sitemap. */
+  excerptOnly: boolean;
 };
 
 /**
@@ -432,19 +435,22 @@ export const getPublishedArticles = unstable_cache(
         modelIds: true,
         publishAt: true,
         updatedAt: true,
+        sourceName: true,
+        bodyMDX: true, // only to compute excerptOnly; not cached
         author: { select: { name: true } },
       },
       orderBy: { publishAt: "desc" },
     });
     const rows = await queryArticles();
-    return rows.map(({ author, publishAt, updatedAt, ...a }) => ({
+    return rows.map(({ author, sourceName, bodyMDX, publishAt, updatedAt, ...a }) => ({
       ...a,
-      authorName: author.name,
+      authorName: sourceName ?? author.name,
+      excerptOnly: isExcerptOnly({ kind: a.kind, sourceName, bodyMDX }),
       publishAtMs: publishAt.getTime(),
       updatedAtMs: updatedAt.getTime(),
     }));
   },
-  ["published-articles-v3"], // v3: scheduled stories included (time-filtered by callers)
+  ["published-articles-v4"], // v4: imported stories are credited to their source
   { tags: [CACHE_TAGS.articles], revalidate: REVALIDATE }
 );
 
@@ -471,6 +477,8 @@ export const getArticleBySlug = unstable_cache(
         viewCount: true,
         publishAt: true,
         status: true,
+        sourceName: true,
+        sourceUrl: true,
         author: { select: { name: true } },
       },
     });
@@ -478,7 +486,7 @@ export const getArticleBySlug = unstable_cache(
     if (!a || a.status === "DRAFT") return null;
     return { ...a, publishAt: a.publishAt.toISOString() };
   },
-  ["article-by-slug-v2"], // v2: drafts excluded
+  ["article-by-slug-v3"], // v3: source name and link
   { tags: [CACHE_TAGS.articles], revalidate: REVALIDATE }
 );
 

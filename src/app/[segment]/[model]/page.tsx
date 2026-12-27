@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { loadModelPage } from "@/lib/model-page-data";
 import { ModelDetailClient } from "@/components/ModelDetailClient";
-import { formatINR, getBrandUrl, getModelUrl, jsonLdString } from "@/lib/utils";
+import { formatINR, getBrandUrl, getModelUrl, jsonLdString, vehicleName } from "@/lib/utils";
 import { absoluteUrl, canonicalPath, pageMeta, SITE_NAME } from "@/lib/seo";
 import { getCatalogModels } from "@/lib/catalog";
 
@@ -17,12 +17,12 @@ export async function generateMetadata({
   const price = variantsWithOnRoad[0]?.onRoad.onRoadTotal ?? model.expectedPriceMin ?? 0;
 
   return pageMeta({
-    title: model.seoTitle || `${model.brand.name} ${model.name} Price in ${currentCity.name}, Photos & Specs`,
+    title: model.seoTitle || `${vehicleName(model.brand.name, model.name)} Price in ${currentCity.name}, Photos & Specs`,
     description:
       model.seoDesc ||
       (price > 0
-        ? `${model.brand.name} ${model.name} starts at ${formatINR(price)} on-road in ${currentCity.name}. See it in every colour, check mileage, variants, and reviews.`
-        : `${model.brand.name} ${model.name}: on-road price in ${currentCity.name} coming soon. Specs, variants, reviews and dealer offers.`),
+        ? `${vehicleName(model.brand.name, model.name)} starts at ${formatINR(price)} on-road in ${currentCity.name}. See it in every colour, check mileage, variants, and reviews.`
+        : `${vehicleName(model.brand.name, model.name)}: on-road price in ${currentCity.name} coming soon. Specs, variants, reviews and dealer offers.`),
     path: canonicalPath(
       getModelUrl(model.type, model.brand.slug, model.slug),
       new Set((await getCatalogModels()).map((m) => getModelUrl(m.type, m.brand.slug, m.slug))),
@@ -64,7 +64,7 @@ export default async function ModelPage({
         reviewRating: { "@type": "Rating", ratingValue: model.expertScore, bestRating: 10, worstRating: 0 },
       }
     : null;
-  const productName = `${model.brand.name} ${model.name}`;
+  const productName = vehicleName(model.brand.name, model.name);
   const image = model.media.find((m) => !/\.(mp4|webm)(\?|$)/i.test(m.url))?.url;
   // Google rejects a Product with neither an offer nor a review.
   const jsonLd =
