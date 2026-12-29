@@ -52,12 +52,17 @@ export async function getUsedPageData(type: VehicleType) {
   const [{ currentCity }, features, rows, brands, models, cities] = await Promise.all([
     getCitiesAndCurrent(),
     getSetting("features"),
-    prisma.usedVehicleListing.findMany({
-      where: { type, status: "PUBLISHED" },
-      orderBy: { createdAt: "desc" },
-      take: 500,
-      select: PUBLIC_FIELDS,
-    }),
+    prisma.usedVehicleListing
+      .findMany({
+        where: { type, status: "PUBLISHED" },
+        orderBy: { createdAt: "desc" },
+        take: 500,
+        select: PUBLIC_FIELDS,
+      })
+      .catch((err) => {
+        console.warn(`[used-listings] Failed to load ${type} listings:`, err instanceof Error ? err.message : err);
+        return [];
+      }),
     getActiveBrands(),
     getCatalogModels(),
     getCities(),

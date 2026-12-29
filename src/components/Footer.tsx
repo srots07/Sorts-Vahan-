@@ -26,6 +26,8 @@ const EXPLORE_LINKS = [
   { href: "/electric", label: "Electric" },
   { href: "/upcoming-cars", label: "Upcoming Car" },
   { href: "/compare", label: "Compare" },
+  { href: "/emi-calculator", label: "EMI Calculator" },
+  { href: "/valuation", label: "Used Valuation" },
   { href: "/vehicle-check", label: "Vehicle Check" },
   { href: "/challan-check", label: "Challan Check" },
 ] as const;
