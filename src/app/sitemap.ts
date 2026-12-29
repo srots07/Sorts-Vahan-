@@ -31,6 +31,8 @@ const STATIC_PATHS = [
   "/used-autos",
   "/used-buses",
   "/compare",
+  "/emi-calculator",
+  "/valuation",
   "/news",
   "/offers",
   "/ev-intelligence",
