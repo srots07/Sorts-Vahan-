@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/i18n";
 import { SortsVahanLogo } from "./SortsVahanLogo";
 import { FooterLanguageSwitch } from "./FooterLanguageSwitch";
 import { CookieSettingsButton } from "./shell/CookieSettingsButton";
+import { FeedbackModalButton } from "./FeedbackModalButton";
 
 const TOP_LINKS = [
   { href: "/about", label: "About Us" },
@@ -98,7 +99,10 @@ export async function Footer({ locale }: { locale: Locale }) {
           <div className="py-5 border-b border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
             <div className="flex items-center gap-3">
               <span className="text-white/70">Language:</span>
-              <FooterLanguageSwitch locale={locale} />
+              <div className="flex flex-wrap items-center gap-4">
+                <FooterLanguageSwitch locale={locale} />
+                <FeedbackModalButton />
+              </div>
             </div>
             <nav aria-label="Company" className="flex flex-wrap items-center gap-4 sm:gap-7">
               {TOP_LINKS.map((l) => (

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getUsedPageData } from "@/lib/used-listings";
 import { UsedVehiclesClient } from "@/components/UsedVehiclesClient";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
   title: "Used Cars for Sale in India",

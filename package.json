@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/db/guard-build.mjs && prisma migrate deploy && next build",
+    "build": "node scripts/db/guard-build.mjs && next build",
     "postinstall": "prisma generate",
     "start": "next start",
     "seo:check": "node scripts/seo-check.mjs",
@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit -p .",
     "ci": "node --env-file-if-exists=.env scripts/ci.mjs",
     "test": "node scripts/vitest.mjs run",
-    "db:migrate": "prisma migrate dev",
+    "db:migrate": "prisma migrate deploy",
     "db:deploy": "prisma migrate deploy",
     "db:status": "prisma migrate status",
     "db:check": "node --env-file-if-exists=.env scripts/db/check-drift.mjs",

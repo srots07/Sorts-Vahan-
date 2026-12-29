@@ -54,6 +54,8 @@ const BUS_LINKS: readonly MenuItem[] = [
 ];
 
 const CHECK_LINKS: readonly MenuItem[] = [
+  { href: "/emi-calculator", key: "emiCalculator" },
+  { href: "/valuation", key: "usedValuation" },
   { href: "/vehicle-check", key: "vehicleCheck", soon: true },
   { href: "/challan-check", key: "challanCheck", soon: true },
 ];

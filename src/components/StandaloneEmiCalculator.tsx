@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calculator, IndianRupee, Percent, Calendar, Building2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Calculator, IndianRupee, Percent, Calendar, Building2, Share2 } from "lucide-react";
 import { calculateEmi } from "@/lib/emi";
 import { formatINR } from "@/lib/utils";
 import { useLocale } from "@/components/shell/LocaleContext";
+import { EstimateFeedbackPulse } from "@/components/EstimateFeedbackPulse";
 
 const VEHICLE_PRESETS = [
   { id: "CAR", label: "Car", labelHi: "कार", defaultPrice: 1200000, min: 300000, max: 10000000, step: 25000, defaultRate: 9.2 },
@@ -25,13 +27,19 @@ const LENDERS = [
 export function StandaloneEmiCalculator() {
   const { locale } = useLocale();
   const hi = locale === "hi";
+  const searchParams = useSearchParams();
 
-  const [presetId, setPresetId] = useState<(typeof VEHICLE_PRESETS)[number]["id"]>("CAR");
+  const qpType = searchParams.get("type")?.toUpperCase();
+  const qpPrice = Number(searchParams.get("price"));
+  const initialPreset = VEHICLE_PRESETS.find((p) => p.id === qpType) ?? VEHICLE_PRESETS[0];
+  const initialPrice = Number.isFinite(qpPrice) && qpPrice > 0 ? qpPrice : initialPreset.defaultPrice;
+
+  const [presetId, setPresetId] = useState<(typeof VEHICLE_PRESETS)[number]["id"]>(initialPreset.id);
   const preset = VEHICLE_PRESETS.find((p) => p.id === presetId) ?? VEHICLE_PRESETS[0];
 
-  const [price, setPrice] = useState<number>(preset.defaultPrice);
-  const [downPayment, setDownPayment] = useState<number>(Math.round(preset.defaultPrice * 0.2));
-  const [rate, setRate] = useState<number>(preset.defaultRate);
+  const [price, setPrice] = useState<number>(initialPrice);
+  const [downPayment, setDownPayment] = useState<number>(Math.round(initialPrice * 0.2));
+  const [rate, setRate] = useState<number>(initialPreset.defaultRate);
   const [tenure, setTenure] = useState<number>(60);
 
   const handlePresetChange = (id: (typeof VEHICLE_PRESETS)[number]["id"]) => {
@@ -48,6 +56,13 @@ export function StandaloneEmiCalculator() {
 
   return (
     <div className="space-y-8">
+      {/* Zero-Spam Trust Banner */}
+      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 font-medium">
+        {hi
+          ? "बिना फोन नंबर, बिना लॉगिन और बिना डीलर स्पैम कॉल के तुरंत सटीक EMI जानें।"
+          : "100% Instant & Unbiased — No phone number, no login, and zero dealer spam calls."}
+      </div>
+
       {/* Vehicle type selector */}
       <div className="flex flex-wrap gap-2">
         {VEHICLE_PRESETS.map((p) => (
@@ -233,6 +248,44 @@ export function StandaloneEmiCalculator() {
               <span className="font-display font-extrabold">{formatINR(res.totalPayable, false)}</span>
             </div>
           </div>
+
+          {/* All-Inclusive Transparency Breakdown */}
+          <div className="rounded-lg bg-surface-2 p-3.5 text-xs space-y-1.5">
+            <div className="font-semibold text-foreground">
+              {hi ? "कोई छिपा शुल्क नहीं (अनुमानित)" : "Zero-Surprise Cost Breakdown (Indicative)"}
+            </div>
+            <div className="flex justify-between text-muted">
+              <span>{hi ? "वाहन कीमत" : "Vehicle Price"}</span>
+              <span>{formatINR(price, false)}</span>
+            </div>
+            <div className="flex justify-between text-muted">
+              <span>{hi ? "अनुमानित प्रोसेसिंग फीस (0.5%)" : "Est. Loan Processing (~0.5%)"}</span>
+              <span>{formatINR(Math.round(res.principal * 0.005), false)}</span>
+            </div>
+            {price > 1000000 && (
+              <div className="flex justify-between text-muted">
+                <span>{hi ? "TCS (₹10L से ऊपर 1%)" : "TCS (1% above ₹10L)"}</span>
+                <span>{formatINR(Math.round(price * 0.01), false)}</span>
+              </div>
+            )}
+            <div className="flex justify-between font-semibold text-foreground pt-1 border-t border-border">
+              <span>{hi ? "कुल स्वामित्व लागत (अनुमानित)" : "All-In Outflow (incl. Down Payment & Interest)"}</span>
+              <span>{formatINR(clampedDown + res.totalPayable + Math.round(res.principal * 0.005), false)}</span>
+            </div>
+          </div>
+
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `Sorts Vahan EMI Estimate (${preset.label}):\n• Vehicle Price: ${formatINR(price, false)}\n• Down Payment: ${formatINR(clampedDown, false)}\n• Monthly EMI: ${formatINR(res.monthlyEmi, false)}/mo (${tenure}m @ ${rate.toFixed(1)}%)\n• Total Interest: ${formatINR(res.totalInterest, false)}\nCheck yours: https://sortsvahan.in/emi-calculator`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-semibold py-2.5 transition"
+          >
+            <Share2 className="w-4 h-4" />
+            {hi ? "WhatsApp पर शेयर करें" : "Share EMI Summary on WhatsApp"}
+          </a>
+          <EstimateFeedbackPulse tool="emi" />
         </div>
       </div>
 

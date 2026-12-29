@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { TrendingDown, Gauge, ShieldCheck, Calendar } from "lucide-react";
+import { TrendingDown, Gauge, ShieldCheck, Calendar, CheckSquare, Square, AlertTriangle, Share2 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { useLocale } from "@/components/shell/LocaleContext";
+import { EstimateFeedbackPulse } from "@/components/EstimateFeedbackPulse";
 
 const CURRENT_YEAR = 2026;
 
@@ -33,6 +34,15 @@ export function ValuationCalculator() {
   const [kmDriven, setKmDriven] = useState<number>(35000);
   const [owners, setOwners] = useState<number>(1);
   const [condition, setCondition] = useState<(typeof CONDITIONS)[number]["id"]>("GOOD");
+  const [askingPrice, setAskingPrice] = useState<string>("");
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+
+  const BUYER_CHECKS = [
+    { id: "service", label: "Authorized Service Center (ASC) history & odometer match" },
+    { id: "noc", label: "Hypothecation / active loan NOC & Form 35 verified" },
+    { id: "challan", label: "Pending traffic challans & RC ownership status checked" },
+    { id: "pdi", label: "Physical PDI: tyre wear, pedal rubber, chassis & engine number" },
+  ];
 
   const handleTypeChange = (id: (typeof VEHICLE_TYPES)[number]["id"]) => {
     const next = VEHICLE_TYPES.find((v) => v.id === id) ?? VEHICLE_TYPES[0];
@@ -53,13 +63,21 @@ export function ValuationCalculator() {
     const fair = Math.round((originalPrice * ageFactor * kmFactor * ownerFactor * condFactor) / 1000) * 1000;
     const low = Math.round((fair * 0.92) / 1000) * 1000;
     const high = Math.round((fair * 1.08) / 1000) * 1000;
+    const dealerOffer = Math.round((fair * 0.88) / 1000) * 1000;
     const retainedPct = originalPrice > 0 ? Math.round((fair / originalPrice) * 100) : 0;
 
-    return { fair, low, high, retainedPct, age };
+    return { fair, low, high, dealerOffer, retainedPct, age };
   }, [originalPrice, year, kmDriven, owners, condition, vt.annualDep]);
 
   return (
     <div className="space-y-8">
+      {/* Zero-Spam Trust Banner */}
+      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 font-medium">
+        {hi
+          ? "बिना फोन नंबर, बिना लॉगिन और बिना डीलर स्पैम कॉल के तुरंत रीसेल वैल्यू जानें।"
+          : "100% Instant & Unbiased — No phone number, no login, and zero dealer spam calls."}
+      </div>
+
       <div className="flex flex-wrap gap-2">
         {VEHICLE_TYPES.map((v) => (
           <button
@@ -192,6 +210,25 @@ export function ValuationCalculator() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-border text-sm">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-lg bg-surface-2 p-3">
+                <div className="text-[11px] uppercase tracking-wider text-muted font-semibold">
+                  {hi ? "सीधा मालिक (P2P)" : "Direct Owner (P2P)"}
+                </div>
+                <div className="font-display font-bold text-base text-foreground mt-0.5">
+                  {formatINR(result.fair, false)}
+                </div>
+              </div>
+              <div className="rounded-lg bg-surface-2 p-3">
+                <div className="text-[11px] uppercase tracking-wider text-muted font-semibold">
+                  {hi ? "डीलर / प्लेटफॉर्म ऑफर" : "Typical Dealer Offer"}
+                </div>
+                <div className="font-display font-bold text-base text-muted mt-0.5">
+                  ~{formatINR(result.dealerOffer, false)}
+                </div>
+              </div>
+            </div>
+
             <div className="flex justify-between">
               <span className="text-muted inline-flex items-center gap-1.5">
                 <TrendingDown className="w-4 h-4" />
@@ -207,7 +244,95 @@ export function ValuationCalculator() {
                   : "This is an indicative market estimate. Final resale price depends on service history, tyre/battery condition, and local city demand."}
               </span>
             </div>
+
+            {/* Optional Seller Asking Price Deal Check */}
+            <div className="pt-2 space-y-2">
+              <label className="text-xs font-semibold block">
+                {hi ? "विक्रेता की मांगी गई कीमत जांचें (वैकल्पिक)" : "Compare Seller's Asking Price (Optional)"}
+              </label>
+              <input
+                type="number"
+                inputMode="numeric"
+                placeholder={hi ? "जैसे 650000" : "e.g. 650000"}
+                value={askingPrice}
+                onChange={(e) => setAskingPrice(e.target.value)}
+                className="w-full rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm focus:outline-none focus:border-cobalt"
+              />
+              {Number(askingPrice) > 0 && (() => {
+                const ask = Number(askingPrice);
+                const diff = ask - result.fair;
+                const isGood = ask <= result.low;
+                const isOverpriced = ask > result.high;
+                return (
+                  <div
+                    className={`rounded-lg p-2.5 text-xs font-semibold flex items-center gap-2 ${
+                      isGood
+                        ? "bg-emerald-500/10 text-emerald-600"
+                        : isOverpriced
+                          ? "bg-rose-500/10 text-rose-600"
+                          : "bg-amber-500/10 text-amber-600"
+                    }`}
+                  >
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>
+                      {isGood
+                        ? `Good Deal — ${formatINR(Math.abs(diff), false)} below fair market value`
+                        : isOverpriced
+                          ? `Overpriced — ${formatINR(diff, false)} above fair market range`
+                          : "Fair Price — within expected market range"}
+                    </span>
+                  </div>
+                );
+              })()}
+            </div>
+
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `Sorts Vahan Used ${vt.label} Valuation (${year}, ${kmDriven.toLocaleString("en-IN")} km):\n• Direct Owner (P2P): ${formatINR(result.fair, false)}\n• Typical Dealer Offer: ~${formatINR(result.dealerOffer, false)}\n• Expected Range: ${formatINR(result.low, false)} – ${formatINR(result.high, false)}${Number(askingPrice) > 0 ? `\n• Seller Asking: ${formatINR(Number(askingPrice), false)}` : ""}\nCheck yours (no login/spam): https://sortsvahan.in/valuation`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-semibold py-2.5 transition"
+            >
+              <Share2 className="w-4 h-4" />
+              {hi ? "WhatsApp पर शेयर करें" : "Share Valuation on WhatsApp"}
+            </a>
+            <EstimateFeedbackPulse tool="valuation" />
           </div>
+        </div>
+      </div>
+
+      {/* Interactive Buyer Verification & RC Checklist */}
+      <div className="rounded-[14px] border border-border bg-surface p-6 space-y-3">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h3 className="font-display font-bold text-lg">
+            {hi ? "खरीदने से पहले RC व वाहन जांच सूची" : "Pre-Purchase & RC Verification Checklist"}
+          </h3>
+          <span className="text-xs font-semibold text-muted">
+            {Object.values(checkedItems).filter(Boolean).length} / {BUYER_CHECKS.length} completed
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          {BUYER_CHECKS.map((item) => {
+            const checked = !!checkedItems[item.id];
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setCheckedItems((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
+                className={`flex items-start gap-2.5 rounded-lg border p-3 text-left transition ${
+                  checked ? "border-emerald-500/40 bg-emerald-500/5" : "border-border bg-surface-2 hover:border-cobalt"
+                }`}
+              >
+                {checked ? (
+                  <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                ) : (
+                  <Square className="w-4 h-4 text-muted shrink-0 mt-0.5" />
+                )}
+                <span className={checked ? "line-through text-muted" : "text-foreground"}>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
