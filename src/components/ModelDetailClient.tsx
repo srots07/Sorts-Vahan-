@@ -10,6 +10,7 @@ import { ModelReviewsSection, type ModelReviewItem } from "./model/ModelReviewsS
 import { ModelSidebar } from "./model/ModelSidebar";
 import { PriceBreakdown } from "./pricing/PriceBreakdown";
 import { EmiCalculatorWidget } from "./EmiCalculatorWidget";
+import { SpinViewer360 } from "./model/SpinViewer360";
 import { TotalCostOfOwnership } from "./TotalCostOfOwnership";
 import { CommercialRoiCalculator } from "./CommercialRoiCalculator";
 import { EvSubsidyChecker } from "./EvSubsidyChecker";
@@ -367,6 +368,11 @@ export function ModelDetailClient({
             cityName={currentCity.name}
           />
 
+
+          {/* 360° Interactive Spin Viewer */}
+          {!discontinued && filteredMedia.length >= 2 && (
+            <SpinViewer360 images={filteredMedia} modelName={model.name} />
+          )}
 
           {/* Image Gallery by Category (a discontinued model keeps only its one hero photo) */}
           {!discontinued && (
